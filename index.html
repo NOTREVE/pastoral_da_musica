@@ -131,9 +131,14 @@
     <section id="view-add" style="display:none;">
       <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:12px; padding:1.25rem;">
         <h2 style="font-size:1.25rem; font-weight:800; margin-bottom:0.25rem;">➕ Cadastrar Nova Cifra</h2>
-        <p style="color:var(--text-muted); font-size:0.875rem; margin-bottom:1.25rem;">
-          Basta copiar do <b>Cifra Club</b> ou do <b>Músicas para Missa</b> e colar aqui embaixo. O app ajusta tudo automaticamente!
+        <p style="color:var(--text-muted); font-size:0.875rem; margin-bottom:1rem;">
+          Basta copiar do <b>Cifra Club</b> ou do <b>Músicas para Missa</b> e colar aqui embaixo.
         </p>
+
+        <div style="background:rgba(59, 130, 246, 0.12); border:1px solid rgba(59, 130, 246, 0.3); border-radius:10px; padding:0.75rem 1rem; margin-bottom:1.25rem; font-size:0.85rem; color:#93c5fd; display:flex; align-items:center; gap:0.5rem;">
+          <span style="font-size:1.1rem;">⚡</span>
+          <span><b>Preenchimento Inteligente:</b> Quando você cola a cifra na caixa abaixo, o app detecta o <b>Tom</b>, o <b>Capotraste</b> e o <b>Título</b> sozinho!</span>
+        </div>
 
         <form id="form-add-song" onsubmit="saveNewSong(event)">
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:0.75rem;">
