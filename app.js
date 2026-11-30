@@ -1,0 +1,1255 @@
+// ==========================================
+// CIFRAS LITURGIA & LOUVOR - APP.JS
+// ==========================================
+
+const NOTES_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const NOTES_FLAT  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+
+const ENHARMONIC_MAP = {
+  'Db': 'C#', 'Eb': 'D#', 'Gb': 'F#', 'Ab': 'G#', 'Bb': 'A#',
+  'B#': 'C',  'E#': 'F',  'Cb': 'B',  'Fb': 'E'
+};
+
+const MOMENTOS_MISSA = [
+  "Entrada",
+  "Ato Penitencial",
+  "Glória",
+  "Salmo Responsorial",
+  "Aclamação ao Evangelho",
+  "Ofertório",
+  "Santo",
+  "Cordeiro de Deus",
+  "Comunhão",
+  "Pós-Comunhão / Ação de Graças",
+  "Final / Envio",
+  "Louvor / Adoração",
+  "Cântico Mariano",
+  "Outro"
+];
+
+const TEMPOS_LITURGICOS = [
+  "Tempo Comum",
+  "Advento",
+  "Natal",
+  "Quaresma",
+  "Páscoa / Pentecostes",
+  "Festas e Solenidades",
+  "Geral / Qualquer Tempo"
+];
+
+// Sample songs to get started immediately
+const DEFAULT_SONGS = [
+  {
+    "id": "ejc-1",
+    "title": "Vamos Celebrar",
+    "artist": "Amor e Adoração",
+    "originalKey": "E",
+    "currentKey": "E",
+    "momentoMissa": "Entrada",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "118",
+    "capo": "Sem capotraste",
+    "notes": "Entrada animada do EJC",
+    "content": "Tom: E\n\n[Intro] E  A  E  D\n        E  A  E  D  A\n\nE                     A                 E\nTodos reunidos na casa de Deus\nA                             B\nCom cantos de alegria e grande louvor\nA                             B\nVamos celebrar os feitos do Senhor\nA                         E\nE sua bondade que nunca tem fim\n\nE                     A                 E\nTodos reunidos na casa de Deus\nA                             B\nCom cantos de alegria e grande louvor\nA                             B\nVamos celebrar os feitos do Senhor\nA                         E\nE sua bondade que nunca tem fim\n\n[Refrão]\nE              A\nVamos celebrar, Deus está aqui\nE              A\nVamos celebrar, Deus está aqui\nB\nNo meio de nós\nE              A\nVamos celebrar, Deus está aqui\nE              A\nVamos celebrar, Deus está aqui\nB\nNo meio de nós\nA    B          E\nEle está presente aqui!\n\nE                         A           E\nQuando estamos juntos unidos a Ti\nA                         B\nPara elevar a nossa oração\nA                         B\nUm canto de alegria surge entre nós\nA                         E\nEm adoração ao Teu eterno amor"
+  },
+  {
+    "id": "ejc-2",
+    "title": "Alegres Vamos à Casa do Pai",
+    "artist": "Ir. Míria T. Kolling",
+    "originalKey": "C",
+    "currentKey": "C",
+    "momentoMissa": "Entrada",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "100",
+    "capo": "Sem capotraste",
+    "notes": "Canto litúrgico clássico de abertura",
+    "content": "Tom: C\n\n[Intro] C  G  F  G  C\n\n[Refrão]\nC7    F        C7      F\nAlegres vamos à casa do Pai;\n    Bb       F\nE na alegria cantar seu louvor!\n    Gm     F    Dm\nEm sua casa, somos felizes:\n    Gm    C7       F\nParticipamos da ceia do amor.\n\n    Dm     Gm\n1. A alegria nos vem do Senhor,\n    C7                 F\nSeu amor nos conduz pela mão.\n    D7     Gm\nEle é luz que ilumina o seu povo,\n    G7              C7\nCom segurança lhe dá a salvação!\n\n    Dm     Gm\n2. O Senhor nos concede os seus bens,\n    C7                  F\nNos convida à sua mesa sentar.\n    D7     Gm\nE partilha conosco o seu Pão,\n    G7              C7\nSomos irmãos ao redor deste altar.\n\n    Dm     Gm\n3. Voltarei sempre à casa do Pai,\n    C7                 F\nDe meu Deus cantarei o louvor.\n    D7     Gm\nSó será bem feliz uma vida\n    G7                C7\nQue busque em Deus sua fonte de amor."
+  },
+  {
+    "id": "ejc-3",
+    "title": "Kyrie Eleison (JMJ Rio 2013)",
+    "artist": "JMJ Rio 2013",
+    "originalKey": "Bm",
+    "currentKey": "Bm",
+    "momentoMissa": "Ato Penitencial",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "70",
+    "capo": "Sem capotraste",
+    "notes": "Ato Penitencial solene",
+    "content": "Tom: Bm\n\n[Intro] Bm  G  Bm  G\n\nBm        A         G\nSenhor, que viestes salvar\nBm        A         F#\nOs corações arrependidos\n\n[Refrão 1]\nD         A\nKyrie eleison,\nF#7       Bm7\nEleison, eleison\nE         A\nEleison!\nD         A\nKyrie eleison,\nF#        Bm7\nEleison, eleison\nE         A\nEleison!\n\nBm        A         G\nÓ, Cristo, que viestes chamar\nBm        A         F#\nOs pecadores humilhados\n\n[Refrão 2]\nD         A\nChriste eleison,\nF#7       Bm\nEleison, eleison\nE         A\nEleison!\nD         A\nChriste eleison,\nF#7       Bm\nEleison, eleison\nE         A\nEleison!\n\nBm          A         G\nSenhor, que intercedeis por nós\nBm          A            F#\nJunto a Deus Pai que nos perdoa\n\n[Refrão 3]\nD         A\nKyrie eleison,\nF#7       Bm\nEleison, eleison\nE         A\nEleison!\nD         A\nKyrie eleison,\nF#        Bm\nEleison, eleison\nE         A    Bm\nEleison!"
+  },
+  {
+    "id": "ejc-4",
+    "title": "Senhor, Que Vieste Salvar",
+    "artist": "Litúrgico",
+    "originalKey": "D",
+    "currentKey": "D",
+    "momentoMissa": "Ato Penitencial",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "72",
+    "capo": "Sem capotraste",
+    "notes": "Ato penitencial tradicional",
+    "content": "Tom: D\n\n[Intro] D  A  Bm  G  A  D\n\nD                 A      Bm\nSenhor que vieste salvar\n     G        Em       A4  A\nOs corações arrependidos:\nD         Bm     G  A  D   A\nPiedade, piedade de nós!\n\nD                  A      Bm\nÓ Cristo que vieste chamar\n     G         Em       A4  A\nOs pecadores tão humilhados:\nD         Bm     G  A  D   A\nPiedade, piedade de nós!\n\nD                     A       Bm\nSenhor que intercedeis por nós\n       G           Em        A4  A\nJunto ao Pai que nos perdoa:\nD         Bm     G  A  D\nPiedade, piedade de nós!"
+  },
+  {
+    "id": "ejc-5",
+    "title": "Glória, Anjos no Céu",
+    "artist": "André Zamur",
+    "originalKey": "G",
+    "currentKey": "G",
+    "momentoMissa": "Glória",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "95",
+    "capo": "Sem capotraste",
+    "notes": "Hino de Louvor festivo",
+    "content": "Tom: G\n\n[Intro] G  Em  C  D  G\n\n[Refrão]\nG     Em    Bm\nGlória, glória, anjos no céu\nC         G         D7\nCantam, todos, seu amor!\nG     Em    Bm\nE, na terra, homens de paz:\nC       D7      G\n\"Deus merece o louvor!\"\n\nB7    Em\n1. Deus e Pai, nós vos louvamos,\nA      D7\nAdoramos, bendizemos\nC     Cm    G       Em\nDamos glória ao vosso nome,\nA       D7\nVossos dons agradecemos!\n\nB7    Em\n2. Senhor nosso, Jesus Cristo,\nA      D7\nUnigênito do Pai\nC     Cm    G       Em\nVós, de Deus, Cordeiro Santo,\nA       D7\nNossas culpas perdoai!\n\nB7    Em\n3. Vós, que estais junto do Pai,\nA      D7\nComo nosso intercessor\nC     Cm    G       Em\nAcolhei nossos pedidos,\nA       D7\nAtendei nosso clamor!\n\nB7    Em\n4. Vós, somente, sois o Santo,\nA      D7\nO Altíssimo, o Senhor\nC     Cm    G       Em\nCom o Espírito Divino,\nA       D7\nDe Deus Pai no esplendor!"
+  },
+  {
+    "id": "ejc-6",
+    "title": "Tua Palavra É Como Fogo",
+    "artist": "Comunidade Shalom",
+    "originalKey": "C",
+    "currentKey": "C",
+    "momentoMissa": "Aclamação ao Evangelho",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "80",
+    "capo": "Sem capotraste",
+    "notes": "Aclamação vibrante",
+    "content": "Tom: C\n\n[Intro] C  F  Am  G\n\n[Refrão]\nC         F           C     G\nAleluia, aleluia, aleluia!\nAm        Dm   C/E    G     C\nAleluia, aleluia!\n\nF             C\nTua palavra é como fogo\nDm            C\nQue faz arder o coração\nA#        F         G4  G\nTraz a verdade e ilumina a nossa vida!\n\nF             C\nTua palavra é como fogo\nDm            C\nQue faz arder o coração\nA#        F         G4  G\nTraz a verdade e ilumina a nossa vida!\n\n[Refrão]\nC         F           C     G\nAleluia, aleluia, aleluia!\nAm        Dm   C/E    G     C\nAleluia, aleluia!"
+  },
+  {
+    "id": "ejc-7",
+    "title": "A Nós Descei, Divina Luz",
+    "artist": "Litúrgico",
+    "originalKey": "D",
+    "currentKey": "D",
+    "momentoMissa": "Aclamação ao Evangelho",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "85",
+    "capo": "Sem capotraste",
+    "notes": "Invocação ao Espírito Santo para a Palavra",
+    "content": "Tom: D\n\n[Intro] D  A  G  A  D\n\nD           A             Bm\nA nós descei, divina luz!\nG           Em            A\nA nós descei, divina luz!\nD           A             Bm\nEm nossas almas acendei\nG        A               D   A\nO amor, o amor de Jesus!\n\nD             A             Bm\nVinde, Santo Espírito, e enviai\nG        Em             A\nDo céu um raio de vossa luz!\nD           A             Bm\nVinde, Pai dos pobres, dai aos corações\nG          A             D\nVossos dons da salvação!"
+  },
+  {
+    "id": "ejc-8",
+    "title": "Aleluia, a Minh'alma Abrirei",
+    "artist": "Litúrgico",
+    "originalKey": "D",
+    "currentKey": "D",
+    "momentoMissa": "Aclamação ao Evangelho",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "90",
+    "capo": "Sem capotraste",
+    "notes": "Aleluia tradicional",
+    "content": "Tom: D\n\n[Intro] D  G  A  D\n\nD       G          A     D\nAleluia, aleluia, aleluia!\nBm      Em         A     D\nAleluia, aleluia, aleluia!\n\nD         G         D\nA minh'alma abrirei,\nBm        Em        A\nTua palavra ouvirei\nD         G          D\nE meu coração vai se alegrar\nBm          A         D\nAo ver Tua luz brilhar!"
+  },
+  {
+    "id": "ejc-9",
+    "title": "Vai Falar no Evangelho",
+    "artist": "Litúrgico",
+    "originalKey": "D",
+    "currentKey": "D",
+    "momentoMissa": "Aclamação ao Evangelho",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "88",
+    "capo": "Sem capotraste",
+    "notes": "Canto de aclamação",
+    "content": "Tom: D\n\n[Intro] D  A  G  A  D\n\nD       G       A      D\nAleluia, aleluia, aleluia!\nBm      Em      A      D\nAleluia, aleluia, aleluia!\n\nD               A            Bm\nVai falar no Evangelho Jesus Cristo, nosso irmão\nG               Em           A\nPrepara, meu irmão, tua mente e o coração\nD               A            Bm\nA palavra de Deus é a luz do meu caminhar\nG               A            D\nTua mensagem de vida eu quero escutar!"
+  },
+  {
+    "id": "ejc-10",
+    "title": "Daqui do Meu Lugar",
+    "artist": "Pe. Zezinho",
+    "originalKey": "A",
+    "currentKey": "A",
+    "momentoMissa": "Ofertório",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "78",
+    "capo": "Sem capotraste",
+    "notes": "Ofertório clássico",
+    "content": "Tom: A\n\n[Intro] A  E/G#  F#m  D  E\n\nA       E/G# F#m A     E/G# F#m\nDaqui do meu lugar, eu olho o teu altar\nD           E     A       E/G# F#m E A\nE fico a imaginar aquele pão, aquela refeição\nA        E/G# F#m A            E/G# F#m\nPartiste aquele pão e o deste aos teus irmãos\nD          E     A        E/G# F#m E\nCriaste a religião do pão do céu, do pão que vem do céu\n\n[Refrão 1]\nA                D           A\nSomos a igreja do pão\nD            A                 E/G# A\nDo pão repartido e do abraço e da paz!\nA                D           A\nSomos a igreja do pão\nD            A                 E/G# A\nDo pão repartido e do abraço e da paz!\n\nA       E/G# F#m A     E/G# F#m\nDaqui do meu lugar, eu olho o teu altar\nD           E     A       E/G# F#m E A\nE fico a imaginar aquela paz, aquela comunhão\nA          E/G# F#m A            E/G# F#m\nViveste aquela paz, e a deste aos teus irmãos\nD         E    A       E/G# F#m E\nCriaste a religião do pão da paz, da paz que vem do céu\n\n[Refrão 2]\nA               D           A\nSomos a igreja da paz\nD              A                 E/G# A\nDa paz partilhada e do abraço e do pão!\nA               D           A\nSomos a igreja da paz\nD              A                 E/G# A\nDa paz partilhada e do abraço e do pão!"
+  },
+  {
+    "id": "ejc-11",
+    "title": "Estar em Tuas Mãos",
+    "artist": "Comunidade Shalom",
+    "originalKey": "Em",
+    "currentKey": "Em",
+    "momentoMissa": "Ofertório",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "74",
+    "capo": "Sem capotraste",
+    "notes": "Ofertório solene do EJC",
+    "content": "Tom: Em\n\n[Intro] Em  C  G  B7\n        Em  C  G  D\n\nEm           C\nMão na terra e o coração\nG              B7\nAlém deste céu\nEm           C\nE a semente que brota é\nG                D\nUm germe de eternidade\nEm         C/E    G/D\nVai brotando, crescendo, esperando\nEm         C/E    G/D     D\nÉ a vida que vem despontar\nC            G/B    Am   Am/G     D\nEste trigo maduro, a colheita o recolherá\n\n[Refrão]\nG         A7       C\nEstar em tuas mãos, ó Pai,\n          G     D/F#\nE a vida ofertar\nEm7       D        C\nNo pão e no vinho a Ti,\n          Am  D   D7\nE o céu se abrirá\nG         A7       C\nEstar em tuas mãos, Senhor,\n          G     D/F#\nE a vida entregar\nEm7                 C\nA minha oblação em Ti\n          Am    D7\nSe perderá... frutificará!\n\nEm           C\nDa videira a flor não restará,\nG            B7\nPassará\nEm           C\nE o fruto da terra surgirá,\nG         D\nBrotará\nEm         C/E    G/D\nPela força do vento, da chuva\nEm         C/E    G/D        D\nE do sol que traz vida e calor\nC            G/B    Am   Am/G     D\nCada dia, crescendo e aprendendo a recomeçar"
+  },
+  {
+    "id": "ejc-12",
+    "title": "A Mesa Santa Que Preparamos",
+    "artist": "Litúrgico",
+    "originalKey": "G",
+    "currentKey": "G",
+    "momentoMissa": "Ofertório",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "80",
+    "capo": "Sem capotraste",
+    "notes": "Apresentação dos dons",
+    "content": "Tom: G\n\n[Intro] G  D  C  D  G\n\n[Refrão]\nG                 C           G\nA mesa santa que preparamos,\n                 C         D\nMãos estendidas para ofertar:\nG               C          G\nPão e vinho, vida e louvor,\n           D7          G\nTudo Te damos, ó Senhor!\n\nG            Em          C        D\n1. Bendito sejais, Senhor Deus do universo,\nG            Em          C           D\nPelo pão que nós recebemos de Tua bondade.\nC            D         Bm       Em\nFruto da terra e do trabalho humano,\nAm          D7           G\nQue agora se torna pão da vida!\n\nG            Em          C        D\n2. Bendito sejais, Senhor Deus do universo,\nG            Em          C           D\nPelo vinho que recebemos de Tua bondade.\nC            D         Bm       Em\nFruto da videira e do trabalho humano,\nAm          D7           G\nQue agora se torna vinho da salvação!"
+  },
+  {
+    "id": "ejc-13",
+    "title": "Doa a Tua Vida",
+    "artist": "Litúrgico",
+    "originalKey": "C",
+    "currentKey": "C",
+    "momentoMissa": "Ofertório",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "82",
+    "capo": "Sem capotraste",
+    "notes": "Canto de doação e oferta",
+    "content": "Tom: C\n\n[Intro] C  G/B  Am  F  G  C\n\nC           G/B            Am\nUma noite de suor sobre o barco em alto mar,\nF            Dm          G\nO céu tão escuro, a rede vazia está.\nC           G/B            Am\nMas a voz que te chama outro mar te ensinará,\nF            G            C   C7\nE sobre a Tua palavra a rede se lançará!\n\n[Refrão]\nF        G        Em        Am\nDoa a tua vida como Maria aos pés da cruz,\nDm       G        C        C7\nE serás servo de cada homem, servo por amor,\nF        G        Em        Am\nSacerdote da humanidade,\nDm       G        C\nServo por amor, sacerdote da humanidade!\n\nC           G/B            Am\nAvançavas no silêncio, esperando contra a dor,\nF            Dm          G\nQue a semente caída na terra frutifique em amor.\nC           G/B            Am\nE agora o teu trigo maduro nas espigas do altar\nF            G            C   C7\nÉ o dom que o Senhor preparou para nos alimentar!"
+  },
+  {
+    "id": "ejc-14",
+    "title": "Santo Tradicional",
+    "artist": "Litúrgico",
+    "originalKey": "C",
+    "currentKey": "C",
+    "momentoMissa": "Santo",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "85",
+    "capo": "Sem capotraste",
+    "notes": "Santo litúrgico",
+    "content": "Tom: C\n\n[Intro] C  G  Am  F  G  C\n\nC          G         Am\nSanto, Santo, Santo é o Senhor,\nF          Dm         G\nSenhor Deus do universo!\nC          G         Am\nO céu e a terra proclamam\nF          G         C   C7\nProclamam a vossa glória!\n\n[Refrão]\nF         G       Em    Am\nHosana, hosana, hosana!\nDm        G       C    C7\nHosana nas alturas!\nF         G       Em    Am\nHosana, hosana, hosana!\nDm        G       C\nHosana nas alturas!\n\nC          G          Am\nBendito o que vem em nome,\nF          Dm         G\nEm nome do Senhor!\nF         G       Em    Am\nHosana, hosana, hosana!\nDm        G       C\nHosana nas alturas!"
+  },
+  {
+    "id": "ejc-15",
+    "title": "Santo de Felipe",
+    "artist": "Litúrgico",
+    "originalKey": "Dm",
+    "currentKey": "Dm",
+    "momentoMissa": "Santo",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "82",
+    "capo": "Sem capotraste",
+    "notes": "Versão popular do Santo",
+    "content": "Tom: Dm\n\n[Intro] Dm  Bb  Gm  Dm\n\nDm          Bb          Gm\nSanto, Santo, Santo, Senhor,\n                 Dm\nDeus do Universo!\n             Bb\nCéus e terras proclamam,\n             Gm       C7\nA vossa glória!\n\n[Refrão]\nBb      C7      F   Dm  Bb\nHosana, Hosana, ô, ô, ô,\n        C7          Dm\nHosana nas alturas!\nBb      C7      F   Dm  Bb\nHosana, Hosana, ô, ô, ô,\n        C7          Dm\nHosana nas alturas!\n\nDm          Bb          Gm\nBendito aquele que vem,\n                     Dm\nEm nome do Senhor!\n             Bb\nCéus e terras proclamam,\n             Gm       C7\nVosso louvor!\n\n[Refrão Final]\nBb      C7      F   Dm  Bb\nHosana, Hosana, ô, ô, ô,\n        C7          Dm\nHosana nas alturas!\nBb      C7      F   Dm  Bb\nHosana, Hosana, ô, ô, ô,\n        C7           Dm\nHosana, Santo é o Senhor!"
+  },
+  {
+    "id": "ejc-16",
+    "title": "Cordeiro Shalom",
+    "artist": "Comunidade Shalom",
+    "originalKey": "G",
+    "currentKey": "G",
+    "momentoMissa": "Cordeiro de Deus",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "65",
+    "capo": "Sem capotraste",
+    "notes": "Fração do pão",
+    "content": "Tom: G\n\n[Intro] G  Bm7  C9  D4  D\n        G  Bm7  C9  D4  D\n\nG        Bm7                  C9\nCordeiro de Deus que tirais o pecado do mundo,\nD4       D\nTende piedade!\nG        Bm7                  C9\nCordeiro de Deus que tirais o pecado do mundo,\nD        D#º\nTende piedade!\nEm       Bm                   C      D\nCordeiro de Deus que tirais o pecado do mundo...\n\n[Refrão]\nG    D/F#  C9  D\nDai-nos a paz, dai-nos a paz,\nEbº  Em    Bm    C9    Cm    G\nDai-nos a vossa paz, dai-nos a paz!"
+  },
+  {
+    "id": "ejc-17",
+    "title": "Aonde Iremos Nós?",
+    "artist": "Vida Reluz / Agnus Dei",
+    "originalKey": "Bb",
+    "currentKey": "Bb",
+    "momentoMissa": "Comunhão",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "70",
+    "capo": "Sem capotraste",
+    "notes": "Comunhão profunda e emocionante",
+    "content": "Tom: Bb\n\n[Intro] Bb  Dm  Gm  Eb  F  Bb\n\nBb   Dm   Gm   Dm\n1. Esta é a ceia do Pai, vinde todos,\nEb         Bb     F    F7\nTomai o alimento eterno.\nBb   Dm   Gm   Dm\nHoje desejo saciar vossa fome de\nEb         Bb    F     Bb\nPaz, acolhei-me no coração!\n\n[Refrão]\nEb           F     D           Gm\nAonde iremos nós? Aonde iremos nós?\nCm    F       Bb\nTu tens palavras de vida e amor!\nEb           F     D           Gm\nAonde iremos nós? Somos todos teus!\nCm    F              Bb\nTu és o verdadeiro Santo de Deus!\n\nBb   Dm   Gm\n2. Toda a verdade falei, feito\nDm   Eb         Bb       F   F7\nPão eu deixei o meu corpo na mesa.\nBb   Dm   Gm   Dm\nHoje desejo estar outra vez entre\nEb         Bb    F     Bb\nVós, acolhei-me no coração!\n\nBb   Dm   Gm   Dm\n3. Meu sangue deixei ficar feito\nEb         Bb          F    F7\nVinho no altar, quem beber tem a vida.\nBb   Dm   Gm   Dm\nHoje desejo unir todos vós, vinde a\nEb         Bb    F     Bb\nMim, acolhei-me no coração!"
+  },
+  {
+    "id": "ejc-18",
+    "title": "Vejam, Eu Andei Pelas Vilas",
+    "artist": "Frei Fabreti",
+    "originalKey": "A",
+    "currentKey": "A",
+    "momentoMissa": "Comunhão",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "72",
+    "capo": "Sem capotraste",
+    "notes": "Comunhão clássica da Igreja",
+    "content": "Tom: A\n\n[Intro] A  F#m  Bm  E7  A\n\nA                    F#m\nVejam, eu andei pelas vilas,\nBm                   E\nApontei as saídas como o Pai me pediu\nC#             F#m\nPortas, eu cheguei para abri-las,\nBm                  E7             A\nEu curei as feridas como nunca se viu!\n\n[Refrão]\nD                            E\nPor onde formos também nós\n                   C#m  F#m\nQue brilhe a tua luz!\nBm         E                   D   A\nFala, Senhor, na nossa voz, em nossa vida\nD                         E\nNosso caminho então conduz.\n                    C#m  F#m\nQueremos ser assim!\nBm         E                       A\nQue o pão da vida nos revigore no nosso \"SIM\"!\n\nA                                     F#m\nVejam, fiz de novo a leitura das raízes da vida\nBm                   E\nQue meu Pai vê melhor\nC#             F#m\nLuzes, acendi com brandura\nBm                  E7              A\nPara a ovelha perdida não medi meu suor!"
+  },
+  {
+    "id": "ejc-19",
+    "title": "Olho em Tudo",
+    "artist": "Litúrgico",
+    "originalKey": "C",
+    "currentKey": "C",
+    "momentoMissa": "Final / Envio",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "92",
+    "capo": "Sem capotraste",
+    "notes": "Canto de envio e contemplação",
+    "content": "Tom: C\n\n[Intro] C  G  F  G  C\n\nC           G          Am\nOlho em tudo e sempre encontro a Ti,\nF           Dm         G\nEstás no céu, na terra e onde for.\nC           G          Am\nEm tudo vejo a Tua mão de amor,\nF           G          C\nTu és a vida, a luz e o esplendor!\n\n[Refrão]\nC         G       Am\nGlória a Deus nas alturas!\nF         Dm      G\nGlória ao Pai criador!\nC         G       Am\nGlória ao Filho Redentor!\nF         G       C\nE ao Espírito de Amor!\n\nC           G          Am\nNa flor que nasce e no cantar do pássaro,\nF           Dm         G\nNa brisa suave e no calor do sol,\nC           G          Am\nEm cada irmão que estende a sua mão,\nF           G          C\nSentimos Tua doce presença em nós!"
+  },
+  {
+    "id": "ejc-20",
+    "title": "Tomado Pela Mão",
+    "artist": "Católica",
+    "originalKey": "A",
+    "currentKey": "A",
+    "momentoMissa": "Final / Envio",
+    "tempoLiturgico": "Tempo Comum",
+    "bpm": "100",
+    "capo": "Sem capotraste",
+    "notes": "Envio alegre de jovens EJC",
+    "content": "Tom: A\n\n[Intro] A  A7  D  E\n\nA               A7          D          E\nTomado pela mão com Jesus eu vou,\n          C#m             F#m\nSigo-o como ovelha que encontrou o pastor\n          D            E                 A   A7\nTomado pela mão, com Jesus eu vou aonde ele for!\nA               A7          D          E\nTomado pela mão com Jesus eu vou,\n          C#m             F#m\nSigo-o como ovelha que encontrou o pastor\n          D            E                 A\nTomado pela mão, com Jesus eu vou aonde ele for!\n\nD            E             C#m            F#m\n1. Se Jesus me diz: “Amigo, deixa tudo e vem comigo,\n      Bm              E               Em   A7\nOnde tudo é mais formoso e mais feliz”\nD            E             C#m            F#m\nSe Jesus me diz: “Amigo, deixa tudo e vem comigo”\n      Bm             E               A   A7\nEu, minha mão porei na Sua e irei com Ele!\n\nD            E             C#m            F#m\n2. Eu te levarei, amigo, a um lugar comigo,\n      Bm              E               Em   A7\nOnde o sol e as estrelas brilham mais.\nD            E             C#m            F#m\nEu te levarei, amigo, a um lugar comigo,\n      Bm             E               A\nOnde tudo é mais formoso e mais feliz!"
+  },
+  {
+    "id": "ejc-21",
+    "title": "Abraço de Pai",
+    "artist": "Walmir Alencar / Banda Rosa de Saron",
+    "originalKey": "A",
+    "currentKey": "A",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "68",
+    "capo": "Sem capotraste",
+    "notes": "Adoração e oração profunda",
+    "content": "Tom: A\n\n[Intro] A  E/G#  F#m  D  A/C#  Bm  E\n\nA           E/G#           F#m\nQuanto eu esperei por este dia!\nD           A/C#           Bm       E\nQuanto eu desejei estar aqui em Tua presença!\nA           E/G#           F#m\nMesmo se eu falhar, Tua graça me sustenta,\nD           A/C#           Bm       E\nTua mão me resgatou do abismo da dor.\n\n[Refrão]\nA            E/G#          F#m\nSinto o Teu amor me envolvendo,\nD            A/C#          Bm        E\nTua doce paz curando o meu viver.\nA            E/G#          F#m\nEm Teus braços quero descansar,\nD            E             A\nE sentir o Teu abraço de Pai!\n\nD            E             C#m        F#m\nNão há nada que se compare ao Teu carinho,\nBm           E             A\nNão há lugar melhor que estar em Tuas mãos!"
+  },
+  {
+    "id": "ejc-22",
+    "title": "Ninguém Te Ama Como Eu",
+    "artist": "Martín Valverde",
+    "originalKey": "C",
+    "currentKey": "C",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "68",
+    "capo": "Sem capotraste",
+    "notes": "Adoração ao Santíssimo",
+    "content": "Tom: C\n\n[Intro] C  G/B  Am  F  G  C\n\nC           G/B            Am\nTenho esperado este momento,\nF           Dm             G\nTenho esperado que viesses a mim.\nC           G/B            Am\nTenho esperado que me falasses,\nF           Dm             G\nTenho esperado que estivesses assim.\n\nC           G/B            Am\nEu sei bem o que tens vivido,\nF           Dm             G\nEu sei bem o que tens chorado.\nC           G/B            Am\nEu sei bem o que tens sofrido,\nF           Dm             G\nPois de teu lado nunca me ausentei!\n\n[Refrão]\nC         G/B        Am\nNinguém te ama como Eu!\nF         Dm         G\nNinguém te ama como Eu!\nC         G/B        Am\nOlha pra cruz, esta é a minha grande prova,\nF         Dm         G\nNinguém te ama como Eu!\nC         G/B        Am\nNinguém te ama como Eu!\nF         Dm         G\nNinguém te ama como Eu!\nC         G/B        Am\nFoi por você, só por você que me entreguei,\nF         G          C\nNinguém te ama como Eu!"
+  },
+  {
+    "id": "ejc-23",
+    "title": "Espírito, Enche a Minha Vida",
+    "artist": "Católica",
+    "originalKey": "C",
+    "currentKey": "C",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "72",
+    "capo": "Sem capotraste",
+    "notes": "Invocação do Espírito Santo",
+    "content": "Tom: C\n\n[Intro] C  G/B  Am  F  G  C\n\nC             G/B          Am\nEspírito, enche a minha vida!\nF             Dm           G\nEnche-me com o Teu poder,\nC             G/B          Am\nPois de Ti eu quero ser,\nF             G            C   C7\nEspírito, enche o meu ser!\n\n[Refrão]\nF             G            Em       Am\nAs minhas mãos eu quero levantar,\nDm            G            C        C7\nE em louvor Te adorar!\nF             G            Em       Am\nMeu coração eu quero Te entregar,\nDm            G            C\nPara que reines em meu viver!"
+  },
+  {
+    "id": "ejc-24",
+    "title": "Quem É Essa Que Avança Como Aurora",
+    "artist": "Domingos Sávio de Oliveira",
+    "originalKey": "C",
+    "currentKey": "C",
+    "momentoMissa": "Cântico Mariano",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "110",
+    "capo": "Sem capotraste",
+    "notes": "Louvor mariano marcante do EJC",
+    "content": "Tom: C\n\n[Intro] C  G  Am  F  G\n\nC       G       Am    F   G\nQuem é esta que avança como aurora,\nC       G       Am    F   G\nTemível como um exército em ordem de batalha?\nC       G       Am    F   G\nBrilhante como o sol e como a lua,\nC       G       Am    F   G\nMostrando o caminho aos filhos seus?\n\n[Refrão]\nC       G       Am    F   G\nAh, ah, ah, minha alma\nC       G       Am    F   G\nGlorifica ao Senhor!\nC       G       Am    F   G\nMeu espírito exulta\nC       G       Am    F   G\nEm Deus, meu salvador!\n\nC       G       Am    F   G\nMãe do céu, doce Mãe imaculada,\nC       G       Am    F   G\nRainha da paz, rogai por nós a Deus!\nC       G       Am    F   G\nSob o teu manto encontramos consolo,\nC       G       Am    F   G\nE com alegria seguimos a Jesus!"
+  },
+  {
+    "id": "ejc-25",
+    "title": "A Escolhida",
+    "artist": "Católica",
+    "originalKey": "C",
+    "currentKey": "C",
+    "momentoMissa": "Cântico Mariano",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "80",
+    "capo": "Sem capotraste",
+    "notes": "Canto Mariano",
+    "content": "Tom: C\n\n[Intro] C  G/B  Am  F  G  C\n\nC           G/B            Am\nUma entre todas foi a escolhida:\nF           Dm             G\nFoste tu, Maria, serva do Senhor,\nC           G/B            Am\nMãe do meu Salvador,\nF           G              C   C7\nMãe do meu Salvador!\n\n[Refrão]\nF           G              Em        Am\nMaria, cheia de graça e consolo,\nDm          G              C         C7\nVenha caminhar com teu povo!\nF           G              Em        Am\nNossa Mãe sempre serás,\nDm          G              C\nRogai por nós, Rainha da Paz!"
+  },
+  {
+    "id": "ejc-26",
+    "title": "O Senhor É Rei",
+    "artist": "Banda Amor e Adoração",
+    "originalKey": "Dm",
+    "currentKey": "Dm",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "125",
+    "capo": "Sem capotraste",
+    "notes": "Louvor e animação forte",
+    "content": "Tom: Dm\n\n[Intro] Dm  Bb  C  Dm\n\nDm          Bb\nO Senhor é Rei, o Senhor é Rei,\nC           Dm\nO Senhor é meu pastor e nada me faltará!\nDm          Bb\nO Senhor é Rei, o Senhor é Rei,\nC           Dm\nO Senhor é meu refúgio e fortaleza!\n\n[Refrão]\nBb          C              Dm\nErguei as mãos, louvai ao Senhor!\nBb          C              Dm\nCom alegria, batei palmas ao Rei!\nBb          C              F    C/E  Dm\nPois Ele é santo, digno de louvor,\nBb          C              Dm\nPara sempre cantarei o Seu amor!"
+  },
+  {
+    "id": "ejc-27",
+    "title": "Vem, Vem, Espírito Santo",
+    "artist": "Católica",
+    "originalKey": "E",
+    "currentKey": "E",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "115",
+    "capo": "Sem capotraste",
+    "notes": "Animação e fogo do Espírito",
+    "content": "Tom: E\n\n[Intro] E  B  A  B  E\n\nE                   B\nVem, vem, vem, Espírito Santo,\nA                   B\nTransforma a minha vida, quero renascer!\nE                   B\nVem, vem, vem, Espírito Santo,\nA                   B       E\nAcende em meu peito a chama do amor!\n\n[Refrão]\nA            B             G#m      C#m\nVem como brisa suave, vem como vento forte,\nA            B             E        E7\nEnche este lugar com Tua presença!\nA            B             G#m      C#m\nDerrama Tua unção, cura os corações,\nF#m          B             E\nEspírito de Deus, sopra sobre nós!"
+  },
+  {
+    "id": "ejc-28",
+    "title": "Derrama o Teu Amor Aqui",
+    "artist": "Celina Borges",
+    "originalKey": "A",
+    "currentKey": "A",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "74",
+    "capo": "Sem capotraste",
+    "notes": "Clássico de cura e louvor",
+    "content": "Tom: A\n\n[Intro] A  E/G#  F#m  D  A/C#  Bm  E\n\nA           E/G#           F#m\nSenhor, põe Teus olhos sobre mim,\nD           A/C#           Bm       E\nVem saciar a sede que há em meu viver!\nA           E/G#           F#m\nToca em minhas dores, renova o meu ser,\nD           A/C#           Bm       E\nFaz jorrar a fonte da Tua graça!\n\n[Refrão]\nA               E/G#\nDerrama o Teu amor aqui!\nF#m             C#m\nDerrama o Teu amor aqui!\nD               A/C#\nFaz chover a bênção do Teu coração,\nBm              E\nDerrama o Teu amor aqui!\nA               E/G#\nDerrama o Teu amor aqui!\nF#m             C#m\nDerrama o Teu amor aqui!\nD               E              A\nInunda a minha alma com a Tua unção!"
+  },
+  {
+    "id": "ejc-29",
+    "title": "Chuva de Graça",
+    "artist": "Comunidade Recado",
+    "originalKey": "B",
+    "currentKey": "B",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "110",
+    "capo": "Sem capotraste",
+    "notes": "Louvor alegre",
+    "content": "Tom: B\n\n[Intro] B  F#  E  F#  B\n\nB             F#\nHá uma chuva de graça caindo aqui,\nE             F#             B\nÉ o Espírito Santo que vem nos ungir!\nB             F#\nAbre o coração, deixa fluir,\nE             F#             B\nA alegria de Deus vai nos invadir!\n\n[Refrão]\nE             F#             D#m     G#m\nChuva de graça, bênção de Deus,\nC#m           F#             B       B7\nDerrama a Tua vida sobre os filhos Teus!\nE             F#             D#m     G#m\nChuva de graça, fogo de amor,\nC#m           F#             B\nPra sempre exaltamos o Teu nome, Senhor!"
+  },
+  {
+    "id": "ejc-30",
+    "title": "Vamos Cantar",
+    "artist": "Católica",
+    "originalKey": "D",
+    "currentKey": "D",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "120",
+    "capo": "Sem capotraste",
+    "notes": "Animação jovem EJC",
+    "content": "Tom: D\n\n[Intro] D  G  A  D\n\nD                   G\nVamos cantar, cantar a paz de meu Senhor Jesus,\nA                   D\nDeixar que o amor de Deus seja a nossa luz!\nBm                  Em\nVamos sorrir, estender a nossa mão,\nA                   D\nSomos a família de Deus no coração!\n\n[Refrão]\nG           A          F#m    Bm\nBatei palmas, louvai com emoção!\nEm          A          D      D7\nJesus é o caminho, a nossa salvação!\nG           A          F#m    Bm\nBatei palmas, louvai com emoção!\nEm          A          D\nJesus vive em nosso coração!"
+  },
+  {
+    "id": "ejc-31",
+    "title": "Tão Sublime Sacramento",
+    "artist": "Litúrgico",
+    "originalKey": "D",
+    "currentKey": "D",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "60",
+    "capo": "Sem capotraste",
+    "notes": "Bênção do Santíssimo Sacramento",
+    "content": "Tom: D\n\n[Intro] D  A/C#  Bm  G  A  D\n\nD      A/C#    Bm  Bm/A\nTão sublime sacramento\nG     Em          A4  A\nAdoremos neste altar,\nD        A/C#      Bm   Bm/A\nPois o Antigo Testamento\nG       A           D\nDeu ao Novo o seu lugar!\nG        A          F#m    Bm\nVenha a fé por suplemento\nEm       A         D\nOs sentidos completar!\n\nD        A/C#      Bm   Bm/A\nAo eterno Pai cantemos\nG         Em          A4  A\nE a Jesus, o Salvador,\nD      A/C#       Bm   Bm/A\nAo Espírito exaltemos,\nG       A          D\nNa Trindade eterno amor!\nG        A        F#m    Bm\nAo Deus uno e trino demos\nEm       A            D\nA alegria do louvor. Amém!"
+  },
+  {
+    "id": "ejc-32",
+    "title": "Yeshua",
+    "artist": "Colo de Deus",
+    "originalKey": "Em",
+    "currentKey": "Em",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "68",
+    "capo": "Sem capotraste",
+    "notes": "Adoração profunda e clamor",
+    "content": "Tom: Em\n\n[Intro] C  D  Em  Bm\n\nC             D\nTe chamam de Deus e de Senhor,\nEm            Bm\nTe chamam de Rei e Salvador,\nC             D\nE eu me atrevo a Te chamar\nEm        Bm\nDe meu amor!\n\n[Refrão]\nC         D\nYeshua, Yeshua,\nEm        Bm\nTu és tão lindo!\nC         D\nYeshua, Yeshua,\nEm        Bm\nTu és tão lindo!\n\nC                       D\nMeu amado é o mais belo entre milhares e milhares!\nEm                      Bm\nMeu amado é o mais belo entre milhares e milhares!"
+  },
+  {
+    "id": "ejc-33",
+    "title": "Podes Reinar",
+    "artist": "Católica",
+    "originalKey": "E",
+    "currentKey": "E",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "70",
+    "capo": "Sem capotraste",
+    "notes": "Oração ao Senhor",
+    "content": "Tom: E\n\n[Intro] E  B  C#m  A  B  E\n\nE           B              C#m\nSenhor, eu sei que é Teu este lugar,\nA           F#m            B\nTodos querem Te adorar, toma Tua direção!\nE           B              C#m\nSim, ó vem, ó Santo Espírito, os espaços preencher,\nA           B              E    B\nReverência à Tua voz vamos fazer!\n\n[Refrão]\nE              B            C#m\nPodes reinar, Senhor Jesus, ó sim!\nA              F#m          B\nO Teu poder Teu povo sentirá!\nE              B            C#m\nQue bom, Senhor, saber que estás presente aqui,\nA              B            E\nReina, Senhor, neste lugar!"
+  },
+  {
+    "id": "ejc-34",
+    "title": "Regaço Acolhedor",
+    "artist": "Comunidade Shalom",
+    "originalKey": "G",
+    "currentKey": "G",
+    "momentoMissa": "Cântico Mariano",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "66",
+    "capo": "Sem capotraste",
+    "notes": "Consagração a Nossa Senhora",
+    "content": "Tom: G\n\n[Intro] G  D/F#  Em  C  D  G\n\nG          D/F#          Em\nÓ Mãe, Teu regaço acolhedor\nC          Am            D4  D\nÉ abrigo seguro pro meu caminhar!\nG          D/F#          Em\nEnsina-me a amar como amaste a Jesus,\nC          D             G   G7\nLeva-me sempre aos pés da cruz!\n\n[Refrão]\nC          D             Bm         Em\nMaria, acolhe a minha prece e minha dor,\nC          D             G          G7\nEm Tuas mãos coloco todo o meu viver!\nC          D             Bm         Em\nConsagro a Ti minha história e meu louvor,\nAm         D             G\nÓ Mãe do Belo Amor!"
+  },
+  {
+    "id": "ejc-35",
+    "title": "Cheiro de Rosas",
+    "artist": "Católica",
+    "originalKey": "F#m",
+    "currentKey": "F#m",
+    "momentoMissa": "Cântico Mariano",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "70",
+    "capo": "Sem capotraste",
+    "notes": "Presença da Mãe Maria",
+    "content": "Tom: F#m\n\n[Intro] F#m  D  A  E\n\nF#m          D\nSinto um perfume suave no ar,\nA            E\nÉ a presença da Mãe a passar!\nF#m          D\nCheiro de rosas que invade o meu ser,\nA            E\nTrazendo a paz e a alegria de crer!\n\n[Refrão]\nD            E             A    E/G#  F#m\nMãe de Deus, Mãe do meu Senhor,\nD            E             A\nVem derramar sobre nós Teu amor!\nD            E             C#m        F#m\nGuarda os jovens no Teu coração,\nBm           E             A\nSegura forte a nossa mão!"
+  },
+  {
+    "id": "ejc-36",
+    "title": "Conheço Um Coração",
+    "artist": "Pe. Joãozinho",
+    "originalKey": "Am",
+    "currentKey": "Am",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "74",
+    "capo": "Sem capotraste",
+    "notes": "Coração de Jesus",
+    "content": "Tom: Am\n\n[Intro] Am  Dm  G  C  F  Dm  E  Am\n\nAm          Dm\nConheço um coração tão manso e humilde,\nG           C\nQue nunca rejeita quem vem com amor.\nF           Dm\nConheço um coração ferido e chagado,\nE           Am\nCoração de Jesus, meu Senhor!\n\n[Refrão]\nAm          Dm\nSagrado Coração de Jesus,\nG           C\nFonte de vida e de luz!\nF           Dm\nToma a minha vida, cura a minha dor,\nE           Am\nMergulha a minh'alma em Teu amor!"
+  },
+  {
+    "id": "ejc-37",
+    "title": "O Meu Lugar É o Céu",
+    "artist": "Dunga",
+    "originalKey": "G",
+    "currentKey": "G",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "120",
+    "capo": "Sem capotraste",
+    "notes": "Louvor PHN / EJC jovem",
+    "content": "Tom: G\n\n[Intro] G  D  Em  C\n\nG           D\nO meu lugar é o céu,\nEm          C\nÉ lá que eu quero morar!\nG           D\nO meu lugar é o céu,\nEm          C\nCom Jesus eu vou festejar!\n\n[Refrão]\nG           D             Em        C\nPor hoje não vou mais pecar, vou lutar até o fim!\nG           D             Em        C\nA santidade eu quero buscar, Deus tem o melhor pra mim!\nG           D             Em        C\nBate palmas quem vai pro céu!\nG           D             G\nO meu lugar é o céu!"
+  }
+];
+
+// App State
+let songs = [];
+let activeSongId = null;
+let semitoneDelta = 0;
+let fontSize = 15;
+let autoScrollInterval = null;
+let autoScrollSpeed = 2; // px per tick
+let isAutoScrolling = false;
+let roteiro = {}; // { "Entrada": songId, "Ato Penitencial": songId, ... }
+let activeRoteiroOrder = [];
+let currentRoteiroIndex = -1;
+
+// Init Database
+const DB_VERSION = 'ejc-v3';
+
+function initStorage() {
+  const version = localStorage.getItem('cifras_version');
+  if (version !== DB_VERSION) {
+    songs = [...DEFAULT_SONGS];
+    saveSongs();
+    localStorage.setItem('cifras_version', DB_VERSION);
+    return;
+  }
+  const stored = localStorage.getItem('cifras_liturgia_songs');
+  if (stored) {
+    try {
+      songs = JSON.parse(stored);
+    } catch(e) {
+      songs = [...DEFAULT_SONGS];
+    }
+  } else {
+    songs = [...DEFAULT_SONGS];
+    saveSongs();
+  }
+
+  const storedRoteiro = localStorage.getItem('cifras_liturgia_roteiro');
+  if (storedRoteiro) {
+    try {
+      roteiro = JSON.parse(storedRoteiro);
+    } catch(e) {
+      roteiro = {};
+    }
+  }
+}
+
+function saveSongs() {
+  localStorage.setItem('cifras_liturgia_songs', JSON.stringify(songs));
+}
+
+function saveRoteiro() {
+  localStorage.setItem('cifras_liturgia_roteiro', JSON.stringify(roteiro));
+}
+
+// ------------------------------------------
+// TRANSPOSITION ENGINE
+// ------------------------------------------
+function transposeNote(note, semitones) {
+  if (!note) return '';
+  let clean = note.trim();
+  if (ENHARMONIC_MAP[clean]) {
+    clean = ENHARMONIC_MAP[clean];
+  }
+  let idx = NOTES_SHARP.indexOf(clean);
+  if (idx === -1) {
+    idx = NOTES_FLAT.indexOf(clean);
+  }
+  if (idx === -1) return note;
+
+  let newIdx = (idx + semitones) % 12;
+  if (newIdx < 0) newIdx += 12;
+
+  return NOTES_SHARP[newIdx];
+}
+
+// Check if a line is a chord line
+function isChordLine(line) {
+  if (!line || line.trim().length === 0) return false;
+  // Exclude tablines or section headers like [Intro] or 1.
+  const trimmed = line.trim();
+  if (trimmed.startsWith('[') && trimmed.endsWith(']')) return true; // section intro chords
+  if (/^[0-9]\./.test(trimmed)) return false; // verse numbers
+
+  // Tokens by whitespace
+  const tokens = trimmed.split(/\s+/);
+  if (tokens.length === 0) return false;
+
+  let chordCount = 0;
+  const chordRegex = /^[A-G](#|b)?(m|M|maj|min|dim|aug|sus|add|º|ø)?[0-9]*((\+|-)?[0-9]*)?(\/[A-G](#|b)?)?$/;
+
+  for (let t of tokens) {
+    // clean punctuation like |, (, )
+    let cleanT = t.replace(/[|()]/g, '');
+    if (!cleanT) continue;
+    if (chordRegex.test(cleanT)) {
+      chordCount++;
+    }
+  }
+
+  return (chordCount / tokens.length) >= 0.5;
+}
+
+// Transpose a single chord token string (e.g. "C#m7/G#")
+function transposeChordToken(chordStr, semitones) {
+  if (semitones === 0) return chordStr;
+  return chordStr.replace(/([A-G][#b]?)([^/]*)(?:\/([A-G][#b]?))?/g, (match, root, quality, bass) => {
+    let newRoot = transposeNote(root, semitones);
+    let newBass = bass ? '/' + transposeNote(bass, semitones) : '';
+    return newRoot + (quality || '') + newBass;
+  });
+}
+
+// Render formatted chord sheet with highlights
+function formatChordSheet(text, semitones) {
+  const lines = text.split('\n');
+  const chordRegex = /([A-G][#b]?(?:m|M|maj|min|dim|aug|sus|add|º|ø)?[0-9]*(?:(?:\+|-)?[0-9]*)?(?:\/[A-G][#b]?)?)/g;
+
+  return lines.map(line => {
+    // Section headers like [Intro] C G Am F
+    if (line.includes('[') && line.includes(']')) {
+      return line.replace(/\[([^\]]+)\]/g, (m, content) => {
+        return `<span style="color:var(--text-muted);font-weight:bold;">[${content}]</span>`;
+      }).replace(chordRegex, match => {
+        let transposed = transposeChordToken(match, semitones);
+        return `<span class="chord-token">${transposed}</span>`;
+      });
+    }
+
+    if (isChordLine(line)) {
+      // It's a chord line: replace chords with highlighted & transposed spans
+      return line.replace(chordRegex, match => {
+        let transposed = transposeChordToken(match, semitones);
+        return `<span class="chord-token">${transposed}</span>`;
+      });
+    } else {
+      // Lyrics line
+      return line;
+    }
+  }).join('\n');
+}
+
+// ------------------------------------------
+// UI LOGIC & NAVIGATION
+// ------------------------------------------
+function switchTab(tabName) {
+  document.body.classList.remove('in-viewer');
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tabName);
+  });
+
+  document.getElementById('view-songs').style.display = tabName === 'songs' ? 'block' : 'none';
+  document.getElementById('view-roteiro').style.display = tabName === 'roteiro' ? 'block' : 'none';
+  document.getElementById('view-add').style.display = tabName === 'add' ? 'block' : 'none';
+  document.getElementById('view-backup').style.display = tabName === 'backup' ? 'block' : 'none';
+  document.getElementById('view-viewer').style.display = 'none';
+
+  stopAutoScroll();
+
+  if (tabName === 'songs') {
+    renderSongList();
+  } else if (tabName === 'roteiro') {
+    renderRoteiro();
+  }
+}
+
+function getLiturgicalBadgeClass(tempo) {
+  if (tempo.includes('Comum')) return 'liturgic-verde';
+  if (tempo.includes('Quaresma') || tempo.includes('Advento')) return 'liturgic-roxo';
+  if (tempo.includes('Natal') || tempo.includes('Páscoa') || tempo.includes('Festas')) return 'liturgic-dourado';
+  if (tempo.includes('Pentecostes')) return 'liturgic-vermelho';
+  return 'liturgic-azul';
+}
+
+function renderSongList() {
+  const container = document.getElementById('song-list-container');
+  const query = document.getElementById('search-input').value.toLowerCase().trim();
+  const filterMomento = document.getElementById('filter-momento').value;
+  const filterTempo = document.getElementById('filter-tempo').value;
+
+  const filtered = songs.filter(s => {
+    const matchesQuery = s.title.toLowerCase().includes(query) || 
+                         (s.artist && s.artist.toLowerCase().includes(query)) ||
+                         s.content.toLowerCase().includes(query);
+    const matchesMomento = !filterMomento || s.momentoMissa === filterMomento;
+    const matchesTempo = !filterTempo || s.tempoLiturgico === filterTempo;
+    return matchesQuery && matchesMomento && matchesTempo;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div style="text-align:center; padding: 2rem; color: var(--text-muted);">
+        <p>Nenhuma música encontrada com esses filtros.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = filtered.map(s => {
+    const borderClass = getLiturgicalBadgeClass(s.tempoLiturgico || '');
+    return `
+      <div class="song-card ${borderClass}" onclick="openSongViewer('${s.id}')">
+        <div class="song-info">
+          <div class="song-title">${s.title}</div>
+          <div class="song-meta">
+            ${s.artist ? `<span>${s.artist}</span> • ` : ''}
+            <span class="badge badge-key">Tom: ${s.originalKey || 'C'}</span>
+            <span class="badge badge-momento">${s.momentoMissa || 'Momento'}</span>
+            <span class="badge badge-liturgico">${s.tempoLiturgico || 'Geral'}</span>
+            ${s.bpm ? `<span>${s.bpm} BPM</span>` : ''}
+          </div>
+        </div>
+        <div style="color:var(--text-muted); font-size:1.2rem;">›</div>
+      </div>
+    `;
+  }).join('');
+}
+
+// Open Song Viewer Mode
+function openSongViewer(songId, fromRoteiro = false) {
+  const song = songs.find(s => s.id === songId);
+  if (!song) return;
+
+  document.body.classList.add('in-viewer');
+  activeSongId = songId;
+  semitoneDelta = 0;
+
+  // Hide other views
+  document.querySelectorAll('main > section').forEach(sec => sec.style.display = 'none');
+  const viewer = document.getElementById('view-viewer');
+  viewer.style.display = 'flex';
+
+  document.getElementById('viewer-title').innerText = song.title;
+  document.getElementById('viewer-artist').innerText = song.artist || 'Música Litúrgica';
+  document.getElementById('viewer-momento').innerText = song.momentoMissa;
+  document.getElementById('viewer-liturgico').innerText = song.tempoLiturgico;
+  document.getElementById('viewer-bpm').innerText = song.bpm ? `${song.bpm} BPM` : '';
+  document.getElementById('viewer-notes').innerText = song.notes || '';
+
+  // Roteiro sequence nav buttons
+  const navArea = document.getElementById('viewer-roteiro-nav');
+  if (fromRoteiro && activeRoteiroOrder.length > 1) {
+    navArea.style.display = 'flex';
+    document.getElementById('btn-prev-song').disabled = currentRoteiroIndex <= 0;
+    document.getElementById('btn-next-song').disabled = currentRoteiroIndex >= activeRoteiroOrder.length - 1;
+    document.getElementById('roteiro-progress-text').innerText = 
+      `${currentRoteiroIndex + 1} de ${activeRoteiroOrder.length}: ${activeRoteiroOrder[currentRoteiroIndex].moment}`;
+  } else {
+    navArea.style.display = 'none';
+  }
+
+  updateViewerChords();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateViewerChords() {
+  const song = songs.find(s => s.id === activeSongId);
+  if (!song) return;
+
+  const currentKey = transposeNote(song.originalKey || 'C', semitoneDelta);
+  document.getElementById('display-current-key').innerText = currentKey;
+
+  const formattedHtml = formatChordSheet(song.content, semitoneDelta);
+  const sheetEl = document.getElementById('chord-sheet-display');
+  sheetEl.innerHTML = formattedHtml;
+  sheetEl.style.fontSize = `${fontSize}px`;
+}
+
+// Transpose buttons
+function changeKey(semitones) {
+  semitoneDelta += semitones;
+  updateViewerChords();
+  showToast(`Tom alterado: ${document.getElementById('display-current-key').innerText}`);
+}
+
+function resetKey() {
+  semitoneDelta = 0;
+  updateViewerChords();
+  showToast('Tom original restaurado');
+}
+
+// Font Size
+function changeFontSize(delta) {
+  fontSize = Math.max(11, Math.min(26, fontSize + delta));
+  document.getElementById('chord-sheet-display').style.fontSize = `${fontSize}px`;
+}
+
+// Auto Scroll
+function toggleAutoScroll() {
+  if (isAutoScrolling) {
+    stopAutoScroll();
+  } else {
+    startAutoScroll();
+  }
+}
+
+function startAutoScroll() {
+  if (isAutoScrolling) return;
+  isAutoScrolling = true;
+  document.getElementById('btn-autoscroll').classList.add('btn-primary');
+  document.getElementById('autoscroll-icon').textContent = '⏸ Parar';
+
+  autoScrollInterval = setInterval(() => {
+    window.scrollBy({ top: autoScrollSpeed, behavior: 'auto' });
+    // stop at bottom
+    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 5) {
+      stopAutoScroll();
+    }
+  }, 50);
+}
+
+function stopAutoScroll() {
+  isAutoScrolling = false;
+  if (autoScrollInterval) {
+    clearInterval(autoScrollInterval);
+    autoScrollInterval = null;
+  }
+  const btn = document.getElementById('btn-autoscroll');
+  if (btn) {
+    btn.classList.remove('btn-primary');
+    document.getElementById('autoscroll-icon').textContent = '▶ Rolar';
+  }
+}
+
+function changeScrollSpeed(delta) {
+  autoScrollSpeed = Math.max(1, Math.min(8, autoScrollSpeed + delta));
+  document.getElementById('scroll-speed-label').innerText = `${autoScrollSpeed}x`;
+  if (isAutoScrolling) {
+    stopAutoScroll();
+    startAutoScroll();
+  }
+}
+
+// ------------------------------------------
+// ROTEIRO DA MISSA (SETLIST)
+// ------------------------------------------
+function renderRoteiro() {
+  const container = document.getElementById('roteiro-list-container');
+  const momentsToInclude = MOMENTOS_MISSA.filter(m => m !== 'Outro' && m !== 'Cântico Mariano');
+
+  container.innerHTML = momentsToInclude.map(moment => {
+    const selectedSongId = roteiro[moment];
+    const selectedSong = songs.find(s => s.id === selectedSongId);
+
+    return `
+      <div class="roteiro-card">
+        <div class="roteiro-moment-name">${moment}</div>
+        <div class="roteiro-song-selected">
+          ${selectedSong ? `
+            <span style="color:var(--accent); font-weight:700;">${selectedSong.title}</span>
+            <span class="badge badge-key" style="margin-left:0.5rem;">${selectedSong.originalKey}</span>
+          ` : `<span style="color:var(--text-muted);font-style:italic;">Nenhuma música selecionada</span>`}
+        </div>
+        <div style="display:flex; gap:0.4rem;">
+          <button class="control-btn" onclick="openSelectSongModal('${moment}')">
+            ${selectedSong ? 'Trocar' : '+ Escolher'}
+          </button>
+          ${selectedSong ? `
+            <button class="control-btn" style="color:var(--danger);" onclick="clearRoteiroMoment('${moment}')">✕</button>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openSelectSongModal(moment) {
+  document.getElementById('modal-select-moment-title').innerText = `Escolher música para: ${moment}`;
+  const listEl = document.getElementById('modal-song-picker-list');
+
+  // Priority to songs defined for this moment
+  const sorted = [...songs].sort((a, b) => {
+    if (a.momentoMissa === moment && b.momentoMissa !== moment) return -1;
+    if (a.momentoMissa !== moment && b.momentoMissa === moment) return 1;
+    return a.title.localeCompare(b.title);
+  });
+
+  listEl.innerHTML = sorted.map(s => `
+    <div class="song-card" style="margin-bottom:0.5rem;" onclick="assignSongToRoteiro('${moment}', '${s.id}')">
+      <div class="song-info">
+        <div class="song-title">${s.title}</div>
+        <div class="song-meta">
+          <span class="badge badge-key">${s.originalKey}</span>
+          <span class="badge badge-momento">${s.momentoMissa}</span>
+          <span class="badge badge-liturgico">${s.tempoLiturgico}</span>
+        </div>
+      </div>
+      <button class="control-btn">Selecionar</button>
+    </div>
+  `).join('');
+
+  document.getElementById('modal-song-picker').style.display = 'flex';
+}
+
+function assignSongToRoteiro(moment, songId) {
+  roteiro[moment] = songId;
+  saveRoteiro();
+  closeModal('modal-song-picker');
+  renderRoteiro();
+  showToast(`Música definida para ${moment}!`);
+}
+
+function clearRoteiroMoment(moment) {
+  delete roteiro[moment];
+  saveRoteiro();
+  renderRoteiro();
+}
+
+function startRoteiroLive() {
+  activeRoteiroOrder = [];
+  const moments = MOMENTOS_MISSA.filter(m => m !== 'Outro' && m !== 'Cântico Mariano');
+  
+  for (let m of moments) {
+    if (roteiro[m]) {
+      activeRoteiroOrder.push({ moment: m, songId: roteiro[m] });
+    }
+  }
+
+  if (activeRoteiroOrder.length === 0) {
+    showToast('Adicione pelo menos uma música no Roteiro antes de iniciar!');
+    return;
+  }
+
+  currentRoteiroIndex = 0;
+  openSongViewer(activeRoteiroOrder[0].songId, true);
+}
+
+function nextRoteiroSong() {
+  if (currentRoteiroIndex < activeRoteiroOrder.length - 1) {
+    currentRoteiroIndex++;
+    openSongViewer(activeRoteiroOrder[currentRoteiroIndex].songId, true);
+  }
+}
+
+function prevRoteiroSong() {
+  if (currentRoteiroIndex > 0) {
+    currentRoteiroIndex--;
+    openSongViewer(activeRoteiroOrder[currentRoteiroIndex].songId, true);
+  }
+}
+
+function shareRoteiroWhatsApp() {
+  let text = `*📋 ROTEIRO DA CELEBRAÇÃO*\n\n`;
+  let count = 0;
+  for (let m of MOMENTOS_MISSA) {
+    if (roteiro[m]) {
+      const s = songs.find(x => x.id === roteiro[m]);
+      if (s) {
+        text += `• *${m}:* ${s.title} (Tom: ${s.originalKey})\n`;
+        count++;
+      }
+    }
+  }
+
+  if (count === 0) {
+    showToast('O roteiro está vazio!');
+    return;
+  }
+
+  text += `\n_Acesse o app Cifras Liturgia para ver as cifras completas!_`;
+  
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text);
+    showToast('Texto do roteiro copiado para a área de transferência! Cole no WhatsApp.');
+  } else {
+    alert(text);
+  }
+}
+
+// ------------------------------------------
+// ADD / EDIT SONG
+// ------------------------------------------
+function saveNewSong(e) {
+  e.preventDefault();
+  const title = document.getElementById('input-title').value.trim();
+  const artist = document.getElementById('input-artist').value.trim();
+  const key = document.getElementById('input-key').value.trim().toUpperCase();
+  const momento = document.getElementById('input-momento').value;
+  const tempo = document.getElementById('input-tempo').value;
+  const bpm = document.getElementById('input-bpm').value.trim();
+  const notes = document.getElementById('input-notes').value.trim();
+  const content = document.getElementById('input-content').value;
+
+  if (!title || !content) {
+    alert('Por favor, informe o título e cole a cifra da música.');
+    return;
+  }
+
+  const newSong = {
+    id: 'song-' + Date.now(),
+    title,
+    artist: artist || 'Litúrgico',
+    originalKey: key || 'C',
+    currentKey: key || 'C',
+    momentoMissa: momento,
+    tempoLiturgico: tempo,
+    bpm,
+    notes,
+    content
+  };
+
+  songs.unshift(newSong);
+  saveSongs();
+  document.getElementById('form-add-song').reset();
+  showToast('Música adicionada com sucesso!');
+  switchTab('songs');
+}
+
+// Delete Song
+function deleteCurrentSong() {
+  if (!confirm('Deseja realmente excluir esta música do repertório?')) return;
+  songs = songs.filter(s => s.id !== activeSongId);
+  saveSongs();
+  showToast('Música excluída.');
+  switchTab('songs');
+}
+
+// Edit Song
+function openEditSongModal(songId) {
+  const id = songId || activeSongId;
+  const song = songs.find(s => s.id === id);
+  if (!song) return;
+
+  activeSongId = song.id;
+  document.getElementById('edit-title').value = song.title || '';
+  document.getElementById('edit-artist').value = song.artist || '';
+  document.getElementById('edit-key').value = song.originalKey || '';
+  document.getElementById('edit-momento').value = song.momentoMissa || 'Entrada';
+  document.getElementById('edit-tempo').value = song.tempoLiturgico || 'Tempo Comum';
+  document.getElementById('edit-bpm').value = song.bpm || '';
+  document.getElementById('edit-notes').value = song.notes || '';
+  document.getElementById('edit-content').value = song.content || '';
+
+  document.getElementById('modal-edit-song').style.display = 'flex';
+}
+
+function saveEditedSong(e) {
+  e.preventDefault();
+  const song = songs.find(s => s.id === activeSongId);
+  if (!song) return;
+
+  song.title = document.getElementById('edit-title').value.trim();
+  song.artist = document.getElementById('edit-artist').value.trim();
+  song.originalKey = document.getElementById('edit-key').value.trim().toUpperCase() || 'C';
+  song.momentoMissa = document.getElementById('edit-momento').value;
+  song.tempoLiturgico = document.getElementById('edit-tempo').value;
+  song.bpm = document.getElementById('edit-bpm').value.trim();
+  song.notes = document.getElementById('edit-notes').value.trim();
+  song.content = document.getElementById('edit-content').value;
+
+  saveSongs();
+  closeModal('modal-edit-song');
+  openSongViewer(song.id);
+  renderSongList();
+  showToast('Cifra atualizada com sucesso!');
+}
+
+// ------------------------------------------
+// BACKUP & RESTORE (WHATSAPP COMPATIBLE)
+// ------------------------------------------
+function exportRepertoire() {
+  const data = {
+    appName: "CifrasLiturgia",
+    version: 1,
+    exportDate: new Date().toISOString(),
+    songs: songs,
+    roteiro: roteiro
+  };
+
+  const jsonStr = JSON.stringify(data, null, 2);
+  const blob = new Blob([jsonStr], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `repertorio_cifras_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Arquivo de repertório exportado com sucesso!');
+}
+
+function importRepertoire(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.songs && Array.isArray(data.songs)) {
+        // Merge or replace
+        const existingIds = new Set(songs.map(s => s.id));
+        let addedCount = 0;
+
+        for (let s of data.songs) {
+          if (!existingIds.has(s.id)) {
+            songs.push(s);
+            addedCount++;
+          }
+        }
+
+        if (data.roteiro) {
+          roteiro = { ...roteiro, ...data.roteiro };
+          saveRoteiro();
+        }
+
+        saveSongs();
+        showToast(`${addedCount} novas músicas importadas com sucesso!`);
+        renderSongList();
+      } else {
+        alert('Formato de arquivo inválido.');
+      }
+    } catch(err) {
+      alert('Erro ao ler o arquivo JSON: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+// ------------------------------------------
+// HELPERS & MODALS
+// ------------------------------------------
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.innerText = msg;
+  toast.style.display = 'block';
+  setTimeout(() => {
+    toast.style.display = 'none';
+  }, 2500);
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme');
+  const target = current === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', target);
+  localStorage.setItem('cifras_theme', target);
+}
+
+// Fullscreen
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+// Initialize on Load
+window.addEventListener('DOMContentLoaded', () => {
+  const savedTheme = localStorage.getItem('cifras_theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+
+  initStorage();
+  renderSongList();
+
+  // Populate Select filters
+  const filterMomento = document.getElementById('filter-momento');
+  MOMENTOS_MISSA.forEach(m => {
+    const opt = document.createElement('option');
+    opt.value = m;
+    opt.innerText = m;
+    filterMomento.appendChild(opt);
+  });
+
+  const filterTempo = document.getElementById('filter-tempo');
+  TEMPOS_LITURGICOS.forEach(t => {
+    const opt = document.createElement('option');
+    opt.value = t;
+    opt.innerText = t;
+    filterTempo.appendChild(opt);
+  });
+
+  // Populate Add Song Form Selects
+  const inputMomento = document.getElementById('input-momento');
+  MOMENTOS_MISSA.forEach(m => {
+    const opt = document.createElement('option');
+    opt.value = m;
+    opt.innerText = m;
+    inputMomento.appendChild(opt);
+  });
+
+  const inputTempo = document.getElementById('input-tempo');
+  TEMPOS_LITURGICOS.forEach(t => {
+    const opt = document.createElement('option');
+    opt.value = t;
+    opt.innerText = t;
+    inputTempo.appendChild(opt);
+  });
+
+  // Populate Edit Song Form Selects
+  const editMomento = document.getElementById('edit-momento');
+  if (editMomento) {
+    MOMENTOS_MISSA.forEach(m => {
+      const opt = document.createElement('option');
+      opt.value = m;
+      opt.innerText = m;
+      editMomento.appendChild(opt);
+    });
+  }
+
+  const editTempo = document.getElementById('edit-tempo');
+  if (editTempo) {
+    TEMPOS_LITURGICOS.forEach(t => {
+      const opt = document.createElement('option');
+      opt.value = t;
+      opt.innerText = t;
+      editTempo.appendChild(opt);
+    });
+  }
+
+  // Register Service Worker for Offline PWA
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(err => {
+      console.log('SW registration note:', err);
+    });
+  }
+
+  // Auto-remove external popups/watermarks (Tiiny)
+  setInterval(() => {
+    document.querySelectorAll('div, a, iframe').forEach(el => {
+      const id = (el.id || '').toLowerCase();
+      const cls = (el.className || '').toString().toLowerCase();
+      const href = (el.href || '').toLowerCase();
+      if (id.includes('tiiny') || cls.includes('tiiny') || href.includes('tiiny.host')) {
+        el.remove();
+      }
+    });
+  }, 300);
+});
