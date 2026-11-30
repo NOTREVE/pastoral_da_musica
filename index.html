@@ -25,6 +25,11 @@
     </div>
 
     <div class="top-actions">
+      <!-- Indicador de Status Turso / Offline -->
+      <button id="btn-sync-status" class="sync-status-btn" onclick="triggerManualSync()" title="Status da Nuvem / Sincronização">
+        <span class="sync-dot"></span>
+        <span class="sync-text">Sincronizado</span>
+      </button>
       <button class="btn-icon" onclick="toggleTheme()" title="Alternar Modo Claro/Escuro">🌓</button>
       <button class="btn-icon" onclick="toggleFullscreen()" title="Tela Cheia">⛶</button>
     </div>
@@ -214,10 +219,32 @@
     </section>
 
 
-    <!-- 4. VIEW: COMPARTILHAR & BACKUP (WhatsApp) -->
+    <!-- 4. VIEW: COMPARTILHAR & BACKUP (WhatsApp & Nuvem Turso) -->
     <section id="view-backup" style="display:none;">
       <div style="display:flex; flex-direction:column; gap:1.25rem;">
         
+        <!-- Bloco Turso Cloud Database -->
+        <div style="background:var(--bg-card); border:1px solid #3b82f6; border-radius:12px; padding:1.25rem;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.6rem;">
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <span style="font-size:1.4rem;">☁️</span>
+              <h2 style="font-size:1.15rem; font-weight:800; margin:0;">Nuvem Turso (libSQL)</h2>
+            </div>
+            <span id="cloud-badge" style="font-size:0.75rem; font-weight:700; padding:0.25rem 0.6rem; border-radius:20px; background:rgba(16,185,129,0.2); color:var(--success);">● Conectado</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:0.875rem; margin-bottom:1rem; line-height:1.5;">
+            Todas as cifras e escalas estão salvas em tempo real no banco remoto do <b>Turso</b> e salvas localmente para funcionar <b>100% offline</b> quando não houver internet.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+            <button class="btn-primary" onclick="triggerManualSync(true)">
+              <span>🔄 Sincronizar Agora com a Nuvem</span>
+            </button>
+            <button class="btn-secondary" onclick="uploadAllToTurso()">
+              <span>☁️ Enviar Repertório Local para o Turso</span>
+            </button>
+          </div>
+        </div>
+
         <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:12px; padding:1.25rem;">
           <h2 style="font-size:1.15rem; font-weight:800; margin-bottom:0.4rem;">📤 Exportar Repertório para a Banda</h2>
           <p style="color:var(--text-muted); font-size:0.875rem; margin-bottom:1rem;">
@@ -446,6 +473,7 @@
   <!-- Toast Notification -->
   <div id="toast">Notificação</div>
 
+  <script src="turso-sync.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
