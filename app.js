@@ -1396,6 +1396,50 @@ function prevRoteiroSong() {
   }
 }
 
+function getEscalaSyncUrl(active) {
+  if (!active) return window.location.origin + window.location.pathname;
+  const customSongsToInclude = [];
+  if (active.songs) {
+    for (const moment in active.songs) {
+      const sId = active.songs[moment];
+      const foundSong = songs.find(s => s.id === sId);
+      if (foundSong && !foundSong.id.startsWith('ejc-')) {
+        customSongsToInclude.push(foundSong);
+      }
+    }
+  }
+
+  const payload = {
+    escala: active,
+    customSongs: customSongsToInclude
+  };
+
+  try {
+    const jsonStr = JSON.stringify(payload);
+    const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+    const baseHref = window.location.origin + window.location.pathname;
+    return `${baseHref}?escala=${encoded}`;
+  } catch(e) {
+    console.error('Erro ao codificar URL da escala:', e);
+    return window.location.origin + window.location.pathname;
+  }
+}
+
+function copyEscalaLink() {
+  const active = getActiveEscala();
+  if (!active) {
+    showToast('Nenhuma celebração selecionada!');
+    return;
+  }
+  const syncUrl = getEscalaSyncUrl(active);
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(syncUrl);
+    showToast('🔗 Link copiado! Envie no WhatsApp para os músicos salvarem no aparelho.');
+  } else {
+    alert('Copie o link: ' + syncUrl);
+  }
+}
+
 function shareRoteiroWhatsApp() {
   const active = getActiveEscala();
   if (!active) {
@@ -1405,6 +1449,7 @@ function shareRoteiroWhatsApp() {
 
   const formattedDate = formatEscalaDate(active.date);
   const dayName = getDayOfWeekName(active.date);
+  const syncUrl = getEscalaSyncUrl(active);
 
   let text = `⛪ *PASTORAL DA MÚSICA - EJC GLÓRIA DO GOITÁ*\n`;
   text += `📋 *ESCALA DA CELEBRAÇÃO*\n\n`;
@@ -1432,12 +1477,12 @@ function shareRoteiroWhatsApp() {
   }
 
   text += `\n─────────────────────\n`;
-  text += `📱 *Acesse as cifras completas no nosso App:*\n`;
-  text += `https://notreve.github.io/pastoral_da_musica/\n`;
+  text += `📲 *Toque no link abaixo para abrir e salvar esta escala no seu celular:*\n`;
+  text += `${syncUrl}\n`;
 
   if (navigator.clipboard) {
     navigator.clipboard.writeText(text);
-    showToast('✅ Escala copiada com sucesso! Cole no grupo do WhatsApp.');
+    showToast('✅ Escala com Link copiada! Cole no grupo do WhatsApp.');
   } else {
     alert(text);
   }
@@ -1698,12 +1743,73 @@ function toggleFullscreen() {
   }
 }
 
+function checkUrlEscalaImport() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const escalaParam = urlParams.get('escala');
+  if (!escalaParam) return;
+
+  try {
+    const jsonStr = decodeURIComponent(escape(atob(escalaParam)));
+    const data = JSON.parse(jsonStr);
+
+    let importedEscala = null;
+    let customSongs = [];
+
+    if (data.escala) {
+      importedEscala = data.escala;
+      customSongs = data.customSongs || [];
+    } else if (data.title && data.date) {
+      importedEscala = data;
+    }
+
+    if (importedEscala && importedEscala.title && importedEscala.date) {
+      // 1. Import custom songs if any
+      if (customSongs.length > 0) {
+        const existingIds = new Set(songs.map(s => s.id));
+        let addedCount = 0;
+        customSongs.forEach(cs => {
+          if (!existingIds.has(cs.id)) {
+            songs.push(cs);
+            addedCount++;
+          }
+        });
+        if (addedCount > 0) saveSongs();
+      }
+
+      // 2. Add or update the celebration in escalas
+      const existingIdx = escalas.findIndex(e => e.id === importedEscala.id || (e.title === importedEscala.title && e.date === importedEscala.date));
+      if (existingIdx >= 0) {
+        escalas[existingIdx] = importedEscala;
+      } else {
+        escalas.push(importedEscala);
+      }
+
+      escalas.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      activeEscalaId = importedEscala.id;
+      saveEscalas();
+
+      // Clean the query parameter from URL without page reload
+      const cleanUrl = window.location.origin + window.location.pathname;
+      window.history.replaceState({}, document.title, cleanUrl);
+
+      // Switch to roteiro tab
+      switchTab('roteiro');
+      setTimeout(() => {
+        showToast(`🎉 Escala "${importedEscala.title}" (${formatEscalaDate(importedEscala.date)}) sincronizada no seu celular!`);
+      }, 400);
+    }
+  } catch(err) {
+    console.error('Erro ao importar escala do link:', err);
+  }
+}
+
 // Initialize on Load
 window.addEventListener('DOMContentLoaded', () => {
   const savedTheme = localStorage.getItem('cifras_theme') || 'dark';
   document.documentElement.setAttribute('data-theme', savedTheme);
 
   initStorage();
+  checkUrlEscalaImport();
   renderSongList();
   renderRoteiro();
 
