@@ -530,12 +530,37 @@ let fontSize = 15;
 let autoScrollInterval = null;
 let autoScrollSpeed = 2; // px per tick
 let isAutoScrolling = false;
-let roteiro = {}; // { "Entrada": songId, "Ato Penitencial": songId, ... }
+let escalas = [];
+let activeEscalaId = null;
 let activeRoteiroOrder = [];
 let currentRoteiroIndex = -1;
 
+// Default Escalas (includes pre-scheduled celebration)
+const DEFAULT_ESCALAS = [
+  {
+    id: 'escala-08-dez',
+    title: 'Missa da Imaculada Conceição',
+    date: '2026-12-08',
+    time: '19:30',
+    tempoLiturgico: 'Advento',
+    notes: 'Pastoral da Música - EJC Glória do Goitá',
+    songs: {
+      "Entrada": "ejc-1",
+      "Ato Penitencial": "ejc-3",
+      "Glória": "ejc-5",
+      "Aclamação ao Evangelho": "ejc-6",
+      "Ofertório": "ejc-8",
+      "Santo": "ejc-10",
+      "Cordeiro de Deus": "ejc-12",
+      "Comunhão": "ejc-13",
+      "Pós-Comunhão / Ação de Graças": "ejc-23",
+      "Final / Envio": "ejc-37"
+    }
+  }
+];
+
 // Init Database
-const DB_VERSION = 'ejc-v3';
+const DB_VERSION = 'ejc-v4';
 
 function initStorage() {
   const version = localStorage.getItem('cifras_version');
@@ -543,27 +568,54 @@ function initStorage() {
     songs = [...DEFAULT_SONGS];
     saveSongs();
     localStorage.setItem('cifras_version', DB_VERSION);
-    return;
-  }
-  const stored = localStorage.getItem('cifras_liturgia_songs');
-  if (stored) {
-    try {
-      songs = JSON.parse(stored);
-    } catch(e) {
-      songs = [...DEFAULT_SONGS];
-    }
   } else {
-    songs = [...DEFAULT_SONGS];
-    saveSongs();
+    const stored = localStorage.getItem('cifras_liturgia_songs');
+    if (stored) {
+      try {
+        songs = JSON.parse(stored);
+      } catch(e) {
+        songs = [...DEFAULT_SONGS];
+      }
+    } else {
+      songs = [...DEFAULT_SONGS];
+      saveSongs();
+    }
   }
 
-  const storedRoteiro = localStorage.getItem('cifras_liturgia_roteiro');
-  if (storedRoteiro) {
+  // Load or initialize Escalas
+  const storedEscalas = localStorage.getItem('cifras_liturgia_escalas');
+  if (storedEscalas) {
     try {
-      roteiro = JSON.parse(storedRoteiro);
+      escalas = JSON.parse(storedEscalas);
     } catch(e) {
-      roteiro = {};
+      escalas = [];
     }
+  }
+
+  // Backward compatibility migration from single roteiro
+  if (!escalas || escalas.length === 0) {
+    let legacySongs = {};
+    const storedRoteiro = localStorage.getItem('cifras_liturgia_roteiro');
+    if (storedRoteiro) {
+      try {
+        legacySongs = JSON.parse(storedRoteiro) || {};
+      } catch(e) {}
+    }
+
+    const initialSongs = Object.keys(legacySongs).length > 0 ? legacySongs : DEFAULT_ESCALAS[0].songs;
+    escalas = [
+      {
+        ...DEFAULT_ESCALAS[0],
+        songs: initialSongs
+      }
+    ];
+    saveEscalas();
+  }
+
+  activeEscalaId = localStorage.getItem('cifras_liturgia_active_escala_id');
+  if (!activeEscalaId || !escalas.some(e => e.id === activeEscalaId)) {
+    activeEscalaId = escalas[0].id;
+    localStorage.setItem('cifras_liturgia_active_escala_id', activeEscalaId);
   }
 }
 
@@ -571,8 +623,32 @@ function saveSongs() {
   localStorage.setItem('cifras_liturgia_songs', JSON.stringify(songs));
 }
 
-function saveRoteiro() {
-  localStorage.setItem('cifras_liturgia_roteiro', JSON.stringify(roteiro));
+function saveEscalas() {
+  localStorage.setItem('cifras_liturgia_escalas', JSON.stringify(escalas));
+  if (activeEscalaId) {
+    localStorage.setItem('cifras_liturgia_active_escala_id', activeEscalaId);
+  }
+  const active = getActiveEscala();
+  if (active) {
+    localStorage.setItem('cifras_liturgia_roteiro', JSON.stringify(active.songs || {}));
+  }
+}
+
+function getActiveEscala() {
+  if (!escalas || escalas.length === 0) return null;
+  let escala = escalas.find(e => e.id === activeEscalaId);
+  if (!escala) {
+    escala = escalas[0];
+    activeEscalaId = escala.id;
+  }
+  if (!escala.songs) escala.songs = {};
+  return escala;
+}
+
+function switchEscala(id) {
+  activeEscalaId = id;
+  localStorage.setItem('cifras_liturgia_active_escala_id', activeEscalaId);
+  renderRoteiro();
 }
 
 // ------------------------------------------
@@ -854,14 +930,82 @@ function changeScrollSpeed(delta) {
 }
 
 // ------------------------------------------
-// ROTEIRO DA MISSA (SETLIST)
+// ESCALAS & ROTEIRO DA MISSA (SETLIST)
 // ------------------------------------------
+function formatEscalaDate(dateStr) {
+  if (!dateStr) return '';
+  const parts = dateStr.split('-');
+  if (parts.length === 3) {
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  }
+  return dateStr;
+}
+
+function getDayOfWeekName(dateStr) {
+  if (!dateStr) return '';
+  try {
+    const parts = dateStr.split('-');
+    const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+    const days = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+    return days[d.getDay()] || '';
+  } catch(e) {
+    return '';
+  }
+}
+
 function renderRoteiro() {
+  const activeEscala = getActiveEscala();
+  const selectEl = document.getElementById('select-active-escala');
+  const detailsEl = document.getElementById('active-escala-details');
   const container = document.getElementById('roteiro-list-container');
+
+  if (!activeEscala) return;
+
+  // 1. Render Escalas Dropdown Selector
+  if (selectEl) {
+    selectEl.innerHTML = escalas.map(e => {
+      const fDate = formatEscalaDate(e.date);
+      const isSelected = e.id === activeEscala.id ? 'selected' : '';
+      return `<option value="${e.id}" ${isSelected}>📅 ${fDate} - ${e.title} ${e.time ? '(' + e.time + ')' : ''}</option>`;
+    }).join('');
+  }
+
+  // 2. Render Active Escala Details Header Card
+  if (detailsEl) {
+    const fDate = formatEscalaDate(activeEscala.date);
+    const dayName = getDayOfWeekName(activeEscala.date);
+    const countFilled = Object.keys(activeEscala.songs || {}).length;
+    const totalMoments = MOMENTOS_MISSA.filter(m => m !== 'Outro' && m !== 'Cântico Mariano').length;
+
+    detailsEl.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.4rem;">
+        <div>
+          <h3 style="font-size:1.05rem; font-weight:800; color:var(--text-main); margin-bottom:0.25rem;">
+            ${activeEscala.title}
+          </h3>
+          <div style="font-size:0.85rem; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+            <span>📅 <b>${dayName ? dayName + ', ' : ''}${fDate}</b> ${activeEscala.time ? 'às ' + activeEscala.time : ''}</span>
+            <span class="badge badge-liturgico">${activeEscala.tempoLiturgico || 'Tempo Comum'}</span>
+          </div>
+        </div>
+        <div style="font-size:0.8rem; font-weight:700; color:var(--accent); background:rgba(37,99,235,0.12); padding:0.25rem 0.6rem; border-radius:20px;">
+          🎶 ${countFilled} de ${totalMoments} cânticos
+        </div>
+      </div>
+      ${activeEscala.notes ? `
+        <div style="font-size:0.82rem; color:var(--text-muted); border-top:1px dashed var(--border-color); padding-top:0.4rem; margin-top:0.4rem;">
+          👥 <b>Equipe / Obs:</b> ${activeEscala.notes}
+        </div>
+      ` : ''}
+    `;
+  }
+
+  // 3. Render Song Moment Cards for the Active Escala
   const momentsToInclude = MOMENTOS_MISSA.filter(m => m !== 'Outro' && m !== 'Cântico Mariano');
+  const escalaSongs = activeEscala.songs || {};
 
   container.innerHTML = momentsToInclude.map(moment => {
-    const selectedSongId = roteiro[moment];
+    const selectedSongId = escalaSongs[moment];
     const selectedSong = songs.find(s => s.id === selectedSongId);
 
     return `
@@ -871,6 +1015,7 @@ function renderRoteiro() {
           ${selectedSong ? `
             <span style="color:var(--accent); font-weight:700;">${selectedSong.title}</span>
             <span class="badge badge-key" style="margin-left:0.5rem;">${selectedSong.originalKey}</span>
+            ${selectedSong.capo && selectedSong.capo !== 'Sem capotraste' ? `<span class="badge badge-momento" style="margin-left:0.3rem;">${selectedSong.capo}</span>` : ''}
           ` : `<span style="color:var(--text-muted);font-style:italic;">Nenhuma música selecionada</span>`}
         </div>
         <div style="display:flex; gap:0.4rem;">
@@ -884,6 +1029,65 @@ function renderRoteiro() {
       </div>
     `;
   }).join('');
+}
+
+function openNewEscalaModal() {
+  document.getElementById('escala-title').value = '';
+  const today = new Date().toISOString().slice(0, 10);
+  document.getElementById('escala-date').value = today;
+  document.getElementById('escala-time').value = '19:30';
+  document.getElementById('escala-notes').value = '';
+  document.getElementById('modal-new-escala').style.display = 'flex';
+}
+
+function saveNewEscala(e) {
+  e.preventDefault();
+  const title = document.getElementById('escala-title').value.trim();
+  const date = document.getElementById('escala-date').value;
+  const time = document.getElementById('escala-time').value;
+  const tempoLiturgico = document.getElementById('escala-tempo').value;
+  const notes = document.getElementById('escala-notes').value.trim();
+
+  if (!title || !date) {
+    showToast('Informe o nome e a data da celebração!');
+    return;
+  }
+
+  const newEscala = {
+    id: 'escala-' + Date.now(),
+    title,
+    date,
+    time,
+    tempoLiturgico,
+    notes,
+    songs: {}
+  };
+
+  escalas.push(newEscala);
+  escalas.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  activeEscalaId = newEscala.id;
+  saveEscalas();
+  closeModal('modal-new-escala');
+  renderRoteiro();
+  showToast(`Missa "${title}" agendada com sucesso!`);
+}
+
+function deleteCurrentEscala() {
+  const active = getActiveEscala();
+  if (!active) return;
+
+  if (escalas.length <= 1) {
+    showToast('Você deve manter pelo menos uma escala cadastrada!');
+    return;
+  }
+
+  if (confirm(`Tem certeza que deseja excluir a escala "${active.title}" (${formatEscalaDate(active.date)})?`)) {
+    escalas = escalas.filter(e => e.id !== active.id);
+    activeEscalaId = escalas[0].id;
+    saveEscalas();
+    renderRoteiro();
+    showToast('Escala excluída.');
+  }
 }
 
 function openSelectSongModal(moment) {
@@ -915,31 +1119,42 @@ function openSelectSongModal(moment) {
 }
 
 function assignSongToRoteiro(moment, songId) {
-  roteiro[moment] = songId;
-  saveRoteiro();
+  const active = getActiveEscala();
+  if (!active) return;
+  if (!active.songs) active.songs = {};
+  active.songs[moment] = songId;
+  saveEscalas();
   closeModal('modal-song-picker');
   renderRoteiro();
   showToast(`Música definida para ${moment}!`);
 }
 
 function clearRoteiroMoment(moment) {
-  delete roteiro[moment];
-  saveRoteiro();
+  const active = getActiveEscala();
+  if (!active || !active.songs) return;
+  delete active.songs[moment];
+  saveEscalas();
   renderRoteiro();
 }
 
 function startRoteiroLive() {
+  const active = getActiveEscala();
+  if (!active) {
+    showToast('Nenhuma escala selecionada!');
+    return;
+  }
+
   activeRoteiroOrder = [];
   const moments = MOMENTOS_MISSA.filter(m => m !== 'Outro' && m !== 'Cântico Mariano');
   
   for (let m of moments) {
-    if (roteiro[m]) {
-      activeRoteiroOrder.push({ moment: m, songId: roteiro[m] });
+    if (active.songs && active.songs[m]) {
+      activeRoteiroOrder.push({ moment: m, songId: active.songs[m] });
     }
   }
 
   if (activeRoteiroOrder.length === 0) {
-    showToast('Adicione pelo menos uma música no Roteiro antes de iniciar!');
+    showToast('Adicione pelo menos uma música nesta celebração antes de iniciar!');
     return;
   }
 
@@ -962,28 +1177,47 @@ function prevRoteiroSong() {
 }
 
 function shareRoteiroWhatsApp() {
-  let text = `*📋 ROTEIRO DA CELEBRAÇÃO*\n\n`;
+  const active = getActiveEscala();
+  if (!active) {
+    showToast('Nenhuma escala selecionada!');
+    return;
+  }
+
+  const formattedDate = formatEscalaDate(active.date);
+  const dayName = getDayOfWeekName(active.date);
+
+  let text = `⛪ *PASTORAL DA MÚSICA - EJC GLÓRIA DO GOITÁ*\n`;
+  text += `📋 *ESCALA DA CELEBRAÇÃO*\n\n`;
+  text += `✨ *${active.title}*\n`;
+  text += `📅 *Data:* ${dayName ? dayName + ', ' : ''}${formattedDate}\n`;
+  if (active.time) text += `⏰ *Horário:* ${active.time}\n`;
+  if (active.tempoLiturgico) text += `💜 *Tempo Litúrgico:* ${active.tempoLiturgico}\n`;
+  if (active.notes) text += `👥 *Equipe:* ${active.notes}\n`;
+  text += `\n─────────────────────\n*MÚSICAS DA MISSA:*\n─────────────────────\n`;
+
   let count = 0;
   for (let m of MOMENTOS_MISSA) {
-    if (roteiro[m]) {
-      const s = songs.find(x => x.id === roteiro[m]);
+    if (active.songs && active.songs[m]) {
+      const s = songs.find(x => x.id === active.songs[m]);
       if (s) {
-        text += `• *${m}:* ${s.title} (Tom: ${s.originalKey})\n`;
+        text += `\n🎵 *${m}:*\n   👉 *${s.title}* (Tom: *${s.originalKey}*)${s.capo && s.capo !== 'Sem capotraste' ? ' [' + s.capo + ']' : ''}\n`;
         count++;
       }
     }
   }
 
   if (count === 0) {
-    showToast('O roteiro está vazio!');
+    showToast('Ainda não há músicas definidas para esta celebração!');
     return;
   }
 
-  text += `\n_Acesse o app Cifras Liturgia para ver as cifras completas!_`;
-  
+  text += `\n─────────────────────\n`;
+  text += `📱 *Acesse as cifras completas no nosso App:*\n`;
+  text += `https://notreve.github.io/pastoral_da_musica/\n`;
+
   if (navigator.clipboard) {
     navigator.clipboard.writeText(text);
-    showToast('Texto do roteiro copiado para a área de transferência! Cole no WhatsApp.');
+    showToast('✅ Escala copiada com sucesso! Cole no grupo do WhatsApp.');
   } else {
     alert(text);
   }
@@ -1135,12 +1369,15 @@ function saveEditedSong(e) {
 // BACKUP & RESTORE (WHATSAPP COMPATIBLE)
 // ------------------------------------------
 function exportRepertoire() {
+  const active = getActiveEscala();
   const data = {
-    appName: "CifrasLiturgia",
-    version: 1,
+    appName: "Cifras Liturgia EJC",
+    version: 2,
     exportDate: new Date().toISOString(),
     songs: songs,
-    roteiro: roteiro
+    escalas: escalas,
+    activeEscalaId: activeEscalaId,
+    roteiro: active ? active.songs : {}
   };
 
   const jsonStr = JSON.stringify(data, null, 2);
@@ -1164,25 +1401,41 @@ function importRepertoire(event) {
     try {
       const data = JSON.parse(e.target.result);
       if (data.songs && Array.isArray(data.songs)) {
-        // Merge or replace
-        const existingIds = new Set(songs.map(s => s.id));
+        // Merge songs
+        const existingSongIds = new Set(songs.map(s => s.id));
         let addedCount = 0;
 
         for (let s of data.songs) {
-          if (!existingIds.has(s.id)) {
+          if (!existingSongIds.has(s.id)) {
             songs.push(s);
             addedCount++;
           }
         }
+        saveSongs();
 
-        if (data.roteiro) {
-          roteiro = { ...roteiro, ...data.roteiro };
-          saveRoteiro();
+        // Merge escalas if present
+        if (data.escalas && Array.isArray(data.escalas)) {
+          const existingEscalaIds = new Set(escalas.map(esc => esc.id));
+          for (let esc of data.escalas) {
+            if (!existingEscalaIds.has(esc.id)) {
+              escalas.push(esc);
+            }
+          }
+          if (data.activeEscalaId) {
+            activeEscalaId = data.activeEscalaId;
+          }
+          saveEscalas();
+        } else if (data.roteiro) {
+          const active = getActiveEscala();
+          if (active) {
+            active.songs = { ...active.songs, ...data.roteiro };
+            saveEscalas();
+          }
         }
 
-        saveSongs();
-        showToast(`${addedCount} novas músicas importadas com sucesso!`);
+        showToast(`${addedCount} músicas e escalas importadas!`);
         renderSongList();
+        renderRoteiro();
       } else {
         alert('Formato de arquivo inválido.');
       }
@@ -1232,6 +1485,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   initStorage();
   renderSongList();
+  renderRoteiro();
 
   // Populate Select filters
   const filterMomento = document.getElementById('filter-momento');
@@ -1266,6 +1520,17 @@ window.addEventListener('DOMContentLoaded', () => {
     opt.innerText = t;
     inputTempo.appendChild(opt);
   });
+
+  // Populate Escala Modal Tempo Select
+  const escalaTempo = document.getElementById('escala-tempo');
+  if (escalaTempo) {
+    TEMPOS_LITURGICOS.forEach(t => {
+      const opt = document.createElement('option');
+      opt.value = t;
+      opt.innerText = t;
+      escalaTempo.appendChild(opt);
+    });
+  }
 
   // Populate Edit Song Form Selects
   const editMomento = document.getElementById('edit-momento');
