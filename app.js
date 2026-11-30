@@ -534,8 +534,10 @@ let escalas = [];
 let activeEscalaId = null;
 let activeRoteiroOrder = [];
 let currentRoteiroIndex = -1;
+let folderMode = 'momento'; // 'momento', 'tempo', 'all'
+let activeFolder = null;    // null or string folder name
 
-// Default Escalas (includes pre-scheduled celebration)
+// Default Escalas (includes pre-scheduled celebration on first run)
 const DEFAULT_ESCALAS = [
   {
     id: 'escala-08-dez',
@@ -560,7 +562,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v4';
+const DB_VERSION = 'ejc-v5';
 
 function initStorage() {
   const version = localStorage.getItem('cifras_version');
@@ -582,18 +584,16 @@ function initStorage() {
     }
   }
 
-  // Load or initialize Escalas
+  // Load Escalas (respects empty array if user deleted all)
   const storedEscalas = localStorage.getItem('cifras_liturgia_escalas');
-  if (storedEscalas) {
+  if (storedEscalas !== null) {
     try {
-      escalas = JSON.parse(storedEscalas);
+      escalas = JSON.parse(storedEscalas) || [];
     } catch(e) {
       escalas = [];
     }
-  }
-
-  // Backward compatibility migration from single roteiro
-  if (!escalas || escalas.length === 0) {
+  } else {
+    // Only on very first launch, populate with initial default
     let legacySongs = {};
     const storedRoteiro = localStorage.getItem('cifras_liturgia_roteiro');
     if (storedRoteiro) {
@@ -613,9 +613,14 @@ function initStorage() {
   }
 
   activeEscalaId = localStorage.getItem('cifras_liturgia_active_escala_id');
-  if (!activeEscalaId || !escalas.some(e => e.id === activeEscalaId)) {
-    activeEscalaId = escalas[0].id;
-    localStorage.setItem('cifras_liturgia_active_escala_id', activeEscalaId);
+  if (escalas.length > 0) {
+    if (!activeEscalaId || !escalas.some(e => e.id === activeEscalaId)) {
+      activeEscalaId = escalas[0].id;
+      localStorage.setItem('cifras_liturgia_active_escala_id', activeEscalaId);
+    }
+  } else {
+    activeEscalaId = null;
+    localStorage.removeItem('cifras_liturgia_active_escala_id');
   }
 }
 
@@ -627,10 +632,14 @@ function saveEscalas() {
   localStorage.setItem('cifras_liturgia_escalas', JSON.stringify(escalas));
   if (activeEscalaId) {
     localStorage.setItem('cifras_liturgia_active_escala_id', activeEscalaId);
+  } else {
+    localStorage.removeItem('cifras_liturgia_active_escala_id');
   }
   const active = getActiveEscala();
   if (active) {
     localStorage.setItem('cifras_liturgia_roteiro', JSON.stringify(active.songs || {}));
+  } else {
+    localStorage.removeItem('cifras_liturgia_roteiro');
   }
 }
 
@@ -647,7 +656,11 @@ function getActiveEscala() {
 
 function switchEscala(id) {
   activeEscalaId = id;
-  localStorage.setItem('cifras_liturgia_active_escala_id', activeEscalaId);
+  if (id) {
+    localStorage.setItem('cifras_liturgia_active_escala_id', activeEscalaId);
+  } else {
+    localStorage.removeItem('cifras_liturgia_active_escala_id');
+  }
   renderRoteiro();
 }
 
@@ -770,48 +783,233 @@ function getLiturgicalBadgeClass(tempo) {
   return 'liturgic-azul';
 }
 
+function setFolderMode(mode) {
+  folderMode = mode;
+  activeFolder = null;
+  document.querySelectorAll('.folder-tab-btn').forEach(btn => btn.classList.remove('active'));
+  const activeBtn = document.getElementById(`tab-folder-${mode}`);
+  if (activeBtn) activeBtn.classList.add('active');
+  renderSongList();
+}
+
+function openFolder(folderName) {
+  activeFolder = folderName;
+  renderSongList();
+  window.scrollTo({ top: 120, behavior: 'smooth' });
+}
+
+function closeFolder() {
+  activeFolder = null;
+  renderSongList();
+}
+
+function clearSearch() {
+  const input = document.getElementById('search-input');
+  if (input) input.value = '';
+  renderSongList();
+}
+
+function getMomentoIcon(m) {
+  switch (m) {
+    case 'Entrada': return '🚪';
+    case 'Ato Penitencial': return '🙇‍♂️';
+    case 'Glória': return '🕊️';
+    case 'Aclamação ao Evangelho': return '📖';
+    case 'Ofertório': return '🌾';
+    case 'Santo': return '👑';
+    case 'Cordeiro de Deus': return '🐑';
+    case 'Comunhão': return '🍞';
+    case 'Pós-Comunhão / Ação de Graças': return '🍷';
+    case 'Final / Envio': return '✝️';
+    case 'Louvor / Adoração': return '🙌';
+    case 'Cântico Mariano': return '🌹';
+    default: return '📁';
+  }
+}
+
+function getTempoIcon(t) {
+  switch (t) {
+    case 'Tempo Comum': return '🌿';
+    case 'Advento': return '🕯️';
+    case 'Natal': return '⭐';
+    case 'Quaresma': return '💜';
+    case 'Páscoa / Pentecostes': return '🔥';
+    case 'Festas e Solenidades': return '🎉';
+    default: return '⛪';
+  }
+}
+
+function renderSongCardHTML(s) {
+  const borderClass = getLiturgicalBadgeClass(s.tempoLiturgico || '');
+  return `
+    <div class="song-card ${borderClass}" onclick="openSongViewer('${s.id}')">
+      <div class="song-info">
+        <div class="song-title">${s.title}</div>
+        <div class="song-meta">
+          ${s.artist ? `<span>${s.artist}</span> • ` : ''}
+          <span class="badge badge-key">Tom: ${s.originalKey || 'C'}</span>
+          <span class="badge badge-momento">${s.momentoMissa || 'Momento'}</span>
+          <span class="badge badge-liturgico">${s.tempoLiturgico || 'Geral'}</span>
+          ${s.bpm ? `<span>${s.bpm} BPM</span>` : ''}
+          ${s.capo && s.capo !== 'Sem capotraste' ? `<span class="badge badge-momento">${s.capo}</span>` : ''}
+        </div>
+      </div>
+      <div style="color:var(--text-muted); font-size:1.2rem; margin-left:0.5rem;">›</div>
+    </div>
+  `;
+}
+
 function renderSongList() {
   const container = document.getElementById('song-list-container');
-  const query = document.getElementById('search-input').value.toLowerCase().trim();
-  const filterMomento = document.getElementById('filter-momento').value;
-  const filterTempo = document.getElementById('filter-tempo').value;
+  if (!container) return;
+  const searchInput = document.getElementById('search-input');
+  const query = (searchInput ? searchInput.value : '').toLowerCase().trim();
 
-  const filtered = songs.filter(s => {
-    const matchesQuery = s.title.toLowerCase().includes(query) || 
-                         (s.artist && s.artist.toLowerCase().includes(query)) ||
-                         s.content.toLowerCase().includes(query);
-    const matchesMomento = !filterMomento || s.momentoMissa === filterMomento;
-    const matchesTempo = !filterTempo || s.tempoLiturgico === filterTempo;
-    return matchesQuery && matchesMomento && matchesTempo;
-  });
+  // 1. DIRECT SEARCH (when query has text)
+  if (query.length > 0) {
+    const results = songs.filter(s => {
+      return (s.title && s.title.toLowerCase().includes(query)) ||
+             (s.artist && s.artist.toLowerCase().includes(query)) ||
+             (s.content && s.content.toLowerCase().includes(query));
+    });
 
-  if (filtered.length === 0) {
+    if (results.length === 0) {
+      container.innerHTML = `
+        <div style="text-align:center; padding: 2.5rem 1rem; color: var(--text-muted);">
+          <div style="font-size:2.5rem; margin-bottom:0.5rem;">🔍</div>
+          <p style="font-weight:700; margin-bottom:0.25rem;">Nenhuma cifra encontrada para "${query}"</p>
+          <p style="font-size:0.85rem; margin-bottom:1rem;">Tente buscar por título, trecho da letra ou artista.</p>
+          <button class="btn-secondary" onclick="clearSearch()" style="font-size:0.85rem; margin:0 auto;">✕ Limpar Busca</button>
+        </div>
+      `;
+      return;
+    }
+
     container.innerHTML = `
-      <div style="text-align:center; padding: 2rem; color: var(--text-muted);">
-        <p>Nenhuma música encontrada com esses filtros.</p>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+        <span style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">
+          🔍 Encontradas <b>${results.length}</b> ${results.length === 1 ? 'música' : 'músicas'}:
+        </span>
+        <button class="control-btn" onclick="clearSearch()" style="font-size:0.75rem;">✕ Limpar Busca</button>
+      </div>
+      <div class="song-list">
+        ${results.map(s => renderSongCardHTML(s)).join('')}
       </div>
     `;
     return;
   }
 
-  container.innerHTML = filtered.map(s => {
-    const borderClass = getLiturgicalBadgeClass(s.tempoLiturgico || '');
-    return `
-      <div class="song-card ${borderClass}" onclick="openSongViewer('${s.id}')">
-        <div class="song-info">
-          <div class="song-title">${s.title}</div>
-          <div class="song-meta">
-            ${s.artist ? `<span>${s.artist}</span> • ` : ''}
-            <span class="badge badge-key">Tom: ${s.originalKey || 'C'}</span>
-            <span class="badge badge-momento">${s.momentoMissa || 'Momento'}</span>
-            <span class="badge badge-liturgico">${s.tempoLiturgico || 'Geral'}</span>
-            ${s.bpm ? `<span>${s.bpm} BPM</span>` : ''}
-          </div>
+  // 2. INSIDE AN OPEN FOLDER
+  if (activeFolder) {
+    let folderSongs = [];
+    if (folderMode === 'momento') {
+      folderSongs = songs.filter(s => (s.momentoMissa || 'Outro') === activeFolder);
+    } else if (folderMode === 'tempo') {
+      folderSongs = songs.filter(s => (s.tempoLiturgico || 'Geral / Qualquer Tempo') === activeFolder);
+    }
+
+    folderSongs.sort((a, b) => a.title.localeCompare(b.title));
+
+    container.innerHTML = `
+      <div class="folder-open-header">
+        <button class="btn-secondary" onclick="closeFolder()" style="font-size:0.85rem; padding:0.45rem 0.85rem;">
+          <span>⬅ Voltar às Pastas</span>
+        </button>
+        <div style="text-align:right;">
+          <div style="font-weight:800; font-size:1.05rem; color:var(--accent);">📁 ${activeFolder}</div>
+          <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">${folderSongs.length} ${folderSongs.length === 1 ? 'cifra' : 'cifras'}</div>
         </div>
-        <div style="color:var(--text-muted); font-size:1.2rem;">›</div>
+      </div>
+      <div class="song-list">
+        ${folderSongs.length > 0 ? folderSongs.map(s => renderSongCardHTML(s)).join('') : `
+          <div style="text-align:center; padding: 2.5rem 1rem; color: var(--text-muted);">
+            <p>Nenhuma música cadastrada nesta pasta ainda.</p>
+          </div>
+        `}
       </div>
     `;
-  }).join('');
+    return;
+  }
+
+  // 3. FLAT LIST OF ALL SONGS
+  if (folderMode === 'all') {
+    const sorted = [...songs].sort((a, b) => a.title.localeCompare(b.title));
+    container.innerHTML = `
+      <div style="margin-bottom:0.75rem; font-size:0.85rem; color:var(--text-muted); font-weight:700;">
+        📋 Repertório Geral (${sorted.length} músicas):
+      </div>
+      <div class="song-list">
+        ${sorted.map(s => renderSongCardHTML(s)).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  // 4. MAIN FOLDER GRID (Default by Momento da Missa)
+  if (folderMode === 'momento') {
+    const folderKeys = [...MOMENTOS_MISSA];
+    songs.forEach(s => {
+      const m = s.momentoMissa || 'Outro';
+      if (!folderKeys.includes(m)) folderKeys.push(m);
+    });
+
+    const folderItems = folderKeys.map(key => {
+      const count = songs.filter(s => (s.momentoMissa || 'Outro') === key).length;
+      const icon = getMomentoIcon(key);
+      return { key, count, icon };
+    }).filter(f => f.count > 0 || MOMENTOS_MISSA.includes(f.key));
+
+    container.innerHTML = `
+      <div class="folder-view-header">
+        <span style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">
+          📁 Pastas do Repertório (${folderItems.length} momentos):
+        </span>
+      </div>
+      <div class="folder-grid">
+        ${folderItems.map(f => `
+          <div class="folder-card" onclick="openFolder('${f.key}')">
+            <div class="folder-card-icon">${f.icon}</div>
+            <div class="folder-card-name">${f.key}</div>
+            <div class="folder-card-count">${f.count} ${f.count === 1 ? 'cifra' : 'cifras'}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  // 5. FOLDER GRID BY TEMPO LITÚRGICO
+  if (folderMode === 'tempo') {
+    const folderKeys = [...TEMPOS_LITURGICOS];
+    songs.forEach(s => {
+      const t = s.tempoLiturgico || 'Geral / Qualquer Tempo';
+      if (!folderKeys.includes(t)) folderKeys.push(t);
+    });
+
+    const folderItems = folderKeys.map(key => {
+      const count = songs.filter(s => (s.tempoLiturgico || 'Geral / Qualquer Tempo') === key).length;
+      const icon = getTempoIcon(key);
+      return { key, count, icon };
+    });
+
+    container.innerHTML = `
+      <div class="folder-view-header">
+        <span style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">
+          ⛪ Pastas por Tempo Litúrgico (${folderItems.length} tempos):
+        </span>
+      </div>
+      <div class="folder-grid">
+        ${folderItems.map(f => `
+          <div class="folder-card" onclick="openFolder('${f.key}')">
+            <div class="folder-card-icon">${f.icon}</div>
+            <div class="folder-card-name">${f.key}</div>
+            <div class="folder-card-count">${f.count} ${f.count === 1 ? 'cifra' : 'cifras'}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    return;
+  }
 }
 
 // Open Song Viewer Mode
@@ -958,11 +1156,38 @@ function renderRoteiro() {
   const selectEl = document.getElementById('select-active-escala');
   const detailsEl = document.getElementById('active-escala-details');
   const container = document.getElementById('roteiro-list-container');
+  const actionsEl = document.getElementById('roteiro-action-buttons');
 
-  if (!activeEscala) return;
+  if (!escalas || escalas.length === 0 || !activeEscala) {
+    if (selectEl) {
+      selectEl.innerHTML = '<option value="">(Nenhuma missa agendada)</option>';
+      selectEl.disabled = true;
+    }
+    if (detailsEl) {
+      detailsEl.innerHTML = `
+        <div style="text-align:center; padding:1.2rem 0.5rem;">
+          <div style="font-size:2.2rem; margin-bottom:0.4rem;">📅</div>
+          <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.25rem;">Nenhuma celebração agendada</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+            Não há escalas ativas no momento. Quando houver uma missa para planejar, agende abaixo:
+          </p>
+          <button class="btn-primary" onclick="openNewEscalaModal()" style="margin:0 auto; font-size:0.85rem;">
+            <span>➕ Agendar Nova Missa</span>
+          </button>
+        </div>
+      `;
+    }
+    if (actionsEl) actionsEl.style.display = 'none';
+    if (container) container.innerHTML = '';
+    return;
+  }
+
+  // Active escala exists
+  if (actionsEl) actionsEl.style.display = 'flex';
 
   // 1. Render Escalas Dropdown Selector
   if (selectEl) {
+    selectEl.disabled = false;
     selectEl.innerHTML = escalas.map(e => {
       const fDate = formatEscalaDate(e.date);
       const isSelected = e.id === activeEscala.id ? 'selected' : '';
@@ -1076,17 +1301,12 @@ function deleteCurrentEscala() {
   const active = getActiveEscala();
   if (!active) return;
 
-  if (escalas.length <= 1) {
-    showToast('Você deve manter pelo menos uma escala cadastrada!');
-    return;
-  }
-
-  if (confirm(`Tem certeza que deseja excluir a escala "${active.title}" (${formatEscalaDate(active.date)})?`)) {
+  if (confirm(`Tem certeza que deseja excluir a celebração "${active.title}" (${formatEscalaDate(active.date)})?`)) {
     escalas = escalas.filter(e => e.id !== active.id);
-    activeEscalaId = escalas[0].id;
+    activeEscalaId = escalas.length > 0 ? escalas[0].id : null;
     saveEscalas();
     renderRoteiro();
-    showToast('Escala excluída.');
+    showToast('Escala excluída com sucesso.');
   }
 }
 
@@ -1140,7 +1360,7 @@ function clearRoteiroMoment(moment) {
 function startRoteiroLive() {
   const active = getActiveEscala();
   if (!active) {
-    showToast('Nenhuma escala selecionada!');
+    showToast('Nenhuma missa agendada! Agende uma celebração primeiro.');
     return;
   }
 
@@ -1179,7 +1399,7 @@ function prevRoteiroSong() {
 function shareRoteiroWhatsApp() {
   const active = getActiveEscala();
   if (!active) {
-    showToast('Nenhuma escala selecionada!');
+    showToast('Nenhuma missa agendada para compartilhar!');
     return;
   }
 
@@ -1487,22 +1707,26 @@ window.addEventListener('DOMContentLoaded', () => {
   renderSongList();
   renderRoteiro();
 
-  // Populate Select filters
+  // Populate Select filters (if present)
   const filterMomento = document.getElementById('filter-momento');
-  MOMENTOS_MISSA.forEach(m => {
-    const opt = document.createElement('option');
-    opt.value = m;
-    opt.innerText = m;
-    filterMomento.appendChild(opt);
-  });
+  if (filterMomento) {
+    MOMENTOS_MISSA.forEach(m => {
+      const opt = document.createElement('option');
+      opt.value = m;
+      opt.innerText = m;
+      filterMomento.appendChild(opt);
+    });
+  }
 
   const filterTempo = document.getElementById('filter-tempo');
-  TEMPOS_LITURGICOS.forEach(t => {
-    const opt = document.createElement('option');
-    opt.value = t;
-    opt.innerText = t;
-    filterTempo.appendChild(opt);
-  });
+  if (filterTempo) {
+    TEMPOS_LITURGICOS.forEach(t => {
+      const opt = document.createElement('option');
+      opt.value = t;
+      opt.innerText = t;
+      filterTempo.appendChild(opt);
+    });
+  }
 
   // Populate Add Song Form Selects
   const inputMomento = document.getElementById('input-momento');
