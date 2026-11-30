@@ -628,6 +628,10 @@ function saveSongs() {
   localStorage.setItem('cifras_liturgia_songs', JSON.stringify(songs));
 }
 
+function saveSongsLocally() {
+  localStorage.setItem('cifras_liturgia_songs', JSON.stringify(songs));
+}
+
 function saveEscalas() {
   localStorage.setItem('cifras_liturgia_escalas', JSON.stringify(escalas));
   if (activeEscalaId) {
@@ -642,6 +646,14 @@ function saveEscalas() {
     localStorage.removeItem('cifras_liturgia_roteiro');
   }
 }
+
+function saveEscalasLocally() {
+  saveEscalas();
+}
+
+// Expose on window for TursoSync
+window.saveSongsLocally = saveSongsLocally;
+window.saveEscalasLocally = saveEscalasLocally;
 
 function getActiveEscala() {
   if (!escalas || escalas.length === 0) return null;
@@ -1292,6 +1304,9 @@ function saveNewEscala(e) {
   escalas.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
   activeEscalaId = newEscala.id;
   saveEscalas();
+  if (window.tursoSync) {
+    window.tursoSync.pushEscala(newEscala);
+  }
   closeModal('modal-new-escala');
   renderRoteiro();
   showToast(`Missa "${title}" agendada com sucesso!`);
@@ -1302,9 +1317,13 @@ function deleteCurrentEscala() {
   if (!active) return;
 
   if (confirm(`Tem certeza que deseja excluir a celebração "${active.title}" (${formatEscalaDate(active.date)})?`)) {
+    const deletedId = active.id;
     escalas = escalas.filter(e => e.id !== active.id);
     activeEscalaId = escalas.length > 0 ? escalas[0].id : null;
     saveEscalas();
+    if (window.tursoSync && deletedId) {
+      window.tursoSync.deleteEscala(deletedId);
+    }
     renderRoteiro();
     showToast('Escala excluída com sucesso.');
   }
@@ -1344,6 +1363,9 @@ function assignSongToRoteiro(moment, songId) {
   if (!active.songs) active.songs = {};
   active.songs[moment] = songId;
   saveEscalas();
+  if (window.tursoSync) {
+    window.tursoSync.pushEscala(active);
+  }
   closeModal('modal-song-picker');
   renderRoteiro();
   showToast(`Música definida para ${moment}!`);
@@ -1354,6 +1376,9 @@ function clearRoteiroMoment(moment) {
   if (!active || !active.songs) return;
   delete active.songs[moment];
   saveEscalas();
+  if (window.tursoSync) {
+    window.tursoSync.pushEscala(active);
+  }
   renderRoteiro();
 }
 
@@ -1576,6 +1601,9 @@ function saveNewSong(e) {
 
   songs.unshift(newSong);
   saveSongs();
+  if (window.tursoSync) {
+    window.tursoSync.pushSong(newSong);
+  }
   document.getElementById('form-add-song').reset();
   showToast('Música adicionada com sucesso!');
   switchTab('songs');
@@ -1584,8 +1612,12 @@ function saveNewSong(e) {
 // Delete Song
 function deleteCurrentSong() {
   if (!confirm('Deseja realmente excluir esta música do repertório?')) return;
+  const deletedId = activeSongId;
   songs = songs.filter(s => s.id !== activeSongId);
   saveSongs();
+  if (window.tursoSync && deletedId) {
+    window.tursoSync.deleteSong(deletedId);
+  }
   showToast('Música excluída.');
   switchTab('songs');
 }
@@ -1624,6 +1656,9 @@ function saveEditedSong(e) {
   song.content = document.getElementById('edit-content').value;
 
   saveSongs();
+  if (window.tursoSync) {
+    window.tursoSync.pushSong(song);
+  }
   closeModal('modal-edit-song');
   openSongViewer(song.id);
   renderSongList();
@@ -1907,6 +1942,9 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Setup Turso Status Listener & Trigger Initial Sync
+  setupTursoSyncUI();
+
   // Auto-remove external popups/watermarks (Tiiny)
   setInterval(() => {
     document.querySelectorAll('div, a, iframe').forEach(el => {
@@ -1919,3 +1957,106 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   }, 300);
 });
+
+// ------------------------------------------
+// TURSO SYNC UI HELPERS
+// ------------------------------------------
+function setupTursoSyncUI() {
+  if (!window.tursoSync) return;
+
+  const syncBtn = document.getElementById('btn-sync-status');
+  const cloudBadge = document.getElementById('cloud-badge');
+
+  function updateStatusDisplay({ status, isOnline, details }) {
+    if (!syncBtn) return;
+    const textEl = syncBtn.querySelector('.sync-text');
+
+    syncBtn.className = 'sync-status-btn';
+
+    if (!isOnline || status === 'offline') {
+      syncBtn.classList.add('offline');
+      if (textEl) textEl.innerText = 'Offline';
+      if (cloudBadge) {
+        cloudBadge.style.color = 'var(--text-muted)';
+        cloudBadge.style.background = 'rgba(148, 163, 184, 0.2)';
+        cloudBadge.innerText = '○ Offline (Modo Local)';
+      }
+    } else if (status === 'syncing') {
+      syncBtn.classList.add('syncing');
+      if (textEl) textEl.innerText = 'Sincronizando...';
+      if (cloudBadge) {
+        cloudBadge.style.color = 'var(--accent)';
+        cloudBadge.style.background = 'rgba(59, 130, 246, 0.2)';
+        cloudBadge.innerText = '⏳ Sincronizando...';
+      }
+    } else if (status === 'error') {
+      syncBtn.classList.add('error');
+      if (textEl) textEl.innerText = 'Offline';
+      if (cloudBadge) {
+        cloudBadge.style.color = 'var(--danger)';
+        cloudBadge.style.background = 'rgba(239, 68, 68, 0.2)';
+        cloudBadge.innerText = '⚠️ Erro ao conectar';
+      }
+    } else {
+      // Synced / online
+      if (textEl) textEl.innerText = 'Sincronizado';
+      if (cloudBadge) {
+        cloudBadge.style.color = 'var(--success)';
+        cloudBadge.style.background = 'rgba(16, 185, 129, 0.2)';
+        cloudBadge.innerText = '● Conectado (Turso)';
+      }
+    }
+  }
+
+  window.tursoSync.onStatusChange(updateStatusDisplay);
+
+  // Initial check
+  if (!navigator.onLine) {
+    updateStatusDisplay({ status: 'offline', isOnline: false });
+  } else {
+    // Initial sync with remote Turso database
+    window.tursoSync.sync().then(success => {
+      if (success) {
+        console.log('Sincronização com Turso concluída na inicialização.');
+      }
+    });
+  }
+}
+
+function triggerManualSync(userTriggered = false) {
+  if (!navigator.onLine) {
+    showToast('Dispositivo sem internet. Os dados locais estão disponíveis offline!');
+    return;
+  }
+  if (userTriggered) showToast('Conectando ao Turso...');
+  window.tursoSync.sync(true).then(success => {
+    if (success) {
+      showToast('✅ Sincronizado com o Turso com sucesso!');
+    } else {
+      showToast('Não foi possível conectar ao Turso. Usando cópia offline.');
+    }
+  });
+}
+
+async function uploadAllToTurso() {
+  if (!navigator.onLine) {
+    showToast('Você precisa de internet para enviar dados ao Turso.');
+    return;
+  }
+  if (!confirm(`Deseja enviar todas as ${songs.length} músicas e ${escalas.length} celebrações locais para a nuvem do Turso?`)) {
+    return;
+  }
+  showToast('Enviando repertório para o Turso...');
+  try {
+    for (const song of songs) {
+      await window.tursoSync.pushSong(song);
+    }
+    for (const escala of escalas) {
+      await window.tursoSync.pushEscala(escala);
+    }
+    showToast(`✅ ${songs.length} músicas e ${escalas.length} celebrações salvas no Turso!`);
+  } catch(e) {
+    console.error('Erro no upload completo:', e);
+    showToast('Erro ao enviar dados para o Turso.');
+  }
+}
