@@ -992,6 +992,60 @@ function shareRoteiroWhatsApp() {
 // ------------------------------------------
 // ADD / EDIT SONG
 // ------------------------------------------
+function autoFillFromPastedContent(text) {
+  if (!text || text.trim().length === 0) return;
+
+  let detectedSomething = false;
+
+  // 1. Detect Key / Tom (ex: Tom: G, Tom: C#m, Tom : F#)
+  const keyMatch = text.match(/(?:tom|key|tom\s*original):\s*([A-G][#b]?m?)/i);
+  const keyInput = document.getElementById('input-key');
+  if (keyMatch && keyInput && (!keyInput.value || keyInput.value === 'C')) {
+    keyInput.value = keyMatch[1].trim().toUpperCase();
+    detectedSomething = true;
+  }
+
+  // 2. Detect Capo (ex: Capotraste na 2ª casa, Capo: 3ª casa)
+  const capoMatch = text.match(/(?:capo|capotraste|afinação)[^\n\r]+/i);
+  const notesInput = document.getElementById('input-notes');
+  if (capoMatch && notesInput && !notesInput.value) {
+    notesInput.value = capoMatch[0].trim();
+    detectedSomething = true;
+  }
+
+  // 3. Detect Title & Artist from header lines
+  const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+  if (lines.length > 0) {
+    const titleInput = document.getElementById('input-title');
+    const artistInput = document.getElementById('input-artist');
+
+    let candidateIndex = 0;
+    while (candidateIndex < lines.length && candidateIndex < 4) {
+      const line = lines[candidateIndex];
+      const lower = line.toLowerCase();
+      if (lower.startsWith('tom:') || lower.startsWith('capo') || line.startsWith('[') || isChordLine(line)) {
+        break;
+      }
+      candidateIndex++;
+    }
+
+    if (candidateIndex === 1 && titleInput && !titleInput.value) {
+      titleInput.value = lines[0];
+      detectedSomething = true;
+    } else if (candidateIndex >= 2 && titleInput && !titleInput.value) {
+      titleInput.value = lines[0];
+      if (artistInput && !artistInput.value) {
+        artistInput.value = lines[1];
+      }
+      detectedSomething = true;
+    }
+  }
+
+  if (detectedSomething) {
+    showToast('⚡ Informações detectadas automaticamente da cifra!');
+  }
+}
+
 function saveNewSong(e) {
   e.preventDefault();
   const title = document.getElementById('input-title').value.trim();
@@ -1231,6 +1285,23 @@ window.addEventListener('DOMContentLoaded', () => {
       opt.value = t;
       opt.innerText = t;
       editTempo.appendChild(opt);
+    });
+  }
+
+  // Set default form selections
+  if (inputMomento) inputMomento.value = "Louvor / Adoração";
+  if (inputTempo) inputTempo.value = "Geral / Qualquer Tempo";
+
+  // Auto-detect when pasting in input-content
+  const inputContent = document.getElementById('input-content');
+  if (inputContent) {
+    inputContent.addEventListener('paste', () => {
+      setTimeout(() => {
+        autoFillFromPastedContent(inputContent.value);
+      }, 50);
+    });
+    inputContent.addEventListener('blur', () => {
+      autoFillFromPastedContent(inputContent.value);
     });
   }
 
