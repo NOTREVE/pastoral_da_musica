@@ -86,18 +86,16 @@
           <input type="text" id="search-input" placeholder="Buscar por música, letra ou trecho..." oninput="renderSongList()">
         </div>
 
-        <div class="filter-chips">
-          <select id="filter-momento" class="select-filter" onchange="renderSongList()">
-            <option value="">Todos os Momentos</option>
-          </select>
-          <select id="filter-tempo" class="select-filter" onchange="renderSongList()">
-            <option value="">Todos os Tempos Litúrgicos</option>
-          </select>
+        <!-- Seletor do Modo de Pastas -->
+        <div class="folder-tabs">
+          <button class="folder-tab-btn active" id="tab-folder-momento" onclick="setFolderMode('momento')">📁 Por Momento</button>
+          <button class="folder-tab-btn" id="tab-folder-tempo" onclick="setFolderMode('tempo')">⛪ Por Tempo Litúrgico</button>
+          <button class="folder-tab-btn" id="tab-folder-all" onclick="setFolderMode('all')">📋 Todas as Músicas</button>
         </div>
       </div>
 
-      <!-- Container da lista de músicas -->
-      <div id="song-list-container" class="song-list">
+      <!-- Container das Pastas e Músicas -->
+      <div id="song-list-container">
         <!-- Renderizado dinamicamente via JS -->
       </div>
     </section>
@@ -129,7 +127,7 @@
           <!-- Preenchido dinamicamente via JS -->
         </div>
 
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <div id="roteiro-action-buttons" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
           <button class="btn-primary" onclick="startRoteiroLive()">
             <span>▶ Iniciar Modo Missa</span>
           </button>
