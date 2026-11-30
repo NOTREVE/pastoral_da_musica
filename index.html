@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>EJC Glória do Goitá - Cifras da Pastoral</title>
+  
+  <meta name="theme-color" content="#131d35">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/jpeg" href="logo.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top App Bar -->
+  <header>
+    <div class="logo-area" onclick="switchTab('songs')">
+      <img src="logo.jpg" alt="Logo EJC Glória do Goitá" class="app-logo-img">
+      <div class="logo-text-col">
+        <span class="logo-title">EJC Glória do Goitá</span>
+        <span class="logo-subtitle">Pastoral da Música <span class="desktop-label">• Paróquia N. Sra. da Glória</span></span>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn-icon" onclick="toggleTheme()" title="Alternar Modo Claro/Escuro">🌓</button>
+      <button class="btn-icon" onclick="toggleFullscreen()" title="Tela Cheia">⛶</button>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs (Topo no PC, Barra Inferior no Celular) -->
+  <nav class="tab-bar">
+    <button class="tab-btn active" data-tab="songs" onclick="switchTab('songs')">
+      <span class="tab-icon">🎵</span>
+      <span class="tab-label">
+        <span class="desktop-label">Repertório</span>
+        <span class="mobile-label">Cifras</span>
+      </span>
+    </button>
+    <button class="tab-btn" data-tab="roteiro" onclick="switchTab('roteiro')">
+      <span class="tab-icon">📋</span>
+      <span class="tab-label">
+        <span class="desktop-label">Roteiro da Missa</span>
+        <span class="mobile-label">Roteiro</span>
+      </span>
+    </button>
+    <button class="tab-btn" data-tab="add" onclick="switchTab('add')">
+      <span class="tab-icon">➕</span>
+      <span class="tab-label">
+        <span class="desktop-label">Nova Cifra</span>
+        <span class="mobile-label">Nova</span>
+      </span>
+    </button>
+    <button class="tab-btn" data-tab="backup" onclick="switchTab('backup')">
+      <span class="tab-icon">☁️</span>
+      <span class="tab-label">
+        <span class="desktop-label">Compartilhar</span>
+        <span class="mobile-label">Partilhar</span>
+      </span>
+    </button>
+  </nav>
+
+  <!-- Main Views -->
+  <main>
+
+    <!-- 1. VIEW: SONGS (Repertório Completo) -->
+    <section id="view-songs">
+      <div class="banner-ejc">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <img src="logo.jpg" alt="EJC" class="banner-ejc-logo">
+          <div style="min-width:0;">
+            <div class="banner-title">Pastoral da Música — EJC 2026</div>
+            <div class="banner-subtitle">Everton T. e Damares • #FAZQUEÉBOM!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filters-section">
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="search-input" placeholder="Buscar por música, letra ou trecho..." oninput="renderSongList()">
+        </div>
+
+        <div class="filter-chips">
+          <select id="filter-momento" class="select-filter" onchange="renderSongList()">
+            <option value="">Todos os Momentos</option>
+          </select>
+          <select id="filter-tempo" class="select-filter" onchange="renderSongList()">
+            <option value="">Todos os Tempos Litúrgicos</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Container da lista de músicas -->
+      <div id="song-list-container" class="song-list">
+        <!-- Renderizado dinamicamente via JS -->
+      </div>
+    </section>
+
+
+    <!-- 2. VIEW: ROTEIRO DA MISSA (Setlist da Celebração) -->
+    <section id="view-roteiro" style="display:none;">
+      <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:12px; padding:1.25rem; margin-bottom:1.25rem;">
+        <h2 style="font-size:1.2rem; font-weight:800; margin-bottom:0.4rem;">📋 Roteiro da Celebração</h2>
+        <p style="color:var(--text-muted); font-size:0.875rem; margin-bottom:1rem;">
+          Monte as músicas de cada momento da missa. Na hora da celebração, toque em <b>"Iniciar Modo Missa"</b> para passar de música em música com 1 toque!
+        </p>
+
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="startRoteiroLive()">
+            <span>▶ Iniciar Modo Missa</span>
+          </button>
+          <button class="btn-secondary" onclick="shareRoteiroWhatsApp()">
+            <span>💬 Copiar p/ WhatsApp</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="roteiro-list-container" class="roteiro-builder">
+        <!-- Momentos e seletores dinâmicos -->
+      </div>
+    </section>
+
+
+    <!-- 3. VIEW: NOVA CIFRA (Colar Cifra Rápida) -->
+    <section id="view-add" style="display:none;">
+      <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:12px; padding:1.25rem;">
+        <h2 style="font-size:1.25rem; font-weight:800; margin-bottom:0.25rem;">➕ Cadastrar Nova Cifra</h2>
+        <p style="color:var(--text-muted); font-size:0.875rem; margin-bottom:1.25rem;">
+          Basta copiar do <b>Cifra Club</b> ou do <b>Músicas para Missa</b> e colar aqui embaixo. O app ajusta tudo automaticamente!
+        </p>
+
+        <form id="form-add-song" onsubmit="saveNewSong(event)">
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:0.75rem;">
+            <div class="form-group">
+              <label>Nome da Música *</label>
+              <input type="text" id="input-title" placeholder="Ex: Vamos Celebrar" required>
+            </div>
+            <div class="form-group">
+              <label>Artista / Compositor</label>
+              <input type="text" id="input-artist" placeholder="Ex: Amor e Adoração / Litúrgico">
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:0.75rem;">
+            <div class="form-group">
+              <label>Tom Original</label>
+              <input type="text" id="input-key" placeholder="Ex: G, D, Em" style="text-transform:uppercase;">
+            </div>
+            <div class="form-group">
+              <label>Momento da Missa *</label>
+              <select id="input-momento" required></select>
+            </div>
+            <div class="form-group">
+              <label>Tempo Litúrgico *</label>
+              <select id="input-tempo" required></select>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:0.75rem;">
+            <div class="form-group">
+              <label>Andamento (BPM opcional)</label>
+              <input type="number" id="input-bpm" placeholder="Ex: 85">
+            </div>
+            <div class="form-group">
+              <label>Observação / Capo</label>
+              <input type="text" id="input-notes" placeholder="Ex: Capo na 2ª casa, Solo no teclado">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Cifra e Letra (Cole do site aqui) *</label>
+            <textarea id="input-content" placeholder="Cole a cifra aqui...&#10;G          D/F#&#10;Venho Senhor minha vida oferecer..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width:100%; padding:0.9rem;">
+            💾 Salvar Cifra no Repertório
+          </button>
+        </form>
+      </div>
+    </section>
+
+
+    <!-- 4. VIEW: COMPARTILHAR & BACKUP (WhatsApp) -->
+    <section id="view-backup" style="display:none;">
+      <div style="display:flex; flex-direction:column; gap:1.25rem;">
+        
+        <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:12px; padding:1.25rem;">
+          <h2 style="font-size:1.15rem; font-weight:800; margin-bottom:0.4rem;">📤 Exportar Repertório para a Banda</h2>
+          <p style="color:var(--text-muted); font-size:0.875rem; margin-bottom:1rem;">
+            Gere um arquivo com todas as cifras do <b>EJC Glória do Goitá</b> e envie no grupo de <b>WhatsApp</b> da pastoral.
+          </p>
+          <button class="btn-primary" onclick="exportRepertoire()">
+            <span>📥 Baixar Arquivo de Repertório (.json)</span>
+          </button>
+        </div>
+
+        <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:12px; padding:1.25rem;">
+          <h2 style="font-size:1.15rem; font-weight:800; margin-bottom:0.4rem;">📥 Importar Repertório</h2>
+          <p style="color:var(--text-muted); font-size:0.875rem; margin-bottom:1rem;">
+            Se um integrante da coordenação ou banda enviou um arquivo de cifras no WhatsApp, baixe-o e selecione-o abaixo:
+          </p>
+          <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importRepertoire(event)">
+          <button class="btn-secondary" onclick="document.getElementById('import-file').click()">
+            <span>📂 Selecionar Arquivo do WhatsApp</span>
+          </button>
+        </div>
+
+        <div style="background:rgba(37, 99, 235, 0.1); border:1px solid rgba(37, 99, 235, 0.3); border-radius:12px; padding:1.25rem;">
+          <h3 style="font-size:1rem; font-weight:700; color:var(--accent); margin-bottom:0.5rem;">💡 Dica para usar 100% Offline</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6;">
+            Depois de abrir este aplicativo uma única vez no celular de cada jovem ou músico, ele funciona sem internet no ensaio, retiro e missa!
+            No Chrome ou Safari do celular, toque nos 3 pontinhos e escolha <b>"Instalar aplicativo"</b> ou <b>"Adicionar à tela de início"</b>.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 5. VIEW: VISUALIZADOR DA CIFRA (Modo Tocar) -->
+    <section id="view-viewer" class="song-viewer">
+      
+      <!-- Top info -->
+      <div class="viewer-header">
+        <div class="viewer-header-top">
+          <button class="control-btn" onclick="switchTab('songs')">
+            <span>‹ Voltar</span>
+          </button>
+          <div style="display:flex; gap:0.4rem;">
+            <button class="control-btn" onclick="openEditSongModal()" title="Editar Cifra">
+              <span>✏️ Editar</span>
+            </button>
+            <button class="control-btn" style="color:var(--danger);" onclick="deleteCurrentSong()" title="Excluir Cifra">
+              <span>🗑 Excluir</span>
+            </button>
+          </div>
+        </div>
+
+        <h1 id="viewer-title" class="viewer-title">Nome da Música</h1>
+        <div id="viewer-artist" style="color:var(--text-muted); font-size:0.95rem; margin-bottom:0.4rem;">Artista</div>
+
+        <div class="viewer-meta">
+          <span id="viewer-momento" class="badge badge-momento">Entrada</span>
+          <span id="viewer-liturgico" class="badge badge-liturgico">Tempo Comum</span>
+          <span id="viewer-bpm" class="badge badge-key"></span>
+        </div>
+
+        <div id="viewer-notes" style="font-size:0.85rem; color:#fbbf24; font-style:italic;"></div>
+      </div>
+
+      <!-- Barra de Controle Fixa: Transpor, Auto-Scroll e Fonte -->
+      <div class="control-bar">
+        
+        <!-- Transposição de Tom -->
+        <div class="control-group">
+          <span class="control-label">Tom:</span>
+          <button class="control-btn" onclick="changeKey(-1)" title="Diminuir meio-tom">－</button>
+          <span id="display-current-key" class="current-key-display">C</span>
+          <button class="control-btn" onclick="changeKey(1)" title="Aumentar meio-tom">＋</button>
+          <button class="control-btn" onclick="resetKey()" title="Restaurar Tom Original" style="font-size:0.75rem;">Orig</button>
+        </div>
+
+        <!-- Rolagem Automática (Auto-Scroll) -->
+        <div class="control-group">
+          <button id="btn-autoscroll" class="control-btn" onclick="toggleAutoScroll()">
+            <span id="autoscroll-icon">▶ Rolar</span>
+          </button>
+          <button class="control-btn" onclick="changeScrollSpeed(-1)" title="Mais lento">-</button>
+          <span id="scroll-speed-label" class="control-label" style="font-weight:700;">2x</span>
+          <button class="control-btn" onclick="changeScrollSpeed(1)" title="Mais rápido">+</button>
+        </div>
+
+        <!-- Tamanho da Fonte -->
+        <div class="control-group">
+          <button class="control-btn" onclick="changeFontSize(-1)" title="Diminuir Letra">A-</button>
+          <button class="control-btn" onclick="changeFontSize(1)" title="Aumentar Letra">A+</button>
+        </div>
+
+      </div>
+
+      <!-- Navegação Sequencial de Missa (se veio do Roteiro) -->
+      <div id="viewer-roteiro-nav" class="roteiro-nav-buttons" style="display:none; align-items:center; background:var(--bg-card); padding:0.6rem 1rem; border-radius:8px; margin-bottom:1rem; border:1px solid var(--border-color);">
+        <button id="btn-prev-song" class="control-btn" onclick="prevRoteiroSong()">◀ Anterior</button>
+        <span id="roteiro-progress-text" style="font-size:0.85rem; font-weight:700; color:var(--accent);">Missa</span>
+        <button id="btn-next-song" class="control-btn" onclick="nextRoteiroSong()">Próxima ▶</button>
+      </div>
+
+      <!-- Folha da Cifra Monospaçada -->
+      <div class="chord-container">
+        <pre id="chord-sheet-display" class="chord-sheet"></pre>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Modal Selecionar Música para o Roteiro -->
+  <div id="modal-song-picker" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-select-moment-title" style="font-size:1.1rem; font-weight:700;">Escolher música</h3>
+        <button class="control-btn" onclick="closeModal('modal-song-picker')">✕</button>
+      </div>
+      <div id="modal-song-picker-list" style="max-height:60vh; overflow-y:auto;">
+        <!-- Lista de seleção -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Editar Cifra -->
+  <div id="modal-edit-song" class="modal-overlay">
+    <div class="modal-content" style="max-width:650px;">
+      <div class="modal-header">
+        <h3 style="font-size:1.15rem; font-weight:800;">✏️ Editar Cifra</h3>
+        <button class="control-btn" onclick="closeModal('modal-edit-song')">✕</button>
+      </div>
+
+      <form id="form-edit-song" onsubmit="saveEditedSong(event)">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:0.75rem;">
+          <div class="form-group">
+            <label>Nome da Música *</label>
+            <input type="text" id="edit-title" required>
+          </div>
+          <div class="form-group">
+            <label>Artista / Compositor</label>
+            <input type="text" id="edit-artist">
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:0.75rem;">
+          <div class="form-group">
+            <label>Tom Original</label>
+            <input type="text" id="edit-key" style="text-transform:uppercase;" required>
+          </div>
+          <div class="form-group">
+            <label>Momento da Missa *</label>
+            <select id="edit-momento" required></select>
+          </div>
+          <div class="form-group">
+            <label>Tempo Litúrgico *</label>
+            <select id="edit-tempo" required></select>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:0.75rem;">
+          <div class="form-group">
+            <label>Andamento (BPM)</label>
+            <input type="number" id="edit-bpm">
+          </div>
+          <div class="form-group">
+            <label>Observação / Capo</label>
+            <input type="text" id="edit-notes">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Cifra e Letra *</label>
+          <textarea id="edit-content" style="min-height:280px;" required></textarea>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:0.5rem;">
+          <button type="button" class="btn-secondary" onclick="closeModal('modal-edit-song')">Cancelar</button>
+          <button type="submit" class="btn-primary">💾 Salvar Alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast">Notificação</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

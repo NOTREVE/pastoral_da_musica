@@ -1,0 +1,743 @@
+:root {
+  --bg-main: #0a0f1d;
+  --bg-card: #131d35;
+  --bg-card-hover: #1c2a4d;
+  --bg-input: #0b1122;
+  --border-color: #233458;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --chord-color: #fbbf24;
+  --chord-bold: bold;
+  --danger: #ef4444;
+  --success: #10b981;
+  
+  /* Liturgical colors */
+  --liturgic-verde: #10b981;
+  --liturgic-roxo: #a855f7;
+  --liturgic-dourado: #f59e0b;
+  --liturgic-vermelho: #ef4444;
+  --liturgic-azul: #38bdf8;
+}
+
+[data-theme="light"] {
+  --bg-main: #f0f5ff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f1f5f9;
+  --bg-input: #ffffff;
+  --border-color: #cbd5e1;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --chord-color: #b45309;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header & Top Bar */
+header {
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.6rem 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.app-logo-img {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  object-fit: cover;
+  border: 2px solid #3b82f6;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+}
+
+.logo-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+.logo-subtitle {
+  font-size: 0.72rem;
+  color: #93c5fd;
+  font-weight: 500;
+}
+
+.banner-ejc {
+  background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 4px 15px rgba(29, 78, 216, 0.2);
+}
+
+.banner-ejc-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 2px solid #ffffff;
+}
+
+.top-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-icon {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-icon:hover {
+  background: var(--bg-card-hover);
+}
+
+.mobile-label {
+  display: none;
+}
+.desktop-label {
+  display: inline;
+}
+
+/* Nav Tabs */
+nav.tab-bar {
+  display: flex;
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.35rem 0.75rem;
+  gap: 0.4rem;
+  overflow-x: auto;
+  justify-content: center;
+}
+
+.tab-btn {
+  padding: 0.55rem 1rem;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  background-color: var(--bg-card-hover);
+  color: var(--text-main);
+}
+
+.tab-btn.active {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Main Container */
+main {
+  flex: 1;
+  padding: 1rem;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Search & Filters */
+.filters-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.search-bar {
+  position: relative;
+  width: 100%;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+.search-bar svg {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  width: 18px;
+  height: 18px;
+}
+
+.filter-chips {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: thin;
+}
+
+.select-filter {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  font-size: 0.85rem;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Song List Card */
+.song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.song-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.song-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  background-color: var(--bg-card-hover);
+}
+
+.song-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+}
+
+.song-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.song-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.badge-key {
+  background-color: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.badge-momento {
+  background-color: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.badge-liturgico {
+  background-color: rgba(168, 85, 247, 0.15);
+  color: #c084fc;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+/* Liturgical color special classes */
+.liturgic-verde { border-left: 4px solid var(--liturgic-verde) !important; }
+.liturgic-roxo { border-left: 4px solid var(--liturgic-roxo) !important; }
+.liturgic-dourado { border-left: 4px solid var(--liturgic-dourado) !important; }
+.liturgic-vermelho { border-left: 4px solid var(--liturgic-vermelho) !important; }
+.liturgic-azul { border-left: 4px solid var(--liturgic-azul) !important; }
+
+/* Song Viewer Mode */
+.song-viewer {
+  display: none;
+  flex-direction: column;
+}
+
+.viewer-header {
+  margin-bottom: 1rem;
+}
+
+.viewer-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.viewer-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.viewer-meta {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+/* Floating / Sticky Control Bar */
+.control-bar {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.6rem 0.8rem;
+  position: sticky;
+  top: 60px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  flex-wrap: wrap;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.control-btn {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.control-btn:hover {
+  background-color: var(--accent);
+  color: white;
+}
+
+.control-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.current-key-display {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--chord-color);
+  min-width: 32px;
+  text-align: center;
+}
+
+/* Chord Sheet Formatting */
+.chord-container {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  overflow-x: auto;
+  font-size: 15px;
+}
+
+pre.chord-sheet {
+  font-family: "Cascadia Code", "Fira Code", Menlo, Monaco, Consolas, "Courier New", monospace;
+  white-space: pre;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+
+/* Chord Token highlighting */
+.chord-token {
+  color: var(--chord-color);
+  font-weight: var(--chord-bold);
+  cursor: pointer;
+}
+
+/* Roteiro da Missa View */
+.roteiro-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.roteiro-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.roteiro-moment-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  width: 140px;
+  flex-shrink: 0;
+}
+
+.roteiro-song-selected {
+  flex: 1;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.roteiro-nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+/* Form inputs & modal */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+.form-group textarea {
+  font-family: monospace;
+  min-height: 250px;
+  white-space: pre;
+  line-height: 1.4;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-card-hover);
+}
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0,0,0,0.7);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-content {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+/* Toast notifications */
+#toast {
+  position: fixed;
+  bottom: 5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--accent);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  z-index: 2147483647;
+  display: none;
+  animation: fadeIn 0.3s;
+}
+
+/* Ocultar popups ou marcas d'água injetadas */
+div[id*="tiiny"],
+div[class*="tiiny"],
+a[href*="tiiny"],
+iframe[src*="tiiny"],
+div[style*="bottom: 0px"]:not(nav):not(footer) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 640px) {
+  body {
+    padding-bottom: calc(65px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body.in-viewer {
+    padding-bottom: 1rem !important;
+  }
+
+  body.in-viewer nav.tab-bar {
+    display: none !important;
+  }
+
+  .mobile-label {
+    display: inline;
+  }
+  .desktop-label {
+    display: none;
+  }
+
+  header {
+    padding: 0.45rem 0.75rem;
+  }
+
+  .logo-area {
+    gap: 0.5rem;
+  }
+
+  .app-logo-img {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+  }
+
+  .logo-title {
+    font-size: 0.95rem;
+    line-height: 1.2;
+  }
+
+  .logo-subtitle {
+    font-size: 0.68rem;
+    line-height: 1.1;
+  }
+
+  .btn-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 0.85rem;
+  }
+
+  /* Bottom Navigation Bar on Mobile */
+  nav.tab-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2147483647 !important;
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    border-bottom: none;
+    padding: 0.35rem 0.5rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+    gap: 0.25rem;
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.35);
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .tab-btn {
+    flex: 1;
+    flex-direction: column;
+    padding: 0.35rem 0.2rem;
+    gap: 0.15rem;
+    font-size: 0.72rem;
+    min-width: 0;
+    border-radius: 8px;
+  }
+
+  .tab-icon {
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+
+  .tab-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .tab-btn.active {
+    background-color: rgba(37, 99, 235, 0.2);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.4);
+  }
+
+  .banner-ejc {
+    padding: 0.6rem 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .banner-ejc-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .banner-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .banner-subtitle {
+    font-size: 0.72rem;
+  }
+
+  .control-bar {
+    top: 48px;
+    padding: 0.45rem 0.6rem;
+    gap: 0.35rem;
+  }
+
+  .roteiro-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .roteiro-moment-name {
+    width: 100%;
+  }
+  .chord-container {
+    padding: 0.75rem;
+  }
+
+  .modal-content {
+    padding: 1.1rem;
+    max-height: 92vh;
+  }
+}

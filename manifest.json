@@ -1,0 +1,17 @@
+{
+  "name": "EJC Glória do Goitá - Cifras",
+  "short_name": "EJC Cifras",
+  "description": "App offline de cifras da Pastoral da Música - EJC Glória do Goitá",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0f1d",
+  "theme_color": "#131d35",
+  "icons": [
+    {
+      "src": "logo.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
