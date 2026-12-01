@@ -651,9 +651,24 @@ function saveEscalasLocally() {
   saveEscalas();
 }
 
-// Expose on window for TursoSync
 window.saveSongsLocally = saveSongsLocally;
 window.saveEscalasLocally = saveEscalasLocally;
+
+// Expose variables globally so tursoSync can read and update them across modules
+Object.defineProperty(window, 'songs', {
+  get() { return songs; },
+  set(v) { songs = v; }
+});
+Object.defineProperty(window, 'escalas', {
+  get() { return escalas; },
+  set(v) { escalas = v; }
+});
+Object.defineProperty(window, 'activeEscalaId', {
+  get() { return activeEscalaId; },
+  set(v) { activeEscalaId = v; }
+});
+window.renderSongList = renderSongList;
+window.renderRoteiro = renderRoteiro;
 
 function getActiveEscala() {
   if (!escalas || escalas.length === 0) return null;

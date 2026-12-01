@@ -1,6 +1,7 @@
 // ==========================================
 // TURSO & SYNC CLIENT (TURSO-SYNC.JS)
 // Offline-first LibSQL HTTP Database Client
+// With Auto-Sync (Polling + Tab Focus + Real-time Push)
 // ==========================================
 
 const TURSO_CONFIG = {
@@ -14,17 +15,57 @@ class TursoSync {
     this.isSyncing = false;
     this.lastSyncTime = localStorage.getItem('turso_last_sync') ? Number(localStorage.getItem('turso_last_sync')) : null;
     this.listeners = [];
+    this.autoSyncTimer = null;
+    this.pollingInterval = 10000; // 10 segundos para atualização quase em tempo real
 
+    // Monitora conexão com a internet
     window.addEventListener('online', () => {
       this.isOnline = true;
       this.notifyStatus('online');
-      this.sync();
+      this.sync(false);
+      this.startAutoSync();
     });
 
     window.addEventListener('offline', () => {
       this.isOnline = false;
       this.notifyStatus('offline');
+      this.stopAutoSync();
     });
+
+    // Auto-sync ao focar na janela/aba (ex: usuário volta para o app no celular)
+    window.addEventListener('focus', () => {
+      if (navigator.onLine) {
+        this.sync(false);
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && navigator.onLine) {
+        this.sync(false);
+      }
+    });
+
+    // Inicia auto-sync periódico
+    if (this.isOnline) {
+      this.startAutoSync();
+    }
+  }
+
+  startAutoSync() {
+    this.stopAutoSync();
+    this.autoSyncTimer = setInterval(() => {
+      // Só sincroniza se a página estiver visível para economizar dados e bateria
+      if (navigator.onLine && !document.hidden && !this.isSyncing) {
+        this.sync(false);
+      }
+    }, this.pollingInterval);
+  }
+
+  stopAutoSync() {
+    if (this.autoSyncTimer) {
+      clearInterval(this.autoSyncTimer);
+      this.autoSyncTimer = null;
+    }
   }
 
   onStatusChange(fn) {
@@ -258,19 +299,22 @@ class TursoSync {
 
       let localUpdated = false;
 
-      // Merge songs: if remote has songs, update local or append
+      // 1. SINCRONIZAR MÚSICAS
       if (remoteSongs && remoteSongs.length > 0) {
-        // Map of local
         const localMap = new Map((window.songs || []).map(s => [s.id, s]));
+        
         remoteSongs.forEach(rs => {
           const ls = localMap.get(rs.id);
           if (!ls) {
+            // Nova música vinda da nuvem
             localMap.set(rs.id, rs);
             localUpdated = true;
           } else {
-            // If remote is newer or identical, prefer remote
-            if ((rs.updated_at || 0) >= (ls.updated_at || 0)) {
-              localMap.set(rs.id, rs);
+            // Atualizar se a remota for mais recente ou se local não tem timestamp
+            const remoteTime = rs.updated_at || 0;
+            const localTime = ls.updated_at || 0;
+            if (remoteTime >= localTime) {
+              localMap.set(rs.id, { ...ls, ...rs });
               localUpdated = true;
             }
           }
@@ -278,24 +322,43 @@ class TursoSync {
         window.songs = Array.from(localMap.values());
       }
 
-      // Merge escalas
+      // 2. SINCRONIZAR ESCALAS / MISSAS
       if (remoteEscalas && remoteEscalas.length > 0) {
         const localEscalasMap = new Map((window.escalas || []).map(e => [e.id, e]));
+
         remoteEscalas.forEach(re => {
           const le = localEscalasMap.get(re.id);
           if (!le) {
+            // Nova missa criada por outro usuário no Turso!
             localEscalasMap.set(re.id, re);
             localUpdated = true;
           } else {
-            if ((re.updated_at || 0) >= (le.updated_at || 0)) {
-              localEscalasMap.set(re.id, re);
+            // Atualiza dados da missa se na nuvem for mais recente
+            const remoteTime = re.updated_at || 0;
+            const localTime = le.updated_at || 0;
+            if (remoteTime >= localTime) {
+              localEscalasMap.set(re.id, { ...le, ...re });
               localUpdated = true;
             }
           }
         });
-        window.escalas = Array.from(localEscalasMap.values());
+
+        // Ordena por data
+        const mergedEscalas = Array.from(localEscalasMap.values());
+        mergedEscalas.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+        window.escalas = mergedEscalas;
+
+        // Se o usuário não tem escala ativa ou a atual sumiu, seleciona a mais relevante
+        if (!window.activeEscalaId || !window.escalas.some(e => e.id === window.activeEscalaId)) {
+          if (window.escalas.length > 0) {
+            window.activeEscalaId = window.escalas[0].id;
+            localStorage.setItem('cifras_liturgia_active_escala_id', window.activeEscalaId);
+            localUpdated = true;
+          }
+        }
       }
 
+      // Se houve alterações baixadas da nuvem, salva localmente e atualiza a tela
       if (localUpdated) {
         if (typeof window.saveSongsLocally === 'function') {
           window.saveSongsLocally();
