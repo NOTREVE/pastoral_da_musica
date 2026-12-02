@@ -1683,8 +1683,90 @@ function shareRoteiroWhatsApp() {
 }
 
 // ------------------------------------------
-// ADD / EDIT SONG
+// ADD / EDIT SONG & URL IMPORTER
 // ------------------------------------------
+let importedCapoCache = '';
+
+async function importCifraFromUrl() {
+  const urlInput = document.getElementById('import-cifra-url');
+  const btn = document.getElementById('btn-import-url');
+  const statusEl = document.getElementById('import-url-status');
+  if (!urlInput) return;
+
+  const rawUrl = urlInput.value.trim();
+  if (!rawUrl) {
+    showToast('Cole o link do Cifra Club antes de buscar!');
+    urlInput.focus();
+    return;
+  }
+
+  if (!navigator.onLine) {
+    const offlineMsg = '⚠️ Você está offline. Conecte-se à internet para buscar pelo link, ou cole a cifra manualmente abaixo (funciona offline).';
+    if (statusEl) statusEl.innerText = offlineMsg;
+    showToast('Sem internet no momento! Cole a cifra manualmente abaixo.');
+    return;
+  }
+
+  const originalBtnText = btn ? btn.innerHTML : '🔗 Buscar Cifra';
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '⏳ Buscando...';
+  }
+  if (statusEl) {
+    statusEl.innerText = '⏳ Baixando cifra, tom e capotraste...';
+  }
+
+  try {
+    const res = await fetch(`./api/fetch-cifra?url=${encodeURIComponent(rawUrl)}`);
+    const contentType = res.headers.get('content-type') || '';
+
+    if (!contentType.includes('application/json')) {
+      throw new Error('Importação por link disponível ao abrir o app pela Vercel. Se estiver em outro endereço, cole a cifra manualmente abaixo.');
+    }
+
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || 'Não foi possível importar este link.');
+    }
+
+    document.getElementById('input-title').value = data.title || '';
+    document.getElementById('input-artist').value = data.artist || '';
+    document.getElementById('input-key').value = normalizeMusicalKey(data.key || 'C');
+    document.getElementById('input-content').value = data.content || '';
+
+    const noteParts = [];
+    if (data.capo) {
+      noteParts.push(`Capotraste na ${data.capo}`);
+      importedCapoCache = `Capotraste ${data.capo}`;
+    } else {
+      importedCapoCache = '';
+    }
+    if (data.realKey) {
+      noteParts.push(`Tom real: ${data.realKey}`);
+    }
+    if (data.tuning) {
+      noteParts.push(`Afinação: ${data.tuning}`);
+    }
+    document.getElementById('input-notes').value = noteParts.join(' • ');
+
+    if (statusEl) {
+      statusEl.innerHTML = `✅ <b>Cifra carregada!</b> Escolha o Momento da Missa / Tempo Litúrgico e toque em <b>Salvar Cifra</b> para guardar offline.`;
+    }
+    showToast(`✅ "${data.title || 'Cifra'}" importada! Confira e clique em Salvar.`);
+  } catch (err) {
+    console.error('Erro ao importar cifra por URL:', err);
+    if (statusEl) {
+      statusEl.innerText = `⚠️ ${err.message}`;
+    }
+    showToast(err.message || 'Erro ao buscar link.');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = originalBtnText;
+    }
+  }
+}
+
 function autoFillFromPastedContent(text) {
   if (!text || text.trim().length === 0) return;
 
@@ -1756,6 +1838,8 @@ function saveNewSong(e) {
     return;
   }
 
+  const capoDetected = importedCapoCache || (/capo(?:traste)?\s*(?:na\s*)?(\d+[ªºa]?\s*casa)/i.exec(notes)?.[0] || '');
+
   const newSong = {
     id: 'song-' + Date.now(),
     title,
@@ -1765,6 +1849,7 @@ function saveNewSong(e) {
     momentoMissa: momento,
     tempoLiturgico: tempo,
     bpm,
+    capo: capoDetected || 'Sem capotraste',
     notes,
     content
   };
@@ -1775,7 +1860,14 @@ function saveNewSong(e) {
     window.tursoSync.pushSong(newSong);
   }
   document.getElementById('form-add-song').reset();
-  showToast('Música adicionada com sucesso!');
+  const urlInput = document.getElementById('import-cifra-url');
+  if (urlInput) urlInput.value = '';
+  const statusEl = document.getElementById('import-url-status');
+  if (statusEl) {
+    statusEl.innerHTML = 'Puxa nome, artista, tom, capotraste e cifra. Precisa de internet apenas na hora de buscar; depois de salva, funciona <b>100% offline</b>!';
+  }
+  importedCapoCache = '';
+  showToast('Música adicionada e salva offline com sucesso!');
   switchTab('songs');
 }
 

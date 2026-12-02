@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ejc-cifras-v14';
+const CACHE_NAME = 'ejc-cifras-v15';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -34,6 +34,13 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  const url = event.request.url;
+  // Network-only for API endpoints and remote Turso DB sync
+  if (url.includes('/api/') || url.includes('turso.io')) {
+    event.respondWith(fetch(event.request));
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       return cachedResponse || fetch(event.request).catch(() => {
