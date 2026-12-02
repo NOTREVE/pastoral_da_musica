@@ -1341,6 +1341,16 @@ function getDayOfWeekName(dateStr) {
   }
 }
 
+const MULTI_SONG_MOMENT = 'Louvor / Adoração';
+
+function getEscalaMomentSongIds(escalaSongs, moment) {
+  if (!escalaSongs || !escalaSongs[moment]) return [];
+  const val = escalaSongs[moment];
+  if (Array.isArray(val)) return val.filter(Boolean);
+  if (typeof val === 'string' && val.trim()) return [val.trim()];
+  return [];
+}
+
 function renderRoteiro() {
   const activeEscala = getActiveEscala();
   const selectEl = document.getElementById('select-active-escala');
@@ -1385,12 +1395,15 @@ function renderRoteiro() {
     }).join('');
   }
 
+  const momentsToInclude = MOMENTOS_MISSA.filter(m => m !== 'Outro' && m !== 'Cântico Mariano');
+  const escalaSongs = activeEscala.songs || {};
+
   // 2. Render Active Escala Details Header Card
   if (detailsEl) {
     const fDate = formatEscalaDate(activeEscala.date);
     const dayName = getDayOfWeekName(activeEscala.date);
-    const countFilled = Object.keys(activeEscala.songs || {}).length;
-    const totalMoments = MOMENTOS_MISSA.filter(m => m !== 'Outro' && m !== 'Cântico Mariano').length;
+    const countFilled = momentsToInclude.filter(m => getEscalaMomentSongIds(escalaSongs, m).length > 0).length;
+    const totalMoments = momentsToInclude.length;
 
     detailsEl.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.4rem;">
@@ -1404,7 +1417,7 @@ function renderRoteiro() {
           </div>
         </div>
         <div style="font-size:0.8rem; font-weight:700; color:var(--accent); background:rgba(37,99,235,0.12); padding:0.25rem 0.6rem; border-radius:20px;">
-          🎶 ${countFilled} de ${totalMoments} cânticos
+          🎶 ${countFilled} de ${totalMoments} momentos
         </div>
       </div>
       ${activeEscala.notes ? `
@@ -1416,13 +1429,48 @@ function renderRoteiro() {
   }
 
   // 3. Render Song Moment Cards for the Active Escala
-  const momentsToInclude = MOMENTOS_MISSA.filter(m => m !== 'Outro' && m !== 'Cântico Mariano');
-  const escalaSongs = activeEscala.songs || {};
-
   container.innerHTML = momentsToInclude.map(moment => {
-    const selectedSongId = escalaSongs[moment];
-    const selectedSong = songs.find(s => s.id === selectedSongId);
+    const isMulti = moment === MULTI_SONG_MOMENT;
+    const songIds = getEscalaMomentSongIds(escalaSongs, moment);
+    const selectedSongs = songIds.map(id => songs.find(s => s.id === id)).filter(Boolean);
 
+    if (isMulti) {
+      return `
+        <div class="roteiro-card">
+          <div class="roteiro-moment-name">
+            ${moment}
+            <div style="font-size:0.7rem; font-weight:600; color:var(--accent); margin-top:0.15rem;">Múltiplas músicas</div>
+          </div>
+          <div class="roteiro-song-selected">
+            ${selectedSongs.length > 0 ? `
+              <div class="roteiro-multi-list">
+                ${selectedSongs.map((s, idx) => `
+                  <div class="roteiro-multi-item">
+                    <div class="roteiro-multi-item-info">
+                      <span style="color:var(--text-muted); font-size:0.78rem;">${idx + 1}.</span>
+                      <span style="color:var(--accent); font-weight:700;">${s.title}</span>
+                      <span class="badge badge-key">${s.originalKey}</span>
+                      ${s.capo && s.capo !== 'Sem capotraste' ? `<span class="badge badge-momento">${s.capo}</span>` : ''}
+                    </div>
+                    <button class="control-btn" style="color:var(--danger); padding:0.2rem 0.45rem;" onclick="removeRoteiroSong('${moment}', '${s.id}')" title="Remover música">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `<span style="color:var(--text-muted);font-style:italic;">Nenhuma música selecionada</span>`}
+          </div>
+          <div style="display:flex; gap:0.4rem;">
+            <button class="control-btn" onclick="openSelectSongModal('${moment}')">
+              + Adicionar
+            </button>
+            ${selectedSongs.length > 0 ? `
+              <button class="control-btn" style="color:var(--danger);" onclick="clearRoteiroMoment('${moment}')" title="Limpar todas">🗑</button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    const selectedSong = selectedSongs[0] || null;
     return `
       <div class="roteiro-card">
         <div class="roteiro-moment-name">${moment}</div>
@@ -1508,8 +1556,13 @@ function deleteCurrentEscala() {
 }
 
 function openSelectSongModal(moment) {
-  document.getElementById('modal-select-moment-title').innerText = `Escolher música para: ${moment}`;
+  const isMulti = moment === MULTI_SONG_MOMENT;
+  document.getElementById('modal-select-moment-title').innerText = isMulti
+    ? `Adicionar música em: ${moment}`
+    : `Escolher música para: ${moment}`;
   const listEl = document.getElementById('modal-song-picker-list');
+  const active = getActiveEscala();
+  const alreadySelected = new Set(active ? getEscalaMomentSongIds(active.songs, moment) : []);
 
   // Priority to songs defined for this moment
   const sorted = [...songs].sort((a, b) => {
@@ -1518,19 +1571,22 @@ function openSelectSongModal(moment) {
     return a.title.localeCompare(b.title);
   });
 
-  listEl.innerHTML = sorted.map(s => `
-    <div class="song-card" style="margin-bottom:0.5rem;" onclick="assignSongToRoteiro('${moment}', '${s.id}')">
-      <div class="song-info">
-        <div class="song-title">${s.title}</div>
-        <div class="song-meta">
-          <span class="badge badge-key">${s.originalKey}</span>
-          <span class="badge badge-momento">${s.momentoMissa}</span>
-          <span class="badge badge-liturgico">${s.tempoLiturgico}</span>
+  listEl.innerHTML = sorted.map(s => {
+    const isAdded = alreadySelected.has(s.id);
+    return `
+      <div class="song-card" style="margin-bottom:0.5rem;" onclick="assignSongToRoteiro('${moment}', '${s.id}')">
+        <div class="song-info">
+          <div class="song-title">${s.title}</div>
+          <div class="song-meta">
+            <span class="badge badge-key">${s.originalKey}</span>
+            <span class="badge badge-momento">${s.momentoMissa}</span>
+            <span class="badge badge-liturgico">${s.tempoLiturgico}</span>
+          </div>
         </div>
+        <button class="control-btn">${isMulti && isAdded ? '✓ Na lista' : (isMulti ? '+ Adicionar' : 'Selecionar')}</button>
       </div>
-      <button class="control-btn">Selecionar</button>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 
   document.getElementById('modal-song-picker').style.display = 'flex';
 }
@@ -1539,14 +1595,42 @@ function assignSongToRoteiro(moment, songId) {
   const active = getActiveEscala();
   if (!active) return;
   if (!active.songs) active.songs = {};
-  active.songs[moment] = songId;
+
+  if (moment === MULTI_SONG_MOMENT) {
+    const list = getEscalaMomentSongIds(active.songs, moment);
+    if (list.includes(songId)) {
+      showToast('Essa música já foi adicionada em Louvor / Adoração!');
+      return;
+    }
+    list.push(songId);
+    active.songs[moment] = list;
+  } else {
+    active.songs[moment] = songId;
+  }
+
   saveEscalas();
   if (window.tursoSync) {
     window.tursoSync.pushEscala(active);
   }
   closeModal('modal-song-picker');
   renderRoteiro();
-  showToast(`Música definida para ${moment}!`);
+  showToast(moment === MULTI_SONG_MOMENT ? `Música adicionada em ${moment}!` : `Música definida para ${moment}!`);
+}
+
+function removeRoteiroSong(moment, songId) {
+  const active = getActiveEscala();
+  if (!active || !active.songs) return;
+  const list = getEscalaMomentSongIds(active.songs, moment).filter(id => id !== songId);
+  if (list.length > 0) {
+    active.songs[moment] = list;
+  } else {
+    delete active.songs[moment];
+  }
+  saveEscalas();
+  if (window.tursoSync) {
+    window.tursoSync.pushEscala(active);
+  }
+  renderRoteiro();
 }
 
 function clearRoteiroMoment(moment) {
@@ -1571,9 +1655,11 @@ function startRoteiroLive() {
   const moments = MOMENTOS_MISSA.filter(m => m !== 'Outro' && m !== 'Cântico Mariano');
   
   for (let m of moments) {
-    if (active.songs && active.songs[m]) {
-      activeRoteiroOrder.push({ moment: m, songId: active.songs[m] });
-    }
+    const ids = getEscalaMomentSongIds(active.songs, m);
+    ids.forEach((sId, idx) => {
+      const label = ids.length > 1 ? `${m} (${idx + 1}/${ids.length})` : m;
+      activeRoteiroOrder.push({ moment: label, songId: sId });
+    });
   }
 
   if (activeRoteiroOrder.length === 0) {
@@ -1602,12 +1688,17 @@ function prevRoteiroSong() {
 function getEscalaSyncUrl(active) {
   if (!active) return window.location.origin + window.location.pathname;
   const customSongsToInclude = [];
+  const seenIds = new Set();
   if (active.songs) {
     for (const moment in active.songs) {
-      const sId = active.songs[moment];
-      const foundSong = songs.find(s => s.id === sId);
-      if (foundSong && !foundSong.id.startsWith('ejc-')) {
-        customSongsToInclude.push(foundSong);
+      const ids = getEscalaMomentSongIds(active.songs, moment);
+      for (const sId of ids) {
+        if (seenIds.has(sId)) continue;
+        seenIds.add(sId);
+        const foundSong = songs.find(s => s.id === sId);
+        if (foundSong && !foundSong.id.startsWith('ejc-')) {
+          customSongsToInclude.push(foundSong);
+        }
       }
     }
   }
@@ -1665,12 +1756,18 @@ function shareRoteiroWhatsApp() {
 
   let count = 0;
   for (let m of MOMENTOS_MISSA) {
-    if (active.songs && active.songs[m]) {
-      const s = songs.find(x => x.id === active.songs[m]);
-      if (s) {
-        text += `\n🎵 *${m}:*\n   👉 *${s.title}* (Tom: *${s.originalKey}*)${s.capo && s.capo !== 'Sem capotraste' ? ' [' + s.capo + ']' : ''}\n`;
+    const ids = getEscalaMomentSongIds(active.songs, m);
+    const resolved = ids.map(id => songs.find(x => x.id === id)).filter(Boolean);
+    if (resolved.length === 1) {
+      const s = resolved[0];
+      text += `\n🎵 *${m}:*\n   👉 *${s.title}* (Tom: *${s.originalKey}*)${s.capo && s.capo !== 'Sem capotraste' ? ' [' + s.capo + ']' : ''}\n`;
+      count++;
+    } else if (resolved.length > 1) {
+      text += `\n🎵 *${m}:*\n`;
+      resolved.forEach((s, idx) => {
+        text += `   ${idx + 1}. *${s.title}* (Tom: *${s.originalKey}*)${s.capo && s.capo !== 'Sem capotraste' ? ' [' + s.capo + ']' : ''}\n`;
         count++;
-      }
+      });
     }
   }
 
