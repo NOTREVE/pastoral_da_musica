@@ -475,6 +475,24 @@ main {
   text-align: center;
 }
 
+.current-key-select {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--chord-color);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.3rem 0.45rem;
+  min-width: 60px;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+}
+
+.current-key-select:focus {
+  border-color: var(--accent);
+}
+
 /* Chord Sheet Formatting */
 .chord-container {
   background-color: var(--bg-card);
