@@ -5,6 +5,9 @@
 const NOTES_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 const NOTES_FLAT  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
 
+const MAJOR_KEYS = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+const MINOR_KEYS = ['Cm', 'C#m', 'Dm', 'Ebm', 'Em', 'Fm', 'F#m', 'Gm', 'G#m', 'Am', 'Bbm', 'Bm'];
+
 const ENHARMONIC_MAP = {
   'Db': 'C#', 'Eb': 'D#', 'Gb': 'F#', 'Ab': 'G#', 'Bb': 'A#',
   'B#': 'C',  'E#': 'F',  'Cb': 'B',  'Fb': 'E'
@@ -526,6 +529,7 @@ const DEFAULT_SONGS = [
 let songs = [];
 let activeSongId = null;
 let semitoneDelta = 0;
+let viewerMinorMode = false;
 let fontSize = 15;
 let autoScrollInterval = null;
 let autoScrollSpeed = 2; // px per tick
@@ -694,9 +698,44 @@ function switchEscala(id) {
 // ------------------------------------------
 // TRANSPOSITION ENGINE
 // ------------------------------------------
+function normalizeMusicalKey(keyStr) {
+  if (!keyStr) return 'C';
+  const trimmed = keyStr.trim();
+  const match = trimmed.match(/^([A-Ga-g])([#b]?)([mM]?)$/);
+  if (!match) return trimmed;
+  const letter = match[1].toUpperCase();
+  const accidental = match[2] || '';
+  const minor = match[3] ? 'm' : '';
+  return letter + accidental + minor;
+}
+
+function isMinorKey(keyStr) {
+  const norm = normalizeMusicalKey(keyStr);
+  return norm.endsWith('m');
+}
+
+function getNoteIndex(noteStr) {
+  const norm = normalizeMusicalKey(noteStr);
+  let base = norm.endsWith('m') ? norm.slice(0, -1) : norm;
+  if (ENHARMONIC_MAP[base]) {
+    base = ENHARMONIC_MAP[base];
+  }
+  let idx = NOTES_SHARP.indexOf(base);
+  if (idx === -1) {
+    idx = NOTES_FLAT.indexOf(base);
+  }
+  return idx;
+}
+
 function transposeNote(note, semitones) {
   if (!note) return '';
-  let clean = note.trim();
+  const norm = normalizeMusicalKey(note);
+  const minorSuffix = norm.endsWith('m') ? 'm' : '';
+  const base = minorSuffix ? norm.slice(0, -1) : norm;
+
+  if (semitones === 0) return base + minorSuffix;
+
+  let clean = base;
   if (ENHARMONIC_MAP[clean]) {
     clean = ENHARMONIC_MAP[clean];
   }
@@ -709,7 +748,7 @@ function transposeNote(note, semitones) {
   let newIdx = (idx + semitones) % 12;
   if (newIdx < 0) newIdx += 12;
 
-  return NOTES_SHARP[newIdx];
+  return NOTES_SHARP[newIdx] + minorSuffix;
 }
 
 // Check if a line is a chord line
@@ -1047,6 +1086,7 @@ function openSongViewer(songId, fromRoteiro = false) {
   document.body.classList.add('in-viewer');
   activeSongId = songId;
   semitoneDelta = 0;
+  viewerMinorMode = isMinorKey(song.originalKey || 'C');
 
   // Hide other views
   document.querySelectorAll('main > section').forEach(sec => sec.style.display = 'none');
@@ -1076,12 +1116,65 @@ function openSongViewer(songId, fromRoteiro = false) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+function populateKeySelect() {
+  const selectEl = document.getElementById('display-current-key');
+  if (!selectEl || selectEl.tagName !== 'SELECT') return;
+  if (selectEl.options.length > 0) return;
+
+  const majorGroup = document.createElement('optgroup');
+  majorGroup.label = 'Tons Maiores';
+  MAJOR_KEYS.forEach(k => {
+    const opt = document.createElement('option');
+    opt.value = k;
+    opt.innerText = k;
+    majorGroup.appendChild(opt);
+  });
+
+  const minorGroup = document.createElement('optgroup');
+  minorGroup.label = 'Tons Menores';
+  MINOR_KEYS.forEach(k => {
+    const opt = document.createElement('option');
+    opt.value = k;
+    opt.innerText = k;
+    minorGroup.appendChild(opt);
+  });
+
+  selectEl.appendChild(majorGroup);
+  selectEl.appendChild(minorGroup);
+}
+
+function getCurrentDisplayedKey(origKey) {
+  const normOrig = normalizeMusicalKey(origKey || 'C');
+  const origPitch = getNoteIndex(normOrig);
+  if (origPitch === -1) return normOrig;
+
+  const origIsMinor = isMinorKey(normOrig);
+  let targetPitch;
+  if (origIsMinor === viewerMinorMode) {
+    targetPitch = ((origPitch + semitoneDelta) % 12 + 12) % 12;
+  } else if (!origIsMinor && viewerMinorMode) {
+    targetPitch = ((origPitch - 3 + semitoneDelta) % 12 + 12) % 12;
+  } else {
+    targetPitch = ((origPitch + 3 + semitoneDelta) % 12 + 12) % 12;
+  }
+
+  return viewerMinorMode ? MINOR_KEYS[targetPitch] : MAJOR_KEYS[targetPitch];
+}
+
 function updateViewerChords() {
   const song = songs.find(s => s.id === activeSongId);
   if (!song) return;
 
-  const currentKey = transposeNote(song.originalKey || 'C', semitoneDelta);
-  document.getElementById('display-current-key').innerText = currentKey;
+  populateKeySelect();
+  const currentKey = getCurrentDisplayedKey(song.originalKey || 'C');
+  const keyEl = document.getElementById('display-current-key');
+  if (keyEl) {
+    if (keyEl.tagName === 'SELECT') {
+      keyEl.value = currentKey;
+    } else {
+      keyEl.innerText = currentKey;
+    }
+  }
 
   const formattedHtml = formatChordSheet(song.content, semitoneDelta);
   const sheetEl = document.getElementById('chord-sheet-display');
@@ -1089,15 +1182,47 @@ function updateViewerChords() {
   sheetEl.style.fontSize = `${fontSize}px`;
 }
 
-// Transpose buttons
+// Transpose buttons & direct selector
 function changeKey(semitones) {
   semitoneDelta += semitones;
   updateViewerChords();
-  showToast(`Tom alterado: ${document.getElementById('display-current-key').innerText}`);
+  const song = songs.find(s => s.id === activeSongId);
+  const keyLabel = song ? getCurrentDisplayedKey(song.originalKey || 'C') : '';
+  showToast(`Tom alterado: ${keyLabel}`);
+}
+
+function selectTargetKey(targetKey) {
+  const song = songs.find(s => s.id === activeSongId);
+  if (!song || !targetKey) return;
+
+  const normOrig = normalizeMusicalKey(song.originalKey || 'C');
+  const origPitch = getNoteIndex(normOrig);
+  const targetPitch = getNoteIndex(targetKey);
+  if (origPitch === -1 || targetPitch === -1) return;
+
+  const origIsMinor = isMinorKey(normOrig);
+  const targetIsMinor = isMinorKey(targetKey);
+  viewerMinorMode = targetIsMinor;
+
+  let neededPitch = targetPitch;
+  if (!origIsMinor && targetIsMinor) {
+    neededPitch = (targetPitch + 3) % 12;
+  } else if (origIsMinor && !targetIsMinor) {
+    neededPitch = (targetPitch - 3 + 12) % 12;
+  }
+
+  let diff = (neededPitch - origPitch + 12) % 12;
+  if (diff > 6) diff -= 12;
+  semitoneDelta = diff;
+
+  updateViewerChords();
+  showToast(`Tom alterado: ${targetKey}`);
 }
 
 function resetKey() {
+  const song = songs.find(s => s.id === activeSongId);
   semitoneDelta = 0;
+  viewerMinorMode = song ? isMinorKey(song.originalKey || 'C') : false;
   updateViewerChords();
   showToast('Tom original restaurado');
 }
@@ -1540,7 +1665,7 @@ function autoFillFromPastedContent(text) {
   const keyMatch = text.match(/(?:tom|key|tom\s*original):\s*([A-G][#b]?m?)/i);
   const keyInput = document.getElementById('input-key');
   if (keyMatch && keyInput && (!keyInput.value || keyInput.value === 'C')) {
-    keyInput.value = keyMatch[1].trim().toUpperCase();
+    keyInput.value = normalizeMusicalKey(keyMatch[1]);
     detectedSomething = true;
   }
 
@@ -1589,7 +1714,8 @@ function saveNewSong(e) {
   e.preventDefault();
   const title = document.getElementById('input-title').value.trim();
   const artist = document.getElementById('input-artist').value.trim();
-  const key = document.getElementById('input-key').value.trim().toUpperCase();
+  const rawKey = document.getElementById('input-key').value.trim();
+  const key = rawKey ? normalizeMusicalKey(rawKey) : 'C';
   const momento = document.getElementById('input-momento').value;
   const tempo = document.getElementById('input-tempo').value;
   const bpm = document.getElementById('input-bpm').value.trim();
@@ -1646,7 +1772,7 @@ function openEditSongModal(songId) {
   activeSongId = song.id;
   document.getElementById('edit-title').value = song.title || '';
   document.getElementById('edit-artist').value = song.artist || '';
-  document.getElementById('edit-key').value = song.originalKey || '';
+  document.getElementById('edit-key').value = normalizeMusicalKey(song.originalKey || '');
   document.getElementById('edit-momento').value = song.momentoMissa || 'Entrada';
   document.getElementById('edit-tempo').value = song.tempoLiturgico || 'Tempo Comum';
   document.getElementById('edit-bpm').value = song.bpm || '';
@@ -1663,7 +1789,8 @@ function saveEditedSong(e) {
 
   song.title = document.getElementById('edit-title').value.trim();
   song.artist = document.getElementById('edit-artist').value.trim();
-  song.originalKey = document.getElementById('edit-key').value.trim().toUpperCase() || 'C';
+  const rawEditKey = document.getElementById('edit-key').value.trim();
+  song.originalKey = rawEditKey ? normalizeMusicalKey(rawEditKey) : 'C';
   song.momentoMissa = document.getElementById('edit-momento').value;
   song.tempoLiturgico = document.getElementById('edit-tempo').value;
   song.bpm = document.getElementById('edit-bpm').value.trim();

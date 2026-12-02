@@ -183,7 +183,7 @@
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:0.75rem;">
             <div class="form-group">
               <label>Tom Original</label>
-              <input type="text" id="input-key" placeholder="Ex: G, D, Em" style="text-transform:uppercase;">
+              <input type="text" id="input-key" placeholder="Ex: G, D, Em, F#m">
             </div>
             <div class="form-group">
               <label>Momento da Missa *</label>
@@ -316,7 +316,7 @@
         <div class="control-group">
           <span class="control-label">Tom:</span>
           <button class="control-btn" onclick="changeKey(-1)" title="Diminuir meio-tom">－</button>
-          <span id="display-current-key" class="current-key-display">C</span>
+          <select id="display-current-key" class="current-key-select" onchange="selectTargetKey(this.value)" title="Escolher Tom (Maiores e Menores)"></select>
           <button class="control-btn" onclick="changeKey(1)" title="Aumentar meio-tom">＋</button>
           <button class="control-btn" onclick="resetKey()" title="Restaurar Tom Original" style="font-size:0.75rem;">Orig</button>
         </div>
@@ -391,7 +391,7 @@
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:0.75rem;">
           <div class="form-group">
             <label>Tom Original</label>
-            <input type="text" id="edit-key" style="text-transform:uppercase;" required>
+            <input type="text" id="edit-key" placeholder="Ex: G, Em, F#m" required>
           </div>
           <div class="form-group">
             <label>Momento da Missa *</label>
