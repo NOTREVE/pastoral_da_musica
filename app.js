@@ -1555,31 +1555,105 @@ function deleteCurrentEscala() {
   }
 }
 
+let pickerCurrentMoment = null;
+
+function ensurePickerTempoOptions() {
+  const selectEl = document.getElementById('picker-tempo-filter');
+  if (!selectEl || selectEl.options.length > 1) return;
+  TEMPOS_LITURGICOS.forEach(t => {
+    const opt = document.createElement('option');
+    opt.value = t;
+    opt.innerText = t;
+    selectEl.appendChild(opt);
+  });
+}
+
+function quickAddSongForMoment(moment) {
+  closeModal('modal-song-picker');
+  switchTab('add');
+  const inputMomento = document.getElementById('input-momento');
+  if (inputMomento && moment) {
+    inputMomento.value = moment;
+  }
+}
+
+function resetPickerTempoFilter() {
+  const tempoSelect = document.getElementById('picker-tempo-filter');
+  if (tempoSelect) tempoSelect.value = '';
+  renderSongPickerList();
+}
+
 function openSelectSongModal(moment) {
+  pickerCurrentMoment = moment;
   const isMulti = moment === MULTI_SONG_MOMENT;
   document.getElementById('modal-select-moment-title').innerText = isMulti
     ? `Adicionar música em: ${moment}`
     : `Escolher música para: ${moment}`;
+
+  ensurePickerTempoOptions();
+  const tempoSelect = document.getElementById('picker-tempo-filter');
+  if (tempoSelect) tempoSelect.value = '';
+
+  renderSongPickerList();
+  document.getElementById('modal-song-picker').style.display = 'flex';
+}
+
+function renderSongPickerList() {
+  const moment = pickerCurrentMoment;
+  if (!moment) return;
+
+  const isMulti = moment === MULTI_SONG_MOMENT;
   const listEl = document.getElementById('modal-song-picker-list');
+  const tempoSelect = document.getElementById('picker-tempo-filter');
+  const selectedTempo = tempoSelect ? tempoSelect.value : '';
+
   const active = getActiveEscala();
   const alreadySelected = new Set(active ? getEscalaMomentSongIds(active.songs, moment) : []);
 
-  // Priority to songs defined for this moment
-  const sorted = [...songs].sort((a, b) => {
-    if (a.momentoMissa === moment && b.momentoMissa !== moment) return -1;
-    if (a.momentoMissa !== moment && b.momentoMissa === moment) return 1;
-    return a.title.localeCompare(b.title);
-  });
+  // Filter strictly by the current moment (and optional Tempo Litúrgico)
+  const filtered = songs
+    .filter(s => {
+      if (s.momentoMissa !== moment) return false;
+      if (selectedTempo && s.tempoLiturgico !== selectedTempo) return false;
+      return true;
+    })
+    .sort((a, b) => a.title.localeCompare(b.title));
 
-  listEl.innerHTML = sorted.map(s => {
+  if (filtered.length === 0) {
+    const safeMoment = moment.replace(/'/g, "\\'");
+    listEl.innerHTML = `
+      <div style="text-align:center; padding: 1.8rem 1rem; color: var(--text-muted);">
+        <div style="font-size:2rem; margin-bottom:0.4rem;">🎵</div>
+        <p style="font-weight:700; margin-bottom:0.35rem; color:var(--text-main);">
+          Nenhuma música de "${moment}"${selectedTempo ? ` em "${selectedTempo}"` : ''}.
+        </p>
+        <p style="font-size:0.82rem; margin-bottom:1rem;">
+          ${selectedTempo
+            ? 'Tente escolher outro Tempo Litúrgico ou ver todos os tempos deste momento.'
+            : 'Cadastre uma cifra com este momento para ela aparecer aqui.'}
+        </p>
+        <div style="display:flex; justify-content:center; gap:0.5rem; flex-wrap:wrap;">
+          ${selectedTempo ? `
+            <button type="button" class="btn-secondary" onclick="resetPickerTempoFilter()" style="font-size:0.82rem;">Ver todos os tempos</button>
+          ` : ''}
+          <button type="button" class="btn-primary" onclick="quickAddSongForMoment('${safeMoment}')" style="font-size:0.82rem;">
+            ➕ Cadastrar em ${moment}
+          </button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const safeMoment = moment.replace(/'/g, "\\'");
+  listEl.innerHTML = filtered.map(s => {
     const isAdded = alreadySelected.has(s.id);
     return `
-      <div class="song-card" style="margin-bottom:0.5rem;" onclick="assignSongToRoteiro('${moment}', '${s.id}')">
+      <div class="song-card" style="margin-bottom:0.5rem;" onclick="assignSongToRoteiro('${safeMoment}', '${s.id}')">
         <div class="song-info">
           <div class="song-title">${s.title}</div>
           <div class="song-meta">
             <span class="badge badge-key">${s.originalKey}</span>
-            <span class="badge badge-momento">${s.momentoMissa}</span>
             <span class="badge badge-liturgico">${s.tempoLiturgico}</span>
           </div>
         </div>
@@ -1587,8 +1661,6 @@ function openSelectSongModal(moment) {
       </div>
     `;
   }).join('');
-
-  document.getElementById('modal-song-picker').style.display = 'flex';
 }
 
 function assignSongToRoteiro(moment, songId) {
@@ -2345,6 +2417,9 @@ window.addEventListener('DOMContentLoaded', () => {
     opt.innerText = t;
     inputTempo.appendChild(opt);
   });
+
+  // Populate Picker Tempo Filter
+  ensurePickerTempoOptions();
 
   // Populate Escala Modal Tempo Select
   const escalaTempo = document.getElementById('escala-tempo');
