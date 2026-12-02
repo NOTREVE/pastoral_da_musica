@@ -467,30 +467,160 @@ main {
   color: var(--text-muted);
 }
 
-.current-key-display {
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: var(--chord-color);
-  min-width: 32px;
-  text-align: center;
-}
-
-.current-key-select {
+.current-key-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
   font-size: 0.95rem;
   font-weight: 800;
   color: var(--chord-color);
   background-color: var(--bg-input);
   border: 1px solid var(--border-color);
   border-radius: 6px;
-  padding: 0.3rem 0.45rem;
-  min-width: 60px;
-  text-align: center;
+  padding: 0.35rem 0.6rem;
+  min-width: 56px;
   cursor: pointer;
-  outline: none;
+  transition: border-color 0.15s, background-color 0.15s;
 }
 
-.current-key-select:focus {
+.current-key-btn:hover,
+.current-key-btn.open {
+  border-color: var(--chord-color);
+  background-color: rgba(251, 191, 36, 0.12);
+}
+
+.key-caret {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+/* Cifra Club-style Key Picker Popover */
+.key-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(350px, 100%);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 0.85rem;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+  z-index: 60;
+  animation: keyPopIn 0.14s ease-out;
+}
+
+@keyframes keyPopIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.key-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.key-popover-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.key-orig-hint {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.key-popover-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
+}
+
+.key-popover-close:hover {
+  background-color: var(--bg-input);
+  color: var(--text-main);
+}
+
+.key-popover-section {
+  margin-bottom: 0.6rem;
+}
+
+.key-popover-section:last-child {
+  margin-bottom: 0;
+}
+
+.key-popover-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.key-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.35rem;
+}
+
+.key-pill {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  border-radius: 8px;
+  padding: 0.42rem 0.2rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.12s ease;
+  position: relative;
+}
+
+.key-pill:hover {
   border-color: var(--accent);
+  color: var(--accent);
+}
+
+.key-pill.is-original {
+  border-color: rgba(59, 130, 246, 0.55);
+}
+
+.key-pill.is-original::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+.key-pill.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+}
+
+.key-pill.active.is-original::after {
+  background-color: #ffffff;
 }
 
 /* Chord Sheet Formatting */

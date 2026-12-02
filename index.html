@@ -316,7 +316,10 @@
         <div class="control-group">
           <span class="control-label">Tom:</span>
           <button class="control-btn" onclick="changeKey(-1)" title="Diminuir meio-tom">－</button>
-          <select id="display-current-key" class="current-key-select" onchange="selectTargetKey(this.value)" title="Escolher Tom (Maiores e Menores)"></select>
+          <button type="button" id="btn-key-picker" class="current-key-btn" onclick="toggleKeyPopover(event)" title="Escolher Tom (Maiores e Menores)">
+            <span id="display-current-key">C</span>
+            <span class="key-caret">▾</span>
+          </button>
           <button class="control-btn" onclick="changeKey(1)" title="Aumentar meio-tom">＋</button>
           <button class="control-btn" onclick="resetKey()" title="Restaurar Tom Original" style="font-size:0.75rem;">Orig</button>
         </div>
@@ -335,6 +338,22 @@
         <div class="control-group">
           <button class="control-btn" onclick="changeFontSize(-1)" title="Diminuir Letra">A-</button>
           <button class="control-btn" onclick="changeFontSize(1)" title="Aumentar Letra">A+</button>
+        </div>
+
+        <!-- Popover Estilo Cifra Club: Seleção de Tom -->
+        <div id="key-popover" class="key-popover" style="display:none;">
+          <div class="key-popover-header">
+            <span class="key-popover-title">🎵 Tom da Cifra <span id="key-popover-orig" class="key-orig-hint"></span></span>
+            <button type="button" class="key-popover-close" onclick="closeKeyPopover()" aria-label="Fechar">✕</button>
+          </div>
+          <div class="key-popover-section">
+            <div class="key-popover-label">Tons Maiores</div>
+            <div id="key-grid-major" class="key-grid"></div>
+          </div>
+          <div class="key-popover-section">
+            <div class="key-popover-label">Tons Menores</div>
+            <div id="key-grid-minor" class="key-grid"></div>
+          </div>
         </div>
 
       </div>

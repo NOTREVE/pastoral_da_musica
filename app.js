@@ -833,6 +833,7 @@ function switchTab(tabName) {
   document.getElementById('view-viewer').style.display = 'none';
 
   stopAutoScroll();
+  if (typeof closeKeyPopover === 'function') closeKeyPopover();
 
   if (tabName === 'songs') {
     renderSongList();
@@ -1113,34 +1114,64 @@ function openSongViewer(songId, fromRoteiro = false) {
   }
 
   updateViewerChords();
+  closeKeyPopover();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function populateKeySelect() {
-  const selectEl = document.getElementById('display-current-key');
-  if (!selectEl || selectEl.tagName !== 'SELECT') return;
-  if (selectEl.options.length > 0) return;
+function toggleKeyPopover(event) {
+  if (event) event.stopPropagation();
+  const popover = document.getElementById('key-popover');
+  const btn = document.getElementById('btn-key-picker');
+  if (!popover) return;
+  const isOpen = popover.style.display === 'block';
+  if (isOpen) {
+    closeKeyPopover();
+  } else {
+    const song = songs.find(s => s.id === activeSongId);
+    if (song) {
+      const currentKey = getCurrentDisplayedKey(song.originalKey || 'C');
+      renderKeyPopover(song.originalKey || 'C', currentKey);
+    }
+    popover.style.display = 'block';
+    if (btn) btn.classList.add('open');
+  }
+}
 
-  const majorGroup = document.createElement('optgroup');
-  majorGroup.label = 'Tons Maiores';
-  MAJOR_KEYS.forEach(k => {
-    const opt = document.createElement('option');
-    opt.value = k;
-    opt.innerText = k;
-    majorGroup.appendChild(opt);
-  });
+function closeKeyPopover() {
+  const popover = document.getElementById('key-popover');
+  const btn = document.getElementById('btn-key-picker');
+  if (popover) popover.style.display = 'none';
+  if (btn) btn.classList.remove('open');
+}
 
-  const minorGroup = document.createElement('optgroup');
-  minorGroup.label = 'Tons Menores';
-  MINOR_KEYS.forEach(k => {
-    const opt = document.createElement('option');
-    opt.value = k;
-    opt.innerText = k;
-    minorGroup.appendChild(opt);
-  });
+function renderKeyPopover(origKey, currentKey) {
+  const majorGrid = document.getElementById('key-grid-major');
+  const minorGrid = document.getElementById('key-grid-minor');
+  const origHint = document.getElementById('key-popover-orig');
+  if (!majorGrid || !minorGrid) return;
 
-  selectEl.appendChild(majorGroup);
-  selectEl.appendChild(minorGroup);
+  const normOrig = normalizeMusicalKey(origKey || 'C');
+  const origPitch = getNoteIndex(normOrig);
+  const origIsMinor = isMinorKey(normOrig);
+  const canonicalOrig = origPitch !== -1
+    ? (origIsMinor ? MINOR_KEYS[origPitch] : MAJOR_KEYS[origPitch])
+    : normOrig;
+
+  if (origHint) {
+    origHint.innerText = `(Original: ${normOrig})`;
+  }
+
+  const renderGroup = (list) => list.map(k => {
+    const isActive = k === currentKey;
+    const isOrig = k === canonicalOrig;
+    const classes = ['key-pill'];
+    if (isActive) classes.push('active');
+    if (isOrig) classes.push('is-original');
+    return `<button type="button" class="${classes.join(' ')}" onclick="selectTargetKey('${k}')" title="${isOrig ? 'Tom original' : 'Mudar para ' + k}">${k}</button>`;
+  }).join('');
+
+  majorGrid.innerHTML = renderGroup(MAJOR_KEYS);
+  minorGrid.innerHTML = renderGroup(MINOR_KEYS);
 }
 
 function getCurrentDisplayedKey(origKey) {
@@ -1165,16 +1196,12 @@ function updateViewerChords() {
   const song = songs.find(s => s.id === activeSongId);
   if (!song) return;
 
-  populateKeySelect();
   const currentKey = getCurrentDisplayedKey(song.originalKey || 'C');
   const keyEl = document.getElementById('display-current-key');
   if (keyEl) {
-    if (keyEl.tagName === 'SELECT') {
-      keyEl.value = currentKey;
-    } else {
-      keyEl.innerText = currentKey;
-    }
+    keyEl.innerText = currentKey;
   }
+  renderKeyPopover(song.originalKey || 'C', currentKey);
 
   const formattedHtml = formatChordSheet(song.content, semitoneDelta);
   const sheetEl = document.getElementById('chord-sheet-display');
@@ -1216,6 +1243,7 @@ function selectTargetKey(targetKey) {
   semitoneDelta = diff;
 
   updateViewerChords();
+  closeKeyPopover();
   showToast(`Tom alterado: ${targetKey}`);
 }
 
@@ -1224,6 +1252,7 @@ function resetKey() {
   semitoneDelta = 0;
   viewerMinorMode = song ? isMinorKey(song.originalKey || 'C') : false;
   updateViewerChords();
+  closeKeyPopover();
   showToast('Tom original restaurado');
 }
 
@@ -2086,6 +2115,19 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // Setup Turso Status Listener & Trigger Initial Sync
   setupTursoSyncUI();
+
+  // Close Cifra Club key popover when clicking outside or pressing Escape
+  document.addEventListener('click', (e) => {
+    const popover = document.getElementById('key-popover');
+    const btn = document.getElementById('btn-key-picker');
+    if (!popover || popover.style.display !== 'block') return;
+    if (!popover.contains(e.target) && (!btn || !btn.contains(e.target))) {
+      closeKeyPopover();
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeKeyPopover();
+  });
 
   // Auto-remove external popups/watermarks (Tiiny)
   setInterval(() => {
