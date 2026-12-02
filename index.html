@@ -389,7 +389,13 @@
         <h3 id="modal-select-moment-title" style="font-size:1.1rem; font-weight:700;">Escolher música</h3>
         <button class="control-btn" onclick="closeModal('modal-song-picker')">✕</button>
       </div>
-      <div id="modal-song-picker-list" style="max-height:60vh; overflow-y:auto;">
+      <div class="form-group" style="margin-bottom:0.85rem;">
+        <label for="picker-tempo-filter" style="font-size:0.8rem; font-weight:700;">Tempo Litúrgico:</label>
+        <select id="picker-tempo-filter" onchange="renderSongPickerList()">
+          <option value="">Todos os Tempos Litúrgicos</option>
+        </select>
+      </div>
+      <div id="modal-song-picker-list" style="max-height:55vh; overflow-y:auto;">
         <!-- Lista de seleção -->
       </div>
     </div>
