@@ -15,15 +15,19 @@ const ENHARMONIC_MAP = {
 
 const MOMENTOS_MISSA = [
   "Entrada",
+  "Santíssima Trindade",
   "Ato Penitencial",
   "Glória",
   "Salmo Responsorial",
   "Aclamação ao Evangelho",
   "Ofertório",
   "Santo",
+  "Amém",
+  "Paz",
   "Cordeiro de Deus",
   "Comunhão",
   "Pós-Comunhão / Ação de Graças",
+  "Consagração a Nossa Senhora",
   "Final / Envio",
   "Louvor / Adoração",
   "Cântico Mariano",
@@ -879,14 +883,19 @@ function clearSearch() {
 function getMomentoIcon(m) {
   switch (m) {
     case 'Entrada': return '🚪';
+    case 'Santíssima Trindade': return '🔺';
     case 'Ato Penitencial': return '🙇‍♂️';
     case 'Glória': return '🕊️';
+    case 'Salmo Responsorial': return '📜';
     case 'Aclamação ao Evangelho': return '📖';
     case 'Ofertório': return '🌾';
     case 'Santo': return '👑';
+    case 'Amém': return '🙏';
+    case 'Paz': return '🤝';
     case 'Cordeiro de Deus': return '🐑';
     case 'Comunhão': return '🍞';
     case 'Pós-Comunhão / Ação de Graças': return '🍷';
+    case 'Consagração a Nossa Senhora': return '💙';
     case 'Final / Envio': return '✝️';
     case 'Louvor / Adoração': return '🙌';
     case 'Cântico Mariano': return '🌹';
