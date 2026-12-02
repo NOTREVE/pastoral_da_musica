@@ -677,6 +677,32 @@ pre.chord-sheet {
   flex: 1;
   font-weight: 600;
   color: var(--text-main);
+  width: 100%;
+}
+
+.roteiro-multi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.roteiro-multi-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+}
+
+.roteiro-multi-item-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  min-width: 0;
 }
 
 .roteiro-nav-buttons {
