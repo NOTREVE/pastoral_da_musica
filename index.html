@@ -155,33 +155,25 @@
     </section>
 
 
-    <!-- 3. VIEW: NOVA CIFRA (Colar Cifra Rápida ou Link) -->
+    <!-- 3. VIEW: NOVA CIFRA (Colar Cifra Rápida) -->
     <section id="view-add" style="display:none;">
       <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:12px; padding:1.25rem;">
         <h2 style="font-size:1.25rem; font-weight:800; margin-bottom:0.25rem;">➕ Cadastrar Nova Cifra</h2>
         <p style="color:var(--text-muted); font-size:0.875rem; margin-bottom:1rem;">
-          Cole um <b>link do Cifra Club</b> para puxar tudo sozinho, ou cole a cifra manualmente abaixo.
+          Copie o texto da cifra no <b>Cifra Club</b> (ou Músicas para Missa) e toque no botão abaixo para preencher tudo na hora!
         </p>
 
-        <!-- Importação Automática por Link -->
-        <div style="background:rgba(16, 185, 129, 0.08); border:1px solid rgba(16, 185, 129, 0.35); border-radius:10px; padding:0.9rem 1rem; margin-bottom:1rem;">
-          <label for="import-cifra-url" style="display:block; font-size:0.85rem; font-weight:700; color:#34d399; margin-bottom:0.45rem;">
-            🔗 Importar direto do Link (Cifra Club)
-          </label>
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <input type="url" id="import-cifra-url" placeholder="https://www.cifraclub.com.br/..." style="flex:1; min-width:200px;" onkeydown="if(event.key==='Enter'){event.preventDefault();importCifraFromUrl();}">
-            <button type="button" id="btn-import-url" class="btn-primary" onclick="importCifraFromUrl()" style="white-space:nowrap;">
-              🔗 Buscar Cifra
-            </button>
+        <!-- Botão de Colagem Inteligente 1 Toque (100% Offline) -->
+        <div style="background:rgba(16, 185, 129, 0.08); border:1px solid rgba(16, 185, 129, 0.35); border-radius:10px; padding:0.9rem 1rem; margin-bottom:1.1rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+          <div style="flex:1; min-width:200px;">
+            <div style="font-size:0.9rem; font-weight:800; color:#34d399; margin-bottom:0.2rem;">⚡ Colar Cifra com 1 Toque (Offline)</div>
+            <div style="font-size:0.8rem; color:var(--text-muted); line-height:1.4;">
+              Detecta <b>Título</b>, <b>Artista</b>, <b>Tom</b>, <b>Capotraste</b> e limpa menus extras automaticamente.
+            </div>
           </div>
-          <p id="import-url-status" style="font-size:0.78rem; color:var(--text-muted); margin-top:0.45rem; line-height:1.4;">
-            Puxa nome, artista, tom, capotraste e cifra. Precisa de internet apenas na hora de buscar; depois de salva, funciona <b>100% offline</b>!
-          </p>
-        </div>
-
-        <div style="background:rgba(59, 130, 246, 0.12); border:1px solid rgba(59, 130, 246, 0.3); border-radius:10px; padding:0.75rem 1rem; margin-bottom:1.25rem; font-size:0.85rem; color:#93c5fd; display:flex; align-items:center; gap:0.5rem;">
-          <span style="font-size:1.1rem;">⚡</span>
-          <span><b>Modo Offline / Texto:</b> Ao colar qualquer cifra na caixa lá embaixo, o app também detecta o <b>Tom</b>, <b>Capotraste</b> e <b>Título</b> sem precisar de internet!</span>
+          <button type="button" id="btn-paste-cifra" class="btn-primary" onclick="pasteAndFillFromClipboard()" style="white-space:nowrap;">
+            📋 Colar e Preencher Tudo
+          </button>
         </div>
 
         <form id="form-add-song" onsubmit="saveNewSong(event)">
