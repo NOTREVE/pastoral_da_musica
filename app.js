@@ -1683,137 +1683,234 @@ function shareRoteiroWhatsApp() {
 }
 
 // ------------------------------------------
-// ADD / EDIT SONG & URL IMPORTER
+// ADD / EDIT SONG & SMART CLIPBOARD PARSER
 // ------------------------------------------
 let importedCapoCache = '';
 
-async function importCifraFromUrl() {
-  const urlInput = document.getElementById('import-cifra-url');
-  const btn = document.getElementById('btn-import-url');
-  const statusEl = document.getElementById('import-url-status');
-  if (!urlInput) return;
+function parsePastedCifraText(rawText) {
+  const normalized = (rawText || '')
+    .replace(/\u200b/g, '')
+    .replace(/\r\n/g, '\n');
 
-  const rawUrl = urlInput.value.trim();
-  if (!rawUrl) {
-    showToast('Cole o link do Cifra Club antes de buscar!');
-    urlInput.focus();
+  const lines = normalized.split('\n');
+
+  // 1. Detect Key / Tom (supports "Tom: G", "Tom: Em", "Tom: Ab (com forma de G)", or "Tom\nG")
+  let key = '';
+  let realKey = '';
+
+  const formaInlineMatch = normalized.match(/(?:tom|key|tom\s*original)\s*:?\s*([A-G][#b]?m?)\s*\((?:com\s+)?forma\s+de\s+([A-G][#b]?m?)\)/i);
+  if (formaInlineMatch) {
+    realKey = normalizeMusicalKey(formaInlineMatch[1]);
+    key = normalizeMusicalKey(formaInlineMatch[2]);
+  } else {
+    const inlineKeyMatch = normalized.match(/(?:tom|key|tom\s*original)\s*:\s*([A-G][#b]?m?)/i);
+    if (inlineKeyMatch) {
+      key = normalizeMusicalKey(inlineKeyMatch[1]);
+    } else {
+      // Check Cifra Club bento format ("Tom\nG" or "Tom\nAb (com forma de G)")
+      for (let i = 0; i < Math.min(lines.length - 1, 45); i++) {
+        if (/^tom$/i.test(lines[i].trim())) {
+          const next = lines[i + 1].trim();
+          const mForma = next.match(/^([A-G][#b]?m?)\s*\((?:com\s+)?forma\s+de\s+([A-G][#b]?m?)\)$/i);
+          if (mForma) {
+            realKey = normalizeMusicalKey(mForma[1]);
+            key = normalizeMusicalKey(mForma[2]);
+            break;
+          }
+          const mSimple = next.match(/^([A-G][#b]?m?)$/i);
+          if (mSimple) {
+            key = normalizeMusicalKey(mSimple[1]);
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  // 2. Detect Capotraste
+  let capo = '';
+  const capoInline = normalized.match(/capo(?:traste)?(?:\s+na)?\s*:?\s*([^\n\r]+)/i);
+  if (capoInline && !/sem\s+capotraste/i.test(capoInline[1])) {
+    const val = capoInline[1].trim();
+    if (/\d|casa/i.test(val)) {
+      capo = val.toLowerCase().includes('capo') ? val : `Capotraste na ${val}`;
+    }
+  }
+  if (!capo) {
+    for (let i = 0; i < Math.min(lines.length - 1, 45); i++) {
+      if (/^capotraste$/i.test(lines[i].trim())) {
+        const next = lines[i + 1].trim();
+        if (next && !/sem\s+capotraste/i.test(next) && /\d|casa/i.test(next)) {
+          capo = `Capotraste na ${next}`;
+        }
+        break;
+      }
+    }
+  }
+
+  // 3. Detect Afinação (if non-standard)
+  let tuning = '';
+  for (let i = 0; i < Math.min(lines.length - 1, 45); i++) {
+    if (/^afina[cç][aã]o$/i.test(lines[i].trim())) {
+      const next = lines[i + 1].trim();
+      if (next && !/^padr[aã]o$/i.test(next) && next.length < 40) {
+        tuning = `Afinação: ${next}`;
+      }
+      break;
+    }
+  }
+
+  // 4. Find where chord sheet content starts & detect Title/Artist
+  const UI_JUNK_RE = /^(cifra club|buscar|enviar cifra|entrar|criar conta|principal|simplificada|viol[aã]o(?:\s+e\s+guitarra)?|guitarra|baixo|teclado|ukulele|viola|bateria|exibi[cç][oõ]es|cifra|letra|tom|capotraste|afina[cç][aã]o|auto\s*rolagem|acordes|exibir|rolagem|editar|imprimir|compartilhar|favoritar|padr[aã]o|sem capotraste|tabs|ouvir|v[ií]deo|adicionar)$/i;
+  const FOOTER_STOP_RE = /^(composi[cç][aã]o\s+de\b|dicion[aá]rio de acordes|corrigir letra|baixar pdf|envie sua vers[aã]o|colabora[cç][aã]o e revis[aã]o|mais acessadas|veja tamb[eé]m)/i;
+
+  let startIndex = -1;
+  for (let i = 0; i < lines.length; i++) {
+    const trimmed = lines[i].trim();
+    if (!trimmed) continue;
+    if (/^(tom|key|tom\s*original)\s*:/i.test(trimmed) || trimmed.startsWith('[') || /^intro[:\s]/i.test(trimmed) || isChordLine(lines[i])) {
+      startIndex = i;
+      break;
+    }
+  }
+
+  // Gather candidate title/artist lines before chord content
+  const headerCandidates = [];
+  const limitHeader = startIndex > -1 ? startIndex : Math.min(lines.length, 6);
+  for (let i = 0; i < limitHeader; i++) {
+    const t = lines[i].trim();
+    if (!t) continue;
+    if (UI_JUNK_RE.test(t)) continue;
+    if (/^[\d.,]+\s*(exibi[cç][oõ]es|visualiza[cç][oõ]es)?$/i.test(t)) continue;
+    if (/^\d+[ªºa]?\s*casa$/i.test(t)) continue;
+    if (/^[A-G][#b]?m?(?:\s*\((?:com\s+)?forma\s+de\s+[A-G][#b]?m?\))?$/i.test(t)) continue;
+    if (/^(capo|capotraste|afina[cç][aã]o)/i.test(t)) continue;
+    headerCandidates.push(t);
+  }
+
+  let title = '';
+  let artist = '';
+  if (headerCandidates.length === 1) {
+    title = headerCandidates[0];
+  } else if (headerCandidates.length >= 2) {
+    title = headerCandidates[0];
+    artist = headerCandidates[1];
+  }
+
+  // 5. Build clean chord sheet body
+  let bodyLines = startIndex > -1 ? lines.slice(startIndex) : lines.slice();
+  // Remove leading "Tom: ..." / "Capotraste..." metadata lines from body if we already parsed them
+  while (bodyLines.length > 0) {
+    const first = bodyLines[0].trim();
+    if (!first || /^(tom|key|tom\s*original)\s*:/i.test(first) || /^(capo|capotraste|afina[cç][aã]o)\b/i.test(first)) {
+      bodyLines.shift();
+    } else {
+      break;
+    }
+  }
+
+  const endIdx = bodyLines.findIndex(l => FOOTER_STOP_RE.test(l.trim()));
+  if (endIdx > 0) {
+    bodyLines = bodyLines.slice(0, endIdx);
+  }
+
+  const cleanContent = bodyLines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+
+  const noteParts = [];
+  if (capo) noteParts.push(capo);
+  if (realKey) noteParts.push(`Tom real: ${realKey}`);
+  if (tuning) noteParts.push(tuning);
+
+  return {
+    title,
+    artist,
+    key,
+    capo,
+    notes: noteParts.join(' • '),
+    content: cleanContent || normalized.trim()
+  };
+}
+
+async function pasteAndFillFromClipboard() {
+  const btn = document.getElementById('btn-paste-cifra');
+  if (!navigator.clipboard || !navigator.clipboard.readText) {
+    const contentEl = document.getElementById('input-content');
+    if (contentEl) {
+      contentEl.focus();
+    }
+    showToast('Toque na caixa "Cifra e Letra" abaixo e escolha Colar.');
     return;
-  }
-
-  if (!navigator.onLine) {
-    const offlineMsg = '⚠️ Você está offline. Conecte-se à internet para buscar pelo link, ou cole a cifra manualmente abaixo (funciona offline).';
-    if (statusEl) statusEl.innerText = offlineMsg;
-    showToast('Sem internet no momento! Cole a cifra manualmente abaixo.');
-    return;
-  }
-
-  const originalBtnText = btn ? btn.innerHTML : '🔗 Buscar Cifra';
-  if (btn) {
-    btn.disabled = true;
-    btn.innerHTML = '⏳ Buscando...';
-  }
-  if (statusEl) {
-    statusEl.innerText = '⏳ Baixando cifra, tom e capotraste...';
   }
 
   try {
-    const res = await fetch(`./api/fetch-cifra?url=${encodeURIComponent(rawUrl)}`);
-    const contentType = res.headers.get('content-type') || '';
-
-    if (!contentType.includes('application/json')) {
-      throw new Error('Importação por link disponível ao abrir o app pela Vercel. Se estiver em outro endereço, cole a cifra manualmente abaixo.');
+    const clipText = await navigator.clipboard.readText();
+    if (!clipText || !clipText.trim()) {
+      showToast('Sua área de transferência está vazia. Copie uma cifra primeiro!');
+      return;
     }
 
-    const data = await res.json();
-    if (!res.ok || !data.ok) {
-      throw new Error(data.error || 'Não foi possível importar este link.');
+    if (/^https?:\/\/\S+$/i.test(clipText.trim())) {
+      showToast('Você copiou um link! Copie o texto da cifra no Cifra Club e toque aqui novamente.');
+      return;
     }
 
-    document.getElementById('input-title').value = data.title || '';
-    document.getElementById('input-artist').value = data.artist || '';
-    document.getElementById('input-key').value = normalizeMusicalKey(data.key || 'C');
-    document.getElementById('input-content').value = data.content || '';
+    const parsed = parsePastedCifraText(clipText);
+    const titleEl = document.getElementById('input-title');
+    const artistEl = document.getElementById('input-artist');
+    const keyEl = document.getElementById('input-key');
+    const notesEl = document.getElementById('input-notes');
+    const contentEl = document.getElementById('input-content');
 
-    const noteParts = [];
-    if (data.capo) {
-      noteParts.push(`Capotraste na ${data.capo}`);
-      importedCapoCache = `Capotraste ${data.capo}`;
-    } else {
-      importedCapoCache = '';
-    }
-    if (data.realKey) {
-      noteParts.push(`Tom real: ${data.realKey}`);
-    }
-    if (data.tuning) {
-      noteParts.push(`Afinação: ${data.tuning}`);
-    }
-    document.getElementById('input-notes').value = noteParts.join(' • ');
+    if (parsed.title && titleEl) titleEl.value = parsed.title;
+    if (parsed.artist && artistEl) artistEl.value = parsed.artist;
+    if (parsed.key && keyEl) keyEl.value = parsed.key;
+    if (parsed.notes && notesEl) notesEl.value = parsed.notes;
+    importedCapoCache = parsed.capo || '';
+    if (contentEl) contentEl.value = parsed.content;
 
-    if (statusEl) {
-      statusEl.innerHTML = `✅ <b>Cifra carregada!</b> Escolha o Momento da Missa / Tempo Litúrgico e toque em <b>Salvar Cifra</b> para guardar offline.`;
-    }
-    showToast(`✅ "${data.title || 'Cifra'}" importada! Confira e clique em Salvar.`);
-  } catch (err) {
-    console.error('Erro ao importar cifra por URL:', err);
-    if (statusEl) {
-      statusEl.innerText = `⚠️ ${err.message}`;
-    }
-    showToast(err.message || 'Erro ao buscar link.');
-  } finally {
     if (btn) {
-      btn.disabled = false;
-      btn.innerHTML = originalBtnText;
+      const orig = btn.innerHTML;
+      btn.innerHTML = '✅ Cifra Colada!';
+      setTimeout(() => { btn.innerHTML = orig; }, 1800);
     }
+    showToast('⚡ Cifra colada e preenchida! Confira os campos e salve.');
+  } catch (err) {
+    console.warn('Clipboard read permission denied or unavailable:', err);
+    const contentEl = document.getElementById('input-content');
+    if (contentEl) contentEl.focus();
+    showToast('Permita colar ou toque e segure na caixa "Cifra e Letra" -> Colar.');
   }
 }
 
 function autoFillFromPastedContent(text) {
   if (!text || text.trim().length === 0) return;
 
+  const parsed = parsePastedCifraText(text);
   let detectedSomething = false;
 
-  // 1. Detect Key / Tom (ex: Tom: G, Tom: C#m, Tom : F#)
-  const keyMatch = text.match(/(?:tom|key|tom\s*original):\s*([A-G][#b]?m?)/i);
   const keyInput = document.getElementById('input-key');
-  if (keyMatch && keyInput && (!keyInput.value || keyInput.value === 'C')) {
-    keyInput.value = normalizeMusicalKey(keyMatch[1]);
+  if (parsed.key && keyInput && (!keyInput.value || keyInput.value === 'C')) {
+    keyInput.value = parsed.key;
     detectedSomething = true;
   }
 
-  // 2. Detect Capo (ex: Capotraste na 2ª casa, Capo: 3ª casa)
-  const capoMatch = text.match(/(?:capo|capotraste|afinação)[^\n\r]+/i);
   const notesInput = document.getElementById('input-notes');
-  if (capoMatch && notesInput && !notesInput.value) {
-    notesInput.value = capoMatch[0].trim();
+  if (parsed.notes && notesInput && !notesInput.value) {
+    notesInput.value = parsed.notes;
+    importedCapoCache = parsed.capo || '';
     detectedSomething = true;
   }
 
-  // 3. Detect Title & Artist from header lines
-  const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
-  if (lines.length > 0) {
-    const titleInput = document.getElementById('input-title');
-    const artistInput = document.getElementById('input-artist');
+  const titleInput = document.getElementById('input-title');
+  if (parsed.title && titleInput && !titleInput.value) {
+    titleInput.value = parsed.title;
+    detectedSomething = true;
+  }
 
-    let candidateIndex = 0;
-    while (candidateIndex < lines.length && candidateIndex < 4) {
-      const line = lines[candidateIndex];
-      const lower = line.toLowerCase();
-      if (lower.startsWith('tom:') || lower.startsWith('capo') || line.startsWith('[') || isChordLine(line)) {
-        break;
-      }
-      candidateIndex++;
-    }
-
-    if (candidateIndex === 1 && titleInput && !titleInput.value) {
-      titleInput.value = lines[0];
-      detectedSomething = true;
-    } else if (candidateIndex >= 2 && titleInput && !titleInput.value) {
-      titleInput.value = lines[0];
-      if (artistInput && !artistInput.value) {
-        artistInput.value = lines[1];
-      }
-      detectedSomething = true;
-    }
+  const artistInput = document.getElementById('input-artist');
+  if (parsed.artist && artistInput && !artistInput.value) {
+    artistInput.value = parsed.artist;
+    detectedSomething = true;
   }
 
   if (detectedSomething) {
@@ -1860,12 +1957,6 @@ function saveNewSong(e) {
     window.tursoSync.pushSong(newSong);
   }
   document.getElementById('form-add-song').reset();
-  const urlInput = document.getElementById('import-cifra-url');
-  if (urlInput) urlInput.value = '';
-  const statusEl = document.getElementById('import-url-status');
-  if (statusEl) {
-    statusEl.innerHTML = 'Puxa nome, artista, tom, capotraste e cifra. Precisa de internet apenas na hora de buscar; depois de salva, funciona <b>100% offline</b>!';
-  }
   importedCapoCache = '';
   showToast('Música adicionada e salva offline com sucesso!');
   switchTab('songs');
