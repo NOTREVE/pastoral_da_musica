@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ejc-cifras-v21';
+const CACHE_NAME = 'ejc-cifras-v22';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -35,8 +35,8 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = event.request.url;
-  // Network-only for remote Turso DB sync
-  if (url.includes('turso.io')) {
+  // Network-only for Vercel API endpoints (auth, sync, users)
+  if (url.includes('/api/') || url.includes('turso.io')) {
     event.respondWith(fetch(event.request));
     return;
   }

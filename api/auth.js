@@ -1,0 +1,143 @@
+// Vercel API: /api/auth
+// GET  -> Verify current token & return user profile
+// POST -> login OR changePassword / updateProfile
+
+const { executePipeline, parseRows, ensureDatabaseSchema } = require('./_lib/db');
+const { hashPassword, verifyPassword, signSessionToken, setCorsHeaders } = require('./_lib/auth');
+const { readJsonBody, authenticateRequest } = require('./_lib/session');
+
+module.exports = async function handler(req, res) {
+  setCorsHeaders(res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+
+  try {
+    await ensureDatabaseSchema();
+
+    if (req.method === 'GET') {
+      const auth = await authenticateRequest(req, ['coord', 'adm']);
+      if (auth.error) {
+        return res.status(auth.errorStatus).json({ authenticated: false, error: auth.error });
+      }
+      return res.status(200).json({ authenticated: true, user: auth.user });
+    }
+
+    if (req.method === 'POST') {
+      const body = await readJsonBody(req);
+      const action = body.action || 'login';
+
+      if (action === 'login') {
+        const username = String(body.username || '').trim().toLowerCase();
+        const password = String(body.password || '');
+
+        if (!username || !password) {
+          return res.status(400).json({ error: 'Informe usuário e senha.' });
+        }
+
+        const userRes = await executePipeline([
+          {
+            sql: `SELECT id, username, name, role, passwordHash, active FROM users WHERE lower(username) = ? LIMIT 1;`,
+            args: [username]
+          }
+        ]);
+        const rows = parseRows(userRes[0]);
+
+        if (rows.length === 0) {
+          return res.status(401).json({ error: 'Usuário ou senha incorretos.' });
+        }
+
+        const dbUser = rows[0];
+        if (Number(dbUser.active) !== 1) {
+          return res.status(403).json({ error: 'Este acesso foi desativado pelo administrador.' });
+        }
+
+        const ok = verifyPassword(password, dbUser.passwordHash);
+        if (!ok) {
+          return res.status(401).json({ error: 'Usuário ou senha incorretos.' });
+        }
+
+        const user = {
+          id: dbUser.id,
+          username: dbUser.username,
+          name: dbUser.name || dbUser.username,
+          role: dbUser.role
+        };
+        const token = signSessionToken(user);
+
+        return res.status(200).json({ ok: true, token, user });
+      }
+
+      if (action === 'changeOwnCredentials') {
+        const auth = await authenticateRequest(req, ['coord', 'adm']);
+        if (auth.error) {
+          return res.status(auth.errorStatus).json({ error: auth.error });
+        }
+
+        const currentPassword = String(body.currentPassword || '');
+        const newPassword = String(body.newPassword || '');
+        const newUsernameRaw = body.newUsername !== undefined ? String(body.newUsername).trim().toLowerCase() : null;
+        const newNameRaw = body.newName !== undefined ? String(body.newName).trim() : null;
+
+        if (!currentPassword) {
+          return res.status(400).json({ error: 'Informe sua senha atual para confirmar.' });
+        }
+
+        const userRes = await executePipeline([
+          { sql: `SELECT id, username, name, role, passwordHash FROM users WHERE id = ? LIMIT 1;`, args: [auth.user.id] }
+        ]);
+        const rows = parseRows(userRes[0]);
+        if (rows.length === 0 || !verifyPassword(currentPassword, rows[0].passwordHash)) {
+          return res.status(401).json({ error: 'Senha atual incorreta.' });
+        }
+
+        const dbUser = rows[0];
+        let nextUsername = dbUser.username;
+        if (newUsernameRaw && newUsernameRaw !== dbUser.username) {
+          if (newUsernameRaw.length < 3 || !/^[a-z0-9._-]+$/.test(newUsernameRaw)) {
+            return res.status(400).json({ error: 'O usuário deve ter ao menos 3 caracteres (letras, números, . _ -).' });
+          }
+          const dupCheck = await executePipeline([
+            { sql: `SELECT id FROM users WHERE lower(username) = ? AND id != ? LIMIT 1;`, args: [newUsernameRaw, auth.user.id] }
+          ]);
+          if (parseRows(dupCheck[0]).length > 0) {
+            return res.status(409).json({ error: 'Já existe outro usuário com esse login.' });
+          }
+          nextUsername = newUsernameRaw;
+        }
+
+        const nextName = newNameRaw && newNameRaw.length > 0 ? newNameRaw : dbUser.name;
+        let nextHash = dbUser.passwordHash;
+        if (newPassword) {
+          if (newPassword.length < 4) {
+            return res.status(400).json({ error: 'A nova senha deve ter pelo menos 4 caracteres.' });
+          }
+          nextHash = hashPassword(newPassword);
+        }
+
+        const now = Date.now();
+        await executePipeline([
+          {
+            sql: `UPDATE users SET username = ?, name = ?, passwordHash = ?, updated_at = ? WHERE id = ?;`,
+            args: [nextUsername, nextName, nextHash, now, auth.user.id]
+          }
+        ]);
+
+        const updatedUser = {
+          id: auth.user.id,
+          username: nextUsername,
+          name: nextName,
+          role: dbUser.role
+        };
+        const token = signSessionToken(updatedUser);
+
+        return res.status(200).json({ ok: true, token, user: updatedUser });
+      }
+
+      return res.status(400).json({ error: 'Ação inválida.' });
+    }
+
+    return res.status(405).json({ error: 'Método não permitido.' });
+  } catch (err) {
+    console.error('Auth API error:', err);
+    return res.status(500).json({ error: err.message || 'Erro interno de autenticação.' });
+  }
+};

@@ -825,6 +825,16 @@ function formatChordSheet(text, semitones) {
 // UI LOGIC & NAVIGATION
 // ------------------------------------------
 function switchTab(tabName) {
+  if ((tabName === 'add' || tabName === 'backup') && !canEditContent()) {
+    showToast('Faça login como Coordenação ou ADM para acessar.');
+    openAuthModal();
+    return;
+  }
+  if (tabName === 'users' && !isAdmin()) {
+    showToast('Apenas o Administrador pode gerenciar usuários.');
+    return;
+  }
+
   document.body.classList.remove('in-viewer');
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabName);
@@ -834,6 +844,8 @@ function switchTab(tabName) {
   document.getElementById('view-roteiro').style.display = tabName === 'roteiro' ? 'block' : 'none';
   document.getElementById('view-add').style.display = tabName === 'add' ? 'block' : 'none';
   document.getElementById('view-backup').style.display = tabName === 'backup' ? 'block' : 'none';
+  const usersView = document.getElementById('view-users');
+  if (usersView) usersView.style.display = tabName === 'users' ? 'block' : 'none';
   document.getElementById('view-viewer').style.display = 'none';
 
   stopAutoScroll();
@@ -843,6 +855,9 @@ function switchTab(tabName) {
     renderSongList();
   } else if (tabName === 'roteiro') {
     renderRoteiro();
+  } else if (tabName === 'users') {
+    populateOwnAccountForm();
+    loadUsersList();
   }
 }
 
@@ -1436,6 +1451,8 @@ function renderRoteiro() {
   }
 
   // 3. Render Song Moment Cards for the Active Escala
+  const editable = canEditContent();
+
   container.innerHTML = momentsToInclude.map(moment => {
     const isMulti = moment === MULTI_SONG_MOMENT;
     const songIds = getEscalaMomentSongIds(escalaSongs, moment);
@@ -1446,33 +1463,35 @@ function renderRoteiro() {
         <div class="roteiro-card">
           <div class="roteiro-moment-name">
             ${moment}
-            <div style="font-size:0.7rem; font-weight:600; color:var(--accent); margin-top:0.15rem;">Múltiplas músicas</div>
+            ${editable ? `<div style="font-size:0.7rem; font-weight:600; color:var(--accent); margin-top:0.15rem;">Múltiplas músicas</div>` : ''}
           </div>
           <div class="roteiro-song-selected">
             ${selectedSongs.length > 0 ? `
               <div class="roteiro-multi-list">
                 ${selectedSongs.map((s, idx) => `
                   <div class="roteiro-multi-item">
-                    <div class="roteiro-multi-item-info">
+                    <div class="roteiro-multi-item-info" onclick="openSongViewer('${s.id}')" style="cursor:pointer;">
                       <span style="color:var(--text-muted); font-size:0.78rem;">${idx + 1}.</span>
                       <span style="color:var(--accent); font-weight:700;">${s.title}</span>
                       <span class="badge badge-key">${s.originalKey}</span>
                       ${s.capo && s.capo !== 'Sem capotraste' ? `<span class="badge badge-momento">${s.capo}</span>` : ''}
                     </div>
-                    <button class="control-btn" style="color:var(--danger); padding:0.2rem 0.45rem;" onclick="removeRoteiroSong('${moment}', '${s.id}')" title="Remover música">✕</button>
+                    ${editable ? `<button class="control-btn" style="color:var(--danger); padding:0.2rem 0.45rem;" onclick="removeRoteiroSong('${moment}', '${s.id}')" title="Remover música">✕</button>` : ''}
                   </div>
                 `).join('')}
               </div>
             ` : `<span style="color:var(--text-muted);font-style:italic;">Nenhuma música selecionada</span>`}
           </div>
-          <div style="display:flex; gap:0.4rem;">
-            <button class="control-btn" onclick="openSelectSongModal('${moment}')">
-              + Adicionar
-            </button>
-            ${selectedSongs.length > 0 ? `
-              <button class="control-btn" style="color:var(--danger);" onclick="clearRoteiroMoment('${moment}')" title="Limpar todas">🗑</button>
-            ` : ''}
-          </div>
+          ${editable ? `
+            <div style="display:flex; gap:0.4rem;">
+              <button class="control-btn" onclick="openSelectSongModal('${moment}')">
+                + Adicionar
+              </button>
+              ${selectedSongs.length > 0 ? `
+                <button class="control-btn" style="color:var(--danger);" onclick="clearRoteiroMoment('${moment}')" title="Limpar todas">✕</button>
+              ` : ''}
+            </div>
+          ` : ''}
         </div>
       `;
     }
@@ -1481,27 +1500,30 @@ function renderRoteiro() {
     return `
       <div class="roteiro-card">
         <div class="roteiro-moment-name">${moment}</div>
-        <div class="roteiro-song-selected">
+        <div class="roteiro-song-selected" ${selectedSong ? `onclick="openSongViewer('${selectedSong.id}')" style="cursor:pointer;"` : ''}>
           ${selectedSong ? `
             <span style="color:var(--accent); font-weight:700;">${selectedSong.title}</span>
             <span class="badge badge-key" style="margin-left:0.5rem;">${selectedSong.originalKey}</span>
             ${selectedSong.capo && selectedSong.capo !== 'Sem capotraste' ? `<span class="badge badge-momento" style="margin-left:0.3rem;">${selectedSong.capo}</span>` : ''}
           ` : `<span style="color:var(--text-muted);font-style:italic;">Nenhuma música selecionada</span>`}
         </div>
-        <div style="display:flex; gap:0.4rem;">
-          <button class="control-btn" onclick="openSelectSongModal('${moment}')">
-            ${selectedSong ? 'Trocar' : '+ Escolher'}
-          </button>
-          ${selectedSong ? `
-            <button class="control-btn" style="color:var(--danger);" onclick="clearRoteiroMoment('${moment}')">✕</button>
-          ` : ''}
-        </div>
+        ${editable ? `
+          <div style="display:flex; gap:0.4rem;">
+            <button class="control-btn" onclick="openSelectSongModal('${moment}')">
+              ${selectedSong ? 'Trocar' : '+ Escolher'}
+            </button>
+            ${selectedSong ? `
+              <button class="control-btn" style="color:var(--danger);" onclick="clearRoteiroMoment('${moment}')">✕</button>
+            ` : ''}
+          </div>
+        ` : ''}
       </div>
     `;
   }).join('');
 }
 
 function openNewEscalaModal() {
+  if (!requireEditorAccess()) return;
   document.getElementById('escala-title').value = '';
   const today = new Date().toISOString().slice(0, 10);
   document.getElementById('escala-date').value = today;
@@ -1512,6 +1534,7 @@ function openNewEscalaModal() {
 
 function saveNewEscala(e) {
   e.preventDefault();
+  if (!requireEditorAccess()) return;
   const title = document.getElementById('escala-title').value.trim();
   const date = document.getElementById('escala-date').value;
   const time = document.getElementById('escala-time').value;
@@ -1546,6 +1569,7 @@ function saveNewEscala(e) {
 }
 
 function deleteCurrentEscala() {
+  if (!requireEditorAccess()) return;
   const active = getActiveEscala();
   if (!active) return;
 
@@ -1591,6 +1615,7 @@ function resetPickerTempoFilter() {
 }
 
 function openSelectSongModal(moment) {
+  if (!requireEditorAccess()) return;
   pickerCurrentMoment = moment;
   const isMulti = moment === MULTI_SONG_MOMENT;
   document.getElementById('modal-select-moment-title').innerText = isMulti
@@ -1671,6 +1696,7 @@ function renderSongPickerList() {
 }
 
 function assignSongToRoteiro(moment, songId) {
+  if (!requireEditorAccess()) return;
   const active = getActiveEscala();
   if (!active) return;
   if (!active.songs) active.songs = {};
@@ -1697,6 +1723,7 @@ function assignSongToRoteiro(moment, songId) {
 }
 
 function removeRoteiroSong(moment, songId) {
+  if (!requireEditorAccess()) return;
   const active = getActiveEscala();
   if (!active || !active.songs) return;
   const list = getEscalaMomentSongIds(active.songs, moment).filter(id => id !== songId);
@@ -1713,6 +1740,7 @@ function removeRoteiroSong(moment, songId) {
 }
 
 function clearRoteiroMoment(moment) {
+  if (!requireEditorAccess()) return;
   const active = getActiveEscala();
   if (!active || !active.songs) return;
   delete active.songs[moment];
@@ -2105,6 +2133,7 @@ function autoFillFromPastedContent(text) {
 
 function saveNewSong(e) {
   e.preventDefault();
+  if (!requireEditorAccess()) return;
   const title = document.getElementById('input-title').value.trim();
   const artist = document.getElementById('input-artist').value.trim();
   const rawKey = document.getElementById('input-key').value.trim();
@@ -2149,6 +2178,7 @@ function saveNewSong(e) {
 
 // Delete Song
 function deleteCurrentSong() {
+  if (!requireEditorAccess()) return;
   if (!confirm('Deseja realmente excluir esta música do repertório?')) return;
   const deletedId = activeSongId;
   songs = songs.filter(s => s.id !== activeSongId);
@@ -2162,6 +2192,7 @@ function deleteCurrentSong() {
 
 // Edit Song
 function openEditSongModal(songId) {
+  if (!requireEditorAccess()) return;
   const id = songId || activeSongId;
   const song = songs.find(s => s.id === id);
   if (!song) return;
@@ -2181,6 +2212,7 @@ function openEditSongModal(songId) {
 
 function saveEditedSong(e) {
   e.preventDefault();
+  if (!requireEditorAccess()) return;
   const song = songs.find(s => s.id === activeSongId);
   if (!song) return;
 
@@ -2382,6 +2414,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const savedTheme = localStorage.getItem('cifras_theme') || 'dark';
   document.documentElement.setAttribute('data-theme', savedTheme);
 
+  initAuthSession();
   initStorage();
   checkUrlEscalaImport();
   renderSongList();
@@ -2594,6 +2627,11 @@ function triggerManualSync(userTriggered = false) {
 }
 
 async function uploadAllToTurso() {
+  if (!canEditContent()) {
+    showToast('Faça login como Coordenação ou ADM primeiro.');
+    openAuthModal();
+    return;
+  }
   if (!navigator.onLine) {
     showToast('Você precisa de internet para enviar dados ao Turso.');
     return;
@@ -2603,15 +2641,443 @@ async function uploadAllToTurso() {
   }
   showToast('Enviando repertório para o Turso...');
   try {
-    for (const song of songs) {
-      await window.tursoSync.pushSong(song);
-    }
-    for (const escala of escalas) {
-      await window.tursoSync.pushEscala(escala);
-    }
-    showToast(`✅ ${songs.length} músicas e ${escalas.length} celebrações salvas no Turso!`);
+    await window.tursoSync.bulkUpload(songs, escalas);
+    showToast(`${songs.length} músicas e ${escalas.length} celebrações salvas no Turso!`);
   } catch(e) {
     console.error('Erro no upload completo:', e);
-    showToast('Erro ao enviar dados para o Turso.');
+    showToast(e.message || 'Erro ao enviar dados para o Turso.');
+  }
+}
+
+// ------------------------------------------
+// AUTHENTICATION & USER ROLES (VIEWER / COORD / ADM)
+// ------------------------------------------
+let currentAuthUser = null;
+
+function canEditContent() {
+  return Boolean(currentAuthUser && (currentAuthUser.role === 'coord' || currentAuthUser.role === 'adm'));
+}
+
+function requireEditorAccess() {
+  if (canEditContent()) return true;
+  showToast('Apenas Coordenação ou ADM pode fazer alterações.');
+  return false;
+}
+
+function isAdmin() {
+  return Boolean(currentAuthUser && currentAuthUser.role === 'adm');
+}
+
+function getAuthToken() {
+  return localStorage.getItem('cifras_auth_token') || '';
+}
+
+function applyAuthState() {
+  const role = currentAuthUser ? currentAuthUser.role : 'viewer';
+  document.body.setAttribute('data-role', role);
+
+  const authBtn = document.getElementById('btn-auth-status');
+  const authLabel = document.getElementById('auth-btn-label');
+  if (authBtn && authLabel) {
+    if (currentAuthUser) {
+      authBtn.classList.add('logged-in');
+      const rolePrefix = currentAuthUser.role === 'adm' ? 'ADM' : 'Coord';
+      authLabel.innerText = `${rolePrefix}: ${currentAuthUser.name || currentAuthUser.username}`;
+      authBtn.title = 'Gerenciar conta ou sair';
+    } else {
+      authBtn.classList.remove('logged-in');
+      authLabel.innerText = 'Entrar';
+      authBtn.title = 'Entrar como Coordenação / ADM';
+    }
+  }
+
+  // Re-render current views to toggle edit buttons cleanly
+  if (typeof renderRoteiro === 'function') renderRoteiro();
+}
+
+function initAuthSession() {
+  const savedUser = localStorage.getItem('cifras_auth_user');
+  const token = getAuthToken();
+  if (savedUser && token) {
+    try {
+      currentAuthUser = JSON.parse(savedUser);
+    } catch (e) {
+      currentAuthUser = null;
+    }
+  } else {
+    currentAuthUser = null;
+  }
+  applyAuthState();
+
+  // Validate token silently with server when online
+  if (token && navigator.onLine) {
+    fetch('./api/auth', {
+      method: 'GET',
+      headers: { 'Authorization': `Bearer ${token}` }
+    })
+      .then(async res => {
+        const ct = res.headers.get('content-type') || '';
+        if (!ct.includes('application/json')) return;
+        const data = await res.json();
+        if (res.ok && data.authenticated && data.user) {
+          currentAuthUser = data.user;
+          localStorage.setItem('cifras_auth_user', JSON.stringify(data.user));
+          applyAuthState();
+        } else if (res.status === 401 || res.status === 403) {
+          handleAuthExpired();
+        }
+      })
+      .catch(() => {});
+  }
+}
+
+window.handleAuthExpired = function() {
+  currentAuthUser = null;
+  localStorage.removeItem('cifras_auth_token');
+  localStorage.removeItem('cifras_auth_user');
+  applyAuthState();
+  switchTab('songs');
+  showToast('Sessão encerrada. Faça login novamente se precisar editar.');
+};
+
+function openAuthModal() {
+  const titleEl = document.getElementById('modal-auth-title');
+  const loginForm = document.getElementById('form-login');
+  const accountPanel = document.getElementById('auth-account-panel');
+  const errEl = document.getElementById('login-error-msg');
+  if (errEl) errEl.style.display = 'none';
+
+  if (currentAuthUser) {
+    if (titleEl) titleEl.innerText = 'Minha Conta';
+    if (loginForm) loginForm.style.display = 'none';
+    if (accountPanel) accountPanel.style.display = 'block';
+    const nameEl = document.getElementById('account-user-name');
+    const metaEl = document.getElementById('account-user-meta');
+    if (nameEl) nameEl.innerText = currentAuthUser.name || currentAuthUser.username;
+    if (metaEl) {
+      const roleDesc = currentAuthUser.role === 'adm' ? 'Administrador (Acesso Total)' : 'Coordenação (Missas e Cifras)';
+      metaEl.innerText = `Login: ${currentAuthUser.username} • ${roleDesc}`;
+    }
+    const coordForm = document.getElementById('form-coord-change-pw');
+    if (coordForm) coordForm.reset();
+  } else {
+    if (titleEl) titleEl.innerText = 'Acesso Coordenação / ADM';
+    if (loginForm) {
+      loginForm.style.display = 'block';
+      loginForm.reset();
+    }
+    if (accountPanel) accountPanel.style.display = 'none';
+  }
+
+  document.getElementById('modal-auth').style.display = 'flex';
+}
+
+async function submitLogin(e) {
+  e.preventDefault();
+  const username = document.getElementById('login-username').value.trim();
+  const password = document.getElementById('login-password').value;
+  const errEl = document.getElementById('login-error-msg');
+  const btn = document.getElementById('btn-submit-login');
+
+  if (!navigator.onLine) {
+    if (errEl) {
+      errEl.innerText = 'Conecte-se à internet para fazer login.';
+      errEl.style.display = 'block';
+    }
+    return;
+  }
+
+  if (errEl) errEl.style.display = 'none';
+  if (btn) {
+    btn.disabled = true;
+    btn.innerText = 'Entrando...';
+  }
+
+  try {
+    const res = await fetch('./api/auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'login', username, password })
+    });
+    const ct = res.headers.get('content-type') || '';
+    if (!ct.includes('application/json')) {
+      throw new Error('Servidor de login disponível ao acessar pelo link da Vercel.');
+    }
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || 'Usuário ou senha inválidos.');
+    }
+
+    currentAuthUser = data.user;
+    localStorage.setItem('cifras_auth_token', data.token);
+    localStorage.setItem('cifras_auth_user', JSON.stringify(data.user));
+    applyAuthState();
+    closeModal('modal-auth');
+    showToast(`Bem-vindo(a), ${data.user.name || data.user.username}!`);
+  } catch (err) {
+    if (errEl) {
+      errEl.innerText = err.message || 'Falha ao entrar.';
+      errEl.style.display = 'block';
+    }
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerText = 'Entrar';
+    }
+  }
+}
+
+function logoutUser() {
+  currentAuthUser = null;
+  localStorage.removeItem('cifras_auth_token');
+  localStorage.removeItem('cifras_auth_user');
+  applyAuthState();
+  closeModal('modal-auth');
+  switchTab('songs');
+  showToast('Você voltou para o Modo Músico (visualização).');
+}
+
+async function submitCoordPasswordChange(e) {
+  e.preventDefault();
+  const currentPassword = document.getElementById('coord-curr-pw').value;
+  const newPassword = document.getElementById('coord-new-pw').value;
+
+  try {
+    const res = await fetch('./api/auth', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${getAuthToken()}`
+      },
+      body: JSON.stringify({ action: 'changeOwnCredentials', currentPassword, newPassword })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || 'Erro ao atualizar senha.');
+    }
+    localStorage.setItem('cifras_auth_token', data.token);
+    localStorage.setItem('cifras_auth_user', JSON.stringify(data.user));
+    currentAuthUser = data.user;
+    document.getElementById('form-coord-change-pw').reset();
+    closeModal('modal-auth');
+    showToast('Senha alterada com sucesso!');
+  } catch (err) {
+    showToast(err.message || 'Erro ao trocar senha.');
+  }
+}
+
+function populateOwnAccountForm() {
+  if (!currentAuthUser) return;
+  const nameEl = document.getElementById('own-name');
+  const userEl = document.getElementById('own-username');
+  if (nameEl) nameEl.value = currentAuthUser.name || '';
+  if (userEl) userEl.value = currentAuthUser.username || '';
+}
+
+async function submitOwnCredentials(e) {
+  e.preventDefault();
+  if (!isAdmin()) return;
+
+  const newName = document.getElementById('own-name').value.trim();
+  const newUsername = document.getElementById('own-username').value.trim();
+  const currentPassword = document.getElementById('own-current-password').value;
+  const newPassword = document.getElementById('own-new-password').value;
+
+  try {
+    const res = await fetch('./api/auth', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${getAuthToken()}`
+      },
+      body: JSON.stringify({
+        action: 'changeOwnCredentials',
+        currentPassword,
+        newPassword: newPassword || undefined,
+        newUsername,
+        newName
+      })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || 'Erro ao salvar dados.');
+    }
+
+    currentAuthUser = data.user;
+    localStorage.setItem('cifras_auth_token', data.token);
+    localStorage.setItem('cifras_auth_user', JSON.stringify(data.user));
+    applyAuthState();
+    document.getElementById('own-current-password').value = '';
+    document.getElementById('own-new-password').value = '';
+    loadUsersList();
+    showToast('Dados do ADM atualizados com sucesso!');
+  } catch (err) {
+    showToast(err.message || 'Erro ao atualizar dados.');
+  }
+}
+
+async function loadUsersList() {
+  const container = document.getElementById('users-list-container');
+  if (!container || !isAdmin()) return;
+
+  if (!navigator.onLine) {
+    container.innerHTML = '<p style="color:var(--text-muted); font-size:0.85rem;">Conecte-se à internet para gerenciar usuários.</p>';
+    return;
+  }
+
+  container.innerHTML = '<p style="color:var(--text-muted); font-size:0.85rem;">Carregando usuários...</p>';
+  try {
+    const res = await fetch('./api/users', {
+      method: 'GET',
+      headers: { 'Authorization': `Bearer ${getAuthToken()}` }
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || 'Erro ao buscar usuários.');
+    }
+
+    const users = data.users || [];
+    if (users.length === 0) {
+      container.innerHTML = '<p style="color:var(--text-muted); font-size:0.85rem;">Nenhum usuário encontrado.</p>';
+      return;
+    }
+
+    container.innerHTML = users.map(u => {
+      const isSelf = currentAuthUser && u.id === currentAuthUser.id;
+      const roleLabel = u.role === 'adm' ? 'ADM' : 'Coordenação';
+      const safeName = (u.username || '').replace(/'/g, "\\'");
+      return `
+        <div class="user-row-card">
+          <div>
+            <div style="font-weight:700; font-size:0.95rem;">
+              ${u.name || u.username}
+              ${isSelf ? '<span style="font-size:0.72rem; color:var(--accent); font-weight:600; margin-left:0.35rem;">(Você)</span>' : ''}
+            </div>
+            <div style="font-size:0.78rem; color:var(--text-muted); display:flex; gap:0.45rem; flex-wrap:wrap; margin-top:0.2rem; align-items:center;">
+              <span>Login: <b>${u.username}</b></span>
+              <span class="badge badge-momento">${roleLabel}</span>
+              <span class="badge" style="${u.active ? 'background:rgba(34,197,94,0.12);color:#22c55e;border:1px solid rgba(34,197,94,0.3);' : 'background:rgba(239,68,68,0.12);color:#ef4444;border:1px solid rgba(239,68,68,0.3);'}">
+                ${u.active ? 'Ativo' : 'Desativado'}
+              </span>
+            </div>
+          </div>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <button type="button" class="control-btn" onclick="openResetUserPasswordModal('${u.id}', '${safeName}')">Nova Senha</button>
+            ${!isSelf ? `
+              <button type="button" class="control-btn" onclick="toggleUserActive('${u.id}', ${u.active})">${u.active ? 'Desativar' : 'Ativar'}</button>
+              <button type="button" class="control-btn" style="color:var(--danger);" onclick="deleteUserAccount('${u.id}', '${safeName}')">Excluir</button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  } catch (err) {
+    container.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">${err.message}</p>`;
+  }
+}
+
+async function submitCreateUser(e) {
+  e.preventDefault();
+  if (!isAdmin()) return;
+
+  const name = document.getElementById('new-user-name').value.trim();
+  const username = document.getElementById('new-user-username').value.trim();
+  const password = document.getElementById('new-user-password').value;
+  const role = document.getElementById('new-user-role').value;
+
+  try {
+    const res = await fetch('./api/users', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${getAuthToken()}`
+      },
+      body: JSON.stringify({ name, username, password, role })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || 'Erro ao criar usuário.');
+    }
+
+    document.getElementById('form-create-user').reset();
+    loadUsersList();
+    showToast(`Usuário "${data.user.username}" criado com sucesso!`);
+  } catch (err) {
+    showToast(err.message || 'Erro ao criar usuário.');
+  }
+}
+
+async function toggleUserActive(id, currentActive) {
+  if (!isAdmin()) return;
+  try {
+    const res = await fetch('./api/users', {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${getAuthToken()}`
+      },
+      body: JSON.stringify({ id, active: !currentActive })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || 'Erro ao atualizar usuário.');
+    }
+    loadUsersList();
+    showToast(!currentActive ? 'Usuário ativado!' : 'Usuário desativado.');
+  } catch (err) {
+    showToast(err.message || 'Erro ao alterar status.');
+  }
+}
+
+function openResetUserPasswordModal(id, username) {
+  document.getElementById('reset-pw-user-id').value = id;
+  document.getElementById('reset-pw-user-label').innerText = `Definir nova senha para: ${username}`;
+  document.getElementById('reset-pw-new-value').value = '';
+  document.getElementById('modal-reset-user-pw').style.display = 'flex';
+}
+
+async function submitResetUserPassword(e) {
+  e.preventDefault();
+  if (!isAdmin()) return;
+  const id = document.getElementById('reset-pw-user-id').value;
+  const newPassword = document.getElementById('reset-pw-new-value').value;
+
+  try {
+    const res = await fetch('./api/users', {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${getAuthToken()}`
+      },
+      body: JSON.stringify({ id, newPassword })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || 'Erro ao redefinir senha.');
+    }
+    closeModal('modal-reset-user-pw');
+    showToast('Senha redefinida com sucesso!');
+  } catch (err) {
+    showToast(err.message || 'Erro ao redefinir senha.');
+  }
+}
+
+async function deleteUserAccount(id, username) {
+  if (!isAdmin()) return;
+  if (!confirm(`Tem certeza que deseja excluir o usuário "${username}"?`)) return;
+
+  try {
+    const res = await fetch(`./api/users?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: { 'Authorization': `Bearer ${getAuthToken()}` }
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || 'Erro ao excluir usuário.');
+    }
+    loadUsersList();
+    showToast(`Usuário "${username}" excluído.`);
+  } catch (err) {
+    showToast(err.message || 'Erro ao excluir usuário.');
   }
 }

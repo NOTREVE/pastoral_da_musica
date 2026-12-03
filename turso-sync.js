@@ -1,13 +1,8 @@
 // ==========================================
 // TURSO & SYNC CLIENT (TURSO-SYNC.JS)
-// Offline-first LibSQL HTTP Database Client
-// With Auto-Sync (Polling + Tab Focus + Real-time Push)
+// Offline-first Sync Client via Vercel Secure API (/api/sync)
+// Read: Public (free access) | Write: Authenticated (coord / adm)
 // ==========================================
-
-const TURSO_CONFIG = {
-  dbUrl: 'https://pastoral-cifras-notreve.aws-sa-east-1.turso.io',
-  authToken: 'REMOVED_EXPOSED_TOKEN'
-};
 
 class TursoSync {
   constructor() {
@@ -16,9 +11,8 @@ class TursoSync {
     this.lastSyncTime = localStorage.getItem('turso_last_sync') ? Number(localStorage.getItem('turso_last_sync')) : null;
     this.listeners = [];
     this.autoSyncTimer = null;
-    this.pollingInterval = 10000; // 10 segundos para atualização quase em tempo real
+    this.pollingInterval = 10000; // 10 segundos
 
-    // Monitora conexão com a internet
     window.addEventListener('online', () => {
       this.isOnline = true;
       this.notifyStatus('online');
@@ -32,7 +26,6 @@ class TursoSync {
       this.stopAutoSync();
     });
 
-    // Auto-sync ao focar na janela/aba (ex: usuário volta para o app no celular)
     window.addEventListener('focus', () => {
       if (navigator.onLine) {
         this.sync(false);
@@ -45,16 +38,18 @@ class TursoSync {
       }
     });
 
-    // Inicia auto-sync periódico
     if (this.isOnline) {
       this.startAutoSync();
     }
   }
 
+  getAuthToken() {
+    return localStorage.getItem('cifras_auth_token') || '';
+  }
+
   startAutoSync() {
     this.stopAutoSync();
     this.autoSyncTimer = setInterval(() => {
-      // Só sincroniza se a página estiver visível para economizar dados e bateria
       if (navigator.onLine && !document.hidden && !this.isSyncing) {
         this.sync(false);
       }
@@ -82,305 +77,198 @@ class TursoSync {
     }));
   }
 
-  // Raw HTTP Pipeline query to Turso
-  async executePipeline(statements) {
+  async pullFromServer() {
     if (!navigator.onLine) {
       throw new Error('Sem conexão com a internet');
     }
 
-    const requests = statements.map(s => {
-      if (typeof s === 'string') {
-        return {
-          type: 'execute',
-          stmt: { sql: s }
-        };
-      }
-      return {
-        type: 'execute',
-        stmt: {
-          sql: s.sql,
-          args: (s.args || []).map(arg => {
-            if (arg === null || arg === undefined) return { type: 'null' };
-            if (typeof arg === 'number') return { type: 'integer', value: String(arg) };
-            return { type: 'text', value: String(arg) };
-          })
-        }
-      };
-    });
-
-    requests.push({ type: 'close' });
-
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
+    const timeout = setTimeout(() => controller.abort(), 9000);
 
     try {
-      const res = await fetch(`${TURSO_CONFIG.dbUrl}/v2/pipeline`, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${TURSO_CONFIG.authToken}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ requests }),
+      const res = await fetch('./api/sync', {
+        method: 'GET',
         signal: controller.signal
       });
-
       clearTimeout(timeout);
 
-      if (!res.ok) {
-        throw new Error(`Erro Turso HTTP: ${res.status}`);
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error('Servidor API não disponível neste endereço.');
       }
 
       const json = await res.json();
-      return json.results || [];
+      if (!res.ok || !json.ok) {
+        throw new Error(json.error || `Erro ao buscar dados (${res.status})`);
+      }
+
+      return {
+        remoteSongs: json.songs || [],
+        remoteEscalas: json.escalas || []
+      };
     } catch (err) {
       clearTimeout(timeout);
       throw err;
     }
   }
 
-  // Parse result rows into object array
-  parseRows(resultObj) {
-    if (!resultObj || !resultObj.response || !resultObj.response.result) return [];
-    const { cols, rows } = resultObj.response.result;
-    return rows.map(row => {
-      const obj = {};
-      cols.forEach((col, idx) => {
-        const cell = row[idx];
-        obj[col.name] = cell ? cell.value : null;
-      });
-      return obj;
-    });
-  }
+  async postSyncAction(payload) {
+    if (!navigator.onLine) {
+      return { ok: false, offline: true };
+    }
 
-  // Pull updates from Turso into LocalStorage
-  async pullFromTurso() {
-    const results = await this.executePipeline([
-      { sql: 'SELECT * FROM songs ORDER BY title ASC;' },
-      { sql: 'SELECT * FROM escalas ORDER BY date ASC;' }
-    ]);
+    const token = this.getAuthToken();
+    if (!token) {
+      throw new Error('Faça login como Coordenação ou ADM para salvar alterações na nuvem.');
+    }
 
-    const remoteSongs = this.parseRows(results[0]).map(r => ({
-      id: r.id,
-      title: r.title,
-      artist: r.artist || '',
-      originalKey: r.originalKey || 'C',
-      currentKey: r.currentKey || r.originalKey || 'C',
-      momentoMissa: r.momentoMissa || 'Outro',
-      tempoLiturgico: r.tempoLiturgico || 'Geral / Qualquer Tempo',
-      bpm: r.bpm || '',
-      capo: r.capo || '',
-      notes: r.notes || '',
-      content: r.content || '',
-      updated_at: r.updated_at ? Number(r.updated_at) : Date.now()
-    }));
-
-    const remoteEscalas = this.parseRows(results[1]).map(r => {
-      let songsMap = {};
-      try {
-        songsMap = JSON.parse(r.songs || '{}');
-      } catch(e) {}
-      return {
-        id: r.id,
-        title: r.title,
-        date: r.date,
-        time: r.time || '19:30',
-        tempoLiturgico: r.tempoLiturgico || 'Tempo Comum',
-        notes: r.notes || '',
-        songs: songsMap,
-        updated_at: r.updated_at ? Number(r.updated_at) : Date.now()
-      };
-    });
-
-    return { remoteSongs, remoteEscalas };
-  }
-
-  // Push local changes to Turso
-  async pushSong(song) {
-    const now = Date.now();
-    song.updated_at = now;
-    const stmt = {
-      sql: `INSERT OR REPLACE INTO songs 
-            (id, title, artist, originalKey, currentKey, momentoMissa, tempoLiturgico, bpm, capo, notes, content, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      args: [
-        song.id,
-        song.title || '',
-        song.artist || '',
-        song.originalKey || 'C',
-        song.currentKey || song.originalKey || 'C',
-        song.momentoMissa || 'Outro',
-        song.tempoLiturgico || 'Geral / Qualquer Tempo',
-        song.bpm || '',
-        song.capo || '',
-        song.notes || '',
-        song.content || '',
-        now
-      ]
-    };
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 9000);
 
     try {
-      await this.executePipeline([stmt]);
+      const res = await fetch('./api/sync', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      clearTimeout(timeout);
+
+      const json = await res.json().catch(() => ({}));
+      if (res.status === 401 || res.status === 403) {
+        if (typeof window.handleAuthExpired === 'function' && res.status === 401) {
+          window.handleAuthExpired();
+        }
+        throw new Error(json.error || 'Sem permissão ou sessão expirada.');
+      }
+      if (!res.ok || !json.ok) {
+        throw new Error(json.error || `Erro HTTP ${res.status}`);
+      }
+      return json;
+    } catch (err) {
+      clearTimeout(timeout);
+      throw err;
+    }
+  }
+
+  async pushSong(song) {
+    try {
+      await this.postSyncAction({ action: 'upsertSong', song });
       return true;
-    } catch(e) {
-      console.warn('Offline: alteração de música salva localmente e enviará quando online:', e);
+    } catch (e) {
+      console.warn('Não foi possível enviar música para a nuvem:', e.message);
+      if (typeof window.showToast === 'function' && navigator.onLine) {
+        window.showToast(e.message);
+      }
       return false;
     }
   }
 
   async deleteSong(songId) {
-    const stmt = {
-      sql: `DELETE FROM songs WHERE id = ?`,
-      args: [songId]
-    };
     try {
-      await this.executePipeline([stmt]);
+      await this.postSyncAction({ action: 'deleteSong', songId });
       return true;
-    } catch(e) {
-      console.warn('Offline: exclusão feita localmente:', e);
+    } catch (e) {
+      console.warn('Não foi possível excluir música na nuvem:', e.message);
+      if (typeof window.showToast === 'function' && navigator.onLine) {
+        window.showToast(e.message);
+      }
       return false;
     }
   }
 
   async pushEscala(escala) {
-    const now = Date.now();
-    escala.updated_at = now;
-    const stmt = {
-      sql: `INSERT OR REPLACE INTO escalas 
-            (id, title, date, time, tempoLiturgico, notes, songs, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      args: [
-        escala.id,
-        escala.title || '',
-        escala.date || '',
-        escala.time || '',
-        escala.tempoLiturgico || '',
-        escala.notes || '',
-        JSON.stringify(escala.songs || {}),
-        now
-      ]
-    };
-
     try {
-      await this.executePipeline([stmt]);
+      await this.postSyncAction({ action: 'upsertEscala', escala });
       return true;
-    } catch(e) {
-      console.warn('Offline: escala salva localmente:', e);
+    } catch (e) {
+      console.warn('Não foi possível enviar escala para a nuvem:', e.message);
+      if (typeof window.showToast === 'function' && navigator.onLine) {
+        window.showToast(e.message);
+      }
       return false;
     }
   }
 
   async deleteEscala(escalaId) {
-    const stmt = {
-      sql: `DELETE FROM escalas WHERE id = ?`,
-      args: [escalaId]
-    };
     try {
-      await this.executePipeline([stmt]);
+      await this.postSyncAction({ action: 'deleteEscala', escalaId });
       return true;
-    } catch(e) {
-      console.warn('Offline: escala excluída localmente:', e);
+    } catch (e) {
+      console.warn('Não foi possível excluir escala na nuvem:', e.message);
+      if (typeof window.showToast === 'function' && navigator.onLine) {
+        window.showToast(e.message);
+      }
       return false;
     }
   }
 
-  // Full Two-Way Sync
+  async bulkUpload(songs, escalas) {
+    return this.postSyncAction({ action: 'bulkUpload', songs, escalas });
+  }
+
+  // Pull & update local cache for offline use
   async sync(force = false) {
     if (!navigator.onLine) {
-      this.notifyStatus('offline', 'Dispositivo offline. Usando dados locais salvos no aparelho.');
+      this.notifyStatus('offline', 'Dispositivo offline. Usando dados salvos no aparelho.');
       return false;
     }
 
-    if (this.isSyncing) return;
+    if (this.isSyncing) return false;
     this.isSyncing = true;
-    this.notifyStatus('syncing', 'Sincronizando com o Turso...');
+    this.notifyStatus('syncing', 'Sincronizando com a nuvem...');
 
     try {
-      const { remoteSongs, remoteEscalas } = await this.pullFromTurso();
-
+      const { remoteSongs, remoteEscalas } = await this.pullFromServer();
       let localUpdated = false;
 
-      // 1. SINCRONIZAR MÚSICAS
-      if (remoteSongs && remoteSongs.length > 0) {
-        const localMap = new Map((window.songs || []).map(s => [s.id, s]));
-        
-        remoteSongs.forEach(rs => {
-          const ls = localMap.get(rs.id);
-          if (!ls) {
-            // Nova música vinda da nuvem
-            localMap.set(rs.id, rs);
-            localUpdated = true;
-          } else {
-            // Atualizar se a remota for mais recente ou se local não tem timestamp
-            const remoteTime = rs.updated_at || 0;
-            const localTime = ls.updated_at || 0;
-            if (remoteTime >= localTime) {
-              localMap.set(rs.id, { ...ls, ...rs });
-              localUpdated = true;
-            }
-          }
-        });
-        window.songs = Array.from(localMap.values());
+      if (Array.isArray(remoteSongs) && remoteSongs.length > 0) {
+        const localStr = JSON.stringify(window.songs || []);
+        const remoteStr = JSON.stringify(remoteSongs);
+        if (localStr !== remoteStr) {
+          window.songs = remoteSongs;
+          localUpdated = true;
+        }
       }
 
-      // 2. SINCRONIZAR ESCALAS / MISSAS
-      if (remoteEscalas && remoteEscalas.length > 0) {
-        const localEscalasMap = new Map((window.escalas || []).map(e => [e.id, e]));
+      if (Array.isArray(remoteEscalas)) {
+        const sortedRemote = [...remoteEscalas].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+        const localEscStr = JSON.stringify(window.escalas || []);
+        const remoteEscStr = JSON.stringify(sortedRemote);
+        if (localEscStr !== remoteEscStr) {
+          window.escalas = sortedRemote;
+          localUpdated = true;
+        }
 
-        remoteEscalas.forEach(re => {
-          const le = localEscalasMap.get(re.id);
-          if (!le) {
-            // Nova missa criada por outro usuário no Turso!
-            localEscalasMap.set(re.id, re);
-            localUpdated = true;
-          } else {
-            // Atualiza dados da missa se na nuvem for mais recente
-            const remoteTime = re.updated_at || 0;
-            const localTime = le.updated_at || 0;
-            if (remoteTime >= localTime) {
-              localEscalasMap.set(re.id, { ...le, ...re });
-              localUpdated = true;
-            }
-          }
-        });
-
-        // Ordena por data
-        const mergedEscalas = Array.from(localEscalasMap.values());
-        mergedEscalas.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-        window.escalas = mergedEscalas;
-
-        // Se o usuário não tem escala ativa ou a atual sumiu, seleciona a mais relevante
-        if (!window.activeEscalaId || !window.escalas.some(e => e.id === window.activeEscalaId)) {
-          if (window.escalas.length > 0) {
+        if (window.escalas.length > 0) {
+          if (!window.activeEscalaId || !window.escalas.some(e => e.id === window.activeEscalaId)) {
             window.activeEscalaId = window.escalas[0].id;
             localStorage.setItem('cifras_liturgia_active_escala_id', window.activeEscalaId);
             localUpdated = true;
           }
+        } else {
+          window.activeEscalaId = null;
+          localStorage.removeItem('cifras_liturgia_active_escala_id');
         }
       }
 
-      // Se houve alterações baixadas da nuvem, salva localmente e atualiza a tela
       if (localUpdated) {
-        if (typeof window.saveSongsLocally === 'function') {
-          window.saveSongsLocally();
-        }
-        if (typeof window.saveEscalasLocally === 'function') {
-          window.saveEscalasLocally();
-        }
-        if (typeof window.renderSongList === 'function') {
-          window.renderSongList();
-        }
-        if (typeof window.renderRoteiro === 'function') {
-          window.renderRoteiro();
-        }
+        if (typeof window.saveSongsLocally === 'function') window.saveSongsLocally();
+        if (typeof window.saveEscalasLocally === 'function') window.saveEscalasLocally();
+        if (typeof window.renderSongList === 'function') window.renderSongList();
+        if (typeof window.renderRoteiro === 'function') window.renderRoteiro();
       }
 
       this.lastSyncTime = Date.now();
       localStorage.setItem('turso_last_sync', String(this.lastSyncTime));
       this.isSyncing = false;
-      this.notifyStatus('synced', 'Dados atualizados com o Turso');
+      this.notifyStatus('synced', 'Dados sincronizados com a nuvem');
       return true;
-    } catch(err) {
-      console.error('Falha na sincronização do Turso:', err);
+    } catch (err) {
+      console.error('Falha na sincronização:', err);
       this.isSyncing = false;
       this.notifyStatus('error', 'Usando cópia local (offline)');
       return false;
@@ -388,5 +276,4 @@ class TursoSync {
   }
 }
 
-// Global Turso Sync instance
 window.tursoSync = new TursoSync();
