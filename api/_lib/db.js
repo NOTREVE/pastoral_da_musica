@@ -6,8 +6,11 @@ const { hashPassword } = require('./auth');
 function getTursoConfig() {
   const dbUrl = (process.env.TURSO_DB_URL || '').trim().replace(/\/+$/, '');
   const authToken = (process.env.TURSO_AUTH_TOKEN || '').trim();
-  if (!dbUrl || !authToken) {
-    throw new Error('Variáveis TURSO_DB_URL e TURSO_AUTH_TOKEN não configuradas na Vercel.');
+  const missing = [];
+  if (!dbUrl) missing.push('TURSO_DB_URL');
+  if (!authToken) missing.push('TURSO_AUTH_TOKEN');
+  if (missing.length > 0) {
+    throw new Error(`Variável não carregada na Vercel: ${missing.join(' e ')}. Confira o nome em Settings → Environment Variables e faça um Redeploy.`);
   }
   return { dbUrl, authToken };
 }
