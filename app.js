@@ -880,38 +880,40 @@ function clearSearch() {
   renderSongList();
 }
 
-function getMomentoIcon(m) {
+const FOLDER_ICON_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`;
+
+function getMomentoColor(m) {
   switch (m) {
-    case 'Entrada': return '🚪';
-    case 'Santíssima Trindade': return '🔺';
-    case 'Ato Penitencial': return '🙇‍♂️';
-    case 'Glória': return '🕊️';
-    case 'Salmo Responsorial': return '📜';
-    case 'Aclamação ao Evangelho': return '📖';
-    case 'Ofertório': return '🌾';
-    case 'Santo': return '👑';
-    case 'Amém': return '🙏';
-    case 'Paz': return '🤝';
-    case 'Cordeiro de Deus': return '🐑';
-    case 'Comunhão': return '🍞';
-    case 'Pós-Comunhão / Ação de Graças': return '🍷';
-    case 'Consagração a Nossa Senhora': return '💙';
-    case 'Final / Envio': return '✝️';
-    case 'Louvor / Adoração': return '🙌';
-    case 'Cântico Mariano': return '🌹';
-    default: return '📁';
+    case 'Entrada': return '#3b82f6';
+    case 'Santíssima Trindade': return '#a855f7';
+    case 'Ato Penitencial': return '#f97316';
+    case 'Glória': return '#eab308';
+    case 'Salmo Responsorial': return '#22c55e';
+    case 'Aclamação ao Evangelho': return '#f59e0b';
+    case 'Ofertório': return '#10b981';
+    case 'Santo': return '#ef4444';
+    case 'Amém': return '#fbbf24';
+    case 'Paz': return '#38bdf8';
+    case 'Cordeiro de Deus': return '#e4e4e7';
+    case 'Comunhão': return '#f59e0b';
+    case 'Pós-Comunhão / Ação de Graças': return '#22c55e';
+    case 'Consagração a Nossa Senhora': return '#60a5fa';
+    case 'Final / Envio': return '#f97316';
+    case 'Louvor / Adoração': return '#ef4444';
+    case 'Cântico Mariano': return '#a855f7';
+    default: return '#9ca3af';
   }
 }
 
-function getTempoIcon(t) {
+function getTempoColor(t) {
   switch (t) {
-    case 'Tempo Comum': return '🌿';
-    case 'Advento': return '🕯️';
-    case 'Natal': return '⭐';
-    case 'Quaresma': return '💜';
-    case 'Páscoa / Pentecostes': return '🔥';
-    case 'Festas e Solenidades': return '🎉';
-    default: return '⛪';
+    case 'Tempo Comum': return '#22c55e';
+    case 'Advento': return '#a855f7';
+    case 'Natal': return '#fbbf24';
+    case 'Quaresma': return '#9333ea';
+    case 'Páscoa / Pentecostes': return '#ef4444';
+    case 'Festas e Solenidades': return '#f59e0b';
+    default: return '#3b82f6';
   }
 }
 
@@ -952,10 +954,9 @@ function renderSongList() {
     if (results.length === 0) {
       container.innerHTML = `
         <div style="text-align:center; padding: 2.5rem 1rem; color: var(--text-muted);">
-          <div style="font-size:2.5rem; margin-bottom:0.5rem;">🔍</div>
-          <p style="font-weight:700; margin-bottom:0.25rem;">Nenhuma cifra encontrada para "${query}"</p>
+          <p style="font-weight:700; margin-bottom:0.25rem; color:var(--text-main);">Nenhuma cifra encontrada para "${query}"</p>
           <p style="font-size:0.85rem; margin-bottom:1rem;">Tente buscar por título, trecho da letra ou artista.</p>
-          <button class="btn-secondary" onclick="clearSearch()" style="font-size:0.85rem; margin:0 auto;">✕ Limpar Busca</button>
+          <button class="btn-secondary" onclick="clearSearch()" style="font-size:0.85rem; margin:0 auto;">Limpar Busca</button>
         </div>
       `;
       return;
@@ -964,9 +965,9 @@ function renderSongList() {
     container.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
         <span style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">
-          🔍 Encontradas <b>${results.length}</b> ${results.length === 1 ? 'música' : 'músicas'}:
+          Encontradas <b>${results.length}</b> ${results.length === 1 ? 'música' : 'músicas'}:
         </span>
-        <button class="control-btn" onclick="clearSearch()" style="font-size:0.75rem;">✕ Limpar Busca</button>
+        <button class="control-btn" onclick="clearSearch()" style="font-size:0.75rem;">Limpar</button>
       </div>
       <div class="song-list">
         ${results.map(s => renderSongCardHTML(s)).join('')}
@@ -989,10 +990,10 @@ function renderSongList() {
     container.innerHTML = `
       <div class="folder-open-header">
         <button class="btn-secondary" onclick="closeFolder()" style="font-size:0.85rem; padding:0.45rem 0.85rem;">
-          <span>⬅ Voltar às Pastas</span>
+          <span>‹ Voltar às Pastas</span>
         </button>
         <div style="text-align:right;">
-          <div style="font-weight:800; font-size:1.05rem; color:var(--accent);">📁 ${activeFolder}</div>
+          <div style="font-weight:800; font-size:1.05rem; color:var(--accent);">${activeFolder}</div>
           <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">${folderSongs.length} ${folderSongs.length === 1 ? 'cifra' : 'cifras'}</div>
         </div>
       </div>
@@ -1011,8 +1012,8 @@ function renderSongList() {
   if (folderMode === 'all') {
     const sorted = [...songs].sort((a, b) => a.title.localeCompare(b.title));
     container.innerHTML = `
-      <div style="margin-bottom:0.75rem; font-size:0.85rem; color:var(--text-muted); font-weight:700;">
-        📋 Repertório Geral (${sorted.length} músicas):
+      <div style="margin-bottom:0.75rem; font-size:0.84rem; color:var(--text-muted); font-weight:700;">
+        Repertório Geral (${sorted.length} músicas)
       </div>
       <div class="song-list">
         ${sorted.map(s => renderSongCardHTML(s)).join('')}
@@ -1031,20 +1032,23 @@ function renderSongList() {
 
     const folderItems = folderKeys.map(key => {
       const count = songs.filter(s => (s.momentoMissa || 'Outro') === key).length;
-      const icon = getMomentoIcon(key);
-      return { key, count, icon };
+      const color = getMomentoColor(key);
+      return { key, count, color };
     }).filter(f => f.count > 0 || MOMENTOS_MISSA.includes(f.key));
 
     container.innerHTML = `
       <div class="folder-view-header">
-        <span style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">
-          📁 Pastas do Repertório (${folderItems.length} momentos):
+        <span style="font-size:0.84rem; color:var(--text-muted); font-weight:700;">
+          Momentos da Missa (${folderItems.length})
         </span>
       </div>
       <div class="folder-grid">
         ${folderItems.map(f => `
-          <div class="folder-card" onclick="openFolder('${f.key}')">
-            <div class="folder-card-icon">${f.icon}</div>
+          <div class="folder-card" style="--folder-color:${f.color};" onclick="openFolder('${f.key}')">
+            <div class="folder-card-top">
+              <div class="folder-card-icon">${FOLDER_ICON_SVG}</div>
+              <span class="folder-card-dot"></span>
+            </div>
             <div class="folder-card-name">${f.key}</div>
             <div class="folder-card-count">${f.count} ${f.count === 1 ? 'cifra' : 'cifras'}</div>
           </div>
@@ -1064,20 +1068,23 @@ function renderSongList() {
 
     const folderItems = folderKeys.map(key => {
       const count = songs.filter(s => (s.tempoLiturgico || 'Geral / Qualquer Tempo') === key).length;
-      const icon = getTempoIcon(key);
-      return { key, count, icon };
+      const color = getTempoColor(key);
+      return { key, count, color };
     });
 
     container.innerHTML = `
       <div class="folder-view-header">
-        <span style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">
-          ⛪ Pastas por Tempo Litúrgico (${folderItems.length} tempos):
+        <span style="font-size:0.84rem; color:var(--text-muted); font-weight:700;">
+          Tempos Litúrgicos (${folderItems.length})
         </span>
       </div>
       <div class="folder-grid">
         ${folderItems.map(f => `
-          <div class="folder-card" onclick="openFolder('${f.key}')">
-            <div class="folder-card-icon">${f.icon}</div>
+          <div class="folder-card" style="--folder-color:${f.color};" onclick="openFolder('${f.key}')">
+            <div class="folder-card-top">
+              <div class="folder-card-icon">${FOLDER_ICON_SVG}</div>
+              <span class="folder-card-dot"></span>
+            </div>
             <div class="folder-card-name">${f.key}</div>
             <div class="folder-card-count">${f.count} ${f.count === 1 ? 'cifra' : 'cifras'}</div>
           </div>
@@ -1412,17 +1419,17 @@ function renderRoteiro() {
             ${activeEscala.title}
           </h3>
           <div style="font-size:0.85rem; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
-            <span>📅 <b>${dayName ? dayName + ', ' : ''}${fDate}</b> ${activeEscala.time ? 'às ' + activeEscala.time : ''}</span>
+            <span><b>${dayName ? dayName + ', ' : ''}${fDate}</b> ${activeEscala.time ? 'às ' + activeEscala.time : ''}</span>
             <span class="badge badge-liturgico">${activeEscala.tempoLiturgico || 'Tempo Comum'}</span>
           </div>
         </div>
-        <div style="font-size:0.8rem; font-weight:700; color:var(--accent); background:rgba(37,99,235,0.12); padding:0.25rem 0.6rem; border-radius:20px;">
-          🎶 ${countFilled} de ${totalMoments} momentos
+        <div class="escala-counter-pill">
+          ${countFilled} de ${totalMoments} momentos
         </div>
       </div>
       ${activeEscala.notes ? `
         <div style="font-size:0.82rem; color:var(--text-muted); border-top:1px dashed var(--border-color); padding-top:0.4rem; margin-top:0.4rem;">
-          👥 <b>Equipe / Obs:</b> ${activeEscala.notes}
+          <b>Equipe / Obs:</b> ${activeEscala.notes}
         </div>
       ` : ''}
     `;
@@ -2534,8 +2541,8 @@ function setupTursoSyncUI() {
       if (textEl) textEl.innerText = 'Sincronizando...';
       if (cloudBadge) {
         cloudBadge.style.color = 'var(--accent)';
-        cloudBadge.style.background = 'rgba(59, 130, 246, 0.2)';
-        cloudBadge.innerText = '⏳ Sincronizando...';
+        cloudBadge.style.background = 'var(--accent-soft)';
+        cloudBadge.innerText = 'Sincronizando...';
       }
     } else if (status === 'error') {
       syncBtn.classList.add('error');
