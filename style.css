@@ -201,6 +201,63 @@ header::before {
   border-radius: 20px;
 }
 
+/* Role-based access control visibility */
+body[data-role="viewer"] [data-requires-role*="coord"],
+body[data-role="viewer"] [data-requires-role*="adm"] {
+  display: none !important;
+}
+body[data-role="coord"] [data-requires-role="adm"] {
+  display: none !important;
+}
+
+.auth-status-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.38rem 0.65rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.auth-status-btn:hover {
+  border-color: var(--accent);
+  background: var(--bg-card-hover);
+}
+
+.auth-status-btn.logged-in {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.user-row-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+}
+
+@media (max-width: 480px) {
+  .sync-status-btn .sync-text {
+    display: none;
+  }
+  .sync-status-btn {
+    padding: 0.45rem;
+  }
+}
+
 .top-actions {
   display: flex;
   align-items: center;
