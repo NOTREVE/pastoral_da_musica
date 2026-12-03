@@ -6,11 +6,11 @@
   --border-color: #24242b;
   --text-main: #fafafa;
   --text-muted: #9ca3af;
-  --accent: #f59e0b;
-  --accent-hover: #d97706;
+  --accent: #f4f4f5;
+  --accent-hover: #d4d4d8;
   --accent-text: #09090b;
-  --accent-soft: rgba(245, 158, 11, 0.1);
-  --accent-border: rgba(245, 158, 11, 0.3);
+  --accent-soft: rgba(255, 255, 255, 0.06);
+  --accent-border: rgba(255, 255, 255, 0.22);
   --chord-color: #fbbf24;
   --chord-bold: 700;
   --danger: #ef4444;
@@ -32,11 +32,11 @@
   --border-color: #e4e4e7;
   --text-main: #18181b;
   --text-muted: #71717a;
-  --accent: #d97706;
-  --accent-hover: #b45309;
+  --accent: #18181b;
+  --accent-hover: #27272a;
   --accent-text: #ffffff;
-  --accent-soft: rgba(217, 119, 6, 0.08);
-  --accent-border: rgba(217, 119, 6, 0.28);
+  --accent-soft: rgba(24, 24, 27, 0.06);
+  --accent-border: rgba(24, 24, 27, 0.22);
   --chord-color: #b45309;
 }
 
@@ -561,7 +561,7 @@ main {
 
 .control-btn:hover {
   background-color: var(--accent);
-  color: white;
+  color: var(--accent-text);
 }
 
 .control-label {
