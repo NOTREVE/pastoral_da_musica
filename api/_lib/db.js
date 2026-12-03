@@ -1,7 +1,7 @@
 // Shared Turso HTTP Pipeline client & schema bootstrap
 // Runs exclusively on the Vercel server; secrets stay in Environment Variables.
 
-const { hashPassword } = require('./auth');
+const { hashPassword, encryptPassword } = require('./auth');
 
 function getTursoConfig() {
   const dbUrl = (process.env.TURSO_DB_URL || '').trim().replace(/\/+$/, '');
@@ -120,11 +120,19 @@ async function ensureDatabaseSchema() {
       name TEXT,
       role TEXT NOT NULL,
       passwordHash TEXT NOT NULL,
+      encryptedPassword TEXT,
       active INTEGER DEFAULT 1,
       created_at INTEGER,
       updated_at INTEGER
     );`
   ]);
+
+  // Migrate existing users table if encryptedPassword column wasn't present yet
+  const colRes = await executePipeline([`PRAGMA table_info(users);`]);
+  const cols = parseRows(colRes[0]);
+  if (cols.length > 0 && !cols.some(c => c.name === 'encryptedPassword')) {
+    await executePipeline([`ALTER TABLE users ADD COLUMN encryptedPassword TEXT;`]);
+  }
 
   // Bootstrap initial ADM account if none exists yet
   const admRes = await executePipeline([
@@ -137,12 +145,13 @@ async function ensureDatabaseSchema() {
     const defaultPass = process.env.ADMIN_PASSWORD || 'Ejc@2026';
     const now = Date.now();
     const admHash = hashPassword(defaultPass);
+    const admEnc = encryptPassword(defaultPass);
 
     await executePipeline([
       {
-        sql: `INSERT OR IGNORE INTO users (id, username, name, role, passwordHash, active, created_at, updated_at)
-              VALUES (?, ?, ?, 'adm', ?, 1, ?, ?);`,
-        args: ['user-adm-1', defaultUser, 'Administrador EJC', admHash, now, now]
+        sql: `INSERT OR IGNORE INTO users (id, username, name, role, passwordHash, encryptedPassword, active, created_at, updated_at)
+              VALUES (?, ?, ?, 'adm', ?, ?, 1, ?, ?);`,
+        args: ['user-adm-1', defaultUser, 'Administrador EJC', admHash, admEnc, now, now]
       }
     ]);
   }

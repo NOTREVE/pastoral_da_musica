@@ -29,6 +29,34 @@ function verifyPassword(password, storedHash) {
   return crypto.timingSafeEqual(derivedBuf, originalBuf);
 }
 
+function getVaultKey() {
+  return crypto.createHash('sha256').update('ejc-pw-vault:' + getSigningSecret()).digest();
+}
+
+function encryptPassword(plainPassword) {
+  if (!plainPassword) return null;
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv('aes-256-gcm', getVaultKey(), iv);
+  const encrypted = Buffer.concat([cipher.update(String(plainPassword), 'utf8'), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return `aes256gcm:${iv.toString('hex')}:${tag.toString('hex')}:${encrypted.toString('hex')}`;
+}
+
+function decryptPassword(payload) {
+  if (!payload || typeof payload !== 'string') return null;
+  const parts = payload.split(':');
+  if (parts.length !== 4 || parts[0] !== 'aes256gcm') return null;
+  try {
+    const [, ivHex, tagHex, dataHex] = parts;
+    const decipher = crypto.createDecipheriv('aes-256-gcm', getVaultKey(), Buffer.from(ivHex, 'hex'));
+    decipher.setAuthTag(Buffer.from(tagHex, 'hex'));
+    const decrypted = Buffer.concat([decipher.update(Buffer.from(dataHex, 'hex')), decipher.final()]);
+    return decrypted.toString('utf8');
+  } catch (e) {
+    return null;
+  }
+}
+
 function toBase64Url(strOrBuf) {
   return Buffer.from(strOrBuf)
     .toString('base64')
@@ -99,6 +127,8 @@ function setCorsHeaders(res) {
 module.exports = {
   hashPassword,
   verifyPassword,
+  encryptPassword,
+  decryptPassword,
   signSessionToken,
   decodeAndVerifyToken,
   extractBearerToken,
