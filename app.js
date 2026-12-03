@@ -1793,37 +1793,9 @@ function prevRoteiroSong() {
 }
 
 function getEscalaSyncUrl(active) {
-  if (!active) return window.location.origin + window.location.pathname;
-  const customSongsToInclude = [];
-  const seenIds = new Set();
-  if (active.songs) {
-    for (const moment in active.songs) {
-      const ids = getEscalaMomentSongIds(active.songs, moment);
-      for (const sId of ids) {
-        if (seenIds.has(sId)) continue;
-        seenIds.add(sId);
-        const foundSong = songs.find(s => s.id === sId);
-        if (foundSong && !foundSong.id.startsWith('ejc-')) {
-          customSongsToInclude.push(foundSong);
-        }
-      }
-    }
-  }
-
-  const payload = {
-    escala: active,
-    customSongs: customSongsToInclude
-  };
-
-  try {
-    const jsonStr = JSON.stringify(payload);
-    const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
-    const baseHref = window.location.origin + window.location.pathname;
-    return `${baseHref}?escala=${encoded}`;
-  } catch(e) {
-    console.error('Erro ao codificar URL da escala:', e);
-    return window.location.origin + window.location.pathname;
-  }
+  const baseHref = window.location.origin + window.location.pathname;
+  if (!active || !active.id) return baseHref;
+  return `${baseHref}?missa=${encodeURIComponent(active.id)}`;
 }
 
 function copyEscalaLink() {
@@ -2349,8 +2321,24 @@ function toggleFullscreen() {
   }
 }
 
+let pendingMissaId = null;
+
 function checkUrlEscalaImport() {
   const urlParams = new URLSearchParams(window.location.search);
+  const missaParam = urlParams.get('missa');
+  if (missaParam) {
+    pendingMissaId = missaParam;
+    const cleanUrl = window.location.origin + window.location.pathname;
+    window.history.replaceState({}, document.title, cleanUrl);
+    if (escalas.some(e => e.id === missaParam)) {
+      activeEscalaId = missaParam;
+      localStorage.setItem('cifras_liturgia_active_escala_id', activeEscalaId);
+      pendingMissaId = null;
+    }
+    switchTab('roteiro');
+    return;
+  }
+
   const escalaParam = urlParams.get('escala');
   if (!escalaParam) return;
 
@@ -2605,6 +2593,12 @@ function setupTursoSyncUI() {
     // Initial sync with remote Turso database
     window.tursoSync.sync().then(success => {
       if (success) {
+        if (pendingMissaId && escalas.some(e => e.id === pendingMissaId)) {
+          activeEscalaId = pendingMissaId;
+          localStorage.setItem('cifras_liturgia_active_escala_id', activeEscalaId);
+          pendingMissaId = null;
+          renderRoteiro();
+        }
         console.log('Sincronização com Turso concluída na inicialização.');
       }
     });
