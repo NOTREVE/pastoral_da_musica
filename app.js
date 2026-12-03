@@ -895,7 +895,40 @@ function clearSearch() {
   renderSongList();
 }
 
-const FOLDER_ICON_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`;
+function getMomentoIcon(m) {
+  switch (m) {
+    case 'Entrada': return '🚪';
+    case 'Santíssima Trindade': return '🔺';
+    case 'Ato Penitencial': return '🙇‍♂️';
+    case 'Glória': return '🕊️';
+    case 'Salmo Responsorial': return '📜';
+    case 'Aclamação ao Evangelho': return '📖';
+    case 'Ofertório': return '🌾';
+    case 'Santo': return '👑';
+    case 'Amém': return '🙏';
+    case 'Paz': return '🤝';
+    case 'Cordeiro de Deus': return '🐑';
+    case 'Comunhão': return '🍞';
+    case 'Pós-Comunhão / Ação de Graças': return '🍷';
+    case 'Consagração a Nossa Senhora': return '💙';
+    case 'Final / Envio': return '✝️';
+    case 'Louvor / Adoração': return '🙌';
+    case 'Cântico Mariano': return '🌹';
+    default: return '📁';
+  }
+}
+
+function getTempoIcon(t) {
+  switch (t) {
+    case 'Tempo Comum': return '🌿';
+    case 'Advento': return '🕯️';
+    case 'Natal': return '⭐';
+    case 'Quaresma': return '💜';
+    case 'Páscoa / Pentecostes': return '🔥';
+    case 'Festas e Solenidades': return '🎉';
+    default: return '⛪';
+  }
+}
 
 function getMomentoColor(m) {
   switch (m) {
@@ -1048,20 +1081,21 @@ function renderSongList() {
     const folderItems = folderKeys.map(key => {
       const count = songs.filter(s => (s.momentoMissa || 'Outro') === key).length;
       const color = getMomentoColor(key);
-      return { key, count, color };
+      const icon = getMomentoIcon(key);
+      return { key, count, color, icon };
     }).filter(f => f.count > 0 || MOMENTOS_MISSA.includes(f.key));
 
     container.innerHTML = `
       <div class="folder-view-header">
         <span style="font-size:0.84rem; color:var(--text-muted); font-weight:700;">
-          Momentos da Missa (${folderItems.length})
+          📁 Momentos da Missa (${folderItems.length})
         </span>
       </div>
       <div class="folder-grid">
         ${folderItems.map(f => `
           <div class="folder-card" style="--folder-color:${f.color};" onclick="openFolder('${f.key}')">
             <div class="folder-card-top">
-              <div class="folder-card-icon">${FOLDER_ICON_SVG}</div>
+              <div class="folder-card-icon">${f.icon}</div>
               <span class="folder-card-dot"></span>
             </div>
             <div class="folder-card-name">${f.key}</div>
@@ -1084,20 +1118,21 @@ function renderSongList() {
     const folderItems = folderKeys.map(key => {
       const count = songs.filter(s => (s.tempoLiturgico || 'Geral / Qualquer Tempo') === key).length;
       const color = getTempoColor(key);
-      return { key, count, color };
+      const icon = getTempoIcon(key);
+      return { key, count, color, icon };
     });
 
     container.innerHTML = `
       <div class="folder-view-header">
         <span style="font-size:0.84rem; color:var(--text-muted); font-weight:700;">
-          Tempos Litúrgicos (${folderItems.length})
+          ⛪ Tempos Litúrgicos (${folderItems.length})
         </span>
       </div>
       <div class="folder-grid">
         ${folderItems.map(f => `
           <div class="folder-card" style="--folder-color:${f.color};" onclick="openFolder('${f.key}')">
             <div class="folder-card-top">
-              <div class="folder-card-icon">${FOLDER_ICON_SVG}</div>
+              <div class="folder-card-icon">${f.icon}</div>
               <span class="folder-card-dot"></span>
             </div>
             <div class="folder-card-name">${f.key}</div>
@@ -2956,6 +2991,7 @@ async function loadUsersList() {
             </div>
           </div>
           <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <button type="button" class="control-btn" onclick="viewUserCredentials('${u.id}')">Ver Dados</button>
             <button type="button" class="control-btn" onclick="openResetUserPasswordModal('${u.id}', '${safeName}')">Nova Senha</button>
             ${!isSelf ? `
               <button type="button" class="control-btn" onclick="toggleUserActive('${u.id}', ${u.active})">${u.active ? 'Desativar' : 'Ativar'}</button>
@@ -3020,6 +3056,70 @@ async function toggleUserActive(id, currentActive) {
     showToast(!currentActive ? 'Usuário ativado!' : 'Usuário desativado.');
   } catch (err) {
     showToast(err.message || 'Erro ao alterar status.');
+  }
+}
+
+let lastRevealedCredentials = null;
+
+async function viewUserCredentials(id) {
+  if (!isAdmin()) return;
+  const bodyEl = document.getElementById('view-user-data-body');
+  if (!bodyEl) return;
+
+  bodyEl.innerHTML = '<p style="color:var(--text-muted); font-size:0.86rem;">Carregando dados...</p>';
+  document.getElementById('modal-view-user-data').style.display = 'flex';
+
+  try {
+    const res = await fetch(`./api/users?id=${encodeURIComponent(id)}&reveal=1`, {
+      method: 'GET',
+      headers: { 'Authorization': `Bearer ${getAuthToken()}` }
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok || !data.user) {
+      throw new Error(data.error || 'Erro ao carregar dados do usuário.');
+    }
+
+    const u = data.user;
+    lastRevealedCredentials = u;
+    const roleLabel = u.role === 'adm' ? 'Administrador (ADM)' : 'Coordenação';
+
+    bodyEl.innerHTML = `
+      <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:10px; padding:0.9rem; display:flex; flex-direction:column; gap:0.55rem;">
+        <div>
+          <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">NOME / PERFIL</div>
+          <div style="font-weight:700; font-size:0.95rem;">${u.name} <span class="badge badge-momento" style="margin-left:0.3rem;">${roleLabel}</span></div>
+        </div>
+        <div>
+          <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">LOGIN (USUÁRIO)</div>
+          <div style="font-family:monospace; font-size:1rem; font-weight:700; color:var(--accent);">${u.username}</div>
+        </div>
+        <div>
+          <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">SENHA</div>
+          ${u.password
+            ? `<div style="font-family:monospace; font-size:1rem; font-weight:700; color:var(--chord-color);">${u.password}</div>`
+            : `<div style="font-size:0.82rem; color:var(--text-muted); font-style:italic;">Senha anterior a esta atualização (protegida). Use "Nova Senha" para definir uma nova visível aqui.</div>`
+          }
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem; flex-wrap:wrap;">
+        ${u.password ? `<button type="button" class="btn-primary" onclick="copyRevealedUserCredentials()">Copiar Login e Senha</button>` : ''}
+        <button type="button" class="btn-secondary" onclick="closeModal('modal-view-user-data')">Fechar</button>
+      </div>
+    `;
+  } catch (err) {
+    bodyEl.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">${err.message}</p>`;
+  }
+}
+
+function copyRevealedUserCredentials() {
+  if (!lastRevealedCredentials) return;
+  const u = lastRevealedCredentials;
+  const text = `Acesso Pastoral da Música (${u.role === 'adm' ? 'ADM' : 'Coordenação'})\nSite: ${window.location.origin}\nUsuário: ${u.username}\nSenha: ${u.password || ''}`;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text);
+    showToast('Login e senha copiados!');
+  } else {
+    alert(text);
   }
 }
 

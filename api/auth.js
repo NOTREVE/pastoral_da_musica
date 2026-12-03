@@ -3,7 +3,7 @@
 // POST -> login OR changePassword / updateProfile
 
 const { executePipeline, parseRows, ensureDatabaseSchema } = require('./_lib/db');
-const { hashPassword, verifyPassword, signSessionToken, setCorsHeaders } = require('./_lib/auth');
+const { hashPassword, verifyPassword, encryptPassword, signSessionToken, setCorsHeaders } = require('./_lib/auth');
 const { readJsonBody, authenticateRequest } = require('./_lib/session');
 
 module.exports = async function handler(req, res) {
@@ -35,7 +35,7 @@ module.exports = async function handler(req, res) {
 
         const userRes = await executePipeline([
           {
-            sql: `SELECT id, username, name, role, passwordHash, active FROM users WHERE lower(username) = ? LIMIT 1;`,
+            sql: `SELECT id, username, name, role, passwordHash, encryptedPassword, active FROM users WHERE lower(username) = ? LIMIT 1;`,
             args: [username]
           }
         ]);
@@ -53,6 +53,16 @@ module.exports = async function handler(req, res) {
         const ok = verifyPassword(password, dbUser.passwordHash);
         if (!ok) {
           return res.status(401).json({ error: 'Usuário ou senha incorretos.' });
+        }
+
+        // Backfill encryptedPassword for legacy rows on successful login
+        if (!dbUser.encryptedPassword) {
+          const enc = encryptPassword(password);
+          if (enc) {
+            await executePipeline([
+              { sql: `UPDATE users SET encryptedPassword = ? WHERE id = ?;`, args: [enc, dbUser.id] }
+            ]).catch(() => {});
+          }
         }
 
         const user = {
@@ -82,7 +92,7 @@ module.exports = async function handler(req, res) {
         }
 
         const userRes = await executePipeline([
-          { sql: `SELECT id, username, name, role, passwordHash FROM users WHERE id = ? LIMIT 1;`, args: [auth.user.id] }
+          { sql: `SELECT id, username, name, role, passwordHash, encryptedPassword FROM users WHERE id = ? LIMIT 1;`, args: [auth.user.id] }
         ]);
         const rows = parseRows(userRes[0]);
         if (rows.length === 0 || !verifyPassword(currentPassword, rows[0].passwordHash)) {
@@ -106,18 +116,20 @@ module.exports = async function handler(req, res) {
 
         const nextName = newNameRaw && newNameRaw.length > 0 ? newNameRaw : dbUser.name;
         let nextHash = dbUser.passwordHash;
+        let nextEnc = dbUser.encryptedPassword || encryptPassword(currentPassword);
         if (newPassword) {
           if (newPassword.length < 4) {
             return res.status(400).json({ error: 'A nova senha deve ter pelo menos 4 caracteres.' });
           }
           nextHash = hashPassword(newPassword);
+          nextEnc = encryptPassword(newPassword);
         }
 
         const now = Date.now();
         await executePipeline([
           {
-            sql: `UPDATE users SET username = ?, name = ?, passwordHash = ?, updated_at = ? WHERE id = ?;`,
-            args: [nextUsername, nextName, nextHash, now, auth.user.id]
+            sql: `UPDATE users SET username = ?, name = ?, passwordHash = ?, encryptedPassword = ?, updated_at = ? WHERE id = ?;`,
+            args: [nextUsername, nextName, nextHash, nextEnc, now, auth.user.id]
           }
         ]);
 

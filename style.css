@@ -1227,16 +1227,8 @@ div[style*="bottom: 0px"]:not(nav):not(footer) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-color);
-  color: var(--folder-color, var(--accent));
-}
-
-[data-theme="light"] .folder-card-icon {
-  background: #f4f4f5;
+  font-size: 1.55rem;
+  line-height: 1;
 }
 
 .folder-card-dot {

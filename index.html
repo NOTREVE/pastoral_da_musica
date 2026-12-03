@@ -124,9 +124,9 @@
 
         <!-- Seletor do Modo de Pastas -->
         <div class="folder-tabs">
-          <button class="folder-tab-btn active" id="tab-folder-momento" onclick="setFolderMode('momento')">Por Momento</button>
-          <button class="folder-tab-btn" id="tab-folder-tempo" onclick="setFolderMode('tempo')">Por Tempo Litúrgico</button>
-          <button class="folder-tab-btn" id="tab-folder-all" onclick="setFolderMode('all')">Todas as Músicas</button>
+          <button class="folder-tab-btn active" id="tab-folder-momento" onclick="setFolderMode('momento')">📁 Por Momento</button>
+          <button class="folder-tab-btn" id="tab-folder-tempo" onclick="setFolderMode('tempo')">⛪ Por Tempo Litúrgico</button>
+          <button class="folder-tab-btn" id="tab-folder-all" onclick="setFolderMode('all')">📋 Todas as Músicas</button>
         </div>
       </div>
 
@@ -685,6 +685,19 @@
           <button type="submit" class="btn-primary">Salvar Senha</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal Ver Dados / Senha do Usuário (ADM) -->
+  <div id="modal-view-user-data" class="modal-overlay">
+    <div class="modal-content" style="max-width:400px;">
+      <div class="modal-header">
+        <h3 style="font-size:1.05rem; font-weight:800;">Dados de Acesso</h3>
+        <button class="control-btn" onclick="closeModal('modal-view-user-data')">✕</button>
+      </div>
+      <div id="view-user-data-body" style="display:flex; flex-direction:column; gap:0.75rem;">
+        <!-- Preenchido via JS -->
+      </div>
     </div>
   </div>
 

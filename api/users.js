@@ -2,7 +2,7 @@
 // Strictly ADM-only management of Coord / ADM accounts
 
 const { executePipeline, parseRows, ensureDatabaseSchema } = require('./_lib/db');
-const { hashPassword, setCorsHeaders } = require('./_lib/auth');
+const { hashPassword, encryptPassword, decryptPassword, setCorsHeaders } = require('./_lib/auth');
 const { readJsonBody, authenticateRequest } = require('./_lib/session');
 
 module.exports = async function handler(req, res) {
@@ -19,8 +19,35 @@ module.exports = async function handler(req, res) {
     }
 
     if (req.method === 'GET') {
+      if (req.query && req.query.reveal === '1' && req.query.id) {
+        const targetId = String(req.query.id).trim();
+        const detailRes = await executePipeline([
+          {
+            sql: `SELECT id, username, name, role, active, encryptedPassword FROM users WHERE id = ? LIMIT 1;`,
+            args: [targetId]
+          }
+        ]);
+        const detailRows = parseRows(detailRes[0]);
+        if (detailRows.length === 0) {
+          return res.status(404).json({ error: 'Usuário não encontrado.' });
+        }
+        const u = detailRows[0];
+        const plainPassword = decryptPassword(u.encryptedPassword);
+        return res.status(200).json({
+          ok: true,
+          user: {
+            id: u.id,
+            username: u.username,
+            name: u.name || u.username,
+            role: u.role,
+            active: Number(u.active) === 1,
+            password: plainPassword
+          }
+        });
+      }
+
       const result = await executePipeline([
-        { sql: `SELECT id, username, name, role, active, created_at, updated_at FROM users ORDER BY role ASC, name ASC;` }
+        { sql: `SELECT id, username, name, role, active, encryptedPassword, created_at, updated_at FROM users ORDER BY role ASC, name ASC;` }
       ]);
       const users = parseRows(result[0]).map(u => ({
         id: u.id,
@@ -28,6 +55,7 @@ module.exports = async function handler(req, res) {
         name: u.name || u.username,
         role: u.role,
         active: Number(u.active) === 1,
+        hasSavedPassword: Boolean(u.encryptedPassword),
         created_at: u.created_at ? Number(u.created_at) : null,
         updated_at: u.updated_at ? Number(u.updated_at) : null
       }));
@@ -58,12 +86,13 @@ module.exports = async function handler(req, res) {
       const now = Date.now();
       const id = 'user-' + now + '-' + Math.random().toString(36).slice(2, 6);
       const passwordHash = hashPassword(password);
+      const encryptedPassword = encryptPassword(password);
 
       await executePipeline([
         {
-          sql: `INSERT INTO users (id, username, name, role, passwordHash, active, created_at, updated_at)
-                VALUES (?, ?, ?, ?, ?, 1, ?, ?);`,
-          args: [id, username, name || username, role, passwordHash, now, now]
+          sql: `INSERT INTO users (id, username, name, role, passwordHash, encryptedPassword, active, created_at, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?);`,
+          args: [id, username, name || username, role, passwordHash, encryptedPassword, now, now]
         }
       ]);
 
@@ -117,6 +146,8 @@ module.exports = async function handler(req, res) {
         }
         updates.push('passwordHash = ?');
         args.push(hashPassword(pw));
+        updates.push('encryptedPassword = ?');
+        args.push(encryptPassword(pw));
       }
 
       if (updates.length === 0) {
