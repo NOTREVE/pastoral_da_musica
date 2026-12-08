@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <rect width="800" height="520" fill="#FFFFFF"/>
+  <!-- Header -->
+  <text x="400" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="#111827">Vamos Celebrar</text>
+  <text x="400" y="64" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4B5563">Sax Alto (Mib) • Transposto p/ Db (C#) • Exemplo de Partitura</text>
+  <text x="740" y="64" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#272D77">♩ = 118 BPM</text>
+
+  <!-- System 1 -->
+  <g transform="translate(50, 110)">
+    <text x="145" y="-12" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#272D77">Db</text>
+    <text x="365" y="-12" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#272D77">Gb</text>
+    <text x="530" y="-12" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#272D77">Db</text>
+
+    <g stroke="#1F2937" stroke-width="1.2">
+      <line x1="0" y1="0" x2="700" y2="0"/>
+      <line x1="0" y1="12" x2="700" y2="12"/>
+      <line x1="0" y1="24" x2="700" y2="24"/>
+      <line x1="0" y1="36" x2="700" y2="36"/>
+      <line x1="0" y1="48" x2="700" y2="48"/>
+      <line x1="0" y1="0" x2="0" y2="48" stroke-width="2"/>
+      <line x1="340" y1="0" x2="340" y2="48"/>
+      <line x1="510" y1="0" x2="510" y2="48"/>
+      <line x1="700" y1="0" x2="700" y2="48"/>
+    </g>
+
+    <text x="10" y="42" font-family="Georgia, serif" font-size="54" fill="#111827">𝄞</text>
+    <text x="52" y="24" font-family="Arial, sans-serif" font-size="16" fill="#111827">♭</text>
+    <text x="62" y="6" font-family="Arial, sans-serif" font-size="16" fill="#111827">♭</text>
+    <text x="72" y="30" font-family="Arial, sans-serif" font-size="16" fill="#111827">♭</text>
+    <text x="82" y="12" font-family="Arial, sans-serif" font-size="16" fill="#111827">♭</text>
+    <text x="102" y="22" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#111827">4</text>
+    <text x="102" y="44" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#111827">4</text>
+
+    <ellipse cx="150" cy="42" rx="6" ry="4.5" transform="rotate(-15 150 42)" fill="#111827"/>
+    <line x1="155" y1="42" x2="155" y2="12" stroke="#111827" stroke-width="1.5"/>
+    <ellipse cx="195" cy="36" rx="6" ry="4.5" transform="rotate(-15 195 36)" fill="#111827"/>
+    <line x1="200" y1="36" x2="200" y2="6" stroke="#111827" stroke-width="1.5"/>
+    <ellipse cx="240" cy="30" rx="6" ry="4.5" transform="rotate(-15 240 30)" fill="#111827"/>
+    <line x1="245" y1="30" x2="245" y2="0" stroke="#111827" stroke-width="1.5"/>
+    <ellipse cx="285" cy="24" rx="6" ry="4.5" transform="rotate(-15 285 24)" fill="#111827"/>
+    <line x1="290" y1="24" x2="290" y2="-6" stroke="#111827" stroke-width="1.5"/>
+
+    <ellipse cx="370" cy="18" rx="6" ry="4.5" transform="rotate(-15 370 18)" fill="#111827"/>
+    <line x1="375" y1="18" x2="375" y2="-12" stroke="#111827" stroke-width="1.5"/>
+    <ellipse cx="420" cy="24" rx="6" ry="4.5" transform="rotate(-15 420 24)" fill="#111827"/>
+    <line x1="425" y1="24" x2="425" y2="-6" stroke="#111827" stroke-width="1.5"/>
+    <ellipse cx="465" cy="30" rx="6" ry="4.5" transform="rotate(-15 465 30)" fill="none" stroke="#111827" stroke-width="1.8"/>
+    <line x1="470" y1="30" x2="470" y2="0" stroke="#111827" stroke-width="1.5"/>
+
+    <ellipse cx="535" cy="36" rx="6" ry="4.5" transform="rotate(-15 535 36)" fill="#111827"/>
+    <line x1="540" y1="36" x2="540" y2="6" stroke="#111827" stroke-width="1.5"/>
+    <ellipse cx="585" cy="42" rx="6" ry="4.5" transform="rotate(-15 585 42)" fill="#111827"/>
+    <line x1="590" y1="42" x2="590" y2="12" stroke="#111827" stroke-width="1.5"/>
+    <ellipse cx="640" cy="48" rx="7" ry="5" fill="none" stroke="#111827" stroke-width="2"/>
+
+    <text x="150" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#374151">To - dos</text>
+    <text x="220" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#374151">reu - ni - dos</text>
+    <text x="370" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#374151">na</text>
+    <text x="442" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#374151">ca - sa</text>
+    <text x="535" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#374151">de</text>
+    <text x="640" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#374151">Deus</text>
+  </g>
+
+  <!-- System 2 (Refrão) -->
+  <g transform="translate(50, 260)">
+    <text x="0" y="-26" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#6B7280">[Refrão - Sax Alto Mib]</text>
+    <text x="105" y="-12" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#272D77">Db</text>
+    <text x="315" y="-12" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#272D77">Gb</text>
+    <text x="515" y="-12" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#272D77">Ab</text>
+
+    <g stroke="#1F2937" stroke-width="1.2">
+      <line x1="0" y1="0" x2="700" y2="0"/>
+      <line x1="0" y1="12" x2="700" y2="12"/>
+      <line x1="0" y1="24" x2="700" y2="24"/>
+      <line x1="0" y1="36" x2="700" y2="36"/>
+      <line x1="0" y1="48" x2="700" y2="48"/>
+      <line x1="0" y1="0" x2="0" y2="48" stroke-width="2"/>
+      <line x1="290" y1="0" x2="290" y2="48"/>
+      <line x1="490" y1="0" x2="490" y2="48"/>
+      <line x1="693" y1="0" x2="693" y2="48"/>
+      <line x1="700" y1="0" x2="700" y2="48" stroke-width="3"/>
+    </g>
+
+    <text x="10" y="42" font-family="Georgia, serif" font-size="54" fill="#111827">𝄞</text>
+    <text x="52" y="24" font-family="Arial, sans-serif" font-size="16" fill="#111827">♭</text>
+    <text x="62" y="6" font-family="Arial, sans-serif" font-size="16" fill="#111827">♭</text>
+
+    <ellipse cx="110" cy="36" rx="6" ry="4.5" transform="rotate(-15 110 36)" fill="#111827"/>
+    <line x1="115" y1="36" x2="115" y2="6" stroke="#111827" stroke-width="1.5"/>
+    <ellipse cx="160" cy="30" rx="6" ry="4.5" transform="rotate(-15 160 30)" fill="#111827"/>
+    <line x1="165" y1="30" x2="165" y2="0" stroke="#111827" stroke-width="1.5"/>
+    <ellipse cx="215" cy="24" rx="6" ry="4.5" transform="rotate(-15 215 24)" fill="#111827"/>
+    <line x1="220" y1="24" x2="220" y2="-6" stroke="#111827" stroke-width="1.5"/>
+
+    <ellipse cx="320" cy="18" rx="6" ry="4.5" transform="rotate(-15 320 18)" fill="#111827"/>
+    <line x1="325" y1="18" x2="325" y2="-12" stroke="#111827" stroke-width="1.5"/>
+    <ellipse cx="375" cy="24" rx="6" ry="4.5" transform="rotate(-15 375 24)" fill="#111827"/>
+    <line x1="380" y1="24" x2="380" y2="-6" stroke="#111827" stroke-width="1.5"/>
+    <ellipse cx="430" cy="30" rx="6" ry="4.5" transform="rotate(-15 430 30)" fill="#111827"/>
+    <line x1="435" y1="30" x2="435" y2="0" stroke="#111827" stroke-width="1.5"/>
+
+    <ellipse cx="525" cy="30" rx="6" ry="4.5" transform="rotate(-15 525 30)" fill="#111827"/>
+    <line x1="530" y1="30" x2="530" y2="0" stroke="#111827" stroke-width="1.5"/>
+    <ellipse cx="600" cy="36" rx="7" ry="5" fill="none" stroke="#111827" stroke-width="2"/>
+
+    <text x="110" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#374151">Va - mos</text>
+    <text x="190" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#374151">ce - le - brar,</text>
+    <text x="320" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#374151">Deus</text>
+    <text x="402" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#374151">es - tá a - qui</text>
+    <text x="525" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#374151">no</text>
+    <text x="600" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#374151">meio de nós</text>
+  </g>
+
+  <rect x="40" y="420" width="720" height="65" rx="10" fill="#F5F3FA" stroke="#272D77" stroke-width="1"/>
+  <text x="400" y="448" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#272D77">Partitura de Exemplo (Sax Alto Mib) — EJC Glória do Goitá</text>
+  <text x="400" y="468" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4B5563">Você pode substituir pelo link do Google Drive ou foto/PDF da partitura real na opção "Editar".</text>
+</svg>

@@ -226,10 +226,19 @@ class TursoSync {
       let localUpdated = false;
 
       if (Array.isArray(remoteSongs) && remoteSongs.length > 0) {
+        const mergedRemote = remoteSongs.map(rs => {
+          if ((!Array.isArray(rs.partituras) || rs.partituras.length === 0) && typeof DEFAULT_SONGS !== 'undefined') {
+            const def = DEFAULT_SONGS.find(d => d.id === rs.id);
+            if (def && Array.isArray(def.partituras) && def.partituras.length > 0) {
+              return { ...rs, partituras: def.partituras };
+            }
+          }
+          return rs;
+        });
         const localStr = JSON.stringify(window.songs || []);
-        const remoteStr = JSON.stringify(remoteSongs);
+        const remoteStr = JSON.stringify(mergedRemote);
         if (localStr !== remoteStr) {
-          window.songs = remoteSongs;
+          window.songs = mergedRemote;
           localUpdated = true;
         }
       }

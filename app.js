@@ -57,7 +57,19 @@ const DEFAULT_SONGS = [
     "bpm": "118",
     "capo": "Sem capotraste",
     "notes": "Entrada animada do EJC",
-    "content": "Tom: E\n\n[Intro] E  A  E  D\n        E  A  E  D  A\n\nE                     A                 E\nTodos reunidos na casa de Deus\nA                             B\nCom cantos de alegria e grande louvor\nA                             B\nVamos celebrar os feitos do Senhor\nA                         E\nE sua bondade que nunca tem fim\n\nE                     A                 E\nTodos reunidos na casa de Deus\nA                             B\nCom cantos de alegria e grande louvor\nA                             B\nVamos celebrar os feitos do Senhor\nA                         E\nE sua bondade que nunca tem fim\n\n[Refrão]\nE              A\nVamos celebrar, Deus está aqui\nE              A\nVamos celebrar, Deus está aqui\nB\nNo meio de nós\nE              A\nVamos celebrar, Deus está aqui\nE              A\nVamos celebrar, Deus está aqui\nB\nNo meio de nós\nA    B          E\nEle está presente aqui!\n\nE                         A           E\nQuando estamos juntos unidos a Ti\nA                         B\nPara elevar a nossa oração\nA                         B\nUm canto de alegria surge entre nós\nA                         E\nEm adoração ao Teu eterno amor"
+    "content": "Tom: E\n\n[Intro] E  A  E  D\n        E  A  E  D  A\n\nE                     A                 E\nTodos reunidos na casa de Deus\nA                             B\nCom cantos de alegria e grande louvor\nA                             B\nVamos celebrar os feitos do Senhor\nA                         E\nE sua bondade que nunca tem fim\n\nE                     A                 E\nTodos reunidos na casa de Deus\nA                             B\nCom cantos de alegria e grande louvor\nA                             B\nVamos celebrar os feitos do Senhor\nA                         E\nE sua bondade que nunca tem fim\n\n[Refrão]\nE              A\nVamos celebrar, Deus está aqui\nE              A\nVamos celebrar, Deus está aqui\nB\nNo meio de nós\nE              A\nVamos celebrar, Deus está aqui\nE              A\nVamos celebrar, Deus está aqui\nB\nNo meio de nós\nA    B          E\nEle está presente aqui!\n\nE                         A           E\nQuando estamos juntos unidos a Ti\nA                         B\nPara elevar a nossa oração\nA                         B\nUm canto de alegria surge entre nós\nA                         E\nEm adoração ao Teu eterno amor",
+    "partituras": [
+      {
+        "instrument": "Violino (Dó)",
+        "url": "./partitura-exemplo-violino.svg",
+        "fileName": "partitura-exemplo-violino.svg"
+      },
+      {
+        "instrument": "Sax Alto (Mib)",
+        "url": "./partitura-exemplo-sax.svg",
+        "fileName": "partitura-exemplo-sax.svg"
+      }
+    ]
   },
   {
     "id": "ejc-2",
