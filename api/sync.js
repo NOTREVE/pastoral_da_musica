@@ -7,10 +7,11 @@ const { setCorsHeaders } = require('./_lib/auth');
 const { readJsonBody, authenticateRequest } = require('./_lib/session');
 
 function buildUpsertSongStmt(song, now) {
+  const partituras = Array.isArray(song.partituras) ? song.partituras : [];
   return {
     sql: `INSERT OR REPLACE INTO songs
-          (id, title, artist, originalKey, currentKey, momentoMissa, tempoLiturgico, bpm, capo, notes, content, updated_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
+          (id, title, artist, originalKey, currentKey, momentoMissa, tempoLiturgico, bpm, capo, notes, content, partituras, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
     args: [
       String(song.id),
       String(song.title || ''),
@@ -23,6 +24,7 @@ function buildUpsertSongStmt(song, now) {
       String(song.capo || ''),
       String(song.notes || ''),
       String(song.content || ''),
+      JSON.stringify(partituras),
       now
     ]
   };
@@ -60,20 +62,28 @@ module.exports = async function handler(req, res) {
         { sql: 'SELECT * FROM escalas ORDER BY date ASC;' }
       ]);
 
-      const songs = parseRows(results[0]).map(r => ({
-        id: r.id,
-        title: r.title,
-        artist: r.artist || '',
-        originalKey: r.originalKey || 'C',
-        currentKey: r.currentKey || r.originalKey || 'C',
-        momentoMissa: r.momentoMissa || 'Outro',
-        tempoLiturgico: r.tempoLiturgico || 'Geral / Qualquer Tempo',
-        bpm: r.bpm || '',
-        capo: r.capo || '',
-        notes: r.notes || '',
-        content: r.content || '',
-        updated_at: r.updated_at ? Number(r.updated_at) : Date.now()
-      }));
+      const songs = parseRows(results[0]).map(r => {
+        let partituras = [];
+        try {
+          partituras = JSON.parse(r.partituras || '[]');
+          if (!Array.isArray(partituras)) partituras = [];
+        } catch (e) {}
+        return {
+          id: r.id,
+          title: r.title,
+          artist: r.artist || '',
+          originalKey: r.originalKey || 'C',
+          currentKey: r.currentKey || r.originalKey || 'C',
+          momentoMissa: r.momentoMissa || 'Outro',
+          tempoLiturgico: r.tempoLiturgico || 'Geral / Qualquer Tempo',
+          bpm: r.bpm || '',
+          capo: r.capo || '',
+          notes: r.notes || '',
+          content: r.content || '',
+          partituras,
+          updated_at: r.updated_at ? Number(r.updated_at) : Date.now()
+        };
+      });
 
       const escalas = parseRows(results[1]).map(r => {
         let songsMap = {};

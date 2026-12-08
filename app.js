@@ -532,6 +532,8 @@ const DEFAULT_SONGS = [
 // App State
 let songs = [];
 let activeSongId = null;
+let viewerPartituraMode = false;
+let activePartituraIndex = 0;
 let semitoneDelta = 0;
 let viewerMinorMode = false;
 let fontSize = 15;
@@ -978,6 +980,7 @@ function renderSongCardHTML(s) {
           <span class="badge badge-liturgico">${s.tempoLiturgico || 'Geral'}</span>
           ${s.bpm ? `<span>${s.bpm} BPM</span>` : ''}
           ${s.capo && s.capo !== 'Sem capotraste' ? `<span class="badge badge-momento">${s.capo}</span>` : ''}
+          ${Array.isArray(s.partituras) && s.partituras.length > 0 ? `<span class="badge badge-partitura">🎼 Partitura${s.partituras.length > 1 ? ` (${s.partituras.length})` : ''}</span>` : ''}
         </div>
       </div>
       <div style="color:var(--text-muted); font-size:1.2rem; margin-left:0.5rem;">›</div>
@@ -1180,8 +1183,312 @@ function openSongViewer(songId, fromRoteiro = false) {
   }
 
   updateViewerChords();
+  updatePartituraButtonVisibility(song);
+  showPartituraMode(false);
   closeKeyPopover();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ==========================================
+// PARTITURAS (VIEWER + EDITOR COMPARTILHADO)
+// ==========================================
+const PARTITURA_INSTRUMENTS = [
+  'Geral / Melodia',
+  'Violino (Dó)',
+  'Sax Alto (Mib)',
+  'Sax Tenor (Sib)',
+  'Flauta',
+  'Clarinete (Sib)',
+  'Trompete (Sib)',
+  'Teclado / Piano',
+  'Outro'
+];
+
+function escapeHtmlAttr(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function updatePartituraButtonVisibility(song) {
+  const btn = document.getElementById('btn-toggle-partitura');
+  if (!btn) return;
+  const list = Array.isArray(song && song.partituras) ? song.partituras : [];
+  if (list.length > 0) {
+    btn.style.display = 'inline-flex';
+    btn.innerHTML = `<span>🎼 Partitura${list.length > 1 ? ` (${list.length})` : ''}</span>`;
+  } else {
+    btn.style.display = 'none';
+  }
+}
+
+function togglePartituraView() {
+  showPartituraMode(!viewerPartituraMode);
+}
+
+function showPartituraMode(show) {
+  const song = songs.find(s => s.id === activeSongId);
+  const list = Array.isArray(song && song.partituras) ? song.partituras : [];
+  viewerPartituraMode = Boolean(show) && list.length > 0;
+
+  const chordBox = document.getElementById('chord-container-box');
+  const controlBar = document.querySelector('#view-viewer .control-bar');
+  const panel = document.getElementById('partitura-viewer-panel');
+  const btn = document.getElementById('btn-toggle-partitura');
+
+  if (viewerPartituraMode) {
+    if (isAutoScrolling) toggleAutoScroll();
+    if (chordBox) chordBox.style.display = 'none';
+    if (controlBar) controlBar.style.display = 'none';
+    if (panel) panel.style.display = 'block';
+    if (btn) {
+      btn.classList.add('active');
+      btn.innerHTML = '<span>🎸 Ver Cifra</span>';
+    }
+    if (activePartituraIndex >= list.length) activePartituraIndex = 0;
+    renderActivePartitura();
+  } else {
+    if (chordBox) chordBox.style.display = 'block';
+    if (controlBar) controlBar.style.display = 'flex';
+    if (panel) panel.style.display = 'none';
+    if (btn) {
+      btn.classList.remove('active');
+      btn.innerHTML = `<span>🎼 Partitura${list.length > 1 ? ` (${list.length})` : ''}</span>`;
+    }
+  }
+}
+
+function selectPartituraIndex(idx) {
+  activePartituraIndex = idx;
+  renderActivePartitura();
+}
+
+function normalizePartituraSource(rawUrl) {
+  const url = String(rawUrl || '').trim();
+  if (!url) return { type: 'empty', previewUrl: '', externalUrl: '' };
+
+  if (url.startsWith('data:image/') || /\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(url)) {
+    return { type: 'image', previewUrl: url, externalUrl: url };
+  }
+
+  // Google Drive link -> embed /preview
+  const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i) ||
+                         url.match(/drive\.google\.com\/(?:open|uc)\?[^#]*id=([^&#]+)/i);
+  if (driveFileMatch && driveFileMatch[1]) {
+    const fileId = driveFileMatch[1];
+    return {
+      type: 'iframe',
+      previewUrl: `https://drive.google.com/file/d/${fileId}/preview`,
+      externalUrl: url
+    };
+  }
+
+  return { type: 'iframe', previewUrl: url, externalUrl: url };
+}
+
+function renderActivePartitura() {
+  const song = songs.find(s => s.id === activeSongId);
+  const list = Array.isArray(song && song.partituras) ? song.partituras : [];
+  const tabsEl = document.getElementById('partitura-instrument-tabs');
+  const displayEl = document.getElementById('partitura-display-area');
+  const extLink = document.getElementById('partitura-open-external');
+  if (!tabsEl || !displayEl) return;
+
+  if (list.length === 0) {
+    tabsEl.innerHTML = '';
+    displayEl.innerHTML = '<p style="color:var(--text-muted); padding:2rem; text-align:center;">Nenhuma partitura cadastrada para esta música.</p>';
+    return;
+  }
+
+  tabsEl.innerHTML = list.map((item, idx) => `
+    <button type="button" class="partitura-tab-btn ${idx === activePartituraIndex ? 'active' : ''}" onclick="selectPartituraIndex(${idx})">
+      ${escapeHtmlAttr(item.instrument || `Partitura ${idx + 1}`)}
+    </button>
+  `).join('');
+
+  const current = list[activePartituraIndex] || list[0];
+  const src = normalizePartituraSource(current.url);
+
+  if (extLink) {
+    if (src.externalUrl && !src.externalUrl.startsWith('data:')) {
+      extLink.href = src.externalUrl;
+      extLink.style.display = 'inline-flex';
+    } else if (src.externalUrl && src.externalUrl.startsWith('data:')) {
+      extLink.href = src.externalUrl;
+      extLink.setAttribute('download', `${(song.title || 'partitura').replace(/\s+/g, '_')}_${current.instrument || 'geral'}`);
+      extLink.style.display = 'inline-flex';
+    } else {
+      extLink.style.display = 'none';
+    }
+  }
+
+  if (src.type === 'image') {
+    displayEl.innerHTML = `<img src="${escapeHtmlAttr(src.previewUrl)}" alt="Partitura ${escapeHtmlAttr(current.instrument || '')}" class="partitura-img">`;
+  } else if (src.type === 'iframe') {
+    displayEl.innerHTML = `<iframe src="${escapeHtmlAttr(src.previewUrl)}" class="partitura-frame" allow="autoplay"></iframe>`;
+  } else {
+    displayEl.innerHTML = '<p style="color:var(--text-muted); padding:2rem; text-align:center;">Link de partitura inválido.</p>';
+  }
+}
+
+function renderPartituraEditor(mode, partituras) {
+  const container = document.getElementById(`${mode}-partituras-list`);
+  if (!container) return;
+  const items = Array.isArray(partituras) ? partituras : [];
+
+  if (items.length === 0) {
+    container.innerHTML = '<div class="partitura-empty-hint">Nenhuma partitura anexada. Clique em "+ Adicionar Partitura" se quiser incluir.</div>';
+    return;
+  }
+
+  container.innerHTML = items.map((item, idx) => {
+    const inst = item.instrument || 'Geral / Melodia';
+    const isCustom = !PARTITURA_INSTRUMENTS.includes(inst);
+    const options = PARTITURA_INSTRUMENTS.map(opt =>
+      `<option value="${escapeHtmlAttr(opt)}" ${(!isCustom && opt === inst) || (isCustom && opt === 'Outro') ? 'selected' : ''}>${escapeHtmlAttr(opt)}</option>`
+    ).join('');
+    const isDataUrl = String(item.url || '').startsWith('data:');
+    const displayUrl = isDataUrl ? '' : (item.url || '');
+    const fileLabel = isDataUrl ? (item.fileName || 'Arquivo anexado offline') : '';
+
+    return `
+      <div class="partitura-editor-row" data-index="${idx}">
+        <div class="partitura-row-top">
+          <select class="partitura-instrument-select" onchange="onPartituraInstrumentChange(this)">
+            ${options}
+          </select>
+          <input type="text" class="partitura-instrument-custom" placeholder="Nome do instrumento" value="${isCustom ? escapeHtmlAttr(inst) : ''}" style="display:${isCustom ? 'block' : 'none'};">
+          <button type="button" class="control-btn" style="color:var(--danger);" onclick="removePartituraRow('${mode}', ${idx})" title="Remover partitura">✕</button>
+        </div>
+        <div class="partitura-row-bottom">
+          <input type="text" class="partitura-url-input" placeholder="Cole o link (Google Drive, PDF ou imagem)" value="${escapeHtmlAttr(displayUrl)}" data-dataurl="${isDataUrl ? escapeHtmlAttr(item.url) : ''}" data-filename="${escapeHtmlAttr(fileLabel)}" oninput="this.dataset.dataurl=''; this.dataset.filename='';">
+          <label class="btn-secondary partitura-upload-btn">
+            <span>📎 Arquivo</span>
+            <input type="file" accept="image/*,application/pdf" style="display:none;" onchange="handlePartituraFileUpload(this, '${mode}', ${idx})">
+          </label>
+        </div>
+        ${fileLabel ? `<div class="partitura-file-badge">✅ ${escapeHtmlAttr(fileLabel)}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+function onPartituraInstrumentChange(selectEl) {
+  const row = selectEl.closest('.partitura-editor-row');
+  const customInput = row ? row.querySelector('.partitura-instrument-custom') : null;
+  if (customInput) {
+    customInput.style.display = selectEl.value === 'Outro' ? 'block' : 'none';
+  }
+}
+
+function collectPartiturasFromEditor(mode) {
+  const container = document.getElementById(`${mode}-partituras-list`);
+  if (!container) return [];
+  const rows = container.querySelectorAll('.partitura-editor-row');
+  const result = [];
+  rows.forEach(row => {
+    const selectEl = row.querySelector('.partitura-instrument-select');
+    const customEl = row.querySelector('.partitura-instrument-custom');
+    const urlEl = row.querySelector('.partitura-url-input');
+    const inst = (selectEl && selectEl.value === 'Outro' && customEl && customEl.value.trim())
+      ? customEl.value.trim()
+      : (selectEl ? selectEl.value : 'Geral / Melodia');
+    const dataUrl = urlEl ? (urlEl.dataset.dataurl || '') : '';
+    const textUrl = urlEl ? urlEl.value.trim() : '';
+    const finalUrl = dataUrl || textUrl;
+    if (finalUrl) {
+      result.push({
+        instrument: inst,
+        url: finalUrl,
+        fileName: urlEl && urlEl.dataset.filename ? urlEl.dataset.filename : ''
+      });
+    }
+  });
+  return result;
+}
+
+function addPartituraRow(mode) {
+  const current = collectPartiturasFromEditorKeepEmpty(mode);
+  current.push({ instrument: 'Geral / Melodia', url: '', fileName: '' });
+  renderPartituraEditor(mode, current);
+}
+
+function removePartituraRow(mode, idx) {
+  const current = collectPartiturasFromEditorKeepEmpty(mode);
+  current.splice(idx, 1);
+  renderPartituraEditor(mode, current);
+}
+
+function collectPartiturasFromEditorKeepEmpty(mode) {
+  const container = document.getElementById(`${mode}-partituras-list`);
+  if (!container) return [];
+  const rows = container.querySelectorAll('.partitura-editor-row');
+  return Array.from(rows).map(row => {
+    const selectEl = row.querySelector('.partitura-instrument-select');
+    const customEl = row.querySelector('.partitura-instrument-custom');
+    const urlEl = row.querySelector('.partitura-url-input');
+    const inst = (selectEl && selectEl.value === 'Outro' && customEl && customEl.value.trim())
+      ? customEl.value.trim()
+      : (selectEl ? selectEl.value : 'Geral / Melodia');
+    const dataUrl = urlEl ? (urlEl.dataset.dataurl || '') : '';
+    const textUrl = urlEl ? urlEl.value.trim() : '';
+    return {
+      instrument: inst,
+      url: dataUrl || textUrl,
+      fileName: urlEl && urlEl.dataset.filename ? urlEl.dataset.filename : ''
+    };
+  });
+}
+
+function handlePartituraFileUpload(inputEl, mode, idx) {
+  const file = inputEl.files && inputEl.files[0];
+  if (!file) return;
+
+  const applyDataUrl = (dataUrl, fileName) => {
+    const items = collectPartiturasFromEditorKeepEmpty(mode);
+    if (!items[idx]) return;
+    items[idx].url = dataUrl;
+    items[idx].fileName = fileName;
+    renderPartituraEditor(mode, items);
+    showToast('Partitura anexada!');
+  };
+
+  if (file.type.startsWith('image/')) {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxWidth = 1600;
+        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const compressed = canvas.toDataURL('image/jpeg', 0.82);
+        applyDataUrl(compressed, file.name);
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+    return;
+  }
+
+  if (file.type === 'application/pdf') {
+    if (file.size > 1.5 * 1024 * 1024) {
+      alert('PDF maior que 1,5 MB. Para PDFs grandes, suba no Google Drive e cole o link aqui para manter o app rápido!');
+      inputEl.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (ev) => applyDataUrl(ev.target.result, file.name);
+    reader.readAsDataURL(file);
+    return;
+  }
+
+  alert('Formato não suportado. Envie uma imagem (JPG/PNG) ou PDF.');
 }
 
 function toggleKeyPopover(event) {
@@ -2169,7 +2476,8 @@ function saveNewSong(e) {
     bpm,
     capo: capoDetected || 'Sem capotraste',
     notes,
-    content
+    content,
+    partituras: collectPartiturasFromEditor('add')
   };
 
   songs.unshift(newSong);
@@ -2178,6 +2486,7 @@ function saveNewSong(e) {
     window.tursoSync.pushSong(newSong);
   }
   document.getElementById('form-add-song').reset();
+  renderPartituraEditor('add', []);
   importedCapoCache = '';
   showToast('Música adicionada e salva offline com sucesso!');
   switchTab('songs');
@@ -2213,6 +2522,7 @@ function openEditSongModal(songId) {
   document.getElementById('edit-bpm').value = song.bpm || '';
   document.getElementById('edit-notes').value = song.notes || '';
   document.getElementById('edit-content').value = song.content || '';
+  renderPartituraEditor('edit', song.partituras || []);
 
   document.getElementById('modal-edit-song').style.display = 'flex';
 }
@@ -2232,6 +2542,7 @@ function saveEditedSong(e) {
   song.bpm = document.getElementById('edit-bpm').value.trim();
   song.notes = document.getElementById('edit-notes').value.trim();
   song.content = document.getElementById('edit-content').value;
+  song.partituras = collectPartiturasFromEditor('edit');
 
   saveSongs();
   if (window.tursoSync) {
@@ -2442,6 +2753,7 @@ window.addEventListener('DOMContentLoaded', () => {
   checkUrlEscalaImport();
   renderSongList();
   renderRoteiro();
+  renderPartituraEditor('add', []);
 
   // Populate Select filters (if present)
   const filterMomento = document.getElementById('filter-momento');
