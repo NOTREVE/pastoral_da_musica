@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ejc-cifras-v26';
+const CACHE_NAME = 'ejc-cifras-v27';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -6,7 +6,9 @@ const ASSETS_TO_CACHE = [
   './app.js',
   './turso-sync.js',
   './manifest.json',
-  './logo.jpg'
+  './logo.jpg',
+  './partitura-exemplo-violino.svg',
+  './partitura-exemplo-sax.svg'
 ];
 
 self.addEventListener('install', (event) => {
