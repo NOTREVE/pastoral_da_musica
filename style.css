@@ -1264,3 +1264,175 @@ div[style*="bottom: 0px"]:not(nav):not(footer) {
   gap: 0.75rem;
   flex-wrap: wrap;
 }
+
+/* ==========================================
+   PARTITURAS (VIEWER & EDITOR)
+   ========================================== */
+.btn-partitura-toggle {
+  background-color: var(--accent) !important;
+  color: var(--accent-text) !important;
+  border-color: var(--accent) !important;
+  font-weight: 700;
+}
+
+.btn-partitura-toggle:hover {
+  background-color: var(--accent-hover) !important;
+}
+
+.badge-partitura {
+  background-color: var(--accent-soft);
+  color: var(--text-main);
+  border: 1px solid var(--accent-border);
+}
+
+.partitura-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.partitura-panel-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-main);
+}
+
+.partitura-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.partitura-tab-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.partitura-tab-btn.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.partitura-panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.partitura-display-area {
+  padding: 0.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 360px;
+}
+
+.partitura-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+
+.partitura-frame {
+  width: 100%;
+  height: 75vh;
+  min-height: 460px;
+  border: none;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.partitura-form-box {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.85rem;
+}
+
+.partitura-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.35rem;
+}
+
+.partitura-form-hint {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-bottom: 0.65rem;
+}
+
+.partitura-editor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.partitura-empty-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.partitura-editor-row {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.partitura-row-top {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.partitura-row-top select,
+.partitura-row-top input {
+  flex: 1;
+}
+
+.partitura-row-bottom {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.partitura-row-bottom .partitura-url-input {
+  flex: 1;
+}
+
+.partitura-upload-btn {
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.partitura-file-badge {
+  font-size: 0.75rem;
+  color: var(--success);
+  font-weight: 600;
+}

@@ -250,6 +250,15 @@
             <textarea id="input-content" placeholder="Cole a cifra aqui...&#10;G          D/F#&#10;Venho Senhor minha vida oferecer..." required></textarea>
           </div>
 
+          <div class="form-group partitura-form-box">
+            <div class="partitura-form-header">
+              <label style="margin:0;">🎼 Partituras (Sax, Violino, Flauta, etc. - opcional)</label>
+              <button type="button" class="btn-secondary" style="font-size:0.78rem; padding:0.35rem 0.65rem;" onclick="addPartituraRow('add')">+ Adicionar Partitura</button>
+            </div>
+            <p class="partitura-form-hint">Cole um link (Google Drive, PDF ou imagem) ou envie uma foto/PDF leve direto do aparelho.</p>
+            <div id="add-partituras-list" class="partitura-editor-list"></div>
+          </div>
+
           <button type="submit" class="btn-primary" style="width:100%; padding:0.9rem;">
             Salvar Cifra no Repertório
           </button>
@@ -322,9 +331,14 @@
       <!-- Top info -->
       <div class="viewer-header">
         <div class="viewer-header-top">
-          <button class="control-btn" onclick="switchTab('songs')">
-            <span>‹ Voltar</span>
-          </button>
+          <div style="display:flex; gap:0.4rem; align-items:center;">
+            <button class="control-btn" onclick="switchTab('songs')">
+              <span>‹ Voltar</span>
+            </button>
+            <button id="btn-toggle-partitura" class="control-btn btn-partitura-toggle" onclick="togglePartituraView()" style="display:none;" title="Alternar entre Cifra e Partitura">
+              <span>🎼 Partitura</span>
+            </button>
+          </div>
           <div style="display:flex; gap:0.4rem;" data-requires-role="coord,adm">
             <button class="control-btn" onclick="openEditSongModal()" title="Editar Cifra">
               <span>Editar</span>
@@ -404,8 +418,24 @@
       </div>
 
       <!-- Folha da Cifra Monospaçada -->
-      <div class="chord-container">
+      <div id="chord-container-box" class="chord-container">
         <pre id="chord-sheet-display" class="chord-sheet"></pre>
+      </div>
+
+      <!-- Visualizador de Partitura (Sax, Violino, Flauta, etc.) -->
+      <div id="partitura-viewer-panel" class="partitura-panel" style="display:none;">
+        <div class="partitura-panel-bar">
+          <div id="partitura-instrument-tabs" class="partitura-tabs"></div>
+          <div class="partitura-panel-actions">
+            <a id="partitura-open-external" href="#" target="_blank" rel="noopener" class="control-btn" style="text-decoration:none;">
+              <span>↗ Abrir</span>
+            </a>
+            <button type="button" class="control-btn" onclick="showPartituraMode(false)">
+              <span>🎸 Ver Cifra</span>
+            </button>
+          </div>
+        </div>
+        <div id="partitura-display-area" class="partitura-display-area"></div>
       </div>
 
     </section>
@@ -561,6 +591,15 @@
         <div class="form-group">
           <label>Cifra e Letra *</label>
           <textarea id="edit-content" style="min-height:280px;" required></textarea>
+        </div>
+
+        <div class="form-group partitura-form-box">
+          <div class="partitura-form-header">
+            <label style="margin:0;">🎼 Partituras (Sax, Violino, Flauta, etc.)</label>
+            <button type="button" class="btn-secondary" style="font-size:0.78rem; padding:0.35rem 0.65rem;" onclick="addPartituraRow('edit')">+ Adicionar Partitura</button>
+          </div>
+          <p class="partitura-form-hint">Cole um link (Google Drive, PDF ou imagem) ou envie uma foto/PDF leve direto do aparelho.</p>
+          <div id="edit-partituras-list" class="partitura-editor-list"></div>
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:0.5rem;">
