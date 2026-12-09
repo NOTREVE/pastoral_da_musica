@@ -1056,7 +1056,7 @@ function renderSongList() {
           <span>‹ Voltar às Pastas</span>
         </button>
         <div style="text-align:right;">
-          <div style="font-weight:800; font-size:1.05rem; color:var(--accent);">${activeFolder}</div>
+          <div style="font-weight:800; font-size:1.05rem; color:var(--text-main);">${activeFolder}</div>
           <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">${folderSongs.length} ${folderSongs.length === 1 ? 'cifra' : 'cifras'}</div>
         </div>
       </div>
@@ -1817,7 +1817,7 @@ function renderRoteiro() {
         <div class="roteiro-card">
           <div class="roteiro-moment-name">
             ${moment}
-            ${editable ? `<div style="font-size:0.7rem; font-weight:600; color:var(--accent); margin-top:0.15rem;">Múltiplas músicas</div>` : ''}
+            ${editable ? `<div style="font-size:0.7rem; font-weight:600; color:var(--text-main); margin-top:0.15rem;">Múltiplas músicas</div>` : ''}
           </div>
           <div class="roteiro-song-selected">
             ${selectedSongs.length > 0 ? `
@@ -1826,7 +1826,7 @@ function renderRoteiro() {
                   <div class="roteiro-multi-item">
                     <div class="roteiro-multi-item-info" onclick="openSongViewer('${s.id}')" style="cursor:pointer;">
                       <span style="color:var(--text-muted); font-size:0.78rem;">${idx + 1}.</span>
-                      <span style="color:var(--accent); font-weight:700;">${s.title}</span>
+                      <span style="color:var(--text-main); font-weight:700;">${s.title}</span>
                       <span class="badge badge-key">${s.originalKey}</span>
                       ${s.capo && s.capo !== 'Sem capotraste' ? `<span class="badge badge-momento">${s.capo}</span>` : ''}
                     </div>
@@ -1856,7 +1856,7 @@ function renderRoteiro() {
         <div class="roteiro-moment-name">${moment}</div>
         <div class="roteiro-song-selected" ${selectedSong ? `onclick="openSongViewer('${selectedSong.id}')" style="cursor:pointer;"` : ''}>
           ${selectedSong ? `
-            <span style="color:var(--accent); font-weight:700;">${selectedSong.title}</span>
+            <span style="color:var(--text-main); font-weight:700;">${selectedSong.title}</span>
             <span class="badge badge-key" style="margin-left:0.5rem;">${selectedSong.originalKey}</span>
             ${selectedSong.capo && selectedSong.capo !== 'Sem capotraste' ? `<span class="badge badge-momento" style="margin-left:0.3rem;">${selectedSong.capo}</span>` : ''}
           ` : `<span style="color:var(--text-muted);font-style:italic;">Nenhuma música selecionada</span>`}
@@ -3304,7 +3304,7 @@ async function loadUsersList() {
           <div>
             <div style="font-weight:700; font-size:0.95rem;">
               ${u.name || u.username}
-              ${isSelf ? '<span style="font-size:0.72rem; color:var(--accent); font-weight:600; margin-left:0.35rem;">(Você)</span>' : ''}
+              ${isSelf ? '<span style="font-size:0.72rem; color:var(--text-main); font-weight:600; margin-left:0.35rem;">(Você)</span>' : ''}
             </div>
             <div style="font-size:0.78rem; color:var(--text-muted); display:flex; gap:0.45rem; flex-wrap:wrap; margin-top:0.2rem; align-items:center;">
               <span>Login: <b>${u.username}</b></span>
@@ -3415,12 +3415,12 @@ async function viewUserCredentials(id) {
         </div>
         <div>
           <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">LOGIN (USUÁRIO)</div>
-          <div style="font-family:monospace; font-size:1rem; font-weight:700; color:var(--accent);">${u.username}</div>
+          <div style="font-family:monospace; font-size:1rem; font-weight:700; color:var(--text-main);">${u.username}</div>
         </div>
         <div>
           <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">SENHA</div>
           ${u.password
-            ? `<div style="font-family:monospace; font-size:1rem; font-weight:700; color:var(--chord-color);">${u.password}</div>`
+            ? `<div style="font-family:monospace; font-size:1rem; font-weight:700; color:var(--text-main);">${u.password}</div>`
             : `<div style="font-size:0.82rem; color:var(--text-muted); font-style:italic;">Senha anterior a esta atualização (protegida). Use "Nova Senha" para definir uma nova visível aqui.</div>`
           }
         </div>

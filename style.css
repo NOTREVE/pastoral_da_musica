@@ -5,7 +5,7 @@
   --bg-input: #07060d;
   --border-color: #1f2459;
   --text-main: #FEFCFF;
-  --text-muted: #b5b3c9;
+  --text-muted: #FEFCFF;
   --accent: #272D77;
   --accent-hover: #353d99;
   --accent-text: #FEFCFF;
@@ -194,7 +194,7 @@ header::before {
 .escala-counter-pill {
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--text-main);
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
   padding: 0.2rem 0.6rem;
@@ -234,7 +234,7 @@ body[data-role="coord"] [data-requires-role="adm"] {
 .auth-status-btn.logged-in {
   border-color: var(--accent-border);
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--text-main);
 }
 
 .user-row-card {
@@ -526,7 +526,7 @@ main {
 
 .badge-momento {
   background-color: rgba(255, 255, 255, 0.06);
-  color: #d4d4d8;
+  color: var(--text-main);
   border: 1px solid var(--border-color);
 }
 
@@ -752,7 +752,7 @@ main {
 
 .key-pill:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--text-main);
 }
 
 .key-pill.is-original {
@@ -1099,7 +1099,7 @@ div[style*="bottom: 0px"]:not(nav):not(footer) {
 
   .tab-btn.active {
     background-color: var(--accent-soft);
-    color: var(--accent);
+    color: var(--text-main);
     border: 1px solid var(--accent-border);
   }
 
