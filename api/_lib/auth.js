@@ -2,7 +2,8 @@
 
 const crypto = require('crypto');
 
-const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days (ADM)
+const COORD_SESSION_TTL_MS = 30 * 60 * 1000; // 30 minutes (Coord)
 
 function getSigningSecret() {
   const configured = (process.env.AUTH_SECRET || '').trim();
@@ -72,11 +73,12 @@ function fromBase64Url(b64u) {
 }
 
 function signSessionToken(user) {
+  const ttlMs = user.role === 'coord' ? COORD_SESSION_TTL_MS : SESSION_TTL_MS;
   const payload = {
     sub: user.id,
     username: user.username,
     role: user.role,
-    exp: Date.now() + SESSION_TTL_MS
+    exp: Date.now() + ttlMs
   };
   const encodedPayload = toBase64Url(JSON.stringify(payload));
   const sig = crypto

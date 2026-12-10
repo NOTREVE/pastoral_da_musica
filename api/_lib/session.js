@@ -63,6 +63,7 @@ async function authenticateRequest(req, allowedRoles = ['coord', 'adm']) {
   }
 
   return {
+    expiresAt: decoded.exp,
     user: {
       id: user.id,
       username: user.username,

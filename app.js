@@ -872,6 +872,7 @@ function switchTab(tabName) {
   } else if (tabName === 'users') {
     populateOwnAccountForm();
     loadLoginLogs(false);
+    initAdmPushUI();
     loadUsersList();
   }
 }
@@ -3013,6 +3014,7 @@ function canEditContent() {
 }
 
 function requireEditorAccess() {
+  if (checkCoordSessionExpiration()) return false;
   if (canEditContent()) return true;
   showToast('Apenas Coordenação ou ADM pode fazer alterações.');
   return false;
@@ -3053,6 +3055,41 @@ function applyAuthState() {
   }
 }
 
+function saveAuthSession(user, token, expiresAt) {
+  currentAuthUser = user;
+  localStorage.setItem('cifras_auth_token', token);
+  localStorage.setItem('cifras_auth_user', JSON.stringify(user));
+  let expMs = Number(expiresAt || 0);
+  if (!expMs && token && token.includes('.')) {
+    try {
+      let b64 = token.split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const payload = JSON.parse(atob(b64));
+      if (payload && payload.exp) expMs = Number(payload.exp);
+    } catch (e) {}
+  }
+  if (!expMs && user && user.role === 'coord') {
+    expMs = Date.now() + 30 * 60 * 1000;
+  }
+  if (expMs) {
+    localStorage.setItem('cifras_auth_exp', String(expMs));
+  } else {
+    localStorage.removeItem('cifras_auth_exp');
+  }
+}
+
+function checkCoordSessionExpiration() {
+  if (!currentAuthUser || currentAuthUser.role !== 'coord') return false;
+  const expMs = Number(localStorage.getItem('cifras_auth_exp') || 0);
+  if (expMs && Date.now() > expMs) {
+    handleAuthExpired('Sessão de Coordenação expirada (limite de 30 min). Faça login novamente.');
+    return true;
+  }
+  return false;
+}
+
+let coordSessionCheckTimer = null;
+
 function initAuthSession() {
   const savedUser = localStorage.getItem('cifras_auth_user');
   const token = getAuthToken();
@@ -3065,7 +3102,18 @@ function initAuthSession() {
   } else {
     currentAuthUser = null;
   }
+
+  if (checkCoordSessionExpiration()) {
+    return;
+  }
+
   applyAuthState();
+
+  if (!coordSessionCheckTimer) {
+    coordSessionCheckTimer = setInterval(() => {
+      checkCoordSessionExpiration();
+    }, 15000);
+  }
 
   // Validate token silently with server when online
   if (token && navigator.onLine) {
@@ -3078,8 +3126,7 @@ function initAuthSession() {
         if (!ct.includes('application/json')) return;
         const data = await res.json();
         if (res.ok && data.authenticated && data.user) {
-          currentAuthUser = data.user;
-          localStorage.setItem('cifras_auth_user', JSON.stringify(data.user));
+          saveAuthSession(data.user, token, data.expiresAt);
           applyAuthState();
         } else if (res.status === 401 || res.status === 403) {
           handleAuthExpired();
@@ -3089,13 +3136,14 @@ function initAuthSession() {
   }
 }
 
-window.handleAuthExpired = function() {
+window.handleAuthExpired = function(customMsg) {
   currentAuthUser = null;
   localStorage.removeItem('cifras_auth_token');
   localStorage.removeItem('cifras_auth_user');
+  localStorage.removeItem('cifras_auth_exp');
   applyAuthState();
   switchTab('songs');
-  showToast('Sessão encerrada. Faça login novamente se precisar editar.');
+  showToast(customMsg || 'Sessão encerrada. Faça login novamente se precisar editar.');
 };
 
 function openAuthModal() {
@@ -3166,12 +3214,11 @@ async function submitLogin(e) {
       throw new Error(data.error || 'Usuário ou senha inválidos.');
     }
 
-    currentAuthUser = data.user;
-    localStorage.setItem('cifras_auth_token', data.token);
-    localStorage.setItem('cifras_auth_user', JSON.stringify(data.user));
+    saveAuthSession(data.user, data.token, data.expiresAt);
     applyAuthState();
     closeModal('modal-auth');
-    showToast(`Bem-vindo(a), ${data.user.name || data.user.username}!`);
+    const welcomeExtra = data.user.role === 'coord' ? ' (sessão de 30 min)' : '';
+    showToast(`Bem-vindo(a), ${data.user.name || data.user.username}!${welcomeExtra}`);
   } catch (err) {
     if (errEl) {
       errEl.innerText = err.message || 'Falha ao entrar.';
@@ -3189,6 +3236,7 @@ function logoutUser() {
   currentAuthUser = null;
   localStorage.removeItem('cifras_auth_token');
   localStorage.removeItem('cifras_auth_user');
+  localStorage.removeItem('cifras_auth_exp');
   applyAuthState();
   closeModal('modal-auth');
   switchTab('songs');
@@ -3213,9 +3261,7 @@ async function submitCoordPasswordChange(e) {
     if (!res.ok || !data.ok) {
       throw new Error(data.error || 'Erro ao atualizar senha.');
     }
-    localStorage.setItem('cifras_auth_token', data.token);
-    localStorage.setItem('cifras_auth_user', JSON.stringify(data.user));
-    currentAuthUser = data.user;
+    saveAuthSession(data.user, data.token, data.expiresAt);
     document.getElementById('form-coord-change-pw').reset();
     closeModal('modal-auth');
     showToast('Senha alterada com sucesso!');
@@ -3654,6 +3700,7 @@ async function clearLoginLogs() {
 function syncAdmLoginNotificationsState() {
   if (isAdmin()) {
     loadLoginLogs(true);
+    initAdmPushUI();
     if (!admLoginPollTimer) {
       admLoginPollTimer = setInterval(() => {
         if (isAdmin() && document.visibilityState === 'visible') {
@@ -3669,5 +3716,124 @@ function syncAdmLoginNotificationsState() {
       clearInterval(admLoginPollTimer);
       admLoginPollTimer = null;
     }
+  }
+}
+
+function urlBase64ToUint8Array(base64String) {
+  const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const rawData = atob(base64);
+  const outputArray = new Uint8Array(rawData.length);
+  for (let i = 0; i < rawData.length; ++i) {
+    outputArray[i] = rawData.charCodeAt(i);
+  }
+  return outputArray;
+}
+
+async function initAdmPushUI() {
+  if (!isAdmin()) return;
+  const btn = document.getElementById('btn-adm-push-toggle');
+  const statusEl = document.getElementById('adm-push-status');
+  if (!btn || !statusEl) return;
+
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+    btn.style.display = 'none';
+    statusEl.innerText = 'Push nativo não suportado neste navegador. No iPhone, adicione o app à Tela de Início primeiro.';
+    return;
+  }
+
+  btn.style.display = 'inline-flex';
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    if (sub && Notification.permission === 'granted') {
+      btn.innerText = 'Desativar Push no Celular';
+      btn.classList.remove('btn-primary');
+      btn.classList.add('control-btn');
+      statusEl.innerText = 'Push ativo neste aparelho: você receberá notificação com o ícone do app mesmo fechado.';
+    } else if (Notification.permission === 'denied') {
+      btn.innerText = 'Notificações Bloqueadas';
+      btn.disabled = true;
+      statusEl.innerText = 'As notificações estão bloqueadas nas configurações do navegador para este site.';
+    } else {
+      btn.innerText = 'Ativar Push no Celular';
+      btn.disabled = false;
+      btn.classList.add('btn-primary');
+      btn.classList.remove('control-btn');
+      statusEl.innerText = 'Ative para receber notificações de login na barra do celular (estilo WhatsApp).';
+    }
+  } catch (err) {
+    statusEl.innerText = 'Abra pelo link online (HTTPS) para ativar o Push no celular.';
+  }
+}
+
+async function toggleAdmPushNotifications() {
+  if (!isAdmin()) return;
+  const btn = document.getElementById('btn-adm-push-toggle');
+  if (!navigator.onLine) {
+    showToast('Conecte-se à internet para configurar notificações push.');
+    return;
+  }
+
+  if (btn) btn.disabled = true;
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const existing = await reg.pushManager.getSubscription();
+
+    if (existing) {
+      await fetch('./api/push', {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${getAuthToken()}`
+        },
+        body: JSON.stringify({ endpoint: existing.endpoint })
+      }).catch(() => {});
+      await existing.unsubscribe();
+      showToast('Notificações push desativadas neste aparelho.');
+      await initAdmPushUI();
+      return;
+    }
+
+    const permission = await Notification.requestPermission();
+    if (permission !== 'granted') {
+      showToast('Permissão de notificação negada no navegador.');
+      await initAdmPushUI();
+      return;
+    }
+
+    const keyRes = await fetch('./api/push', {
+      headers: { 'Authorization': `Bearer ${getAuthToken()}` }
+    });
+    const keyData = await keyRes.json();
+    if (!keyRes.ok || !keyData.ok || !keyData.publicKey) {
+      throw new Error(keyData.error || 'Não foi possível obter a chave de push.');
+    }
+
+    const subscription = await reg.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: urlBase64ToUint8Array(keyData.publicKey)
+    });
+
+    const saveRes = await fetch('./api/push', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${getAuthToken()}`
+      },
+      body: JSON.stringify({ subscription })
+    });
+    const saveData = await saveRes.json();
+    if (!saveRes.ok || !saveData.ok) {
+      throw new Error(saveData.error || 'Erro ao salvar inscrição push.');
+    }
+
+    showToast('Push ativado! Você receberá notificações de login neste aparelho.');
+    await initAdmPushUI();
+  } catch (err) {
+    showToast(err.message || 'Erro ao configurar push.');
+    await initAdmPushUI();
+  } finally {
+    if (btn && Notification.permission !== 'denied') btn.disabled = false;
   }
 }

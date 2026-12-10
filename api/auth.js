@@ -3,8 +3,9 @@
 // POST -> login OR changePassword / updateProfile
 
 const { executePipeline, parseRows, ensureDatabaseSchema } = require('./_lib/db');
-const { hashPassword, verifyPassword, encryptPassword, signSessionToken, setCorsHeaders } = require('./_lib/auth');
+const { hashPassword, verifyPassword, encryptPassword, signSessionToken, decodeAndVerifyToken, setCorsHeaders } = require('./_lib/auth');
 const { readJsonBody, authenticateRequest } = require('./_lib/session');
+const { sendAdmLoginPushNotification } = require('./_lib/push');
 
 module.exports = async function handler(req, res) {
   setCorsHeaders(res);
@@ -18,7 +19,7 @@ module.exports = async function handler(req, res) {
       if (auth.error) {
         return res.status(auth.errorStatus).json({ authenticated: false, error: auth.error });
       }
-      return res.status(200).json({ authenticated: true, user: auth.user });
+      return res.status(200).json({ authenticated: true, user: auth.user, expiresAt: auth.expiresAt });
     }
 
     if (req.method === 'POST') {
@@ -83,7 +84,15 @@ module.exports = async function handler(req, res) {
           }
         ]).catch(() => {});
 
-        return res.status(200).json({ ok: true, token, user });
+        await sendAdmLoginPushNotification({
+          username: dbUser.username,
+          name: dbUser.name || dbUser.username,
+          role: dbUser.role,
+          loggedAt: now
+        }).catch(() => {});
+
+        const decoded = decodeAndVerifyToken(token);
+        return res.status(200).json({ ok: true, token, user, expiresAt: decoded ? decoded.exp : null });
       }
 
       if (action === 'changeOwnCredentials') {
@@ -150,8 +159,9 @@ module.exports = async function handler(req, res) {
           role: dbUser.role
         };
         const token = signSessionToken(updatedUser);
+        const decoded = decodeAndVerifyToken(token);
 
-        return res.status(200).json({ ok: true, token, user: updatedUser });
+        return res.status(200).json({ ok: true, token, user: updatedUser, expiresAt: decoded ? decoded.exp : null });
       }
 
       return res.status(400).json({ error: 'Ação inválida.' });

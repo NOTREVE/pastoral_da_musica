@@ -133,6 +133,16 @@ async function ensureDatabaseSchema() {
       name TEXT,
       role TEXT NOT NULL,
       logged_at INTEGER NOT NULL
+    );`,
+    `CREATE TABLE IF NOT EXISTS app_settings (
+      key TEXT PRIMARY KEY,
+      value TEXT
+    );`,
+    `CREATE TABLE IF NOT EXISTS push_subscriptions (
+      endpoint TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL,
+      subscription_json TEXT NOT NULL,
+      updated_at INTEGER NOT NULL
     );`
   ]);
 

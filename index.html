@@ -455,11 +455,13 @@
               </p>
             </div>
             <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <button type="button" id="btn-adm-push-toggle" class="btn-primary" style="font-size:0.78rem; padding:0.42rem 0.75rem;" onclick="toggleAdmPushNotifications()">Ativar Push no Celular</button>
               <button type="button" class="control-btn" onclick="markLoginLogsAsRead()">Marcar lidas</button>
               <button type="button" class="control-btn" onclick="loadLoginLogs(true)">Atualizar</button>
               <button type="button" class="control-btn" style="color:var(--danger);" onclick="clearLoginLogs()">Limpar</button>
             </div>
           </div>
+          <div id="adm-push-status" style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.7rem;"></div>
           <div id="login-logs-container" style="display:flex; flex-direction:column; gap:0.55rem;">
             <!-- Renderizado via JS -->
           </div>
