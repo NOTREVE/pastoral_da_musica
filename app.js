@@ -871,6 +871,7 @@ function switchTab(tabName) {
     renderRoteiro();
   } else if (tabName === 'users') {
     populateOwnAccountForm();
+    loadLoginLogs(false);
     loadUsersList();
   }
 }
@@ -3046,6 +3047,10 @@ function applyAuthState() {
 
   // Re-render current views to toggle edit buttons cleanly
   if (typeof renderRoteiro === 'function') renderRoteiro();
+
+  if (typeof syncAdmLoginNotificationsState === 'function') {
+    syncAdmLoginNotificationsState();
+  }
 }
 
 function initAuthSession() {
@@ -3497,5 +3502,172 @@ async function deleteUserAccount(id, username) {
     showToast(`Usuário "${username}" excluído.`);
   } catch (err) {
     showToast(err.message || 'Erro ao excluir usuário.');
+  }
+}
+
+// ------------------------------------------
+// ADM LOGIN NOTIFICATIONS
+// ------------------------------------------
+const ADM_LAST_SEEN_LOGIN_KEY = 'cifras_adm_last_seen_login_at';
+let cachedLoginLogs = [];
+let lastToastedLoginId = null;
+let admLoginPollTimer = null;
+
+function formatLoginDateTime(ts) {
+  const d = new Date(Number(ts) || Date.now());
+  const dateStr = d.toLocaleDateString('pt-BR');
+  const timeStr = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  return { dateStr, timeStr };
+}
+
+function getAdmLastSeenLoginAt() {
+  return Number(localStorage.getItem(ADM_LAST_SEEN_LOGIN_KEY) || 0);
+}
+
+function updateAdmLoginBadge(logs) {
+  const badge = document.getElementById('adm-login-badge');
+  if (!badge) return;
+  if (!isAdmin() || !Array.isArray(logs)) {
+    badge.style.display = 'none';
+    return;
+  }
+  const lastSeen = getAdmLastSeenLoginAt();
+  const unreadCount = logs.filter(l => Number(l.logged_at) > lastSeen).length;
+  if (unreadCount > 0) {
+    badge.innerText = unreadCount > 99 ? '99+' : String(unreadCount);
+    badge.style.display = 'inline-flex';
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+function renderLoginLogs(logs) {
+  const container = document.getElementById('login-logs-container');
+  if (!container) return;
+
+  if (!Array.isArray(logs) || logs.length === 0) {
+    container.innerHTML = '<p style="color:var(--text-muted); font-size:0.85rem;">Nenhum registro de acesso encontrado ainda.</p>';
+    return;
+  }
+
+  const lastSeen = getAdmLastSeenLoginAt();
+  container.innerHTML = logs.map(log => {
+    const { dateStr, timeStr } = formatLoginDateTime(log.logged_at);
+    const isNew = Number(log.logged_at) > lastSeen;
+    const roleLabel = log.role === 'adm' ? 'ADM' : 'Coordenação';
+    return `
+      <div class="login-log-item ${isNew ? 'is-new' : ''}">
+        <div>
+          <div style="font-weight:700; font-size:0.92rem; display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+            <span>${log.name || log.username}</span>
+            <span style="font-size:0.78rem; color:var(--text-muted); font-weight:500;">(@${log.username})</span>
+            <span class="badge badge-momento">${roleLabel}</span>
+            ${isNew ? '<span class="badge" style="background:rgba(34,197,94,0.18); color:#22c55e; border:1px solid rgba(34,197,94,0.4);">Novo</span>' : ''}
+          </div>
+          <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.2rem;">
+            Data: <b>${dateStr}</b> • Horário: <b>${timeStr}</b>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function loadLoginLogs(showToastNotice = false) {
+  if (!isAdmin()) return;
+  const container = document.getElementById('login-logs-container');
+
+  if (!navigator.onLine) {
+    if (container && cachedLoginLogs.length === 0) {
+      container.innerHTML = '<p style="color:var(--text-muted); font-size:0.85rem;">Conecte-se à internet para ver as notificações de acesso.</p>';
+    }
+    return;
+  }
+
+  try {
+    const res = await fetch('./api/users?logs=1', {
+      headers: { 'Authorization': `Bearer ${getAuthToken()}` }
+    });
+    const ct = res.headers.get('content-type') || '';
+    if (!ct.includes('application/json')) return;
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || 'Erro ao carregar notificações de acesso.');
+    }
+
+    cachedLoginLogs = data.logs || [];
+    updateAdmLoginBadge(cachedLoginLogs);
+    renderLoginLogs(cachedLoginLogs);
+
+    if (showToastNotice) {
+      const lastSeen = getAdmLastSeenLoginAt();
+      const unread = cachedLoginLogs.filter(l => Number(l.logged_at) > lastSeen);
+      if (unread.length > 0 && unread[0].id !== lastToastedLoginId) {
+        const latest = unread[0];
+        lastToastedLoginId = latest.id;
+        const { dateStr, timeStr } = formatLoginDateTime(latest.logged_at);
+        const extra = unread.length > 1 ? ` (+${unread.length - 1})` : '';
+        showToast(`Novo login: ${latest.name || latest.username} (${latest.username}) em ${dateStr} às ${timeStr}${extra}`);
+      }
+    }
+  } catch (err) {
+    if (container) {
+      container.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">${err.message}</p>`;
+    }
+  }
+}
+
+function markLoginLogsAsRead() {
+  if (!isAdmin()) return;
+  const latestTs = cachedLoginLogs.length > 0
+    ? Math.max(Date.now(), Number(cachedLoginLogs[0].logged_at || 0))
+    : Date.now();
+  localStorage.setItem(ADM_LAST_SEEN_LOGIN_KEY, String(latestTs));
+  updateAdmLoginBadge(cachedLoginLogs);
+  renderLoginLogs(cachedLoginLogs);
+  showToast('Notificações de acesso marcadas como lidas.');
+}
+
+async function clearLoginLogs() {
+  if (!isAdmin()) return;
+  if (!confirm('Deseja limpar todo o histórico de notificações de acesso?')) return;
+
+  try {
+    const res = await fetch('./api/users?logs=1', {
+      method: 'DELETE',
+      headers: { 'Authorization': `Bearer ${getAuthToken()}` }
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || 'Erro ao limpar notificações.');
+    }
+    cachedLoginLogs = [];
+    localStorage.setItem(ADM_LAST_SEEN_LOGIN_KEY, String(Date.now()));
+    updateAdmLoginBadge([]);
+    renderLoginLogs([]);
+    showToast('Histórico de notificações limpo.');
+  } catch (err) {
+    showToast(err.message || 'Erro ao limpar notificações.');
+  }
+}
+
+function syncAdmLoginNotificationsState() {
+  if (isAdmin()) {
+    loadLoginLogs(true);
+    if (!admLoginPollTimer) {
+      admLoginPollTimer = setInterval(() => {
+        if (isAdmin() && document.visibilityState === 'visible') {
+          loadLoginLogs(true);
+        }
+      }, 60000);
+    }
+  } else {
+    cachedLoginLogs = [];
+    lastToastedLoginId = null;
+    updateAdmLoginBadge([]);
+    if (admLoginPollTimer) {
+      clearInterval(admLoginPollTimer);
+      admLoginPollTimer = null;
+    }
   }
 }
