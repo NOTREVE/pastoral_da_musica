@@ -73,6 +73,16 @@ module.exports = async function handler(req, res) {
         };
         const token = signSessionToken(user);
 
+        // Register login event for ADM notifications
+        const now = Date.now();
+        const logId = 'log-' + now + '-' + Math.random().toString(36).slice(2, 6);
+        await executePipeline([
+          {
+            sql: `INSERT INTO login_logs (id, user_id, username, name, role, logged_at) VALUES (?, ?, ?, ?, ?, ?);`,
+            args: [logId, dbUser.id, dbUser.username, dbUser.name || dbUser.username, dbUser.role, now]
+          }
+        ]).catch(() => {});
+
         return res.status(200).json({ ok: true, token, user });
       }
 

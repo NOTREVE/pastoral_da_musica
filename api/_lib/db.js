@@ -125,6 +125,14 @@ async function ensureDatabaseSchema() {
       active INTEGER DEFAULT 1,
       created_at INTEGER,
       updated_at INTEGER
+    );`,
+    `CREATE TABLE IF NOT EXISTS login_logs (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL,
+      username TEXT NOT NULL,
+      name TEXT,
+      role TEXT NOT NULL,
+      logged_at INTEGER NOT NULL
     );`
   ]);
 

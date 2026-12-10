@@ -19,6 +19,21 @@ module.exports = async function handler(req, res) {
     }
 
     if (req.method === 'GET') {
+      if (req.query && req.query.logs === '1') {
+        const logsRes = await executePipeline([
+          { sql: `SELECT id, user_id, username, name, role, logged_at FROM login_logs ORDER BY logged_at DESC LIMIT 50;` }
+        ]);
+        const logs = parseRows(logsRes[0]).map(l => ({
+          id: l.id,
+          user_id: l.user_id,
+          username: l.username,
+          name: l.name || l.username,
+          role: l.role,
+          logged_at: Number(l.logged_at)
+        }));
+        return res.status(200).json({ ok: true, logs });
+      }
+
       if (req.query && req.query.reveal === '1' && req.query.id) {
         const targetId = String(req.query.id).trim();
         const detailRes = await executePipeline([
@@ -166,6 +181,11 @@ module.exports = async function handler(req, res) {
     }
 
     if (req.method === 'DELETE') {
+      if (req.query && req.query.logs === '1') {
+        await executePipeline([`DELETE FROM login_logs;`]);
+        return res.status(200).json({ ok: true });
+      }
+
       const body = await readJsonBody(req);
       const targetId = String((req.query && req.query.id) || body.id || '').trim();
       if (!targetId) {
