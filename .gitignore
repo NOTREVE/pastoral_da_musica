@@ -1,2 +1,12 @@
 node_modules/
 .vercel/
+
+# Variáveis de ambiente / segredos locais
+.env
+.env.*
+!.env.example
+
+# Logs e arquivos de sistema
+*.log
+.DS_Store
+Thumbs.db
