@@ -1353,6 +1353,7 @@ div[style*="bottom: 0px"]:not(nav):not(footer) {
   height: auto;
   border-radius: 8px;
   display: block;
+  background: #ffffff;
 }
 
 .partitura-frame {

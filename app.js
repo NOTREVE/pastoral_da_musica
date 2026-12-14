@@ -82,7 +82,19 @@ const DEFAULT_SONGS = [
     "bpm": "100",
     "capo": "Sem capotraste",
     "notes": "Canto litúrgico clássico de abertura",
-    "content": "Tom: C\n\n[Intro] C  G  F  G  C\n\n[Refrão]\nC7    F        C7      F\nAlegres vamos à casa do Pai;\n    Bb       F\nE na alegria cantar seu louvor!\n    Gm     F    Dm\nEm sua casa, somos felizes:\n    Gm    C7       F\nParticipamos da ceia do amor.\n\n    Dm     Gm\n1. A alegria nos vem do Senhor,\n    C7                 F\nSeu amor nos conduz pela mão.\n    D7     Gm\nEle é luz que ilumina o seu povo,\n    G7              C7\nCom segurança lhe dá a salvação!\n\n    Dm     Gm\n2. O Senhor nos concede os seus bens,\n    C7                  F\nNos convida à sua mesa sentar.\n    D7     Gm\nE partilha conosco o seu Pão,\n    G7              C7\nSomos irmãos ao redor deste altar.\n\n    Dm     Gm\n3. Voltarei sempre à casa do Pai,\n    C7                 F\nDe meu Deus cantarei o louvor.\n    D7     Gm\nSó será bem feliz uma vida\n    G7                C7\nQue busque em Deus sua fonte de amor."
+    "content": "Tom: C\n\n[Intro] C  G  F  G  C\n\n[Refrão]\nC7    F        C7      F\nAlegres vamos à casa do Pai;\n    Bb       F\nE na alegria cantar seu louvor!\n    Gm     F    Dm\nEm sua casa, somos felizes:\n    Gm    C7       F\nParticipamos da ceia do amor.\n\n    Dm     Gm\n1. A alegria nos vem do Senhor,\n    C7                 F\nSeu amor nos conduz pela mão.\n    D7     Gm\nEle é luz que ilumina o seu povo,\n    G7              C7\nCom segurança lhe dá a salvação!\n\n    Dm     Gm\n2. O Senhor nos concede os seus bens,\n    C7                  F\nNos convida à sua mesa sentar.\n    D7     Gm\nE partilha conosco o seu Pão,\n    G7              C7\nSomos irmãos ao redor deste altar.\n\n    Dm     Gm\n3. Voltarei sempre à casa do Pai,\n    C7                 F\nDe meu Deus cantarei o louvor.\n    D7     Gm\nSó será bem feliz uma vida\n    G7                C7\nQue busque em Deus sua fonte de amor.",
+    "partituras": [
+      {
+        "instrument": "Prévia (p. 1)",
+        "url": "./partituras/alegres-vamos-a-casa-do-pai-p1.svg",
+        "fileName": "alegres-vamos-a-casa-do-pai-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/alegres-vamos-a-casa-do-pai.pdf",
+        "fileName": "alegres-vamos-a-casa-do-pai.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-3",
@@ -95,7 +107,19 @@ const DEFAULT_SONGS = [
     "bpm": "70",
     "capo": "Sem capotraste",
     "notes": "Ato Penitencial solene",
-    "content": "Tom: Bm\n\n[Intro] Bm  G  Bm  G\n\nBm        A         G\nSenhor, que viestes salvar\nBm        A         F#\nOs corações arrependidos\n\n[Refrão 1]\nD         A\nKyrie eleison,\nF#7       Bm7\nEleison, eleison\nE         A\nEleison!\nD         A\nKyrie eleison,\nF#        Bm7\nEleison, eleison\nE         A\nEleison!\n\nBm        A         G\nÓ, Cristo, que viestes chamar\nBm        A         F#\nOs pecadores humilhados\n\n[Refrão 2]\nD         A\nChriste eleison,\nF#7       Bm\nEleison, eleison\nE         A\nEleison!\nD         A\nChriste eleison,\nF#7       Bm\nEleison, eleison\nE         A\nEleison!\n\nBm          A         G\nSenhor, que intercedeis por nós\nBm          A            F#\nJunto a Deus Pai que nos perdoa\n\n[Refrão 3]\nD         A\nKyrie eleison,\nF#7       Bm\nEleison, eleison\nE         A\nEleison!\nD         A\nKyrie eleison,\nF#        Bm\nEleison, eleison\nE         A    Bm\nEleison!"
+    "content": "Tom: Bm\n\n[Intro] Bm  G  Bm  G\n\nBm        A         G\nSenhor, que viestes salvar\nBm        A         F#\nOs corações arrependidos\n\n[Refrão 1]\nD         A\nKyrie eleison,\nF#7       Bm7\nEleison, eleison\nE         A\nEleison!\nD         A\nKyrie eleison,\nF#        Bm7\nEleison, eleison\nE         A\nEleison!\n\nBm        A         G\nÓ, Cristo, que viestes chamar\nBm        A         F#\nOs pecadores humilhados\n\n[Refrão 2]\nD         A\nChriste eleison,\nF#7       Bm\nEleison, eleison\nE         A\nEleison!\nD         A\nChriste eleison,\nF#7       Bm\nEleison, eleison\nE         A\nEleison!\n\nBm          A         G\nSenhor, que intercedeis por nós\nBm          A            F#\nJunto a Deus Pai que nos perdoa\n\n[Refrão 3]\nD         A\nKyrie eleison,\nF#7       Bm\nEleison, eleison\nE         A\nEleison!\nD         A\nKyrie eleison,\nF#        Bm\nEleison, eleison\nE         A    Bm\nEleison!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/kyrie-eleison-jmj-rio-2013-p1.svg",
+        "fileName": "kyrie-eleison-jmj-rio-2013-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/kyrie-eleison-jmj-rio-2013.pdf",
+        "fileName": "kyrie-eleison-jmj-rio-2013.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-4",
@@ -459,7 +483,19 @@ const DEFAULT_SONGS = [
     "bpm": "60",
     "capo": "Sem capotraste",
     "notes": "Bênção do Santíssimo Sacramento",
-    "content": "Tom: D\n\n[Intro] D  A/C#  Bm  G  A  D\n\nD      A/C#    Bm  Bm/A\nTão sublime sacramento\nG     Em          A4  A\nAdoremos neste altar,\nD        A/C#      Bm   Bm/A\nPois o Antigo Testamento\nG       A           D\nDeu ao Novo o seu lugar!\nG        A          F#m    Bm\nVenha a fé por suplemento\nEm       A         D\nOs sentidos completar!\n\nD        A/C#      Bm   Bm/A\nAo eterno Pai cantemos\nG         Em          A4  A\nE a Jesus, o Salvador,\nD      A/C#       Bm   Bm/A\nAo Espírito exaltemos,\nG       A          D\nNa Trindade eterno amor!\nG        A        F#m    Bm\nAo Deus uno e trino demos\nEm       A            D\nA alegria do louvor. Amém!"
+    "content": "Tom: D\n\n[Intro] D  A/C#  Bm  G  A  D\n\nD      A/C#    Bm  Bm/A\nTão sublime sacramento\nG     Em          A4  A\nAdoremos neste altar,\nD        A/C#      Bm   Bm/A\nPois o Antigo Testamento\nG       A           D\nDeu ao Novo o seu lugar!\nG        A          F#m    Bm\nVenha a fé por suplemento\nEm       A         D\nOs sentidos completar!\n\nD        A/C#      Bm   Bm/A\nAo eterno Pai cantemos\nG         Em          A4  A\nE a Jesus, o Salvador,\nD      A/C#       Bm   Bm/A\nAo Espírito exaltemos,\nG       A          D\nNa Trindade eterno amor!\nG        A        F#m    Bm\nAo Deus uno e trino demos\nEm       A            D\nA alegria do louvor. Amém!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/tao-sublime-sacramento-p1.svg",
+        "fileName": "tao-sublime-sacramento-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/tao-sublime-sacramento.pdf",
+        "fileName": "tao-sublime-sacramento.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-32",
@@ -1559,11 +1595,13 @@ function printRoteiro() {
 // PARTITURAS (VIEWER + EDITOR COMPARTILHADO)
 // ==========================================
 const PARTITURA_INSTRUMENTS = [
+  'Partitura completa',
   'Geral / Melodia',
   'Violino (Dó)',
+  'Flauta',
+  'Sax Soprano (Sib)',
   'Sax Alto (Mib)',
   'Sax Tenor (Sib)',
-  'Flauta',
   'Clarinete (Sib)',
   'Trompete (Sib)',
   'Teclado / Piano',
