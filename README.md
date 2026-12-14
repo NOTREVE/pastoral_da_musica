@@ -47,6 +47,19 @@ Você pode abrir de duas formas simples:
 
 ---
 
+## 🧪 Desenvolvimento
+
+```bash
+npm install      # instala as dependências (ESLint e web-push)
+npm run lint     # verifica a qualidade/sintaxe do código
+npm test         # testa o motor de transposição, parser e helpers
+npm run check    # executa lint + testes
+```
+
+O CI roda automaticamente no GitHub Actions a cada push para `main` (`.github/workflows/ci.yml`).
+
+---
+
 ## 📱 Como colocar no celular de todo o grupo (Totalmente Grátis)
 Para que todos os integrantes tenham no iPhone ou Android:
 1. Suba essa pasta em um serviço gratuito de hospedagem estática, como **Vercel**, **Netlify** ou **GitHub Pages**.
