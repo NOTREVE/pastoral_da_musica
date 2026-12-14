@@ -45,6 +45,12 @@ Você pode abrir de duas formas simples:
 - **Exportar:** Na aba **"☁️ Compartilhar"**, clique em *Baixar Arquivo de Repertório (.json)* e envie no grupo do WhatsApp da banda.
 - **Importar:** Os outros integrantes baixam o arquivo e tocam em *Selecionar Arquivo do WhatsApp* para atualizar o repertório deles instantaneamente.
 
+### 6. Novidades da Versão 1.1
+- **Compartilhar cifra (Coordenação/ADM):** botão no visualizador gera um link direto (`?song=...`) para enviar à equipe.
+- **Imprimir / Salvar PDF:** cifra e roteiro da missa com layout limpo, em fundo branco e sem menus.
+- **Duplicar celebração:** copia a escala inteira (data, horário, equipe e repertório) para uma nova data.
+- **Calendário litúrgico automático:** ao escolher a data de uma celebração, o app sugere o tempo litúrgico e a cor (Advento, Natal, Quaresma, Páscoa/Pentecostes, Tempo Comum e Festas).
+
 ---
 
 ## 🧪 Desenvolvimento
@@ -52,7 +58,7 @@ Você pode abrir de duas formas simples:
 ```bash
 npm install      # instala as dependências (ESLint e web-push)
 npm run lint     # verifica a qualidade/sintaxe do código
-npm test         # testa o motor de transposição, parser e helpers
+npm test         # testa transposição, parser, calendário litúrgico e duplicação de escalas
 npm run check    # executa lint + testes
 ```
 

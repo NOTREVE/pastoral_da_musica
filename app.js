@@ -850,6 +850,7 @@ function switchTab(tabName) {
   }
 
   document.body.classList.remove('in-viewer');
+  clearSongUrlParam();
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabName);
   });
@@ -883,6 +884,170 @@ function getLiturgicalBadgeClass(tempo) {
   if (tempo.includes('Natal') || tempo.includes('Páscoa') || tempo.includes('Festas')) return 'liturgic-dourado';
   if (tempo.includes('Pentecostes')) return 'liturgic-vermelho';
   return 'liturgic-azul';
+}
+
+// ------------------------------------------
+// CALENDÁRIO LITÚRGICO (RITO ROMANO - BRASIL)
+// ------------------------------------------
+const FIXED_LITURGICAL_SOLEMNITIES = {
+  '06-24': 'Festas e Solenidades', // Natividade de São João Batista
+  '06-29': 'Festas e Solenidades', // São Pedro e São Paulo
+  '08-15': 'Festas e Solenidades', // Assunção de Nossa Senhora
+  '10-12': 'Festas e Solenidades', // Nossa Senhora Aparecida
+  '11-01': 'Festas e Solenidades', // Todos os Santos
+  '12-08': 'Festas e Solenidades'  // Imaculada Conceição
+};
+
+function pad2(value) {
+  return String(value).padStart(2, '0');
+}
+
+function parseIsoDate(dateStr) {
+  if (typeof dateStr !== 'string') return null;
+  const match = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return null;
+
+  const year = Number(match[1]);
+  const month = Number(match[2]) - 1;
+  const day = Number(match[3]);
+  const date = new Date(year, month, day, 12, 0, 0, 0);
+
+  // Rejeita datas impossíveis (ex.: 2026-02-31), que o JS "rolaria" para março
+  if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) {
+    return null;
+  }
+  return date;
+}
+
+function formatIsoDate(date) {
+  return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+}
+
+function addDays(date, days) {
+  const result = new Date(date);
+  result.setDate(result.getDate() + days);
+  return result;
+}
+
+function getEasterSunday(year) {
+  // Computus (Meeus/Jones/Butcher)
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(year, month - 1, day, 12, 0, 0, 0);
+}
+
+function getAdventStart(year) {
+  // Quarto domingo antes do Natal: domingo entre 27/11 e 03/12
+  const nov27 = new Date(year, 10, 27, 12, 0, 0, 0);
+  return addDays(nov27, (7 - nov27.getDay()) % 7);
+}
+
+function getEpiphanySunday(year) {
+  // No Brasil a Epifania é celebrada no domingo entre 02/01 e 08/01
+  const jan2 = new Date(year, 0, 2, 12, 0, 0, 0);
+  return addDays(jan2, (7 - jan2.getDay()) % 7);
+}
+
+function sameDay(a, b) {
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+
+function getLiturgicalSeason(dateStr) {
+  const date = parseIsoDate(dateStr);
+  if (!date) return null;
+
+  const year = date.getFullYear();
+  const fixedFeast = FIXED_LITURGICAL_SOLEMNITIES[`${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`];
+
+  const easter = getEasterSunday(year);
+  const ashWednesday = addDays(easter, -46);
+  const holyThursday = addDays(easter, -3);
+  const pentecost = addDays(easter, 49);
+  const trinity = addDays(easter, 56);
+  const corpusChristi = addDays(easter, 60);
+  const sacredHeart = addDays(easter, 68);
+  const adventStart = getAdventStart(year);
+  const christTheKing = addDays(adventStart, -7);
+
+  if (fixedFeast) {
+    return { tempo: fixedFeast, colorClass: getLiturgicalBadgeClass(fixedFeast) };
+  }
+
+  if (sameDay(date, trinity) || sameDay(date, corpusChristi) || sameDay(date, sacredHeart) || sameDay(date, christTheKing)) {
+    return { tempo: 'Festas e Solenidades', colorClass: 'liturgic-dourado' };
+  }
+
+  if (date >= ashWednesday && date < holyThursday) {
+    return { tempo: 'Quaresma', colorClass: 'liturgic-roxo' };
+  }
+
+  if (date >= holyThursday && date <= pentecost) {
+    return { tempo: 'Páscoa / Pentecostes', colorClass: 'liturgic-dourado' };
+  }
+
+  const christmas = new Date(year, 11, 25, 12, 0, 0, 0);
+  const baptismOfTheLord = addDays(getEpiphanySunday(year), 7);
+
+  if (date >= christmas) {
+    return { tempo: 'Natal', colorClass: 'liturgic-dourado' };
+  }
+  if (date <= baptismOfTheLord) {
+    return { tempo: 'Natal', colorClass: 'liturgic-dourado' };
+  }
+
+  if (date >= adventStart) {
+    return { tempo: 'Advento', colorClass: 'liturgic-roxo' };
+  }
+
+  return { tempo: 'Tempo Comum', colorClass: 'liturgic-verde' };
+}
+
+function renderLiturgicalHint(hintEl, result) {
+  if (!hintEl) return;
+  if (!result) {
+    hintEl.innerHTML = '';
+    hintEl.style.display = 'none';
+    return;
+  }
+  hintEl.style.display = 'flex';
+  hintEl.innerHTML = `
+    <span class="liturgic-dot ${result.colorClass}"></span>
+    <span>${getTempoIcon(result.tempo)} <b>${result.tempo}</b> — calculado pela data</span>
+  `;
+}
+
+function updateEscalaLiturgicalSuggestion() {
+  const dateEl = document.getElementById('escala-date');
+  const selectEl = document.getElementById('escala-tempo');
+  const hintEl = document.getElementById('escala-tempo-hint');
+  if (!dateEl) return null;
+
+  const result = getLiturgicalSeason(dateEl.value);
+  if (result && selectEl) selectEl.value = result.tempo;
+  renderLiturgicalHint(hintEl, result);
+  return result;
+}
+
+function updateDuplicateLiturgicalSuggestion() {
+  const dateEl = document.getElementById('duplicate-escala-date');
+  const hintEl = document.getElementById('duplicate-escala-hint');
+  if (!dateEl) return null;
+
+  const result = getLiturgicalSeason(dateEl.value);
+  renderLiturgicalHint(hintEl, result);
+  return result;
 }
 
 function setFolderMode(mode) {
@@ -1169,6 +1334,7 @@ function openSongViewer(songId, fromRoteiro = false) {
 
   document.body.classList.add('in-viewer');
   activeSongId = songId;
+  updateSongUrlParam(songId);
   semitoneDelta = 0;
   viewerMinorMode = isMinorKey(song.originalKey || 'C');
 
@@ -1203,6 +1369,192 @@ function openSongViewer(songId, fromRoteiro = false) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// ------------------------------------------
+// COMPARTILHAR CIFRA (COORDENAÇÃO / ADM)
+// ------------------------------------------
+function getSongShareUrl(songId) {
+  return `${window.location.origin}${window.location.pathname}?song=${encodeURIComponent(songId)}`;
+}
+
+function updateSongUrlParam(songId) {
+  const url = getSongShareUrl(songId);
+  if (window.location.href === url) return;
+  window.history.replaceState({}, document.title, url);
+}
+
+function clearSongUrlParam() {
+  const params = new URLSearchParams(window.location.search || '');
+  if (!params.has('song')) return;
+  window.history.replaceState({}, document.title, window.location.origin + window.location.pathname);
+}
+
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {
+      // Continua para o fallback abaixo
+    }
+  }
+
+  try {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    const copied = document.execCommand ? document.execCommand('copy') : false;
+    document.body.removeChild(textarea);
+    return Boolean(copied);
+  } catch (e) {
+    return false;
+  }
+}
+
+async function shareSong() {
+  if (!canEditContent()) {
+    showToast('Apenas Coordenação ou ADM pode compartilhar cifras.');
+    return;
+  }
+
+  const song = songs.find(s => s.id === activeSongId);
+  if (!song) {
+    showToast('Abra uma cifra para compartilhar.');
+    return;
+  }
+
+  const url = getSongShareUrl(song.id);
+  const title = `${song.title} — Cifras EJC`;
+  const text = `${song.title}${song.artist ? ' (' + song.artist + ')' : ''} — Tom ${getCurrentDisplayedKey(song.originalKey || 'C')}`;
+
+  if (navigator.share && navigator.maxTouchPoints > 0) {
+    try {
+      await navigator.share({ title, text, url });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+
+  const copied = await copyTextToClipboard(url);
+  if (copied) {
+    showToast('🔗 Link da cifra copiado!');
+  } else {
+    window.prompt('Copie o link da cifra:', url);
+  }
+}
+
+// ------------------------------------------
+// IMPRESSÃO / PDF (CIFRA E ROTEIRO)
+// ------------------------------------------
+function runPrintDocument(html, printTitle) {
+  const area = document.getElementById('print-area');
+  if (!area) {
+    window.print();
+    return;
+  }
+
+  area.innerHTML = html;
+  document.body.classList.add('printing');
+
+  const previousTitle = document.title;
+  if (printTitle) document.title = printTitle;
+
+  let cleaned = false;
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    document.body.classList.remove('printing');
+    area.innerHTML = '';
+    document.title = previousTitle;
+    window.removeEventListener('afterprint', cleanup);
+  };
+
+  window.addEventListener('afterprint', cleanup);
+  setTimeout(() => {
+    try {
+      window.print();
+    } finally {
+      setTimeout(cleanup, 500);
+    }
+  }, 60);
+}
+
+function printCurrentSong() {
+  const song = songs.find(s => s.id === activeSongId);
+  if (!song) {
+    showToast('Abra uma cifra para imprimir.');
+    return;
+  }
+
+  const currentKey = getCurrentDisplayedKey(song.originalKey || 'C');
+  const sheet = document.getElementById('chord-sheet-display');
+  const sheetHtml = sheet ? sheet.innerHTML : formatChordSheet(song.content || '', semitoneDelta);
+  const capo = song.capo && song.capo !== 'Sem capotraste' ? ` · ${escapeHtml(song.capo)}` : '';
+  const notes = song.notes ? `<div class="print-notes"><b>Obs:</b> ${escapeHtml(song.notes)}</div>` : '';
+
+  const html = `
+    <div class="print-doc">
+      <h1>${escapeHtml(song.title)}</h1>
+      <div class="print-sub">${escapeHtml(song.artist || 'Música Litúrgica')} · Tom: <b>${escapeHtml(currentKey)}</b>${capo}</div>
+      ${notes}
+      <pre class="print-chords">${sheetHtml}</pre>
+    </div>
+  `;
+
+  runPrintDocument(html, `${song.title} - Cifras EJC`);
+}
+
+function printRoteiro() {
+  const active = getActiveEscala();
+  if (!active) {
+    showToast('Nenhuma missa agendada para imprimir.');
+    return;
+  }
+
+  const moments = MOMENTOS_MISSA.filter(m => m !== 'Outro' && m !== 'Cântico Mariano');
+  const sections = moments.map(moment => {
+    const ids = getEscalaMomentSongIds(active.songs, moment);
+    const resolved = ids.map(id => songs.find(s => s.id === id)).filter(Boolean);
+    if (resolved.length === 0) return '';
+
+    const songRows = resolved.map(song => {
+      const capo = song.capo && song.capo !== 'Sem capotraste' ? `<span class="print-capo">[${escapeHtml(song.capo)}]</span>` : '';
+      return `
+        <div class="print-song">
+          <strong>${escapeHtml(song.title)}</strong>
+          <span>Tom: ${escapeHtml(song.originalKey || 'C')}</span>
+          ${capo}
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="print-moment">
+        <h3>${escapeHtml(moment)}</h3>
+        ${songRows}
+      </div>
+    `;
+  }).filter(Boolean).join('');
+
+  const dayName = getDayOfWeekName(active.date);
+  const formattedDate = formatEscalaDate(active.date);
+  const html = `
+    <div class="print-doc">
+      <h1>${escapeHtml(active.title)}</h1>
+      <div class="print-sub">${escapeHtml(dayName ? dayName + ', ' : '')}${formattedDate}${active.time ? ' às ' + escapeHtml(active.time) : ''} · ${escapeHtml(active.tempoLiturgico || 'Tempo Comum')}</div>
+      ${active.notes ? `<div class="print-notes"><b>Equipe / Obs:</b> ${escapeHtml(active.notes)}</div>` : ''}
+      <h2>Repertório da Celebração</h2>
+      ${sections || '<p>Nenhuma música definida para esta celebração.</p>'}
+    </div>
+  `;
+
+  runPrintDocument(html, `${active.title} - Roteiro`);
+}
+
 // ==========================================
 // PARTITURAS (VIEWER + EDITOR COMPARTILHADO)
 // ==========================================
@@ -1217,6 +1569,15 @@ const PARTITURA_INSTRUMENTS = [
   'Teclado / Piano',
   'Outro'
 ];
+
+function escapeHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 function escapeHtmlAttr(str) {
   return String(str || '')
@@ -1881,10 +2242,11 @@ function renderRoteiro() {
 function openNewEscalaModal() {
   if (!requireEditorAccess()) return;
   document.getElementById('escala-title').value = '';
-  const today = new Date().toISOString().slice(0, 10);
+  const today = formatIsoDate(new Date());
   document.getElementById('escala-date').value = today;
   document.getElementById('escala-time').value = '19:30';
   document.getElementById('escala-notes').value = '';
+  updateEscalaLiturgicalSuggestion();
   document.getElementById('modal-new-escala').style.display = 'flex';
 }
 
@@ -1922,6 +2284,109 @@ function saveNewEscala(e) {
   closeModal('modal-new-escala');
   renderRoteiro();
   showToast(`Missa "${title}" agendada com sucesso!`);
+}
+
+// ------------------------------------------
+// DUPLICAR ESCALA (COORDENAÇÃO / ADM)
+// ------------------------------------------
+let duplicateSourceEscalaId = null;
+
+function cloneEscalaSongs(escalaSongs) {
+  const copy = {};
+  Object.keys(escalaSongs || {}).forEach(moment => {
+    const value = escalaSongs[moment];
+    if (Array.isArray(value)) {
+      const list = value.filter(Boolean).slice();
+      if (list.length > 0) copy[moment] = list;
+    } else if (typeof value === 'string' && value.trim()) {
+      copy[moment] = value.trim();
+    }
+  });
+  return copy;
+}
+
+function buildEscalaCopy(source, options = {}) {
+  const date = options.date || source.date;
+  const season = getLiturgicalSeason(date);
+
+  return {
+    id: options.id || `escala-${Date.now()}-copia`,
+    title: options.title || `${source.title} (cópia)`,
+    date,
+    time: options.time || source.time || '19:30',
+    tempoLiturgico: options.tempoLiturgico || (season && season.tempo) || source.tempoLiturgico || 'Tempo Comum',
+    notes: source.notes || '',
+    songs: cloneEscalaSongs(source.songs)
+  };
+}
+
+function addDaysToIsoDate(dateStr, days) {
+  const date = parseIsoDate(dateStr);
+  if (!date) return '';
+  return formatIsoDate(addDays(date, days));
+}
+
+function openDuplicateEscalaModal() {
+  if (!requireEditorAccess()) return;
+
+  const active = getActiveEscala();
+  if (!active) {
+    showToast('Nenhuma celebração selecionada!');
+    return;
+  }
+
+  duplicateSourceEscalaId = active.id;
+
+  const sourceEl = document.getElementById('duplicate-escala-source');
+  if (sourceEl) sourceEl.innerText = `Copiando: ${active.title} — ${formatEscalaDate(active.date)}`;
+
+  document.getElementById('duplicate-escala-title').value = `${active.title} (cópia)`;
+  document.getElementById('duplicate-escala-date').value = addDaysToIsoDate(active.date, 7) || formatIsoDate(new Date());
+  document.getElementById('duplicate-escala-time').value = active.time || '19:30';
+
+  updateDuplicateLiturgicalSuggestion();
+  document.getElementById('modal-duplicate-escala').style.display = 'flex';
+}
+
+function confirmDuplicateEscala(e) {
+  if (e) e.preventDefault();
+  if (!requireEditorAccess()) return;
+
+  const source = escalas.find(item => item.id === duplicateSourceEscalaId);
+  if (!source) {
+    showToast('Celebração de origem não encontrada.');
+    closeModal('modal-duplicate-escala');
+    return;
+  }
+
+  const title = document.getElementById('duplicate-escala-title').value.trim();
+  const date = document.getElementById('duplicate-escala-date').value;
+  const time = document.getElementById('duplicate-escala-time').value;
+
+  if (!title || !date) {
+    showToast('Informe o nome e a data da nova celebração.');
+    return;
+  }
+
+  const newEscala = buildEscalaCopy(source, {
+    id: `escala-${Date.now()}`,
+    title,
+    date,
+    time
+  });
+
+  escalas.push(newEscala);
+  escalas.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  activeEscalaId = newEscala.id;
+  saveEscalas();
+
+  if (window.tursoSync) {
+    window.tursoSync.pushEscala(newEscala);
+  }
+
+  closeModal('modal-duplicate-escala');
+  renderRoteiro();
+  showToast(`Missa "${title}" duplicada com sucesso!`);
 }
 
 function deleteCurrentEscala() {
@@ -2682,6 +3147,29 @@ function toggleFullscreen() {
 }
 
 let pendingMissaId = null;
+let pendingSongId = null;
+
+function checkUrlSongImport() {
+  const params = new URLSearchParams(window.location.search || '');
+  if (params.get('missa') || params.get('escala')) return;
+
+  const songId = params.get('song');
+  if (!songId) return;
+
+  pendingSongId = songId;
+  tryOpenPendingSong();
+}
+
+function tryOpenPendingSong() {
+  if (!pendingSongId) return;
+
+  const song = songs.find(s => s.id === pendingSongId);
+  if (!song) return;
+
+  const songId = pendingSongId;
+  pendingSongId = null;
+  openSongViewer(songId);
+}
 
 function checkUrlEscalaImport() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -2799,6 +3287,7 @@ window.addEventListener('DOMContentLoaded', () => {
   checkUrlEscalaImport();
   renderSongList();
   renderRoteiro();
+  checkUrlSongImport();
   renderPartituraEditor('add', []);
 
   // Populate Select filters (if present)
@@ -2851,6 +3340,17 @@ window.addEventListener('DOMContentLoaded', () => {
       opt.innerText = t;
       escalaTempo.appendChild(opt);
     });
+  }
+
+  // Calendário litúrgico automático nos modais de escala
+  const escalaDateInput = document.getElementById('escala-date');
+  if (escalaDateInput) {
+    escalaDateInput.addEventListener('change', updateEscalaLiturgicalSuggestion);
+  }
+
+  const duplicateEscalaDateInput = document.getElementById('duplicate-escala-date');
+  if (duplicateEscalaDateInput) {
+    duplicateEscalaDateInput.addEventListener('change', updateDuplicateLiturgicalSuggestion);
   }
 
   // Populate Edit Song Form Selects
@@ -2983,6 +3483,7 @@ function setupTursoSyncUI() {
           pendingMissaId = null;
           renderRoteiro();
         }
+        if (typeof tryOpenPendingSong === 'function') tryOpenPendingSong();
         console.log('Sincronização com Turso concluída na inicialização.');
       }
     });

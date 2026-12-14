@@ -174,6 +174,12 @@
           <button class="control-btn" onclick="copyEscalaLink()" title="Copiar link direto para sincronizar em outros celulares">
             <span>Copiar Link</span>
           </button>
+          <button class="control-btn" onclick="printRoteiro()" title="Imprimir o roteiro ou salvar em PDF">
+            <span>🖨 Imprimir / PDF</span>
+          </button>
+          <button class="control-btn" data-requires-role="coord,adm" onclick="openDuplicateEscalaModal()" title="Duplicar esta celebração para outra data">
+            <span>⧉ Duplicar</span>
+          </button>
           <button class="control-btn" data-requires-role="coord,adm" style="color:var(--danger); border-color:rgba(239, 68, 68, 0.3);" onclick="deleteCurrentEscala()" title="Excluir esta escala">
             <span>Excluir Missa</span>
           </button>
@@ -339,8 +345,14 @@
             <button id="btn-toggle-partitura" class="control-btn btn-partitura-toggle" onclick="togglePartituraView()" style="display:none;" title="Alternar entre Cifra e Partitura">
               <span>🎼 Partitura</span>
             </button>
+            <button class="control-btn" onclick="printCurrentSong()" title="Imprimir cifra ou salvar em PDF">
+              <span>🖨 Imprimir</span>
+            </button>
           </div>
           <div style="display:flex; gap:0.4rem;" data-requires-role="coord,adm">
+            <button class="control-btn" onclick="shareSong()" title="Compartilhar link desta cifra">
+              <span>📤 Compartilhar</span>
+            </button>
             <button class="control-btn" onclick="openEditSongModal()" title="Editar Cifra">
               <span>Editar</span>
             </button>
@@ -661,6 +673,7 @@
         <div class="form-group">
           <label>Tempo Litúrgico</label>
           <select id="escala-tempo"></select>
+          <div id="escala-tempo-hint" class="liturgic-hint" style="display:none;"></div>
         </div>
 
         <div class="form-group">
@@ -671,6 +684,43 @@
         <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1rem;">
           <button type="button" class="btn-secondary" onclick="closeModal('modal-new-escala')">Cancelar</button>
           <button type="submit" class="btn-primary">Criar Escala</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Duplicar Celebração (Coordenação / ADM) -->
+  <div id="modal-duplicate-escala" class="modal-overlay">
+    <div class="modal-content" style="max-width:430px;">
+      <div class="modal-header">
+        <h3 style="font-size:1.15rem; font-weight:800;">Duplicar Celebração</h3>
+        <button class="control-btn" onclick="closeModal('modal-duplicate-escala')">✕</button>
+      </div>
+
+      <form onsubmit="confirmDuplicateEscala(event)">
+        <p id="duplicate-escala-source" style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.85rem;"></p>
+
+        <div class="form-group">
+          <label>Nome da Nova Celebração *</label>
+          <input type="text" id="duplicate-escala-title" required>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem;">
+          <div class="form-group">
+            <label>Nova Data *</label>
+            <input type="date" id="duplicate-escala-date" required>
+          </div>
+          <div class="form-group">
+            <label>Horário</label>
+            <input type="time" id="duplicate-escala-time" value="19:30">
+          </div>
+        </div>
+
+        <div id="duplicate-escala-hint" class="liturgic-hint" style="display:none;"></div>
+
+        <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1rem;">
+          <button type="button" class="btn-secondary" onclick="closeModal('modal-duplicate-escala')">Cancelar</button>
+          <button type="submit" class="btn-primary">Duplicar</button>
         </div>
       </form>
     </div>
@@ -762,6 +812,9 @@
       </div>
     </div>
   </div>
+
+  <!-- Área usada apenas na impressão / PDF -->
+  <div id="print-area" aria-hidden="true"></div>
 
   <!-- Toast Notification -->
   <div id="toast">Notificação</div>
