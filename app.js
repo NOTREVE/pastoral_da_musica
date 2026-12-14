@@ -2757,6 +2757,38 @@ function checkUrlEscalaImport() {
   }
 }
 
+// Remove external popups/watermarks (Tiiny Host) without polling the whole DOM
+function isWatermarkNode(el) {
+  if (!el || el.nodeType !== 1) return false;
+  const id = (el.id || '').toLowerCase();
+  const cls = (typeof el.className === 'string' ? el.className : '').toLowerCase();
+  const href = ((el.getAttribute && el.getAttribute('href')) || '').toLowerCase();
+  return id.includes('tiiny') || cls.includes('tiiny') || href.includes('tiiny.host');
+}
+
+function purgeWatermarks(root) {
+  if (!root || typeof root.querySelectorAll !== 'function') return;
+  if (isWatermarkNode(root)) {
+    root.remove();
+    return;
+  }
+  root.querySelectorAll('div, a, iframe').forEach(el => {
+    if (isWatermarkNode(el)) el.remove();
+  });
+}
+
+function watchExternalWatermarks() {
+  purgeWatermarks(document.body);
+  const observer = new MutationObserver(mutations => {
+    for (const mutation of mutations) {
+      mutation.addedNodes.forEach(node => {
+        if (node.nodeType === 1) purgeWatermarks(node);
+      });
+    }
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+}
+
 // Initialize on Load
 window.addEventListener('DOMContentLoaded', () => {
   const savedTheme = localStorage.getItem('cifras_theme') || 'dark';
@@ -2882,17 +2914,8 @@ window.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') closeKeyPopover();
   });
 
-  // Auto-remove external popups/watermarks (Tiiny)
-  setInterval(() => {
-    document.querySelectorAll('div, a, iframe').forEach(el => {
-      const id = (el.id || '').toLowerCase();
-      const cls = (el.className || '').toString().toLowerCase();
-      const href = (el.href || '').toLowerCase();
-      if (id.includes('tiiny') || cls.includes('tiiny') || href.includes('tiiny.host')) {
-        el.remove();
-      }
-    });
-  }, 300);
+  // Auto-remove external popups/watermarks (Tiiny) without heavy polling
+  watchExternalWatermarks();
 });
 
 // ------------------------------------------

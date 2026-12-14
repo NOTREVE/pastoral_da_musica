@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ejc-cifras-v31';
+const CACHE_NAME = 'ejc-cifras-v32';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -36,19 +36,36 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  const url = event.request.url;
-  // Network-only for Vercel API endpoints (auth, sync, users)
-  if (url.includes('/api/') || url.includes('turso.io')) {
-    event.respondWith(fetch(event.request));
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  const requestUrl = new URL(request.url);
+
+  // Network-only for Vercel API endpoints (auth, sync, users, push)
+  if (requestUrl.pathname.includes('/api/') || requestUrl.hostname.endsWith('turso.io')) {
+    event.respondWith(fetch(request));
     return;
   }
 
+  // Leave third-party requests (Google Drive, YouTube, etc.) to the browser
+  if (requestUrl.origin !== self.location.origin) return;
+
+  // Network-first for the app shell: updates arrive automatically when online,
+  // and the cached copy keeps the app working offline.
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      return cachedResponse || fetch(event.request).catch(() => {
-        return caches.match('./index.html');
-      });
-    })
+    fetch(request)
+      .then((response) => {
+        if (response && response.ok) {
+          const cacheCopy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, cacheCopy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(request).then((cachedResponse) => {
+        if (cachedResponse) return cachedResponse;
+        if (request.mode === 'navigate') return caches.match('./index.html');
+        return Response.error();
+      }))
   );
 });
 
