@@ -4,7 +4,7 @@ Partituras compactas para revisão dos músicos. Cada PDF traz melodia (violino/
 sax soprano em Bb (escrito 2 semitons acima) e teclado em dois pentagramas, com cifras
 acima da melodia e letra-guia abaixo. Não há partes separadas nem staff de violão.
 
-No app, cada música tem duas abas: **Prévia** (página 1 em SVG, visualização rápida e
+No app, cada música tem abas de **Prévia** (páginas em SVG, visualização rápida e
 offline) e **Partitura completa (PDF)** (arquivo para impressão). O botão “Abrir” leva
 ao arquivo selecionado.
 

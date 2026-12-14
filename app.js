@@ -90,6 +90,11 @@ const DEFAULT_SONGS = [
         "fileName": "alegres-vamos-a-casa-do-pai-p1.svg"
       },
       {
+        "instrument": "Prévia (p. 2)",
+        "url": "./partituras/alegres-vamos-a-casa-do-pai-p2.svg",
+        "fileName": "alegres-vamos-a-casa-do-pai-p2.svg"
+      },
+      {
         "instrument": "Partitura completa (PDF)",
         "url": "./partituras/alegres-vamos-a-casa-do-pai.pdf",
         "fileName": "alegres-vamos-a-casa-do-pai.pdf"
