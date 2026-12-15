@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>EJC Glória do Goitá - Cifras da Pastoral</title>
   
-  <meta name="theme-color" id="meta-theme-color" content="#020003">
+  <meta name="theme-color" id="meta-theme-color" content="#F6F2E9">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
@@ -101,18 +101,8 @@
     <!-- 1. VIEW: SONGS (Repertório Completo) -->
     <section id="view-songs">
       <div class="studio-strip">
-        <div class="eq-bars" aria-hidden="true">
-          <span style="background:#3b82f6; height:10px;"></span>
-          <span style="background:#22c55e; height:16px;"></span>
-          <span style="background:#eab308; height:12px;"></span>
-          <span style="background:#ef4444; height:20px;"></span>
-          <span style="background:#a855f7; height:15px;"></span>
-          <span style="background:#f97316; height:11px;"></span>
-        </div>
-        <div class="studio-strip-text">
-          <span class="studio-strip-title">Caderno Digital • EJC 2026</span>
-          <span class="studio-strip-sub">Everton T. e Damares • #FAZQUEÉBOM!</span>
-        </div>
+        <span class="studio-strip-title">Caderno de cifras · EJC 2026</span>
+        <span class="studio-strip-sub">Everton T. e Damares · #FAZQUEÉBOM!</span>
       </div>
 
       <div class="filters-section">
@@ -126,9 +116,9 @@
 
         <!-- Seletor do Modo de Pastas -->
         <div class="folder-tabs">
-          <button class="folder-tab-btn active" id="tab-folder-momento" onclick="setFolderMode('momento')">📁 Por Momento</button>
-          <button class="folder-tab-btn" id="tab-folder-tempo" onclick="setFolderMode('tempo')">⛪ Por Tempo Litúrgico</button>
-          <button class="folder-tab-btn" id="tab-folder-all" onclick="setFolderMode('all')">📋 Todas as Músicas</button>
+          <button class="folder-tab-btn active" id="tab-folder-momento" onclick="setFolderMode('momento')">Por Momento</button>
+          <button class="folder-tab-btn" id="tab-folder-tempo" onclick="setFolderMode('tempo')">Por Tempo Litúrgico</button>
+          <button class="folder-tab-btn" id="tab-folder-all" onclick="setFolderMode('all')">Todas as Músicas</button>
         </div>
       </div>
 
@@ -167,7 +157,7 @@
 
         <div id="roteiro-action-buttons" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
           <button class="btn-primary" onclick="startRoteiroLive()">
-            <span>▶ Iniciar Modo Missa</span>
+            <span>Iniciar Modo Missa</span>
           </button>
           <button class="btn-secondary" onclick="shareRoteiroWhatsApp()">
             <span>Compartilhar no WhatsApp</span>
@@ -176,10 +166,10 @@
             <span>Copiar Link</span>
           </button>
           <button class="control-btn" onclick="printRoteiro()" title="Imprimir o roteiro ou salvar em PDF">
-            <span>🖨 Imprimir / PDF</span>
+            <span>Imprimir / PDF</span>
           </button>
           <button class="control-btn" data-requires-role="coord,adm" onclick="openDuplicateEscalaModal()" title="Duplicar esta celebração para outra data">
-            <span>⧉ Duplicar</span>
+            <span>Duplicar</span>
           </button>
           <button class="control-btn" data-requires-role="coord,adm" style="color:var(--danger); border-color:rgba(239, 68, 68, 0.3);" onclick="deleteCurrentEscala()" title="Excluir esta escala">
             <span>Excluir Missa</span>
@@ -260,7 +250,7 @@
 
           <div class="form-group partitura-form-box">
             <div class="partitura-form-header">
-              <label style="margin:0;">🎼 Partituras (Sax, Violino, Flauta, etc. - opcional)</label>
+              <label style="margin:0;">Partituras (Sax, Violino, Flauta, etc. - opcional)</label>
               <button type="button" class="btn-secondary" style="font-size:0.78rem; padding:0.35rem 0.65rem;" onclick="addPartituraRow('add')">+ Adicionar Partitura</button>
             </div>
             <p class="partitura-form-hint">Cole um link (Google Drive, PDF ou imagem) ou envie uma foto/PDF leve direto do aparelho.</p>
@@ -285,7 +275,7 @@
             <div style="display:flex; align-items:center; gap:0.5rem;">
               <h2 style="font-size:1.1rem; font-weight:800; margin:0;">Nuvem Turso (libSQL)</h2>
             </div>
-            <span id="cloud-badge" style="font-size:0.75rem; font-weight:700; padding:0.25rem 0.6rem; border-radius:20px; background:rgba(16,185,129,0.2); color:var(--success);">● Conectado</span>
+            <span id="cloud-badge" class="cloud-badge">Conectado</span>
           </div>
           <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:1rem; line-height:1.5;">
             Todas as cifras e escalas estão sincronizadas no banco remoto do <b>Turso</b> e salvas no aparelho para funcionar <b>100% offline</b>.
@@ -344,15 +334,15 @@
               <span>‹ Voltar</span>
             </button>
             <button id="btn-toggle-partitura" class="control-btn btn-partitura-toggle" onclick="togglePartituraView()" style="display:none;" title="Alternar entre Cifra e Partitura">
-              <span>🎼 Partitura</span>
+              <span>Partitura</span>
             </button>
             <button class="control-btn" onclick="printCurrentSong()" title="Imprimir cifra ou salvar em PDF">
-              <span>🖨 Imprimir</span>
+              <span>Imprimir</span>
             </button>
           </div>
           <div style="display:flex; gap:0.4rem;" data-requires-role="coord,adm">
             <button class="control-btn" onclick="shareSong()" title="Compartilhar link desta cifra">
-              <span>📤 Compartilhar</span>
+              <span>Compartilhar</span>
             </button>
             <button class="control-btn" onclick="openEditSongModal()" title="Editar Cifra">
               <span>Editar</span>
@@ -426,9 +416,9 @@
 
       <!-- Navegação Sequencial de Missa (se veio do Roteiro) -->
       <div id="viewer-roteiro-nav" class="roteiro-nav-buttons" style="display:none; align-items:center; background:var(--bg-card); padding:0.6rem 1rem; border-radius:8px; margin-bottom:1rem; border:1px solid var(--border-color);">
-        <button id="btn-prev-song" class="control-btn" onclick="prevRoteiroSong()">◀ Anterior</button>
-        <span id="roteiro-progress-text" style="font-size:0.85rem; font-weight:700; color:var(--text-main);">Missa</span>
-        <button id="btn-next-song" class="control-btn" onclick="nextRoteiroSong()">Próxima ▶</button>
+        <button id="btn-prev-song" class="control-btn" onclick="prevRoteiroSong()">Anterior</button>
+        <span id="roteiro-progress-text" style="font-size:0.85rem; font-weight:600; color:var(--text-main);">Missa</span>
+        <button id="btn-next-song" class="control-btn" onclick="nextRoteiroSong()">Próxima</button>
       </div>
 
       <!-- Folha da Cifra Monospaçada -->
@@ -442,10 +432,10 @@
           <div id="partitura-instrument-tabs" class="partitura-tabs"></div>
           <div class="partitura-panel-actions">
             <a id="partitura-open-external" href="#" target="_blank" rel="noopener" class="control-btn" style="text-decoration:none;">
-              <span>↗ Abrir</span>
+              <span>Abrir</span>
             </a>
             <button type="button" class="control-btn" onclick="showPartituraMode(false)">
-              <span>🎸 Ver Cifra</span>
+              <span>Ver Cifra</span>
             </button>
           </div>
         </div>
@@ -631,7 +621,7 @@
 
         <div class="form-group partitura-form-box">
           <div class="partitura-form-header">
-            <label style="margin:0;">🎼 Partituras (Sax, Violino, Flauta, etc.)</label>
+            <label style="margin:0;">Partituras (Sax, Violino, Flauta, etc.)</label>
             <button type="button" class="btn-secondary" style="font-size:0.78rem; padding:0.35rem 0.65rem;" onclick="addPartituraRow('edit')">+ Adicionar Partitura</button>
           </div>
           <p class="partitura-form-hint">Cole um link (Google Drive, PDF ou imagem) ou envie uma foto/PDF leve direto do aparelho.</p>
