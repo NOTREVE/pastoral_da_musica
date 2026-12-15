@@ -38,6 +38,18 @@ test('isChordLine distingue acordes de letra', () => {
   assert.equal(evaluate('isChordLine("1. A alegria nos vem do Senhor")'), false);
 });
 
+test('isChordLine reconhece notação do Cifra Club (7M, parênteses e °)', () => {
+  assert.equal(evaluate('isChordLine("D7M")'), true);
+  assert.equal(evaluate('isChordLine("( D7M(6/9)  E7(4) )")'), true);
+  assert.equal(evaluate('isChordLine("F7M/C")'), true);
+  assert.equal(evaluate('isChordLine("  Bm7(5+)  A#°")'), true);
+  assert.equal(evaluate('isChordLine("Do meu Senhor, (do meu se....nhor)")'), false);
+  assert.equal(evaluate('isChordLine("Em Jesus")'), false);
+  assert.equal(evaluate('isChordLine("A transformar")'), false);
+  assert.equal(evaluate('isChordLine("Tom: Em")'), true);
+  assert.equal(evaluate('transposeChordToken("F7M/C", 2)'), 'G7M/D');
+});
+
 test('parsePastedCifraText detecta metadados do Cifra Club', () => {
   const pasted = [
     'Cifra Club',
