@@ -6,6 +6,31 @@
 
 const OUTBOX_KEY = 'turso_outbox';
 
+// Hashes (FNV-1a) do conteúdo das cifras padrão antigas que foram substituídas
+// pelas versões do Cifra Club. Se a nuvem ainda tiver a versão antiga intacta,
+// o app usa a versão nova; se alguém editou na nuvem, a edição é preservada.
+const LEGACY_DEFAULT_CONTENT_HASHES = {
+  'ejc-3': 'aaa68448',
+  'ejc-4': '7d7761d7',
+  'ejc-5': '4c99e249',
+  'ejc-8': '541a0987',
+  'ejc-16': 'b0c64d28',
+  'ejc-21': '05330ba5',
+  'ejc-24': '79b74487',
+  'ejc-26': 'da8c0e09',
+  'ejc-34': 'a5019364',
+  'ejc-35': '692b3220'
+};
+
+function legacyContentHash(str) {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) {
+    hash ^= str.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(16).padStart(8, '0');
+}
+
 class TursoSync {
   constructor() {
     this.isOnline = navigator.onLine;
@@ -377,10 +402,23 @@ class TursoSync {
       const escalasPendingDelete = this.pendingKeys('deleteEscala');
 
       if (Array.isArray(remoteSongs) && (remoteSongs.length > 0 || songsPendingUpsert.size > 0)) {
-        const mergedRemote = remoteSongs.map(rs => {
-          if ((!Array.isArray(rs.partituras) || rs.partituras.length === 0) && typeof DEFAULT_SONGS !== 'undefined') {
-            const def = DEFAULT_SONGS.find(d => d.id === rs.id);
-            if (def && Array.isArray(def.partituras) && def.partituras.length > 0) {
+        const defaultSongs = typeof DEFAULT_SONGS !== 'undefined' && Array.isArray(DEFAULT_SONGS) ? DEFAULT_SONGS : [];
+        const defaultsById = new Map(defaultSongs.map(def => [def.id, def]));
+        const remoteIds = new Set(remoteSongs.map(rs => rs && rs.id).filter(Boolean));
+        // Cifras padrão que ainda não existem na nuvem (ex.: repertório novo do app)
+        // continuam aparecendo no aparelho em vez de serem apagadas pelo sync.
+        const missingDefaults = defaultSongs.filter(def =>
+          def && def.id && !remoteIds.has(def.id) && !songsPendingDelete.has(def.id)
+        );
+        const mergedRemote = [...remoteSongs, ...missingDefaults].map(rs => {
+          const def = defaultsById.get(rs.id);
+          if (def) {
+            const legacyHash = LEGACY_DEFAULT_CONTENT_HASHES[rs.id];
+            if (legacyHash && legacyContentHash(String(rs.content || '')) === legacyHash) {
+              const remotePartituras = Array.isArray(rs.partituras) && rs.partituras.length > 0 ? rs.partituras : null;
+              return { ...rs, ...def, partituras: remotePartituras || def.partituras || [] };
+            }
+            if ((!Array.isArray(rs.partituras) || rs.partituras.length === 0) && Array.isArray(def.partituras) && def.partituras.length > 0) {
               return { ...rs, partituras: def.partituras };
             }
           }
