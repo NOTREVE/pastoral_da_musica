@@ -5,6 +5,7 @@
 const { executePipeline, parseRows, ensureDatabaseSchema } = require('./_lib/db');
 const { setCorsHeaders } = require('./_lib/auth');
 const { readJsonBody, authenticateRequest } = require('./_lib/session');
+const { applyDefaultSongSync } = require('./_lib/migrations');
 
 function buildUpsertSongStmt(song, now) {
   const partituras = Array.isArray(song.partituras) ? song.partituras : [];
@@ -57,6 +58,7 @@ module.exports = async function handler(req, res) {
 
     // Public GET: free read access for musicians
     if (req.method === 'GET') {
+      await applyDefaultSongSync();
       const results = await executePipeline([
         { sql: 'SELECT * FROM songs ORDER BY title ASC;' },
         { sql: 'SELECT * FROM escalas ORDER BY date ASC;' }
