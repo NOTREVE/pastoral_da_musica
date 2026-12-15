@@ -53,6 +53,24 @@ Você pode abrir de duas formas simples:
 
 ---
 
+## 🔐 Variáveis de Ambiente (Vercel)
+
+A API usa funções serverless e um banco **Turso**. Configure em **Settings → Environment Variables**:
+
+| Variável | Obrigatória | Para que serve |
+|---|---|---|
+| `TURSO_DB_URL` | sim | URL do banco Turso (libSQL) |
+| `TURSO_AUTH_TOKEN` | sim | Token de acesso ao Turso |
+| `AUTH_SECRET` | sim em produção | Assina as sessões de login. Gere com `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"` |
+| `ADMIN_USERNAME` | não | Login do primeiro ADM (padrão `admin`) |
+| `ADMIN_PASSWORD` | sim no primeiro deploy | Senha inicial do ADM. Sem ela, o ADM não é criado em produção |
+| `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` | não | Notificações push de login para o ADM |
+| `APP_ORIGIN` | não | Origens extras liberadas no CORS (o domínio na Vercel e localhost já são aceitos) |
+
+Um modelo está em `.env.example`. **Nunca comite o `.env` real** — ele já está no `.gitignore`.
+
+---
+
 ## 🧪 Desenvolvimento
 
 ```bash

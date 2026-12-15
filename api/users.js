@@ -6,7 +6,7 @@ const { hashPassword, encryptPassword, decryptPassword, setCorsHeaders } = requi
 const { readJsonBody, authenticateRequest } = require('./_lib/session');
 
 module.exports = async function handler(req, res) {
-  setCorsHeaders(res);
+  setCorsHeaders(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
 
   try {

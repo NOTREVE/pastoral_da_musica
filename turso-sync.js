@@ -4,6 +4,8 @@
 // Read: Public (free access) | Write: Authenticated (coord / adm)
 // ==========================================
 
+const OUTBOX_KEY = 'turso_outbox';
+
 class TursoSync {
   constructor() {
     this.isOnline = navigator.onLine;
@@ -11,7 +13,7 @@ class TursoSync {
     this.lastSyncTime = localStorage.getItem('turso_last_sync') ? Number(localStorage.getItem('turso_last_sync')) : null;
     this.listeners = [];
     this.autoSyncTimer = null;
-    this.pollingInterval = 10000; // 10 segundos
+    this.pollingInterval = 30000; // 30 segundos (era 10s: pesado para dados móveis)
 
     window.addEventListener('online', () => {
       this.isOnline = true;
@@ -45,6 +47,75 @@ class TursoSync {
 
   getAuthToken() {
     return localStorage.getItem('cifras_auth_token') || '';
+  }
+
+  // ------------------------------------------
+  // OUTBOX (fila de alterações feitas offline)
+  // ------------------------------------------
+  getOutbox() {
+    try {
+      const raw = localStorage.getItem(OUTBOX_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  saveOutbox(list) {
+    try {
+      localStorage.setItem(OUTBOX_KEY, JSON.stringify(list));
+    } catch (e) {
+      console.warn('Não foi possível salvar a fila de sincronização:', e.message);
+    }
+  }
+
+  getOperationKey(payload) {
+    if (!payload || typeof payload !== 'object') return '';
+    if (payload.action === 'upsertSong') return (payload.song && payload.song.id) || '';
+    if (payload.action === 'deleteSong') return payload.songId || '';
+    if (payload.action === 'upsertEscala') return (payload.escala && payload.escala.id) || '';
+    if (payload.action === 'deleteEscala') return payload.escalaId || '';
+    return '';
+  }
+
+  queueOperation(payload) {
+    const key = this.getOperationKey(payload);
+    const list = this.getOutbox().filter(op => !key || this.getOperationKey(op.payload) !== key);
+    list.push({ payload, ts: Date.now() });
+    this.saveOutbox(list);
+    this.notifyStatus('pending', `${list.length} alteração(ões) aguardando sincronização`);
+  }
+
+  removeFromOutbox(payload) {
+    const key = this.getOperationKey(payload);
+    if (!key) return;
+    const list = this.getOutbox().filter(op => this.getOperationKey(op.payload) !== key);
+    this.saveOutbox(list);
+  }
+
+  hasPending() {
+    return this.getOutbox().length > 0;
+  }
+
+  pendingKeys(action) {
+    return new Set(
+      this.getOutbox()
+        .filter(op => !action || op.payload.action === action)
+        .map(op => this.getOperationKey(op.payload))
+        .filter(Boolean)
+    );
+  }
+
+  notifyWriteFailure(err) {
+    const isAuth = err && (err.status === 401 || err.status === 403);
+    if (isAuth) {
+      if (typeof window.showToast === 'function') window.showToast(err.message || 'Sessão expirada. Faça login novamente.');
+      return;
+    }
+    if (typeof window.showToast === 'function') {
+      window.showToast('Salvo neste aparelho. Vai para a nuvem quando a conexão voltar.');
+    }
   }
 
   startAutoSync() {
@@ -114,7 +185,9 @@ class TursoSync {
 
   async postSyncAction(payload) {
     if (!navigator.onLine) {
-      return { ok: false, offline: true };
+      const offlineErr = new Error('Sem conexão com a internet.');
+      offlineErr.offline = true;
+      throw offlineErr;
     }
 
     const token = this.getAuthToken();
@@ -142,10 +215,14 @@ class TursoSync {
         if (typeof window.handleAuthExpired === 'function' && res.status === 401) {
           window.handleAuthExpired();
         }
-        throw new Error(json.error || 'Sem permissão ou sessão expirada.');
+        const authErr = new Error(json.error || 'Sem permissão ou sessão expirada.');
+        authErr.status = res.status;
+        throw authErr;
       }
       if (!res.ok || !json.ok) {
-        throw new Error(json.error || `Erro HTTP ${res.status}`);
+        const httpErr = new Error(json.error || `Erro HTTP ${res.status}`);
+        httpErr.status = res.status;
+        throw httpErr;
       }
       return json;
     } catch (err) {
@@ -155,59 +232,124 @@ class TursoSync {
   }
 
   async pushSong(song) {
+    if (!song || !song.id) return false;
+    const payload = { action: 'upsertSong', song };
     try {
-      await this.postSyncAction({ action: 'upsertSong', song });
+      await this.postSyncAction(payload);
+      this.removeFromOutbox(payload);
       return true;
     } catch (e) {
-      console.warn('Não foi possível enviar música para a nuvem:', e.message);
-      if (typeof window.showToast === 'function' && navigator.onLine) {
-        window.showToast(e.message);
-      }
+      console.warn('Música salva apenas no aparelho (será sincronizada depois):', e.message);
+      this.queueOperation(payload);
+      this.notifyWriteFailure(e);
       return false;
     }
   }
 
   async deleteSong(songId) {
+    if (!songId) return false;
+    const payload = { action: 'deleteSong', songId };
     try {
-      await this.postSyncAction({ action: 'deleteSong', songId });
+      await this.postSyncAction(payload);
+      this.removeFromOutbox(payload);
       return true;
     } catch (e) {
-      console.warn('Não foi possível excluir música na nuvem:', e.message);
-      if (typeof window.showToast === 'function' && navigator.onLine) {
-        window.showToast(e.message);
-      }
+      console.warn('Exclusão de música salva apenas no aparelho (será sincronizada depois):', e.message);
+      this.queueOperation(payload);
+      this.notifyWriteFailure(e);
       return false;
     }
   }
 
   async pushEscala(escala) {
+    if (!escala || !escala.id) return false;
+    const payload = { action: 'upsertEscala', escala };
     try {
-      await this.postSyncAction({ action: 'upsertEscala', escala });
+      await this.postSyncAction(payload);
+      this.removeFromOutbox(payload);
       return true;
     } catch (e) {
-      console.warn('Não foi possível enviar escala para a nuvem:', e.message);
-      if (typeof window.showToast === 'function' && navigator.onLine) {
-        window.showToast(e.message);
-      }
+      console.warn('Escala salva apenas no aparelho (será sincronizada depois):', e.message);
+      this.queueOperation(payload);
+      this.notifyWriteFailure(e);
       return false;
     }
   }
 
   async deleteEscala(escalaId) {
+    if (!escalaId) return false;
+    const payload = { action: 'deleteEscala', escalaId };
     try {
-      await this.postSyncAction({ action: 'deleteEscala', escalaId });
+      await this.postSyncAction(payload);
+      this.removeFromOutbox(payload);
       return true;
     } catch (e) {
-      console.warn('Não foi possível excluir escala na nuvem:', e.message);
-      if (typeof window.showToast === 'function' && navigator.onLine) {
-        window.showToast(e.message);
-      }
+      console.warn('Exclusão de escala salva apenas no aparelho (será sincronizada depois):', e.message);
+      this.queueOperation(payload);
+      this.notifyWriteFailure(e);
       return false;
     }
   }
 
   async bulkUpload(songs, escalas) {
-    return this.postSyncAction({ action: 'bulkUpload', songs, escalas });
+    const result = await this.postSyncAction({ action: 'bulkUpload', songs, escalas });
+    // Tudo que estava pendente já foi enviado no upload completo.
+    this.saveOutbox([]);
+    return result;
+  }
+
+  // Envia as alterações pendentes. Retorna true se a fila ficou vazia.
+  async flushOutbox() {
+    const pending = this.getOutbox();
+    if (pending.length === 0) return true;
+    if (!navigator.onLine) return false;
+    if (!this.getAuthToken()) return false;
+
+    const remaining = [];
+    for (let i = 0; i < pending.length; i++) {
+      try {
+        await this.postSyncAction(pending[i].payload);
+      } catch (e) {
+        // Mantém esta e as próximas operações na fila (a ordem importa).
+        remaining.push(...pending.slice(i));
+        break;
+      }
+    }
+
+    this.saveOutbox(remaining);
+    return remaining.length === 0;
+  }
+
+  // Combina a lista remota com o que está pendente no aparelho.
+  // Itens com exclusão pendente ficam de fora (tombstone) e itens com
+  // edição pendente usam a versão local, evitando perder alterações offline.
+  mergePending(remoteList, localList, pendingUpserts, pendingDeletes) {
+    const localById = new Map();
+    (Array.isArray(localList) ? localList : []).forEach(item => {
+      if (item && item.id) localById.set(item.id, item);
+    });
+
+    const result = [];
+    const seen = new Set();
+
+    (Array.isArray(remoteList) ? remoteList : []).forEach(item => {
+      if (!item || !item.id || pendingDeletes.has(item.id)) return;
+      if (pendingUpserts.has(item.id) && localById.has(item.id)) {
+        result.push(localById.get(item.id));
+      } else {
+        result.push(item);
+      }
+      seen.add(item.id);
+    });
+
+    pendingUpserts.forEach(id => {
+      if (!seen.has(id) && localById.has(id)) {
+        result.push(localById.get(id));
+        seen.add(id);
+      }
+    });
+
+    return result;
   }
 
   // Pull & update local cache for offline use
@@ -222,10 +364,19 @@ class TursoSync {
     this.notifyStatus('syncing', 'Sincronizando com a nuvem...');
 
     try {
+      // 1) Envia primeiro tudo o que foi criado/editado sem conexão.
+      await this.flushOutbox();
+
+      // 2) Baixa a nuvem e combina sem sobrescrever alterações pendentes.
       const { remoteSongs, remoteEscalas } = await this.pullFromServer();
       let localUpdated = false;
 
-      if (Array.isArray(remoteSongs) && remoteSongs.length > 0) {
+      const songsPendingUpsert = this.pendingKeys('upsertSong');
+      const songsPendingDelete = this.pendingKeys('deleteSong');
+      const escalasPendingUpsert = this.pendingKeys('upsertEscala');
+      const escalasPendingDelete = this.pendingKeys('deleteEscala');
+
+      if (Array.isArray(remoteSongs) && (remoteSongs.length > 0 || songsPendingUpsert.size > 0)) {
         const mergedRemote = remoteSongs.map(rs => {
           if ((!Array.isArray(rs.partituras) || rs.partituras.length === 0) && typeof DEFAULT_SONGS !== 'undefined') {
             const def = DEFAULT_SONGS.find(d => d.id === rs.id);
@@ -235,16 +386,28 @@ class TursoSync {
           }
           return rs;
         });
+        const mergedSongs = this.mergePending(
+          mergedRemote,
+          window.songs || [],
+          songsPendingUpsert,
+          songsPendingDelete
+        );
         const localStr = JSON.stringify(window.songs || []);
-        const remoteStr = JSON.stringify(mergedRemote);
+        const remoteStr = JSON.stringify(mergedSongs);
         if (localStr !== remoteStr) {
-          window.songs = mergedRemote;
+          window.songs = mergedSongs;
           localUpdated = true;
         }
       }
 
       if (Array.isArray(remoteEscalas)) {
-        const sortedRemote = [...remoteEscalas].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+        const mergedEscalas = this.mergePending(
+          remoteEscalas,
+          window.escalas || [],
+          escalasPendingUpsert,
+          escalasPendingDelete
+        );
+        const sortedRemote = [...mergedEscalas].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
         const localEscStr = JSON.stringify(window.escalas || []);
         const remoteEscStr = JSON.stringify(sortedRemote);
         if (localEscStr !== remoteEscStr) {
@@ -274,6 +437,13 @@ class TursoSync {
       this.lastSyncTime = Date.now();
       localStorage.setItem('turso_last_sync', String(this.lastSyncTime));
       this.isSyncing = false;
+
+      const pendingCount = this.getOutbox().length;
+      if (pendingCount > 0) {
+        this.notifyStatus('pending', `${pendingCount} alteração(ões) aguardando sincronização`);
+        return false;
+      }
+
       this.notifyStatus('synced', 'Dados sincronizados com a nuvem');
       return true;
     } catch (err) {
