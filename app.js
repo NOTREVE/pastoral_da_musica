@@ -1748,7 +1748,7 @@ function renderLiturgicalHint(hintEl, result) {
   hintEl.style.display = 'flex';
   hintEl.innerHTML = `
     <span class="liturgic-dot ${result.colorClass}"></span>
-    <span>${getTempoIcon(result.tempo)} <b>${result.tempo}</b> — calculado pela data</span>
+    <span><b>${result.tempo}</b> — calculado pela data</span>
   `;
 }
 
@@ -1800,73 +1800,38 @@ function clearSearch() {
   renderSongList();
 }
 
-function getMomentoIcon(m) {
-  switch (m) {
-    case 'Entrada': return '🚪';
-    case 'Santíssima Trindade': return '🔺';
-    case 'Ato Penitencial': return '🙇‍♂️';
-    case 'Glória': return '🕊️';
-    case 'Salmo Responsorial': return '📜';
-    case 'Aclamação ao Evangelho': return '📖';
-    case 'Ofertório': return '🌾';
-    case 'Santo': return '👑';
-    case 'Amém': return '🙏';
-    case 'Paz': return '🤝';
-    case 'Cordeiro de Deus': return '🐑';
-    case 'Comunhão': return '🍞';
-    case 'Pós-Comunhão / Ação de Graças': return '🍷';
-    case 'Consagração a Nossa Senhora': return '💙';
-    case 'Final / Envio': return '✝️';
-    case 'Louvor / Adoração': return '🙌';
-    case 'Cântico Mariano': return '🌹';
-    default: return '📁';
-  }
-}
-
-function getTempoIcon(t) {
-  switch (t) {
-    case 'Tempo Comum': return '🌿';
-    case 'Advento': return '🕯️';
-    case 'Natal': return '⭐';
-    case 'Quaresma': return '💜';
-    case 'Páscoa / Pentecostes': return '🔥';
-    case 'Festas e Solenidades': return '🎉';
-    default: return '⛪';
-  }
-}
-
 function getMomentoColor(m) {
   switch (m) {
-    case 'Entrada': return '#3b82f6';
-    case 'Santíssima Trindade': return '#a855f7';
-    case 'Ato Penitencial': return '#f97316';
-    case 'Glória': return '#eab308';
-    case 'Salmo Responsorial': return '#22c55e';
-    case 'Aclamação ao Evangelho': return '#f59e0b';
-    case 'Ofertório': return '#10b981';
-    case 'Santo': return '#ef4444';
-    case 'Amém': return '#fbbf24';
-    case 'Paz': return '#38bdf8';
-    case 'Cordeiro de Deus': return '#e4e4e7';
-    case 'Comunhão': return '#f59e0b';
-    case 'Pós-Comunhão / Ação de Graças': return '#22c55e';
-    case 'Consagração a Nossa Senhora': return '#60a5fa';
-    case 'Final / Envio': return '#f97316';
-    case 'Louvor / Adoração': return '#ef4444';
-    case 'Cântico Mariano': return '#a855f7';
-    default: return '#9ca3af';
+    case 'Entrada': return '#4C6D96';
+    case 'Santíssima Trindade': return '#6F5A88';
+    case 'Ato Penitencial': return '#A56A45';
+    case 'Glória': return '#B08A42';
+    case 'Salmo Responsorial': return '#5F7E62';
+    case 'Aclamação ao Evangelho': return '#9C7A3C';
+    case 'Ofertório': return '#6E7F55';
+    case 'Santo': return '#A34A42';
+    case 'Amém': return '#B08A42';
+    case 'Paz': return '#5B8B8A';
+    case 'Cordeiro de Deus': return '#8A8070';
+    case 'Comunhão': return '#A8763E';
+    case 'Pós-Comunhão / Ação de Graças': return '#5F7E62';
+    case 'Consagração a Nossa Senhora': return '#51699B';
+    case 'Final / Envio': return '#8A5E4A';
+    case 'Louvor / Adoração': return '#9B5B40';
+    case 'Cântico Mariano': return '#6F5A88';
+    default: return '#8A8378';
   }
 }
 
 function getTempoColor(t) {
   switch (t) {
-    case 'Tempo Comum': return '#22c55e';
-    case 'Advento': return '#a855f7';
-    case 'Natal': return '#fbbf24';
-    case 'Quaresma': return '#9333ea';
-    case 'Páscoa / Pentecostes': return '#ef4444';
-    case 'Festas e Solenidades': return '#f59e0b';
-    default: return '#3b82f6';
+    case 'Tempo Comum': return '#5F7E62';
+    case 'Advento': return '#6F5A88';
+    case 'Natal': return '#B08A42';
+    case 'Quaresma': return '#6F5A88';
+    case 'Páscoa / Pentecostes': return '#A34A42';
+    case 'Festas e Solenidades': return '#B08A42';
+    default: return '#4C6D96';
   }
 }
 
@@ -1883,7 +1848,7 @@ function renderSongCardHTML(s) {
           <span class="badge badge-liturgico">${escapeHtml(s.tempoLiturgico || 'Geral')}</span>
           ${s.bpm ? `<span>${escapeHtml(s.bpm)} BPM</span>` : ''}
           ${s.capo && s.capo !== 'Sem capotraste' ? `<span class="badge badge-momento">${escapeHtml(s.capo)}</span>` : ''}
-          ${Array.isArray(s.partituras) && s.partituras.length > 0 ? `<span class="badge badge-partitura">🎼 Partitura${s.partituras.length > 1 ? ` (${s.partituras.length})` : ''}</span>` : ''}
+          ${Array.isArray(s.partituras) && s.partituras.length > 0 ? `<span class="badge badge-partitura">Partitura${s.partituras.length > 1 ? ` (${s.partituras.length})` : ''}</span>` : ''}
         </div>
       </div>
       <div style="color:var(--text-muted); font-size:1.2rem; margin-left:0.5rem;">›</div>
@@ -1943,12 +1908,12 @@ function renderSongList() {
 
     container.innerHTML = `
       <div class="folder-open-header">
-        <button class="btn-secondary" onclick="closeFolder()" style="font-size:0.85rem; padding:0.45rem 0.85rem;">
+        <button class="btn-secondary" onclick="closeFolder()" style="font-size:0.82rem; padding:0.42rem 0.8rem;">
           <span>‹ Voltar às Pastas</span>
         </button>
         <div style="text-align:right;">
-          <div style="font-weight:800; font-size:1.05rem; color:var(--text-main);">${escapeHtml(activeFolder)}</div>
-          <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">${folderSongs.length} ${folderSongs.length === 1 ? 'cifra' : 'cifras'}</div>
+          <div class="folder-open-title">${escapeHtml(activeFolder)}</div>
+          <div class="folder-open-count">${folderSongs.length} ${folderSongs.length === 1 ? 'cifra' : 'cifras'}</div>
         </div>
       </div>
       <div class="song-list">
@@ -1966,8 +1931,8 @@ function renderSongList() {
   if (folderMode === 'all') {
     const sorted = [...songs].sort((a, b) => a.title.localeCompare(b.title));
     container.innerHTML = `
-      <div style="margin-bottom:0.75rem; font-size:0.84rem; color:var(--text-muted); font-weight:700;">
-        Repertório Geral (${sorted.length} músicas)
+      <div class="list-section-label">
+        Repertório Geral · ${sorted.length} músicas
       </div>
       <div class="song-list">
         ${sorted.map(s => renderSongCardHTML(s)).join('')}
@@ -1987,23 +1952,16 @@ function renderSongList() {
     const folderItems = folderKeys.map(key => {
       const count = songs.filter(s => (s.momentoMissa || 'Outro') === key).length;
       const color = getMomentoColor(key);
-      const icon = getMomentoIcon(key);
-      return { key, count, color, icon };
+      return { key, count, color };
     }).filter(f => f.count > 0 || MOMENTOS_MISSA.includes(f.key));
 
     container.innerHTML = `
       <div class="folder-view-header">
-        <span style="font-size:0.84rem; color:var(--text-muted); font-weight:700;">
-          📁 Momentos da Missa (${folderItems.length})
-        </span>
+        <span class="folder-view-title">Momentos da Missa <small>${folderItems.length}</small></span>
       </div>
       <div class="folder-grid">
         ${folderItems.map(f => `
           <div class="folder-card" style="--folder-color:${f.color};" role="button" tabindex="0" onclick="openFolder(${jsArg(f.key)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-            <div class="folder-card-top">
-              <div class="folder-card-icon">${f.icon}</div>
-              <span class="folder-card-dot"></span>
-            </div>
             <div class="folder-card-name">${escapeHtml(f.key)}</div>
             <div class="folder-card-count">${f.count} ${f.count === 1 ? 'cifra' : 'cifras'}</div>
           </div>
@@ -2024,23 +1982,16 @@ function renderSongList() {
     const folderItems = folderKeys.map(key => {
       const count = songs.filter(s => (s.tempoLiturgico || 'Geral / Qualquer Tempo') === key).length;
       const color = getTempoColor(key);
-      const icon = getTempoIcon(key);
-      return { key, count, color, icon };
+      return { key, count, color };
     });
 
     container.innerHTML = `
       <div class="folder-view-header">
-        <span style="font-size:0.84rem; color:var(--text-muted); font-weight:700;">
-          ⛪ Tempos Litúrgicos (${folderItems.length})
-        </span>
+        <span class="folder-view-title">Tempos Litúrgicos <small>${folderItems.length}</small></span>
       </div>
       <div class="folder-grid">
         ${folderItems.map(f => `
           <div class="folder-card" style="--folder-color:${f.color};" role="button" tabindex="0" onclick="openFolder(${jsArg(f.key)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-            <div class="folder-card-top">
-              <div class="folder-card-icon">${f.icon}</div>
-              <span class="folder-card-dot"></span>
-            </div>
             <div class="folder-card-name">${escapeHtml(f.key)}</div>
             <div class="folder-card-count">${f.count} ${f.count === 1 ? 'cifra' : 'cifras'}</div>
           </div>
@@ -2165,7 +2116,7 @@ async function shareSong() {
 
   const copied = await copyTextToClipboard(url);
   if (copied) {
-    showToast('🔗 Link da cifra copiado!');
+    showToast('Link da cifra copiado.');
   } else {
     window.prompt('Copie o link da cifra:', url);
   }
@@ -2353,7 +2304,7 @@ function updatePartituraButtonVisibility(song) {
   const list = Array.isArray(song && song.partituras) ? song.partituras : [];
   if (list.length > 0) {
     btn.style.display = 'inline-flex';
-    btn.innerHTML = `<span>🎼 Partitura${list.length > 1 ? ` (${list.length})` : ''}</span>`;
+    btn.innerHTML = `<span>Partitura${list.length > 1 ? ` (${list.length})` : ''}</span>`;
   } else {
     btn.style.display = 'none';
   }
@@ -2380,7 +2331,7 @@ function showPartituraMode(show) {
     if (panel) panel.style.display = 'block';
     if (btn) {
       btn.classList.add('active');
-      btn.innerHTML = '<span>🎸 Ver Cifra</span>';
+      btn.innerHTML = '<span>Ver Cifra</span>';
     }
     if (activePartituraIndex >= list.length) activePartituraIndex = 0;
     renderActivePartitura();
@@ -2390,7 +2341,7 @@ function showPartituraMode(show) {
     if (panel) panel.style.display = 'none';
     if (btn) {
       btn.classList.remove('active');
-      btn.innerHTML = `<span>🎼 Partitura${list.length > 1 ? ` (${list.length})` : ''}</span>`;
+      btn.innerHTML = `<span>Partitura${list.length > 1 ? ` (${list.length})` : ''}</span>`;
     }
   }
 }
@@ -2504,11 +2455,11 @@ function renderPartituraEditor(mode, partituras) {
         <div class="partitura-row-bottom">
           <input type="text" class="partitura-url-input" placeholder="Cole o link (Google Drive, PDF ou imagem)" value="${escapeHtmlAttr(displayUrl)}" data-dataurl="${isDataUrl ? escapeHtmlAttr(item.url) : ''}" data-filename="${escapeHtmlAttr(fileLabel)}" oninput="this.dataset.dataurl=''; this.dataset.filename='';">
           <label class="btn-secondary partitura-upload-btn">
-            <span>📎 Arquivo</span>
+            <span>Anexar arquivo</span>
             <input type="file" accept="image/*,application/pdf" style="display:none;" onchange="handlePartituraFileUpload(this, '${mode}', ${idx})">
           </label>
         </div>
-        ${fileLabel ? `<div class="partitura-file-badge">✅ ${escapeHtmlAttr(fileLabel)}</div>` : ''}
+        ${fileLabel ? `<div class="partitura-file-badge">Anexado: ${escapeHtmlAttr(fileLabel)}</div>` : ''}
       </div>
     `;
   }).join('');
@@ -2868,14 +2819,13 @@ function renderRoteiro() {
     }
     if (detailsEl) {
       detailsEl.innerHTML = `
-        <div style="text-align:center; padding:1.2rem 0.5rem;">
-          <div style="font-size:2.2rem; margin-bottom:0.4rem;">📅</div>
-          <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.25rem;">Nenhuma celebração agendada</h3>
+        <div style="text-align:center; padding:1.4rem 0.5rem;">
+          <h3 style="font-size:1.1rem; font-weight:600; margin-bottom:0.3rem;">Nenhuma celebração agendada</h3>
           <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
             Não há escalas ativas no momento. Quando houver uma missa para planejar, agende abaixo:
           </p>
           <button class="btn-primary" onclick="openNewEscalaModal()" style="margin:0 auto; font-size:0.85rem;">
-            <span>➕ Agendar Nova Missa</span>
+            <span>Agendar Nova Missa</span>
           </button>
         </div>
       `;
@@ -2894,7 +2844,7 @@ function renderRoteiro() {
     selectEl.innerHTML = escalas.map(e => {
       const fDate = formatEscalaDate(e.date);
       const isSelected = e.id === activeEscala.id ? 'selected' : '';
-      return `<option value="${escapeHtmlAttr(e.id)}" ${isSelected}>📅 ${escapeHtml(fDate)} - ${escapeHtml(e.title)} ${e.time ? '(' + escapeHtml(e.time) + ')' : ''}</option>`;
+      return `<option value="${escapeHtmlAttr(e.id)}" ${isSelected}>${escapeHtml(fDate)} - ${escapeHtml(e.title)} ${e.time ? '(' + escapeHtml(e.time) + ')' : ''}</option>`;
     }).join('');
   }
 
@@ -3240,8 +3190,7 @@ function renderSongPickerList() {
     const safeMoment = moment.replace(/'/g, "\\'");
     listEl.innerHTML = `
       <div style="text-align:center; padding: 1.8rem 1rem; color: var(--text-muted);">
-        <div style="font-size:2rem; margin-bottom:0.4rem;">🎵</div>
-        <p style="font-weight:700; margin-bottom:0.35rem; color:var(--text-main);">
+        <p style="font-weight:600; margin-bottom:0.35rem; color:var(--text-main); font-family:var(--font-display); font-size:1.05rem;">
           Nenhuma música de "${escapeHtml(moment)}"${selectedTempo ? ` em "${escapeHtml(selectedTempo)}"` : ''}.
         </p>
         <p style="font-size:0.82rem; margin-bottom:1rem;">
@@ -3254,7 +3203,7 @@ function renderSongPickerList() {
             <button type="button" class="btn-secondary" onclick="resetPickerTempoFilter()" style="font-size:0.82rem;">Ver todos os tempos</button>
           ` : ''}
           <button type="button" class="btn-primary" onclick="quickAddSongForMoment('${safeMoment}')" style="font-size:0.82rem;">
-            ➕ Cadastrar em ${escapeHtml(moment)}
+            Cadastrar em ${escapeHtml(moment)}
           </button>
         </div>
       </div>
@@ -3392,7 +3341,7 @@ function copyEscalaLink() {
   const syncUrl = getEscalaSyncUrl(active);
   if (navigator.clipboard) {
     navigator.clipboard.writeText(syncUrl);
-    showToast('🔗 Link copiado! Envie no WhatsApp para os músicos salvarem no aparelho.');
+    showToast('Link copiado! Envie no WhatsApp para os músicos salvarem no aparelho.');
   } else {
     alert('Copie o link: ' + syncUrl);
   }
@@ -3446,7 +3395,7 @@ function shareRoteiroWhatsApp() {
 
   if (navigator.clipboard) {
     navigator.clipboard.writeText(text);
-    showToast('✅ Escala com Link copiada! Cole no grupo do WhatsApp.');
+    showToast('Escala com link copiada. Cole no grupo do WhatsApp.');
   } else {
     alert(text);
   }
@@ -3640,10 +3589,10 @@ async function pasteAndFillFromClipboard() {
 
     if (btn) {
       const orig = btn.innerHTML;
-      btn.innerHTML = '✅ Cifra Colada!';
+      btn.innerHTML = 'Cifra colada!';
       setTimeout(() => { btn.innerHTML = orig; }, 1800);
     }
-    showToast('⚡ Cifra colada e preenchida! Confira os campos e salve.');
+    showToast('Cifra colada e preenchida. Confira os campos e salve.');
   } catch (err) {
     console.warn('Clipboard read permission denied or unavailable:', err);
     const contentEl = document.getElementById('input-content');
@@ -3684,7 +3633,7 @@ function autoFillFromPastedContent(text) {
   }
 
   if (detectedSomething) {
-    showToast('⚡ Informações detectadas automaticamente da cifra!');
+    showToast('Informações detectadas automaticamente da cifra.');
   }
 }
 
@@ -4024,7 +3973,7 @@ function showToast(msg) {
 
 function applyThemeColor(theme) {
   const meta = document.getElementById('meta-theme-color');
-  if (meta) meta.setAttribute('content', theme === 'light' ? '#FEFCFF' : '#020003');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#171613' : '#F6F2E9');
 }
 
 function toggleTheme() {
@@ -4135,7 +4084,7 @@ function checkUrlEscalaImport() {
       // Switch to roteiro tab
       switchTab('roteiro');
       setTimeout(() => {
-        showToast(`🎉 Escala "${importedEscala.title}" (${formatEscalaDate(importedEscala.date)}) sincronizada no seu celular!`);
+        showToast(`Escala "${importedEscala.title}" (${formatEscalaDate(importedEscala.date)}) sincronizada no seu celular.`);
       }, 400);
     }
   } catch(err) {
@@ -4177,7 +4126,7 @@ function watchExternalWatermarks() {
 
 // Initialize on Load
 window.addEventListener('DOMContentLoaded', () => {
-  const savedTheme = localStorage.getItem('cifras_theme') || 'dark';
+  const savedTheme = localStorage.getItem('cifras_theme') || 'light';
   document.documentElement.setAttribute('data-theme', savedTheme);
   applyThemeColor(savedTheme);
   setupModalAccessibility();
@@ -4337,41 +4286,36 @@ function setupTursoSyncUI() {
       syncBtn.classList.add('offline');
       if (textEl) textEl.innerText = 'Offline';
       if (cloudBadge) {
-        cloudBadge.style.color = 'var(--text-muted)';
-        cloudBadge.style.background = 'rgba(148, 163, 184, 0.2)';
-        cloudBadge.innerText = '○ Offline (Modo Local)';
+        cloudBadge.className = 'cloud-badge offline';
+        cloudBadge.innerText = 'Offline (modo local)';
       }
     } else if (status === 'syncing') {
       syncBtn.classList.add('syncing');
       if (textEl) textEl.innerText = 'Sincronizando...';
       if (cloudBadge) {
-        cloudBadge.style.color = 'var(--accent)';
-        cloudBadge.style.background = 'var(--accent-soft)';
+        cloudBadge.className = 'cloud-badge syncing';
         cloudBadge.innerText = 'Sincronizando...';
       }
     } else if (status === 'error') {
       syncBtn.classList.add('error');
       if (textEl) textEl.innerText = 'Offline';
       if (cloudBadge) {
-        cloudBadge.style.color = 'var(--danger)';
-        cloudBadge.style.background = 'rgba(239, 68, 68, 0.2)';
-        cloudBadge.innerText = '⚠️ Erro ao conectar';
+        cloudBadge.className = 'cloud-badge error';
+        cloudBadge.innerText = 'Erro ao conectar';
       }
     } else if (status === 'pending') {
       syncBtn.classList.add('syncing');
       if (textEl) textEl.innerText = 'Pendente';
       if (cloudBadge) {
-        cloudBadge.style.color = 'var(--accent)';
-        cloudBadge.style.background = 'var(--accent-soft)';
-        cloudBadge.innerText = '⏳ Alterações aguardando envio';
+        cloudBadge.className = 'cloud-badge syncing';
+        cloudBadge.innerText = 'Alterações aguardando envio';
       }
     } else {
       // Synced / online
       if (textEl) textEl.innerText = 'Sincronizado';
       if (cloudBadge) {
-        cloudBadge.style.color = 'var(--success)';
-        cloudBadge.style.background = 'rgba(16, 185, 129, 0.2)';
-        cloudBadge.innerText = '● Conectado (Turso)';
+        cloudBadge.className = 'cloud-badge';
+        cloudBadge.innerText = 'Conectado (Turso)';
       }
     }
   }
@@ -4406,7 +4350,7 @@ function triggerManualSync(userTriggered = false) {
   if (userTriggered) showToast('Conectando ao Turso...');
   window.tursoSync.sync(true).then(success => {
     if (success) {
-      showToast('✅ Sincronizado com o Turso com sucesso!');
+      showToast('Sincronizado com o Turso com sucesso.');
     } else if (window.tursoSync.hasPending()) {
       showToast('Alterações salvas neste aparelho. Serão enviadas quando a conexão voltar.');
     } else {

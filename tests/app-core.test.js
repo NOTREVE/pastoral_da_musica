@@ -78,5 +78,5 @@ test('helpers de data e liturgia', () => {
   assert.equal(evaluate('getDayOfWeekName("2026-12-08")'), 'Terça-feira');
   assert.equal(evaluate('getLiturgicalBadgeClass("Advento")'), 'liturgic-roxo');
   assert.equal(evaluate('getLiturgicalBadgeClass("Tempo Comum")'), 'liturgic-verde');
-  assert.equal(evaluate('getMomentoColor("Entrada")'), '#3b82f6');
+  assert.equal(evaluate('getMomentoColor("Entrada")'), '#4C6D96');
 });
