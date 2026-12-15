@@ -1203,6 +1203,71 @@ const DEFAULT_SONGS = [
     "capo": "Sem capotraste",
     "notes": "",
     "content": "Tom: Am\n\nAm    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n  E7          Am        G                C\n1- Nós reconhecemos o Senhor, partindo o pão\n         B7 Em          C  Am    E7\nMistério de amor a nossa refeição\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n   E7        Am  F       G            C\n2- O Senhor Jesus no sacramento nos deixou\n    B7     Em            C  Am    E7\nMemorial da cruz morte e ressurreição\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n   E7         Am     F      G           C\n3- Tão grande mistério adoramos, neste altar\n        B7       Em          C Am E7\nQue nossa fé sustente o nosso caminhar\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n      E7     Am   F        G                    C\n4- Ao povo de Deus lá no deserto, sem pão, sem lar\n         B7     Em        C  Am  E7\nDeus fez cair do céu comida salutar\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n   E7           Am    F      G             C\n5- Todos se assentaram todos comeram, até fartar\n            B7    Em              C Am  E7\nGlória e louvor a Deus que vem nos saciar\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n   E7          Am      F         G       C\n6- Corpo do Senhor é o pão que temos no altar\n         B7    Em              C  Am   E7\nE o vinho consagrado é o Sangue Redentor\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver"
+  },
+  {
+    "id": "cc-49",
+    "title": "Ouve-se Na Terra o Grito",
+    "artist": "Músicas Católicas",
+    "originalKey": "D",
+    "currentKey": "D",
+    "momentoMissa": "Entrada",
+    "tempoLiturgico": "Advento",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: D\n\n[Intro] Bm  G  D/F#\n        C#m7(5-)  F#7  Bm  F#7\n\nBm\nOuve-se na terra um grito\n    G      A        Bm\nDo povo um grande clamor\n    G            D\n\"Senhor, abre os céus\n              A        G     F#7\nQue as nuvens chovam o salvador!”\n\nBm                G         D\nÉ um só canto de amor e esperança\nG                F#7       Bm\nQue a terra mãe germinando contém!\nEm         F#          Bm\nA ti, senhor, nós clamamos: \"\nG       Em    F#7  Bm     F#7\nVem, senhor Jesus, vem!”\n\nBm                     G       D\nMesmo se as guerras destroem a terra\nG                 F#7     Bm\nPondo em perigo a paz e o bem\nEm          F#           Bm\nQue a nossa voz não se canse\nG.    Em       F#7  Bm     F#7\n\"Vem, senhor Jesus, vem!”\n\nBm                 G     D\nVem reunir hoje as tuas igrejas\nG              F#7     Bm\nA tua prece rezamos também\nEm        F#           Bm\nO nosso amor sempre espere\n G      Em     F#7  Bm      F#7\n\"Vem, senhor jesus, vem!”"
+  },
+  {
+    "id": "cc-50",
+    "title": "Senhor, Que Vindes Visitar",
+    "artist": "Comunidade Recado",
+    "originalKey": "C",
+    "currentKey": "C",
+    "momentoMissa": "Ato Penitencial",
+    "tempoLiturgico": "Advento",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "Tom no Cifra Club: D",
+    "content": "Tom: C\n\nC                    G\nSenhor, que vindes visitar\n              Am\nVosso povo na paz\n F                G\nTende piedade de nós\n\n   C      G              Am\nSenhor, tende piedade de nós\n                  F\nTende piedade de nós\nDm               G\nTende piedade de nós\n\n   C                 G\nCristo, que vindes salvar\n               Am\nO que estava perdido\n F                G\nTende piedade de nós\n\n  C      G               Am\nCristo, tende piedade de nós\n                  F\nTende piedade de nós\nDm7               G\nTende piedade de nós\n\n  C                  G\nSenhor, que vindes criar\n          Am\nUm mundo novo\n\n F                G\nTende piedade de nós\n\n   C      G              Am\nSenhor, tende piedade de nós\n                  F\nTende piedade de nós\nDm                G\nTende piedade de nós"
+  },
+  {
+    "id": "cc-51",
+    "title": "Aleluia - Eis a Serva do Senhor (4º Domingo do Advento - Ano C)",
+    "artist": "Músicas Católicas",
+    "originalKey": "A",
+    "currentKey": "A",
+    "momentoMissa": "Aclamação ao Evangelho",
+    "tempoLiturgico": "Advento",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: A\n\nA  F#m    Bm E7\nAlelu-ia, alelu-ia!\n   A  F#m    D A\nAlelu-ia, aleluia!\n\nA            F#m  C#m\n Eis a serva do senhor\nD                         E7\n Cumpra-se em mim a tua palavra!\n\n   A  F#m    Bm E7\nAlelu-ia, alelu-ia!\n   A  F#m    D A\nAlelu-ia, aleluia!"
+  },
+  {
+    "id": "cc-52",
+    "title": "Muito suspira por ti",
+    "artist": "Músicas Católicas",
+    "originalKey": "Em",
+    "currentKey": "Em",
+    "momentoMissa": "Ofertório",
+    "tempoLiturgico": "Advento",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: Em\n\n[Intro] Em  Bm  Em  Bm  C  D  Em\n\n      Em       Bm       Em\nSolo: muito suspira por ti\n    Bm     Em  Bm      Em\nTeu povo fiel, tua israel!\n            Am       Bm       C\nAssembleia: muito suspira por ti\n    D      C   Bm      Em\nTeu povo fiel, tua israel!\n\n        F#m7(5-) B7     C    G/B\nSolo: ó san  -  nto messias!\n              Am B7     Em\nAssembleia: ó santo messias!\n\n      Em       Bm        Em\nSolo: tua lembrança embalsama\nBm         Em   Bm         Em\nDos que te amam os tristes dias\n            Am       Bm        C\nAssembleia: tua lembrança embalsama\nD          C    Bm         Em\nDos que te amam os tristes dias\n\n        F#m7(5-) B7     C    G/B\nSolo: ó san  -  nto messias!\n              Am B7     Em\nAssembleia: ó santo messias!\n\n      Em      Bm        Em\nSolo: a nação que te adorava\n   Bm         Em       Bm           Em\nTornaram-na escrava, encheram-na de dor\n            Am      Bm        C\nAssembleia: a nação que te adorava\n   D          C        Bm           Em\nTornaram-na escrava, encheram-na de dor\n\n        F#m7(5-) B7     C    G/B\nSolo: ó san  -  nto messias!\n              Am B7     Em\nAssembleia: ó santo messias!\n\n       F#m5-        Em       B      C    Am\nSolo: apressa-te em vir libertá-la, em vir salvá-la\n   Bm    Em     Bm    E\nBendito senhor! Bendito senhor!"
+  },
+  {
+    "id": "cc-53",
+    "title": "Povo de Deus Foi Assim",
+    "artist": "Músicas Católicas",
+    "originalKey": "F",
+    "currentKey": "F",
+    "momentoMissa": "Comunhão",
+    "tempoLiturgico": "Advento",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: F\n\nF                 C             Dm               Am\nPovo de Deus foi assim Deus cumpriu a palavra que diz\n     Bb              F          C       G           C\nUma virgem irá conceber e a visita de Deus me fez mãe\n F                   C         Dm                 Am\nMãe do Senhor nossa mãe nós queremos contigo aprender\n        Bb                  F        C                    F\nA humildade, a confiança total e escutar o teu filho que diz\n\n[Refrão]\n\nF  Bb    C/E Dm  Bb    Am   Dm Gm     F\nSenta comigo à minha mesa nutre a esperança\n   G7        C\n Reúne os irmãos\nF   Bb      C/E   Dm   Bb      Am    Dm    Gm\nPlanta meu reino, transforma a terra mais que\n     F          G  C  F\n Coragem, tens minha mão!\n\n F                 C          Dm                      Am\nPovo de Deus foi assim nem montanha ou distância qualquer\n        Bb                 F       C           G7          C\nMe impediu de servir e sorrir visitei com meu Deus, fui irmã\n F                    C          Dm                 Am\nMãe do Senhor, nossa mãe nós queremos contigo aprender\n     Bb                 F         C                  F\nDesapego, bondade, teu sim e acolher o teu filho que diz\n\n[Refrão]\n\nF  Bb F  C/E Dm  Bb    Am Dm   Gm     F\nSenta comigo à minha mesa nutre a esperança\n   G7        C\n Reúne os irmãos\nF   Bb    F  C/E   Dm   Bb     Am    Dm    Gm\nPlanta meu reino, transforma a terra mais que\n    F           G  C   F\n Coragem, tens minha mão!\n\n F                 C          Dm                 Am\nPovo de Deus foi assim meu menino cresceu e entendeu\n         Bb                 F           C      G7\nQue a vontade do pai conta mais e a visita foi Deus quem nos\nC\nFez\n F                    C         Dm                 Am\nMãe do Senhor, nossa mãe nós queremos contigo aprender\n      Bb                 F          C                   F\nA justiça, a vontade do pai e entender o teu filho que diz\n\n[Refrão]\n\nF  Bb  F C/E Dm  Bb    Am Dm   Gm     F\nSenta comigo à minha mesa nutre a esperança\n   G7        C\n Reúne os irmãos\n F  Bb   F  C/E   Dm   Bb     Am    Dm    Gm\nPlanta meu reino, transforma a terra mais que\n    F           G  C   F\n Coragem, tens minha mão!\n\n F                 C          Dm                Am\nPovo de Deus foi assim da verdade jamais se afastou\n        Bb                 F       C            G7      C\nVeio a morte e ficou nosso pão visitou-nos e espera por nós\n F                    C         Dm                 Am\nMãe do Senhor, nossa mãe nós queremos contigo aprender\n      Bb                    F        C                   F\nA verdade, a firmeza, o perdão e seguir o teu filho que diz\n\n[Refrão]\n\nF  Bb  F C/E Dm  Bb    Am Dm   Gm     F\nSenta comigo à minha mesa nutre a esperança\n   G7        C\n Reúne os irmãos\nF   Bb   F  C/E   Dm   Bb     Am    Dm    Gm\nPlanta meu reino, transforma a terra mais que\n    F           G  C   F\nCoragem, tens minha mão!\n\nF  Bb  F C/E Dm  Bb    Am Dm   Gm     F\nSenta comigo à minha mesa nutre a esperança\n   G7        C\n Reúne os irmãos\nF   Bb   F  C/E   Dm   Bb     Am    Dm    Gm\nPlanta meu reino, transforma a terra mais que\n    F           G  C   F\n Coragem, tens minha mão!"
   }
 ];
 
@@ -1249,7 +1314,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v7';
+const DB_VERSION = 'ejc-v8';
 
 // Mescla os dados padrão com o que já está no aparelho, sem apagar cifras
 // criadas pelo usuário. Só completa o que estiver faltando.
