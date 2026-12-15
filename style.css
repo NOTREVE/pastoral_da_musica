@@ -1,70 +1,70 @@
 /* ==========================================
    Cifras Liturgia & Louvor — Caderno digital
-   Visual editorial, quente e discreto
+   Visual editorial, limpo e discreto
    ========================================== */
 
 :root {
   color-scheme: light;
-  --bg-main: #F6F2E9;
-  --bg-card: #FCFAF5;
-  --bg-card-hover: #F1ECE1;
-  --bg-input: #FFFDF8;
-  --border-color: #DDD5C7;
-  --border-strong: #C8BEAC;
-  --text-main: #22201C;
-  --text-muted: #6E685D;
+  --bg-main: #F3F5F6;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #E9ECEF;
+  --bg-input: #FFFFFF;
+  --border-color: #D8DDE2;
+  --border-strong: #BFC6CD;
+  --text-main: #1B1F24;
+  --text-muted: #5F6872;
   --accent: #272D77;
-  --accent-hover: #1D225A;
+  --accent-hover: #1C2159;
   --accent-ink: #272D77;
   --accent-text: #FBF9F4;
   --accent-soft: rgba(39, 45, 119, 0.08);
   --accent-border: rgba(39, 45, 119, 0.22);
-  --chord-color: #9A4F1F;
+  --chord-color: #9C4A1E;
   --chord-bold: 700;
-  --danger: #A23B32;
-  --success: #4F7A58;
-  --shadow-sm: 0 1px 2px rgba(34, 32, 28, 0.05);
-  --shadow-md: 0 12px 32px rgba(34, 32, 28, 0.14);
+  --danger: #B23A32;
+  --success: #3F7A5C;
+  --shadow-sm: 0 1px 2px rgba(18, 25, 33, 0.06);
+  --shadow-md: 0 12px 32px rgba(18, 25, 33, 0.15);
 
   --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
   --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 
-  /* Cores litúrgicas em tons naturais */
-  --liturgic-verde: #5F7E62;
-  --liturgic-roxo: #6F5A88;
-  --liturgic-dourado: #B08A42;
-  --liturgic-vermelho: #A34A42;
-  --liturgic-azul: #4C6D96;
+  /* Cores litúrgicas em tons sóbrios */
+  --liturgic-verde: #4E7D63;
+  --liturgic-roxo: #6B5A9A;
+  --liturgic-dourado: #A87B2E;
+  --liturgic-vermelho: #B04A42;
+  --liturgic-azul: #3D6FA3;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg-main: #141311;
-  --bg-card: #1C1A17;
-  --bg-card-hover: #25221E;
-  --bg-input: #100F0D;
-  --border-color: #2E2B25;
-  --border-strong: #423C33;
-  --text-main: #F2EDE4;
-  --text-muted: #AAA294;
-  --accent: #414B8B;
-  --accent-hover: #4E5A9F;
-  --accent-ink: #9AA5DF;
+  --bg-main: #121417;
+  --bg-card: #191C20;
+  --bg-card-hover: #22262B;
+  --bg-input: #0E1013;
+  --border-color: #2B3036;
+  --border-strong: #3E454E;
+  --text-main: #EEF1F4;
+  --text-muted: #9AA3AD;
+  --accent: #45539B;
+  --accent-hover: #5362AE;
+  --accent-ink: #98A6E8;
   --accent-text: #FBF9F4;
-  --accent-soft: rgba(126, 138, 206, 0.15);
-  --accent-border: rgba(139, 151, 214, 0.38);
-  --chord-color: #E2A767;
+  --accent-soft: rgba(120, 135, 215, 0.16);
+  --accent-border: rgba(135, 150, 225, 0.38);
+  --chord-color: #DE9A63;
   --danger: #DB7B72;
-  --success: #84B58E;
+  --success: #7DB592;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.5);
 
-  --liturgic-verde: #83A787;
-  --liturgic-roxo: #A78FC8;
-  --liturgic-dourado: #D4AC60;
+  --liturgic-verde: #78A68C;
+  --liturgic-roxo: #9F8FCB;
+  --liturgic-dourado: #C9A45E;
   --liturgic-vermelho: #C96F65;
-  --liturgic-azul: #82A0C7;
+  --liturgic-azul: #7BA2D0;
 }
 
 * {
@@ -1391,7 +1391,7 @@ pre.chord-sheet {
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(20, 18, 15, 0.52);
+  background-color: rgba(16, 20, 24, 0.5);
   z-index: 100;
   align-items: center;
   justify-content: center;
