@@ -1315,6 +1315,7 @@ const DEFAULT_SONGS = [
 let songs = [];
 let activeSongId = null;
 let viewerPartituraMode = false;
+let viewerLyricsOnly = false;
 let activePartituraIndex = 0;
 let semitoneDelta = 0;
 let viewerMinorMode = false;
@@ -1664,6 +1665,54 @@ function formatChordSheet(text, semitones) {
   }).join('\n');
 }
 
+// Extrai apenas a letra (sem acordes) para o modo "Só Letra" usado pelos cantores.
+function extractLyricsOnly(text) {
+  const rawLines = String(text == null ? '' : text).replace(/\r\n/g, '\n').split('\n');
+  const output = [];
+  let previousBlank = true;
+
+  for (const rawLine of rawLines) {
+    const trimmed = rawLine.trim();
+    if (!trimmed) {
+      if (!previousBlank && output.length > 0) {
+        output.push('');
+        previousBlank = true;
+      }
+      continue;
+    }
+    if (/^(tom|key|tom\s*original)\s*:/i.test(trimmed)) continue;
+
+    const headerOnly = trimmed.match(/^\[([^\]]+)\]$/);
+    if (headerOnly) {
+      const label = headerOnly[1].trim();
+      if (/^(intro|solo|interlúdio|interludio|tab|riff|instrumental|final|base)\b/i.test(label)) continue;
+      output.push(`[${label}]`);
+      previousBlank = false;
+      continue;
+    }
+
+    if (/^\([^)]*(capotraste|afina[cç][aã]o|drop\s*[a-g]|sem\s+capo)[^)]*\)$/i.test(trimmed)) continue;
+    if (isChordLine(rawLine)) continue;
+
+    const lyric = trimmed.replace(/_+/g, '').replace(/\s{2,}/g, ' ');
+    if (!lyric) continue;
+    output.push(lyric);
+    previousBlank = false;
+  }
+
+  while (output.length > 0 && output[output.length - 1] === '') output.pop();
+  return output.length > 0 ? output.join('\n') : '[Música instrumental]';
+}
+
+function formatLyricsSheet(text) {
+  return escapeHtml(text).split('\n').map(line => {
+    if (/^\[[^\]]+\]$/.test(line.trim())) {
+      return `<span class="lyrics-section">${line}</span>`;
+    }
+    return line;
+  }).join('\n');
+}
+
 // ------------------------------------------
 // UI LOGIC & NAVIGATION
 // ------------------------------------------
@@ -1679,6 +1728,9 @@ function switchTab(tabName) {
   }
 
   document.body.classList.remove('in-viewer');
+  viewerLyricsOnly = false;
+  const viewerEl = document.getElementById('view-viewer');
+  if (viewerEl) viewerEl.classList.remove('lyrics-mode');
   clearSongUrlParam();
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabName);
@@ -2146,6 +2198,7 @@ function openSongViewer(songId, fromRoteiro = false) {
   updateViewerChords();
   updatePartituraButtonVisibility(song);
   showPartituraMode(false);
+  updateLyricsOnlyButton();
   closeKeyPopover();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -2761,6 +2814,27 @@ function getCurrentDisplayedKey(origKey) {
   return viewerMinorMode ? MINOR_KEYS[targetPitch] : MAJOR_KEYS[targetPitch];
 }
 
+function updateLyricsOnlyButton() {
+  const btn = document.getElementById('btn-toggle-lyrics');
+  if (!btn) return;
+  btn.classList.toggle('active', viewerLyricsOnly);
+  btn.innerHTML = `<span>${viewerLyricsOnly ? 'Ver Cifra' : 'Só Letra'}</span>`;
+  btn.title = viewerLyricsOnly ? 'Voltar a mostrar os acordes' : 'Mostrar somente a letra para os cantores';
+}
+
+function toggleLyricsOnlyMode() {
+  viewerLyricsOnly = !viewerLyricsOnly;
+  if (viewerLyricsOnly && viewerPartituraMode) {
+    showPartituraMode(false);
+  }
+  updateLyricsOnlyButton();
+  updateViewerChords();
+}
+
+function getViewerFontSizePx() {
+  return viewerLyricsOnly ? fontSize + 2 : fontSize;
+}
+
 function updateViewerChords() {
   const song = songs.find(s => s.id === activeSongId);
   if (!song) return;
@@ -2772,10 +2846,17 @@ function updateViewerChords() {
   }
   renderKeyPopover(song.originalKey || 'C', currentKey);
 
-  const formattedHtml = formatChordSheet(song.content, semitoneDelta);
   const sheetEl = document.getElementById('chord-sheet-display');
-  sheetEl.innerHTML = formattedHtml;
-  sheetEl.style.fontSize = `${fontSize}px`;
+  const container = document.getElementById('chord-container-box');
+  const viewerEl = document.getElementById('view-viewer');
+  if (viewerLyricsOnly) {
+    sheetEl.innerHTML = formatLyricsSheet(extractLyricsOnly(song.content));
+  } else {
+    sheetEl.innerHTML = formatChordSheet(song.content, semitoneDelta);
+  }
+  if (container) container.classList.toggle('lyrics-mode', viewerLyricsOnly);
+  if (viewerEl) viewerEl.classList.toggle('lyrics-mode', viewerLyricsOnly);
+  sheetEl.style.fontSize = `${getViewerFontSizePx()}px`;
 }
 
 // Transpose buttons & direct selector
@@ -2828,7 +2909,7 @@ function resetKey() {
 // Font Size
 function changeFontSize(delta) {
   fontSize = Math.max(11, Math.min(26, fontSize + delta));
-  document.getElementById('chord-sheet-display').style.fontSize = `${fontSize}px`;
+  document.getElementById('chord-sheet-display').style.fontSize = `${getViewerFontSizePx()}px`;
 }
 
 // Auto Scroll
