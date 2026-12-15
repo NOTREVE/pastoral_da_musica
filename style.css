@@ -1102,6 +1102,52 @@ pre.chord-sheet {
   color: var(--text-muted);
 }
 
+.form-hint {
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+.momento-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.2rem 0.6rem;
+  max-height: 190px;
+  overflow-y: auto;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  background-color: var(--bg-input);
+}
+
+.momento-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.25rem;
+  border-radius: 5px;
+  font-size: 0.84rem !important;
+  font-weight: 500 !important;
+  color: var(--text-main) !important;
+  cursor: pointer;
+  line-height: 1.3;
+}
+
+.momento-check-item:hover {
+  background-color: var(--bg-card-hover);
+}
+
+.momento-check-item input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
 .form-group input,
 .form-group select,
 .form-group textarea {

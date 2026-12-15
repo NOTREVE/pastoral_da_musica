@@ -44,6 +44,38 @@ const TEMPOS_LITURGICOS = [
   "Geral / Qualquer Tempo"
 ];
 
+const MOMENTO_MISSA_SEPARATOR = ' | ';
+
+// Uma música pode pertencer a mais de um momento da missa.
+// O valor é guardado como texto separado por " | " (ex.: "Entrada | Final / Envio")
+// para manter compatibilidade com o banco e com backups antigos.
+function parseMomentosMissa(value) {
+  let raw = value;
+  if (Array.isArray(value)) raw = value.join(MOMENTO_MISSA_SEPARATOR);
+  const parts = String(raw == null ? '' : raw)
+    .split('|')
+    .map(part => part.trim())
+    .filter(Boolean);
+  const valid = [];
+  parts.forEach(part => {
+    if (MOMENTOS_MISSA.includes(part) && !valid.includes(part)) valid.push(part);
+  });
+  return valid;
+}
+
+function getSongMomentos(song) {
+  const list = parseMomentosMissa(song && (song.momentosMissa || song.momentoMissa));
+  return list.length > 0 ? list : ['Outro'];
+}
+
+function formatMomentosMissa(list) {
+  const valid = [];
+  (Array.isArray(list) ? list : parseMomentosMissa(list)).forEach(m => {
+    if (MOMENTOS_MISSA.includes(m) && !valid.includes(m)) valid.push(m);
+  });
+  return valid.length > 0 ? valid.join(MOMENTO_MISSA_SEPARATOR) : 'Outro';
+}
+
 // Sample songs to get started immediately
 const DEFAULT_SONGS = [
   {
@@ -755,7 +787,7 @@ const DEFAULT_SONGS = [
     "artist": "Monsenhor Jonas Abib",
     "originalKey": "G",
     "currentKey": "G",
-    "momentoMissa": "Final / Envio",
+    "momentoMissa": "Entrada | Final / Envio",
     "tempoLiturgico": "Advento",
     "bpm": "",
     "capo": "Sem capotraste",
@@ -1314,7 +1346,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v8';
+const DB_VERSION = 'ejc-v9';
 
 // Mescla os dados padrão com o que já está no aparelho, sem apagar cifras
 // criadas pelo usuário. Só completa o que estiver faltando.
@@ -1909,7 +1941,7 @@ function renderSongCardHTML(s) {
         <div class="song-meta">
           ${s.artist ? `<span>${escapeHtml(s.artist)}</span> • ` : ''}
           <span class="badge badge-key">Tom: ${escapeHtml(s.originalKey || 'C')}</span>
-          <span class="badge badge-momento">${escapeHtml(s.momentoMissa || 'Momento')}</span>
+          <span class="badge badge-momento">${escapeHtml(getSongMomentos(s).join(' · '))}</span>
           <span class="badge badge-liturgico">${escapeHtml(s.tempoLiturgico || 'Geral')}</span>
           ${s.bpm ? `<span>${escapeHtml(s.bpm)} BPM</span>` : ''}
           ${s.capo && s.capo !== 'Sem capotraste' ? `<span class="badge badge-momento">${escapeHtml(s.capo)}</span>` : ''}
@@ -1964,7 +1996,7 @@ function renderSongList() {
   if (activeFolder) {
     let folderSongs = [];
     if (folderMode === 'momento') {
-      folderSongs = songs.filter(s => (s.momentoMissa || 'Outro') === activeFolder);
+      folderSongs = songs.filter(s => getSongMomentos(s).includes(activeFolder));
     } else if (folderMode === 'tempo') {
       folderSongs = songs.filter(s => (s.tempoLiturgico || 'Geral / Qualquer Tempo') === activeFolder);
     }
@@ -2010,12 +2042,13 @@ function renderSongList() {
   if (folderMode === 'momento') {
     const folderKeys = [...MOMENTOS_MISSA];
     songs.forEach(s => {
-      const m = s.momentoMissa || 'Outro';
-      if (!folderKeys.includes(m)) folderKeys.push(m);
+      getSongMomentos(s).forEach(m => {
+        if (!folderKeys.includes(m)) folderKeys.push(m);
+      });
     });
 
     const folderItems = folderKeys.map(key => {
-      const count = songs.filter(s => (s.momentoMissa || 'Outro') === key).length;
+      const count = songs.filter(s => getSongMomentos(s).includes(key)).length;
       const color = getMomentoColor(key);
       return { key, count, color };
     }).filter(f => f.count > 0 || MOMENTOS_MISSA.includes(f.key));
@@ -2085,7 +2118,7 @@ function openSongViewer(songId, fromRoteiro = false) {
 
   document.getElementById('viewer-title').innerText = song.title;
   document.getElementById('viewer-artist').innerText = song.artist || 'Música Litúrgica';
-  document.getElementById('viewer-momento').innerText = song.momentoMissa;
+  document.getElementById('viewer-momento').innerText = getSongMomentos(song).join(' · ');
   document.getElementById('viewer-liturgico').innerText = song.tempoLiturgico;
   document.getElementById('viewer-bpm').innerText = song.bpm ? `${song.bpm} BPM` : '';
   document.getElementById('viewer-notes').innerText = song.notes || '';
@@ -3199,13 +3232,28 @@ function ensurePickerTempoOptions() {
   });
 }
 
+function renderMomentoChecklist(containerId, selected) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const chosen = new Set(parseMomentosMissa(selected));
+  container.innerHTML = MOMENTOS_MISSA.map(m => `
+    <label class="momento-check-item">
+      <input type="checkbox" value="${escapeHtmlAttr(m)}" ${chosen.has(m) ? 'checked' : ''}>
+      <span>${escapeHtml(m)}</span>
+    </label>
+  `).join('');
+}
+
+function getCheckedMomentos(containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return [];
+  return Array.from(container.querySelectorAll('input[type="checkbox"]:checked')).map(input => input.value);
+}
+
 function quickAddSongForMoment(moment) {
   closeModal('modal-song-picker');
   switchTab('add');
-  const inputMomento = document.getElementById('input-momento');
-  if (inputMomento && moment) {
-    inputMomento.value = moment;
-  }
+  if (moment) renderMomentoChecklist('input-momento-list', [moment]);
 }
 
 function resetPickerTempoFilter() {
@@ -3245,7 +3293,7 @@ function renderSongPickerList() {
   // Filter strictly by the current moment (and optional Tempo Litúrgico)
   const filtered = songs
     .filter(s => {
-      if (s.momentoMissa !== moment) return false;
+      if (!getSongMomentos(s).includes(moment)) return false;
       if (selectedTempo && s.tempoLiturgico !== selectedTempo) return false;
       return true;
     })
@@ -3709,7 +3757,7 @@ function saveNewSong(e) {
   const artist = document.getElementById('input-artist').value.trim();
   const rawKey = document.getElementById('input-key').value.trim();
   const key = rawKey ? normalizeMusicalKey(rawKey) : 'C';
-  const momento = document.getElementById('input-momento').value;
+  const momentos = getCheckedMomentos('input-momento-list');
   const tempo = document.getElementById('input-tempo').value;
   const bpm = document.getElementById('input-bpm').value.trim();
   const notes = document.getElementById('input-notes').value.trim();
@@ -3717,6 +3765,10 @@ function saveNewSong(e) {
 
   if (!title || !content) {
     alert('Por favor, informe o título e cole a cifra da música.');
+    return;
+  }
+  if (momentos.length === 0) {
+    alert('Escolha pelo menos um momento da missa.');
     return;
   }
 
@@ -3728,7 +3780,7 @@ function saveNewSong(e) {
     artist: artist || 'Litúrgico',
     originalKey: key || 'C',
     currentKey: key || 'C',
-    momentoMissa: momento,
+    momentoMissa: formatMomentosMissa(momentos),
     tempoLiturgico: tempo,
     bpm,
     capo: capoDetected || 'Sem capotraste',
@@ -3743,6 +3795,7 @@ function saveNewSong(e) {
     window.tursoSync.pushSong(newSong);
   }
   document.getElementById('form-add-song').reset();
+  renderMomentoChecklist('input-momento-list', ['Louvor / Adoração']);
   renderPartituraEditor('add', []);
   importedCapoCache = '';
   showToast('Música adicionada e salva offline com sucesso!');
@@ -3774,7 +3827,7 @@ function openEditSongModal(songId) {
   document.getElementById('edit-title').value = song.title || '';
   document.getElementById('edit-artist').value = song.artist || '';
   document.getElementById('edit-key').value = normalizeMusicalKey(song.originalKey || '');
-  document.getElementById('edit-momento').value = song.momentoMissa || 'Entrada';
+  renderMomentoChecklist('edit-momento-list', getSongMomentos(song));
   document.getElementById('edit-tempo').value = song.tempoLiturgico || 'Tempo Comum';
   document.getElementById('edit-bpm').value = song.bpm || '';
   document.getElementById('edit-notes').value = song.notes || '';
@@ -3790,11 +3843,17 @@ function saveEditedSong(e) {
   const song = songs.find(s => s.id === activeSongId);
   if (!song) return;
 
+  const editMomentos = getCheckedMomentos('edit-momento-list');
+  if (editMomentos.length === 0) {
+    alert('Escolha pelo menos um momento da missa.');
+    return;
+  }
+
   song.title = document.getElementById('edit-title').value.trim();
   song.artist = document.getElementById('edit-artist').value.trim();
   const rawEditKey = document.getElementById('edit-key').value.trim();
   song.originalKey = rawEditKey ? normalizeMusicalKey(rawEditKey) : 'C';
-  song.momentoMissa = document.getElementById('edit-momento').value;
+  song.momentoMissa = formatMomentosMissa(editMomentos);
   song.tempoLiturgico = document.getElementById('edit-tempo').value;
   song.bpm = document.getElementById('edit-bpm').value.trim();
   song.notes = document.getElementById('edit-notes').value.trim();
@@ -3846,7 +3905,7 @@ function sanitizeSongRecord(raw) {
     artist: String(raw.artist || '').slice(0, 200),
     originalKey: sanitizeMusicalKey(raw.originalKey, 'C'),
     currentKey: sanitizeMusicalKey(raw.currentKey || raw.originalKey, 'C'),
-    momentoMissa: MOMENTOS_MISSA.includes(raw.momentoMissa) ? raw.momentoMissa : 'Outro',
+    momentoMissa: formatMomentosMissa(raw.momentosMissa || raw.momentoMissa),
     tempoLiturgico: TEMPOS_LITURGICOS.includes(raw.tempoLiturgico) ? raw.tempoLiturgico : 'Geral / Qualquer Tempo',
     bpm: String(raw.bpm || '').slice(0, 10),
     capo: String(raw.capo || 'Sem capotraste').slice(0, 120),
@@ -4226,13 +4285,7 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   // Populate Add Song Form Selects
-  const inputMomento = document.getElementById('input-momento');
-  MOMENTOS_MISSA.forEach(m => {
-    const opt = document.createElement('option');
-    opt.value = m;
-    opt.innerText = m;
-    inputMomento.appendChild(opt);
-  });
+  renderMomentoChecklist('input-momento-list', ['Louvor / Adoração']);
 
   const inputTempo = document.getElementById('input-tempo');
   TEMPOS_LITURGICOS.forEach(t => {
@@ -4268,15 +4321,7 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   // Populate Edit Song Form Selects
-  const editMomento = document.getElementById('edit-momento');
-  if (editMomento) {
-    MOMENTOS_MISSA.forEach(m => {
-      const opt = document.createElement('option');
-      opt.value = m;
-      opt.innerText = m;
-      editMomento.appendChild(opt);
-    });
-  }
+  renderMomentoChecklist('edit-momento-list', ['Entrada']);
 
   const editTempo = document.getElementById('edit-tempo');
   if (editTempo) {
@@ -4289,7 +4334,6 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   // Set default form selections
-  if (inputMomento) inputMomento.value = "Louvor / Adoração";
   if (inputTempo) inputTempo.value = "Geral / Qualquer Tempo";
 
   // Auto-detect when pasting in input-content

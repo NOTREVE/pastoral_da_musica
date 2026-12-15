@@ -73,6 +73,26 @@ test('parsePastedCifraText detecta metadados do Cifra Club', () => {
   assert.match(parsed.notes, /Capotraste/);
 });
 
+test('música pode pertencer a mais de um momento da missa', () => {
+  assert.equal(
+    evaluate('JSON.stringify(getSongMomentos({ momentoMissa: "Entrada | Final / Envio" }))'),
+    '["Entrada","Final / Envio"]'
+  );
+  assert.equal(
+    evaluate('JSON.stringify(getSongMomentos({ momentoMissa: "Entrada" }))'),
+    '["Entrada"]'
+  );
+  assert.equal(
+    evaluate('formatMomentosMissa(["Entrada", "Final / Envio", "Entrada", "Inválido"])'),
+    'Entrada | Final / Envio'
+  );
+  assert.equal(evaluate('formatMomentosMissa([])'), 'Outro');
+  assert.equal(
+    evaluate('sanitizeSongRecord({ id: "x", title: "Teste", content: "C", momentoMissa: "Entrada | Final / Envio" }).momentoMissa'),
+    'Entrada | Final / Envio'
+  );
+});
+
 test('helpers de data e liturgia', () => {
   assert.equal(evaluate('formatEscalaDate("2026-12-08")'), '08/12/2026');
   assert.equal(evaluate('getDayOfWeekName("2026-12-08")'), 'Terça-feira');

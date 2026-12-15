@@ -223,13 +223,14 @@
               <input type="text" id="input-key" placeholder="Ex: G, D, Em, F#m">
             </div>
             <div class="form-group">
-              <label>Momento da Missa *</label>
-              <select id="input-momento" required></select>
-            </div>
-            <div class="form-group">
               <label>Tempo Litúrgico *</label>
               <select id="input-tempo" required></select>
             </div>
+          </div>
+
+          <div class="form-group">
+            <label>Momentos da Missa * <span class="form-hint">(pode marcar mais de um)</span></label>
+            <div id="input-momento-list" class="momento-checklist" role="group" aria-label="Momentos da Missa"></div>
           </div>
 
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:0.75rem;">
@@ -594,13 +595,14 @@
             <input type="text" id="edit-key" placeholder="Ex: G, Em, F#m" required>
           </div>
           <div class="form-group">
-            <label>Momento da Missa *</label>
-            <select id="edit-momento" required></select>
-          </div>
-          <div class="form-group">
             <label>Tempo Litúrgico *</label>
             <select id="edit-tempo" required></select>
           </div>
+        </div>
+
+        <div class="form-group">
+          <label>Momentos da Missa * <span class="form-hint">(pode marcar mais de um)</span></label>
+          <div id="edit-momento-list" class="momento-checklist" role="group" aria-label="Momentos da Missa"></div>
         </div>
 
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:0.75rem;">
