@@ -4,7 +4,7 @@
   "description": "App offline de cifras da Pastoral da Música - EJC Glória do Goitá",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F6F2E9",
+  "background_color": "#141311",
   "theme_color": "#272D77",
   "icons": [
     {
