@@ -104,7 +104,7 @@ const DEFAULT_SONGS = [
   {
     "id": "ejc-3",
     "title": "Kyrie Eleison (JMJ Rio 2013)",
-    "artist": "JMJ Rio 2013",
+    "artist": "JMJ RIO 2013",
     "originalKey": "Bm",
     "currentKey": "Bm",
     "momentoMissa": "Ato Penitencial",
@@ -112,7 +112,7 @@ const DEFAULT_SONGS = [
     "bpm": "70",
     "capo": "Sem capotraste",
     "notes": "Ato Penitencial solene",
-    "content": "Tom: Bm\n\n[Intro] Bm  G  Bm  G\n\nBm        A         G\nSenhor, que viestes salvar\nBm        A         F#\nOs corações arrependidos\n\n[Refrão 1]\nD         A\nKyrie eleison,\nF#7       Bm7\nEleison, eleison\nE         A\nEleison!\nD         A\nKyrie eleison,\nF#        Bm7\nEleison, eleison\nE         A\nEleison!\n\nBm        A         G\nÓ, Cristo, que viestes chamar\nBm        A         F#\nOs pecadores humilhados\n\n[Refrão 2]\nD         A\nChriste eleison,\nF#7       Bm\nEleison, eleison\nE         A\nEleison!\nD         A\nChriste eleison,\nF#7       Bm\nEleison, eleison\nE         A\nEleison!\n\nBm          A         G\nSenhor, que intercedeis por nós\nBm          A            F#\nJunto a Deus Pai que nos perdoa\n\n[Refrão 3]\nD         A\nKyrie eleison,\nF#7       Bm\nEleison, eleison\nE         A\nEleison!\nD         A\nKyrie eleison,\nF#        Bm\nEleison, eleison\nE         A    Bm\nEleison!",
+    "content": "Tom: Bm\n\n[Intro] Bm7  G7M\n        Bm7  G7M\n\n[Primeira Parte]\n\n    Bm7       A      G7M\nSenhor, que viestes salvar\n        Bm7         A/C#  F#4  F#\nOs corações arrependi____dos\n\n[Refrão]\n\n       D  D4  D  A/C#\nKyrie  elei____son\n  F#7/A#  F#7  Bm7\nElei__________son\n  E4  E  A\nElei____son\n\n D       D4  D  A/C#\nKyrie  elei____son\n  F#7/A#  F#7  Bm7\nElei__________son,\n  E4  E  A\nElei____son\n\n( Bm7  F#m7  G7M )\n\n[Segunda Parte]\n\n     Bm7         A9        G7M\nÓ, Cristo, que viestes chamar\n        Bm7        A/C#  F#4  F#\nOs pecadores humilhados\n\n[Refrão 2]\n\n      D    D4  D  A/C#\nChriste  ele____ison\n  F#7/A#  F#7  Bm7\nElei__________son\n  E4  E  A  G/A  A  G/A\nEle____ison\n\n D         D4  D  A/C#  A/B\nChriste  elei____son\n  F#7/A#  F#/C#  Bm7  Bm7/A\nEle____________ison\n  E/G#  E  A\nEle______ison\n\n( G#m7(5-)  C#7  F#m7  A/B )\n( D7M(6/9)  E7(4) )\n\n[Terceira Parte]\n\n    F#m7            E6   D7M\nSenhor, que intercedeis por nós\n              F#m7           E/G#  C#4\nJunto a Deus Pai que nos perdo_____a\n\n( E/F#  F#  E/F# )\n\n[Refrão]\n\n    B  B/D#  E  B/D#  C#m7  C#m7/B\nKyrie      ele______ison\n  A#m11  D#7  G#m7\nEle_________ison\n  C#4  C#7  F#  E/F#  F#  E/F#\nEle_______ison\n\n    B  B/D#  E  B/D#  C#m7  C#m7/B\nKyrie      ele______ison\n  A#m11  D#7  G#m7\nEle_________ison\n  C#4  C#7  F#\nEle_______ison\n\n[Final] E/F#  F#  A7M",
     "partituras": [
       {
         "instrument": "Prévia",
@@ -129,7 +129,7 @@ const DEFAULT_SONGS = [
   {
     "id": "ejc-4",
     "title": "Senhor, Que Vieste Salvar",
-    "artist": "Litúrgico",
+    "artist": "Padre Zeca",
     "originalKey": "D",
     "currentKey": "D",
     "momentoMissa": "Ato Penitencial",
@@ -137,20 +137,20 @@ const DEFAULT_SONGS = [
     "bpm": "72",
     "capo": "Sem capotraste",
     "notes": "Ato penitencial tradicional",
-    "content": "Tom: D\n\n[Intro] D  A  Bm  G  A  D\n\nD                 A      Bm\nSenhor que vieste salvar\n     G        Em       A4  A\nOs corações arrependidos:\nD         Bm     G  A  D   A\nPiedade, piedade de nós!\n\nD                  A      Bm\nÓ Cristo que vieste chamar\n     G         Em       A4  A\nOs pecadores tão humilhados:\nD         Bm     G  A  D   A\nPiedade, piedade de nós!\n\nD                     A       Bm\nSenhor que intercedeis por nós\n       G           Em        A4  A\nJunto ao Pai que nos perdoa:\nD         Bm     G  A  D\nPiedade, piedade de nós!"
+    "content": "Tom: D\n\n[Intro] D  A7  D\n        G  A7  D\n\n  D          A7      Bm  Bm/A\nSenhor que vieste salvar\n      G            A4  A   D  D7\nOs corações arrependi__idos\n\n   G  Gm     D  A/C#  Bm     Em    A4  A D D7\nPiedade, piedade, pieda___de de nós\n   G  Gm     D  A/C#  Bm     G     A  D  A7\nPiedade, piedade, pieda___de de nós\n\n  D          A7    Bm  Bm/A\nÓ Cristo que vieste chamar\n        G          A4  A  D   D7\nOs pecadores humilha-ados\n\n     G  Gm     D  A/C#  Bm     Em    A4  A D D7\nPiedade, piedade, pieda___de de nós\n   G  Gm     D  A/C#  Bm     G     A  D  A7\nPiedade, piedade, pieda___de de nós\n\n  D          A7    Bm  Bm/A\nSenhor que intercedeis por nós\n              G             A4  A  D  D7\nJunto a Deus Pai que nos perdo__a\n\n    G  Gm     D  A/C#  Bm     Em    A4  A D D7\nPiedade, piedade, pieda___de de nós\n   G  Gm     D  A/C#  Bm     G     A  D  A7\nPiedade, piedade, pieda___de de nós\n\n[Final] D"
   },
   {
     "id": "ejc-5",
-    "title": "Glória, Anjos no Céu",
-    "artist": "André Zamur",
-    "originalKey": "G",
-    "currentKey": "G",
+    "title": "Glória, Glória Anjos do Céu",
+    "artist": "CNBB",
+    "originalKey": "D",
+    "currentKey": "D",
     "momentoMissa": "Glória",
     "tempoLiturgico": "Tempo Comum",
     "bpm": "95",
     "capo": "Sem capotraste",
     "notes": "Hino de Louvor festivo",
-    "content": "Tom: G\n\n[Intro] G  Em  C  D  G\n\n[Refrão]\nG     Em    Bm\nGlória, glória, anjos no céu\nC         G         D7\nCantam, todos, seu amor!\nG     Em    Bm\nE, na terra, homens de paz:\nC       D7      G\n\"Deus merece o louvor!\"\n\nB7    Em\n1. Deus e Pai, nós vos louvamos,\nA      D7\nAdoramos, bendizemos\nC     Cm    G       Em\nDamos glória ao vosso nome,\nA       D7\nVossos dons agradecemos!\n\nB7    Em\n2. Senhor nosso, Jesus Cristo,\nA      D7\nUnigênito do Pai\nC     Cm    G       Em\nVós, de Deus, Cordeiro Santo,\nA       D7\nNossas culpas perdoai!\n\nB7    Em\n3. Vós, que estais junto do Pai,\nA      D7\nComo nosso intercessor\nC     Cm    G       Em\nAcolhei nossos pedidos,\nA       D7\nAtendei nosso clamor!\n\nB7    Em\n4. Vós, somente, sois o Santo,\nA      D7\nO Altíssimo, o Senhor\nC     Cm    G       Em\nCom o Espírito Divino,\nA       D7\nDe Deus Pai no esplendor!"
+    "content": "Tom: D\n\n[Intro] D  C#  B  G\n        A  C#  D\n\n[Refrão]\n\n  D      Bm     F#m\nGlória, glória, anjos no céu\n G       D         E7   A7\nCantam, todos, seu amor\nD     Bm    F#m\nE, na terra, homens de paz\n G      A7         D\n\"Deus merece o louvor\"\n\n[Primeira Parte]\n\n F#                   Bm\nDeus e pai nós vos louvamos\nE             A7\nAdoramos, bendizemos\nG    Gm               D   Bm\nDamos glória ao vosso nome\n        E        A7\nVossos dons agradecemos\n\n[Refrão]\n\n  D      Bm     F#m\nGlória, glória, anjos no céu\n G       D         E7   A7\nCantam, todos, seu amor\nD     Bm    F#m\nE, na terra, homens de paz\n G      A7         D\n\"Deus merece o louvor\"\n\n[Segunda Parte]\n\n F#                   Bm\nSenhor nosso, Jesus Cristo\nE           A7\nUnigênito do pai\nG    Gm                D   Bm\nVós, de Deus, cordeiro santo\n        E        A7\nNossas culpas perdoai\n\n[Refrão]\n\n  D      Bm     F#m\nGlória, glória, anjos no céu\n G       D         E7   A7\nCantam, todos, seu amor\nD     Bm    F#m\nE, na terra, homens de paz\n G      A7         D\n\"Deus merece o louvor\"\n\n[Terceira Parte]\n\n F#                     Bm\nVós, que estais junto do pai\nE               A7\nComo nosso intercessor\nG    Gm          D   Bm\nAcolhei nossos pedidos\n     E          A7\nAtendei nosso clamor\n\n[Refrão]\n\n  D      Bm     F#m\nGlória, glória, anjos no céu\n G       D         E7   A7\nCantam, todos, seu amor\nD     Bm    F#m\nE, na terra, homens de paz\n G      A7         D\n\"Deus merece o louvor\"\n\n[Quarta Parte]\n\n F#                   Bm\nVós, somente, sois o Santo\nE               A7\nO Altíssimo, o Senhor\nG    Gm          D   Bm\nCom o Espírito Divino\n        E          A7\nDe Deus pai no esplendor\n\n[Refrão]\n\n  D      Bm     F#m\nGlória, glória, anjos no céu\n G       D         E7   A7\nCantam, todos, seu amor\nD     Bm    F#m\nE, na terra, homens de paz\n G      A7         D   Bm\n\"Deus merece o louvor\"\n G      A7         D   Bm\n\"Deus merece o louvor\"\n G      A7         D   Bm\n\"Deus merece o louvor\"\n G      A7         D\n\"Deus merece o louvor\""
   },
   {
     "id": "ejc-6",
@@ -181,15 +181,15 @@ const DEFAULT_SONGS = [
   {
     "id": "ejc-8",
     "title": "Aleluia, a Minh'alma Abrirei",
-    "artist": "Litúrgico",
-    "originalKey": "D",
-    "currentKey": "D",
+    "artist": "Músicas Católicas",
+    "originalKey": "C",
+    "currentKey": "C",
     "momentoMissa": "Aclamação ao Evangelho",
     "tempoLiturgico": "Tempo Comum",
     "bpm": "90",
     "capo": "Sem capotraste",
     "notes": "Aleluia tradicional",
-    "content": "Tom: D\n\n[Intro] D  G  A  D\n\nD       G          A     D\nAleluia, aleluia, aleluia!\nBm      Em         A     D\nAleluia, aleluia, aleluia!\n\nD         G         D\nA minh'alma abrirei,\nBm        Em        A\nTua palavra ouvirei\nD         G          D\nE meu coração vai se alegrar\nBm          A         D\nAo ver Tua luz brilhar!"
+    "content": "Tom: C\n\n[Intro] C\n\n[Primeira Parte]\n\nC   Em7  F   C\nAleluia, aleluia\nF      C    Dm   G7\nA minh'alma abrirei\nC   Em7  F   C\nAleluia, aleluia\n  F    G7     C  A7\nCristo é meu Rei\n\n[Segunda Parte]\n\nD   F#m  G   D\nAleluia, aleluia\nG      D    Em   A7\nA minh'alma abrirei\nD   F#m  G   D\nAleluia, aleluia\n  G    A7     D  B7\nCristo é meu Rei\n\n[Terceira Parte]\n\nE   G#m  A   E\nAleluia, aleluia\nA      E   F#m   B7\nA minh'alma abrirei\nE   G#m  A   E\nAleluia, aleluia\n  A    B7     E\nCristo é meu Rei"
   },
   {
     "id": "ejc-9",
@@ -285,7 +285,7 @@ const DEFAULT_SONGS = [
   {
     "id": "ejc-16",
     "title": "Cordeiro Shalom",
-    "artist": "Comunidade Shalom",
+    "artist": "Comunidade Católica Shalom",
     "originalKey": "G",
     "currentKey": "G",
     "momentoMissa": "Cordeiro de Deus",
@@ -293,7 +293,7 @@ const DEFAULT_SONGS = [
     "bpm": "65",
     "capo": "Sem capotraste",
     "notes": "Fração do pão",
-    "content": "Tom: G\n\n[Intro] G  Bm7  C9  D4  D\n        G  Bm7  C9  D4  D\n\nG        Bm7                  C9\nCordeiro de Deus que tirais o pecado do mundo,\nD4       D\nTende piedade!\nG        Bm7                  C9\nCordeiro de Deus que tirais o pecado do mundo,\nD        D#º\nTende piedade!\nEm       Bm                   C      D\nCordeiro de Deus que tirais o pecado do mundo...\n\n[Refrão]\nG    D/F#  C9  D\nDai-nos a paz, dai-nos a paz,\nEbº  Em    Bm    C9    Cm    G\nDai-nos a vossa paz, dai-nos a paz!"
+    "content": "Tom: G\n\n[Intro] G  G/B  C9  D4  D\n        G  G/B  C9  D4  D\n\n[Primeira Parte]\n\n    G                   G/B\nCordeiro de Deus que tirais\n             C      D4       D\nO pecado do mundo, tende piedade\n    G                   G/B\nCordeiro de Deus que tirais\n             C     D4       D#º\nO pecado do mundo tende piedade\n    Em                  Bm\nCordeiro de Deus que tirais\n             Am   D7(4/9)\nO pecado do mundo\n\n[Refrão]\n\n D#º        G  D/F#               C/E\nDai-nos a pa_______z, dai-nos a paz\n D         G     D/F#           C/E\nDai-nos a vossa paz, dai-nos a paz\n\n D         G  D/F#                C/E\nDai-nos a pa_______z,  dai-nos a paz\n D         G     D/F#           C#m7(5-)\nDai-nos a vossa paz, dai-nos a paz\n\n[Final] C7M  Am  G"
   },
   {
     "id": "ejc-17",
@@ -350,15 +350,15 @@ const DEFAULT_SONGS = [
   {
     "id": "ejc-21",
     "title": "Abraço de Pai",
-    "artist": "Walmir Alencar / Banda Rosa de Saron",
-    "originalKey": "A",
-    "currentKey": "A",
+    "artist": "Adriana Arydes",
+    "originalKey": "E",
+    "currentKey": "E",
     "momentoMissa": "Louvor / Adoração",
     "tempoLiturgico": "Geral / Qualquer Tempo",
     "bpm": "68",
     "capo": "Sem capotraste",
     "notes": "Adoração e oração profunda",
-    "content": "Tom: A\n\n[Intro] A  E/G#  F#m  D  A/C#  Bm  E\n\nA           E/G#           F#m\nQuanto eu esperei por este dia!\nD           A/C#           Bm       E\nQuanto eu desejei estar aqui em Tua presença!\nA           E/G#           F#m\nMesmo se eu falhar, Tua graça me sustenta,\nD           A/C#           Bm       E\nTua mão me resgatou do abismo da dor.\n\n[Refrão]\nA            E/G#          F#m\nSinto o Teu amor me envolvendo,\nD            A/C#          Bm        E\nTua doce paz curando o meu viver.\nA            E/G#          F#m\nEm Teus braços quero descansar,\nD            E             A\nE sentir o Teu abraço de Pai!\n\nD            E             C#m        F#m\nNão há nada que se compare ao Teu carinho,\nBm           E             A\nNão há lugar melhor que estar em Tuas mãos!"
+    "content": "Tom: E\n\nE              E7M\nQuanto eu esperei\nC#m         G#m\nAnsioso queria te ver\n   F#m            G#m   A\nE te falar o que há em mim\n F#m          B4       B\nJá não podia me conter\n\n  E            E7M\nMe decidi, Senhor\nC#m           G#m\nHoje quero rasgar meu viver\n  F#m            G#m  A\nE te mostrar meu coração\n  F#m       F#m/E   D   B\nTudo o que tenho e sou\n\n      E                      C#m\nE por mais que me falem, não vou desistir\n   F#m                     B4          B\nEu sei que nada sou ! Por isso estou aqui\n       E                    C#m\nMas eu sei que o amor que o Senhor tem por mim\n   F#m                      B4                  E    B\nÉ muito mais que o meu, sou gota derramada no mar\n       E               C#m\nQuanto tempo também o Senhor me esperou\n    F#m                  B4           B\nNas tardes encontrou saudade em meu lugar\n       E                     C#m\nMas ao me ver na estrada ao longe voltar\n    F#m                B4                     E   B4  B\nNum salto se alegrou e foi correndo me encontrar\n\n      E                    C#m\nE não me perguntou nem por onde eu andei\n    F#m                      B4          B\nDos bens que eu gastei, mais nada me restou\n     E                      C#m\nMas olhando em meus olhos somente me amou\nF#m         A   F#m\nE ao me beijar\n         B4  B                E\nMe acolheu     num abraço de pai"
   },
   {
     "id": "ejc-22",
@@ -388,8 +388,8 @@ const DEFAULT_SONGS = [
   },
   {
     "id": "ejc-24",
-    "title": "Quem É Essa Que Avança Como Aurora",
-    "artist": "Domingos Sávio de Oliveira",
+    "title": "Quem É Esta Que Avança Como Aurora",
+    "artist": "Padre Marcelo Rossi",
     "originalKey": "C",
     "currentKey": "C",
     "momentoMissa": "Cântico Mariano",
@@ -397,7 +397,7 @@ const DEFAULT_SONGS = [
     "bpm": "110",
     "capo": "Sem capotraste",
     "notes": "Louvor mariano marcante do EJC",
-    "content": "Tom: C\n\n[Intro] C  G  Am  F  G\n\nC       G       Am    F   G\nQuem é esta que avança como aurora,\nC       G       Am    F   G\nTemível como um exército em ordem de batalha?\nC       G       Am    F   G\nBrilhante como o sol e como a lua,\nC       G       Am    F   G\nMostrando o caminho aos filhos seus?\n\n[Refrão]\nC       G       Am    F   G\nAh, ah, ah, minha alma\nC       G       Am    F   G\nGlorifica ao Senhor!\nC       G       Am    F   G\nMeu espírito exulta\nC       G       Am    F   G\nEm Deus, meu salvador!\n\nC       G       Am    F   G\nMãe do céu, doce Mãe imaculada,\nC       G       Am    F   G\nRainha da paz, rogai por nós a Deus!\nC       G       Am    F   G\nSob o teu manto encontramos consolo,\nC       G       Am    F   G\nE com alegria seguimos a Jesus!"
+    "content": "Tom: C\n\nC        G            Am\nQuem é Esta que avança como Aurora\n   C           G                   Am\nTemível como exército em ordem de batalha\n     C            G          Am\nBrilhante como o sol e como a lua\n     C          G                 Am\nMostrando os caminhos aos filhos seus\n        C         G                 Am\nAh, ah, ah, minha alma glorifica ao Senhor\nC        G      Am G\n  Meu Espírito exulta\nC     G            Am G\n  Em Deus, meu Salvador"
   },
   {
     "id": "ejc-25",
@@ -415,15 +415,15 @@ const DEFAULT_SONGS = [
   {
     "id": "ejc-26",
     "title": "O Senhor É Rei",
-    "artist": "Banda Amor e Adoração",
-    "originalKey": "Dm",
-    "currentKey": "Dm",
+    "artist": "Padre Marcelo Rossi",
+    "originalKey": "Em",
+    "currentKey": "Em",
     "momentoMissa": "Louvor / Adoração",
     "tempoLiturgico": "Geral / Qualquer Tempo",
     "bpm": "125",
     "capo": "Sem capotraste",
     "notes": "Louvor e animação forte",
-    "content": "Tom: Dm\n\n[Intro] Dm  Bb  C  Dm\n\nDm          Bb\nO Senhor é Rei, o Senhor é Rei,\nC           Dm\nO Senhor é meu pastor e nada me faltará!\nDm          Bb\nO Senhor é Rei, o Senhor é Rei,\nC           Dm\nO Senhor é meu refúgio e fortaleza!\n\n[Refrão]\nBb          C              Dm\nErguei as mãos, louvai ao Senhor!\nBb          C              Dm\nCom alegria, batei palmas ao Rei!\nBb          C              F    C/E  Dm\nPois Ele é santo, digno de louvor,\nBb          C              Dm\nPara sempre cantarei o Seu amor!"
+    "content": "Tom: Em\n\n[Intro] Em  D/E  C/E  D/E  C/E\n        Em  D/E  C/E  D/E  C/E\n        Em  C/E  Am  B7(4)  B7\n\n[Primeira Parte]\n\nEm                D/F#  G\n   O Senhor é Rei\n                      G/B  D  D#º\nO Senhor é meu pastor e   rei\nEm                D/F#  G\n   O Senhor é Rei\n                      G/B  D  B7(4)  B7\nO Senhor é meu pastor e   rei\nEm                D/F#  G\n   O Senhor está no céu\n\nO Senhor está no mar\nD          C     B7   Em  ( C/E  D/E )\n  Na extensão do infinito\nEm                      D/F#  G\n   O Senhor está no céu\n\nO Senhor está no mar\nD          C     B7   Em  C/E  D/E  C/E\n  Na extensão do infinito\n\n[Refrão]\n\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D  D4  D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D   D4  D\n   Na extensão do infinito\n\n[Solo] Em  C/E  Am  B7(4)  B7\n\n[Primeira Parte]\n\nEm                D/F#  G\n   O Senhor é Rei\n                      G/B  D  D#º\nO Senhor é meu pastor e   rei\nEm                D/F#  G\n   O Senhor é Rei\n                      G/B  D  B7(4)  B7\nO Senhor é meu pastor e   rei\nEm                D/F#  G\n   O Senhor está no céu\n\nO Senhor está no mar\nD          C     B7   Em  C/E  D/E\n  Na extensão do infinito\nEm                D/F#  G\n   O Senhor está no céu\n\nO Senhor está no mar\nD          C     B7   Em  C/E  D/E  C/E\n  Na extensão do infinito\n\n[Refrão]\n\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D  D4  D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D  D4  D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D  D4  D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D  D4  D\n   Na extensão do infinito\n\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D  D4  D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D   D4  D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D   D4  D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D  D4  D\n   Na extensão do infinito\n\n[Final] Em"
   },
   {
     "id": "ejc-27",
@@ -531,28 +531,28 @@ const DEFAULT_SONGS = [
   {
     "id": "ejc-34",
     "title": "Regaço Acolhedor",
-    "artist": "Comunidade Shalom",
-    "originalKey": "G",
-    "currentKey": "G",
+    "artist": "Irmã Kelly Patrícia",
+    "originalKey": "D",
+    "currentKey": "D",
     "momentoMissa": "Cântico Mariano",
     "tempoLiturgico": "Geral / Qualquer Tempo",
     "bpm": "66",
     "capo": "Sem capotraste",
     "notes": "Consagração a Nossa Senhora",
-    "content": "Tom: G\n\n[Intro] G  D/F#  Em  C  D  G\n\nG          D/F#          Em\nÓ Mãe, Teu regaço acolhedor\nC          Am            D4  D\nÉ abrigo seguro pro meu caminhar!\nG          D/F#          Em\nEnsina-me a amar como amaste a Jesus,\nC          D             G   G7\nLeva-me sempre aos pés da cruz!\n\n[Refrão]\nC          D             Bm         Em\nMaria, acolhe a minha prece e minha dor,\nC          D             G          G7\nEm Tuas mãos coloco todo o meu viver!\nC          D             Bm         Em\nConsagro a Ti minha história e meu louvor,\nAm         D             G\nÓ Mãe do Belo Amor!"
+    "content": "Tom: D\n\n[Intro] Bm7  Bm7(5+)  Bm7\n        G7M  A9  Bm7\n\n[Primeira Parte]\n\n        G9\nÓ, minh'alma\n   A9          Bm7\nRetorna à tua paz\n        G9             A9\nComo criança bem tranquila\n            D    A/C#       Bm7\nNo regaço acolhedor de sua mãe\n\n        G9\nÓ, minh'alma\n   A9          Bm\nRetorna à tua paz\n        G9             A9\nComo criança bem tranquila\n            D    A/C#       Bm7\nNo regaço acolhedor de sua mãe\n\n[Segunda Parte]\n\n       G9  A9               D\nMinha mãe     é a Virgem Maria\n    A/C#    Bm7  Bm7/A\nÉ Ela que agora vai\n        G9          A9\nMe acolher, me abraçar\n        D       A/C#    Bm7\nMe perdoar, me compreender\n\n        G9          A9         Bm7 (Riff 1)\nMe acalmar, me ensinar, me educar\n       G9  A9    Bm7\nMe formar,    me amar\n\n       G9  A9               D\nMinha mãe     é a Virgem Maria\n    A/C#    Bm7  Bm7/A\nÉ Ela que agora vai\n        G9          A9\nMe acolher, me abraçar\n        D       A/C#    Bm7\nMe perdoar, me compreender\n\n        G9          A9         Bm7  Bm7/A\nMe acalmar, me ensinar, me educar\n       G9  A9    Bm7\nMe formar,    me amar\n\n        G9\nÓ, minh'alma\n   A9          Bm7\nRetorna à tua paz"
   },
   {
     "id": "ejc-35",
     "title": "Cheiro de Rosas",
-    "artist": "Católica",
-    "originalKey": "F#m",
-    "currentKey": "F#m",
+    "artist": "Colo de Deus",
+    "originalKey": "Bm",
+    "currentKey": "Bm",
     "momentoMissa": "Cântico Mariano",
     "tempoLiturgico": "Geral / Qualquer Tempo",
     "bpm": "70",
     "capo": "Sem capotraste",
     "notes": "Presença da Mãe Maria",
-    "content": "Tom: F#m\n\n[Intro] F#m  D  A  E\n\nF#m          D\nSinto um perfume suave no ar,\nA            E\nÉ a presença da Mãe a passar!\nF#m          D\nCheiro de rosas que invade o meu ser,\nA            E\nTrazendo a paz e a alegria de crer!\n\n[Refrão]\nD            E             A    E/G#  F#m\nMãe de Deus, Mãe do meu Senhor,\nD            E             A\nVem derramar sobre nós Teu amor!\nD            E             C#m        F#m\nGuarda os jovens no Teu coração,\nBm           E             A\nSegura forte a nossa mão!"
+    "content": "Tom: Bm\n\n[Intro] Bm7  A  G9\n        Bm7  A  G9\n\n[Primeira Parte]\n\nBm          A        G9\n    Estás aqui, agraciada\nBm7           A          G9\n     Posso sentir teu perfume\nBm7          A          G9\n     Estás aqui, mãe do meu Senhor\nBm7            A        G9\n     Vem ficar perto de mim\n\n[Refrão]\n\n           D        A\nCheiro de rosas nesse lugar\n   G9     A\nMaria, aqui está\n       Em        G         A\nE o Espirito de Deus descerá\n\n           D        A\nCheiro de rosas nesse lugar\n    G9       A\nA rainha presente está\n      Em         G  A  Bm\nPentecostes aconte_ce_rá\n\n[Interlúdio] Bm  A  G9\n             Bm  A  G9\n\n[Primeira Parte]\n\nBm           A        G9\n     Estás aqui, agraciada\nBm7           A          G9\n     Posso sentir teu perfume\nBm7          A          G9\n     Estás aqui, mãe do meu Senhor\nBm7            A        G9\n     Vem ficar perto de mim\n\n[Refrão Final]\n\n           D        A\nCheiro de rosas nesse lugar\n   G9     A\nMaria, aqui está\n       Em        G         A\nE o Espirito de Deus descerá\n           D        A\nCheiro de rosas nesse lugar\n    G9       A\nA rainha presente está\n      Em         G  A  Bm\nPentecostes aconte_ce_rá\n\n( A  G9 )\n\n         Bm  A  G9\nAcontecerá\n\n           D        A\nCheiro de rosas nesse lugar\n   G9     A\nMaria, aqui está\n       Em        G         A\nE o Espirito de Deus descerá\n\n           D        A\nCheiro de rosas nesse lugar\n    G9      A\nA rainha aqui está\n      Em         G  A  Bm\nPentecostes aconte_ce_rá\n\n( A  G9 )\n( Bm  A  G9 )\n\n      Em         G  A  Bm\nPentecostes aconte_ce_rá"
   },
   {
     "id": "ejc-36",
@@ -579,6 +579,630 @@ const DEFAULT_SONGS = [
     "capo": "Sem capotraste",
     "notes": "Louvor PHN / EJC jovem",
     "content": "Tom: G\n\n[Intro] G  D  Em  C\n\nG           D\nO meu lugar é o céu,\nEm          C\nÉ lá que eu quero morar!\nG           D\nO meu lugar é o céu,\nEm          C\nCom Jesus eu vou festejar!\n\n[Refrão]\nG           D             Em        C\nPor hoje não vou mais pecar, vou lutar até o fim!\nG           D             Em        C\nA santidade eu quero buscar, Deus tem o melhor pra mim!\nG           D             Em        C\nBate palmas quem vai pro céu!\nG           D             G\nO meu lugar é o céu!"
+  },
+  {
+    "id": "cc-01",
+    "title": "Salve Maria",
+    "artist": "Músicas Católicas",
+    "originalKey": "Em",
+    "currentKey": "Em",
+    "momentoMissa": "Cântico Mariano",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: Em\n\nEm B7    Em\nSalve, Maria!\n          E7                    Am\nTu és a estrela virginal de nazaré\n                          B7\nÉs a mais bela entre as mulheres\n                   C B7 Em\nCheia de graça, esposa de Jo-sé\n\nEm B7    Em\nSalve, Maria!\n          E7                    Am\nTu és a estrela virginal de nazaré\n                           B7\nÉs a mais bela entre as mulheres\nAm                  C   B7  Em\nCheia de graça, esposa de Jo-sé\n\n   Am                   Em\n1. O anjo Gabriel foi enviado\n    B7      C  B7     Em\nÀ vilazinha de nazaré\n     Am                  Em\nPara dar um recado lá do céu\n       B7        C  B7       Em\nÀquela moça que casara com José\n\n   Am                          Em\n2. Maria, ao ver o anjo, se espantou\n       B7               Em\nO anjo disse pra nada temer\n          Am               Em\nPois ela tem, mandada pelo céu\n          B7                       Em\nO próprio Deus, um dia dela irá nascer\n\n   Am                      Em\n3. Maria já me disse esta mensagem\n            B7               Em\nQue o anjo afirma que deus fará\n        Am                    Em\nQue sua prima, Isabel, embora velha\n           B7                     Em\nVai ter um filho que João se chamará\nEm B7    Em\nSalve, Maria!\n          E7                    Am\nTu és a estrela virginal de nazaré\n                          B7\nÉs a mais bela entre as mulheres\n                   C B7 Em\nCheia de graça, esposa de Jo-sé\n\nEm B7    Em\nSalve, Maria!\n          E7                    Am\nTu és a estrela virginal de nazaré\n                           B7\nÉs a mais bela entre as mulheres\nAm                  C   B7  Em\nCheia de graça, esposa de Jo-sé\n\n   Am                      Em\n4. Maria fez-se escrava do Senhor\n         B7              Em\nE apresentou-se para a missão\n          Am              Em\nDe ser a imaculada mãe de Deus\n        B7                     Em\nContribuindo para a nossa salvação\nEm B7    Em\nSalve, Maria!\n          E7                    Am\nTu és a estrela virginal de nazaré\n                          B7\nÉs a mais bela entre as mulheres\n                   C B7 Em\nCheia de graça, esposa de Jo-sé\n\nEm B7    Em\nSalve, Maria!\n          E7                    Am\nTu és a estrela virginal de nazaré\n                           B7\nÉs a mais bela entre as mulheres\nAm                  C   B7  Em\nCheia de graça, esposa de Jo-sé"
+  },
+  {
+    "id": "cc-02",
+    "title": "Em Nome do Pai",
+    "artist": "Padre Marcelo Rossi",
+    "originalKey": "A",
+    "currentKey": "A",
+    "momentoMissa": "Entrada",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: A\n\nF# E/G# F#/A#\nEm nome do Pai\n      B   Cº\nE do Filho\n        F#       C#4/G#\nE do Espírito Santo\n          F#  E/G#  F#/A#  D#m11/C#\nEstamos aqui\n\n            F# E/G# F#/A#\nEm nome do Pai\n      B   Cº\nE do Filho\n        F#        C#4/G#\nE do Espírito Santo\n           F#\nEstamos aqui\n\nE/G#  F#/A#     B          C#/G#       A#m7      D#m7\n     Para louvar e agradecer, bendizer e adorar\n         G#m7        C#4/G#          F#\nEstamos aqui, Senhor,  ao Teu dispor\n\nE/G#  F#/A#     B          C#/G#       A#m7     D#m7\n     Para louvar e agradecer, bendizer e adorar\n       G#m7  A#m7  B   D#m11/C#                 F#\nTe aclamar,                   Deus trino de amor"
+  },
+  {
+    "id": "cc-03",
+    "title": "Kyrie",
+    "artist": "Capella",
+    "originalKey": "A",
+    "currentKey": "A",
+    "momentoMissa": "Ato Penitencial",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: A\n\n[Intro] F#m  C#m  D  A9\n        Bm  E  A9  E\n\n[Primeira Parte]\n\n    A         Bm        C#m\nSenhor, que viestes ao mundo\n D           A9          Bm      E\nPara nos salvar, tem piedade de nós\n\n[Refrão]\n\n F#m  C#m  D  A9  Bm     A9  E\nKyri__e,  Kyrie, Kyrie Elei_son\n F#m  C#m  D  A9  Bm     A9  E\nKyri__e,  Kyrie, Kyrie Elei_son\n\n[Segunda Parte]\n\n    A          Bm    C#m\nÓ Cristo, que continuais\n D         A9          Bm      E\nA nos visitar, tem piedade de nós\n\n[Refrão]\n\n   F#m  C#m   D  A9    Bm     A9  E\nChris__te, Christe, Christe Elei_son\n   F#m  C#m   D  A9    Bm     A9  E\nChris__te, Christe, Christe Elei_son\n\n[Terceira Parte]\n\n    A          Bm      C#m\nSenhor, que vireis um dia\n D           A9          Bm      E\nPara nos julgar, tem piedade de nós\n\n[Refrão]\n\n F#m  C#m  D  A9  Bm     A9  E\nKyri__e,  Kyrie, Kyrie Elei_son\n F#m  C#m  D  A9  Bm     E4  E  D  A9\nKyri__e,  Kyrie, Kyrie Elei____son"
+  },
+  {
+    "id": "cc-04",
+    "title": "Glória a Deus Nas Alturas",
+    "artist": "Comunidade Católica Shalom",
+    "originalKey": "F",
+    "currentKey": "F",
+    "momentoMissa": "Glória",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: F\n\nF   G             F   G    Am\nGlória, glória a Deus nas alturas\n     F     G     F     G  Am\nÔ, ô glória e a nós a Sua paz\n F   G             F   G    Am\nGlória, glória a Deus nas alturas\n     F     G     F     G   Am\nÔ, ô glória e a nós a Sua paz\n\n       Dm             G         Am    Em\nSenhor Deus, Rei dos céus, Deus Pai onipotente\n       F           G         Dm7\nVos louvamos, bendizemos, adoramos\n     G                 Am   Em      F\nNós Vos glorificamos e nós Vos damos graças\n\n      Dm              G          Am     Em\nJesus Cristo, Senhor Deus, Filho único do Pai\n    F                  G                Am\nCordeiro de Deus que tirais o pecado do mundo, tende piedade\nF          G               Am\nVós que estais a direita do Pai, tende piedade\nF         G                Dm7    G\nVós que tirais o pecado do mundo, tende piedade\n   Am    Em    F\nAcolhei a nossa súplica\n\n  Dm           C          F        G        Am Dm\nSó Vós sois o Santo, o Senhor, o Altíssimo, só Vós\n      G               Am Em     F   Dm  C\nJesus Cristo, com o Espírito e o Pai, em sua"
+  },
+  {
+    "id": "cc-05",
+    "title": "Aleluia! Alguém do Povo Exclama",
+    "artist": "Músicas Católicas",
+    "originalKey": "E",
+    "currentKey": "E",
+    "momentoMissa": "Aclamação ao Evangelho",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: E\n\nE                            A           E\nAlguém do povo exclama: Como é grande, ó Senhor!\n  C#m             F#7    B7\nQuem Te gerou e alimentou\n   E                          A       E\nJesus responde: Ó mulher pra mim é feliz\n      C#m             F#7           B7       E\nQuem soube ouvir a voz de Deus e tudo guardou!\n\nE7   A   B7   E   C#m   F#m   B7   E\nAleluia, Aleluia, Aleluia, Aleluia\nE7   A   B7   E   C#m   F#m   B7   E\nAleluia, Aleluia, Aleluia, Aleluia\n\n     E                           A             E\nNem todo que me diz: Senhor, Senhor, chega ao céu\nC#m             F#7       B7\nMas só quem obedece ao Pai!\n   E                        A            E\nJesus se a Igreja louva Tua mãe, louva a Ti\n    C#m             F#7           B7         E\nE espera que a conduzas pela estrada onde vais!"
+  },
+  {
+    "id": "cc-06",
+    "title": "Sobe a Jerusalém",
+    "artist": "Movimento Cenáculo de Maria",
+    "originalKey": "C",
+    "currentKey": "C",
+    "momentoMissa": "Ofertório",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: C\n\nC    G        Am             F       G7   C\n1.Sobe a Jerusalém, Virgem oferente e sem igual\nEm              Am              Dm                  G7\nVai apresenta ao Pai, Teu Menino Luz que chegou no Natal\n\n  C     G.        Am                   F     G7    C\n2.E junto a sua cruz, quando Deus morrer fica de pé\nEm            Am              Dm        G7             C\nSim, Ele te salvou, Mas o ofereceste por nós com toda a fé\n\n  C      G       Am            F     G7   C\n3.Nós vamos renovar este sacrifício de Jesus\nEm              Am               Dm                   G7\nMorte e Ressurreição, Vida que brotou de sua oferta na cruz\n\n  C       G        Am             F        G7  C\n4.Mãe vem nos ensinar a fazer da vida uma oblação\nEm               Am              Dm       G7          C\nCulto agradável a Deus é fazer a oferta do próprio coração"
+  },
+  {
+    "id": "cc-07",
+    "title": "Santo III",
+    "artist": "CNBB",
+    "originalKey": "Bm",
+    "currentKey": "Bm",
+    "momentoMissa": "Santo",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: Bm\n\nBm      A      G\nSanto, Santo, Santo\n        Em          F#\nSenhor, Deus do universo!\n   B7      Em       A/C#            D\nO céu e a terra proclamam a vossa glória\nA/C#  Bm    A     D\nHo____sana nas alturas!\n\nA/C# B7         Em\nBen__dito o que vem\n    A          D\nEm nome do Senhor!\nA/C#  Bm    A     D\nHo____sana nas alturas!\n  F#m         B\nHosana nas alturas!"
+  },
+  {
+    "id": "cc-08",
+    "title": "Amém",
+    "artist": "Músicas Católicas",
+    "originalKey": "F",
+    "currentKey": "F",
+    "momentoMissa": "Amém",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: F\n\nF   C/E  Dm  Am\n  Amém A__mém\nBb  C   F  C7\nA      mém\n\nF   C/E  Dm  Am\n  Amém A__mém\nBb    C  F\nA      mém"
+  },
+  {
+    "id": "cc-09",
+    "title": "Quando Teu Pai Revelou",
+    "artist": "Músicas Católicas",
+    "originalKey": "F",
+    "currentKey": "F",
+    "momentoMissa": "Comunhão",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: F\n\n[Intro] F  Dm  Gm  C\n        F  A#  Gm  C  F\n\n[Primeira Parte]\n\n  F                                   A7\nQuando Teu Pai revelou o segredo a Maria\n  A#                                  F  Dm\nQue, pela força do Espírito, conceberia\nGm               C7                  F  C/E  Dm\nA ti Jesus, ela não hesitou logo em respo___nder\n G7                                           C7\nFaça-se em mim, pobre serva o que a Deus aprover\n\n F                                     A7\nHoje imitando Maria que é imagem da Igreja\n A#                                     F   Dm\nNossa família outra vez te recebe e deseja\n  Gm7                C7\nCheia de fé, de esperança e de amor\n       F  C/E  Dm\nDizer sim a    Deus\n       G7         C7         F\nEis aqui os teus servos, Senhor!\n\n[Refrão]\n\n        Dm      A7              A#          F\nQue a graça de Deus, cresça em nós sem cessar!\n      A#        A7             Dm     C7        F\nE de ti nosso Pai, venha o Espírito Santo de amor\n       Dm       C7            F\nPra gerar e formar Cristo em nós\n\n[Segunda Parte]\n\n F                                  A7\nPor um decreto do Pai ela foi escolhida\n A#                                        F   Dm\nPara gerar-te, ó Senhor que és origem da vida\n  Gm7              C7                  F  C/E  Dm\nCheia do Espírito Santo no corpo e no co_ra____ção\n G7                                    C7\nFoi quem melhor cooperou com a tua missão\n\n F                                A7\nNa comunhão recebemos o Espírito Santo\nA#                                    F    Dm\nE vem contigo Jesus o Teu Pai sacrossanto\n Gm7            C7                 F  C/E  Dm\nVamos agora ajudar-te no plano da salva____ção\n       G7         C7         F\nEis aqui os teus servos, Senhor!\n\n[Refrão]\n\n        Dm      A7              A#          F\nQue a graça de Deus, cresça em nós sem cessar!\n      A#        A7             Dm     C7        F\nE de ti nosso Pai, venha o Espírito Santo de amor\n       Dm       C7            F\nPra gerar e formar Cristo em nós\n\n[Terceira Parte]\n\n F                                    A7\nNo coração de Maria, no olhar doce e terno\n A#                                 F    Dm\nSempre tiveste na vida um apoio materno\n Gm7              C7                F  C/E  Dm\nDesde Belém, Nazaré, só viveu para te ser___vir\n  G7                                    C7\nQuando morrias na cruz tua mãe estava ali\n\n F                                      A7\nMãe amorosa da Igreja quer ser nosso auxílio\n A#                                       F    Dm\nReproduzir no cristão as feições de teu Filho\n Gm7               C7                    F  C/E  Dm\nComo ela fez em Caná, nos convida a te obe_de____cer\n       G7         C7         F\nEis aqui os teus servos, Senhor!\n\n[Refrão]\n\n        Dm      A7              A#          F\nQue a graça de Deus, cresça em nós sem cessar!\n      A#        A7             Dm     C7        F\nE de ti nosso Pai, venha o Espírito Santo de amor\n       Dm       C7            F\nPra gerar e formar Cristo em nós"
+  },
+  {
+    "id": "cc-10",
+    "title": "Maria de Deus, Nossa Senhora da Paz",
+    "artist": "Padre Marcelo Rossi",
+    "originalKey": "G",
+    "currentKey": "G",
+    "momentoMissa": "Cântico Mariano",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: G\n\nG                Bm        Am          D\nÉ bom estarmos juntos nessa mesa do Senhor\nG                Bm          Am              G        D\nE sentirmos sua presença no calor do nosso irmão\nG               Bm              C     Am                D\nDeus nos reúne aqui, em um só espírito,      em um só coração\nG            Bm                 C     Am                 G  D\nToda família vem, não falta ninguém           nessa comunhão\n\nG                    Bm          A9\nE vem cantando entre nós Maria de Deus Senhora da paz\n   C    (C C7M G) D               G          D\nE vem orando por nós, a mãe de Jesus\nG                    Bm          A9\nE vem cantando entre nós Maria de Deus Senhora da paz\n   C    (C C7M G) D               G          D\nE vem orando por nós, a mãe de Jesus\n\nG                Bm        Am          D\nMaria, nossa mãezinha nos convida a união\nG             Bm           Am                 G        D\nSua presença une,       faz nós todos mais irmãos\nG               Bm              C     Am                D\nNossa Senhora escuta, o nosso silencio,      a nossa oração\nG               Bm                 C     Am                 G  D\nE apresenta ao filho, que se dá no vinho     e que se dá no pão"
+  },
+  {
+    "id": "cc-11",
+    "title": "Consagração À Nossa Senhora",
+    "artist": "Músicas Católicas",
+    "originalKey": "G",
+    "currentKey": "G",
+    "momentoMissa": "Consagração a Nossa Senhora",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: G\n\n[Intro] G  G4  G  G4\n        F  Am  D4  D\n\n[Primeira Parte]\n\nG\nOh, minha Senhora\n      Bm\nE também minha Mãe\nAm        D9\nEu me ofereço\n        G          ( E7(11)  Em7 )\nInteiramente todo a vós\nAm     D7(4/9)\nE em prova\n  ( G  D/F# )  Em\nDa minha  devoção\n    C        D           G  D7(4/9)\nEu hoje vos dou meu coração\n\n[Refrão]\n\n    G\nConsagro a vós meus olhos\n        Bm\nMeus ouvidos, minha boca\n Am         D\nTudo o que sou\n         G         ( Em7(11) Em7 )\nDesejo que a vós perten______ça\n   C          D\nIncomparável Mãe\n   ( G   D/F# )   Em\nGuardai-me, defendei-me\n      Am\nComo filho\n          D           Bm ( E7(4) E7 )\nE propriedade vossa amém!\n      C\nComo filho\n          D           G\nE propriedade vossa amém!\n\n( C/E  D/F# )\n\n[Primeira Parte]\n\nG\nOh, minha Senhora\n      Bm\nE também minha Mãe\nAm        D9\nEu me ofereço\n        G          ( E7(11)  Em7 )\nInteiramente todo a vós\nAm     D7(4/9)\nE em prova\n  ( G  D/F# )  Em\nDa minha  devoção\n    C        D           G  D7(4/9)\nEu hoje vos dou meu coração\n\n[Refrão]\n\n    G\nConsagro a vós meus olhos\n        Bm\nMeus ouvidos, minha boca\n Am         D\nTudo o que sou\n         G         ( E7(11)  Em7 )\nDesejo que a vós perten______ça\n   C          D\nIncomparável Mãe\n    ( G  D/F# )   Em7\nGuardai-me, defendei-me\n      Am\nComo filho\n          D           Bm ( E7(4) E7 )\nE propriedade vossa amém!\n      C\nComo filho\n          D           G\nE propriedade vossa amém!\n\n[Interlúdio] G  G4  G  G4\n             F  Am  D4  Db/F  D#/G\n\n[Refrão]\n\n    Ab\nConsagro a vós meus olhos\n        Cm\nMeus ouvidos, minha boca\n A#m         D#\nTudo o que sou\n         Ab          Fm7(11) Fm7\nDesejo que a vós perten_____ça\n   Db         D#\nIncomparável Mãe\n    ( Ab  D#/G )   Fm7\nGuardai-me, defendei-me\n      A#m\nComo filho\n          D#           Cm ( F7(4) F7 )\nE propriedade vossa amém!\n      Db\nComo filho\n          D#           Fm\nE propriedade vossa amém!\n\n( C/E  Ab/D#  Ab )"
+  },
+  {
+    "id": "cc-12",
+    "title": "Imaculada, Maria de Deus",
+    "artist": "Músicas Católicas",
+    "originalKey": "F",
+    "currentKey": "F",
+    "momentoMissa": "Cântico Mariano",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: F\n\n[Intro] F  A#  C\n        F  A#  F\n\n[Refrão]\n\nF                  A#\nImaculada Maria de Deus\n         C          A#       F\nCoração pobre, acolhendo Jesus\n                    A#\nImaculada Maria do povo\n           C           C7           F\nMãe dos aflitos que estão junto à cruz\n\n[Primeira Parte]\n\n                               A#\nUm coração que era sim para a vida\n        C                        F\nUm coração que era sim para o irmão\n        A#                    F\nUm coração que era sim para Deus\n D7       Gm7       C           F\nReino de Deus renovando este chão\n\n[Refrão]\n\n                    A#\nImaculada Maria de Deus\n         C          A#       F\nCoração pobre, acolhendo Jesus\n                    A#\nImaculada Maria do povo\n           C           C7           F\nMãe dos aflitos que estão junto à cruz\n\n[Segunda Parte]\n\n                           A#\nOlhos abertos pra sede do povo\n           C                   F\nPasso bem firme que o medo desterra\n           A#                     F\nMãos estendidas que os tronos renegam\n D7       Gm7         C7        F\nReino de Deus que renova esta terra\n\n( F  A#  C )\n( F  A#  F )\n\n[Refrão]\n\n                    A#\nImaculada Maria de Deus\n         C          A#       F\nCoração pobre, acolhendo Jesus\n                    A#\nImaculada Maria do povo\n           C           C7           F\nMãe dos aflitos que estão junto à cruz\n\n[Terceira Parte]\n\n                                A#\nFaça-se, ó Pai, vossa plena vontade\n               C                  F\nQue os nossos passos se tornem memória\n          A#               F\nDo amor fiel que Maria gerou\n D7       Gm7     C7          F\nReino de Deus atuando na História\n\n[Refrão]\n\n                    A#\nImaculada Maria de Deus\n         C          A#       F\nCoração pobre, acolhendo Jesus\n                    A#\nImaculada Maria do povo\n           C           C7           F\nMãe dos aflitos que estão junto à cruz"
+  },
+  {
+    "id": "cc-13",
+    "title": "Maria de Nazaré",
+    "artist": "Padre Zezinho",
+    "originalKey": "D",
+    "currentKey": "D",
+    "momentoMissa": "Cântico Mariano",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: D\n\n[Intro] D\n\n[Primeira Parte]\n\n              Em7  A7         D\nMaria de Nazaré, Maria me cativou\n                        Em7\nFez mais forte a minha fé\n   A7              D\nE por filho me adotou\n\n[Refrão 1]\n\n    Am7      D      G\nÀs vezes eu paro e fico a pensar\n   Gm              D\nE sem perceber me vejo a rezar\n   Bm            Em7\nE meu coração se põe a cantar\n     A7            D\nPra virgem de Nazaré\n\n   Am7      D     G\nMenina que Deus amou e escolheu\n     Gm              D\nPra mãe de Jesus, o filho de Deus\n   Bm              Em7\nMaria que o povo inteiro elegeu\n    A7            D  A7\nSenhora e mãe do céu\n\n( D  Em7  A7  D )\n( Em7  A7  D  A7 )\n\n[Segunda Parte]\n\n   D                Em7\nMaria que eu quero bem\n   A7           D\nMaria do puro amor\n                   Em7\nIgual a você, ninguém\n     A7             D\nMãe pura do meu Senhor\n\n[Refrão 2]\n\n    Am7     D         G\nEm cada mulher que a terra criou\n     Gm             D\nUm traço de Deus Maria deixou\n    Bm            Em7\nUm sonho de mãe Maria plantou\n     A7                D\nPro mundo encontrar a paz\n\n    Am7    D      G\nMaria que fez o Cristo falar\n   Gm            D\nMaria que fez Jesus caminhar\n   Bm          Em7\nMaria que só viveu pra seu Deus\n   A7          D  A7\nMaria do povo meu\n\n[Final] D  Em7  A7  D\n        Em7  A7  D  A7\n        D  Em7  A7  D\n        Em7  A7  D  A7\n        D  Em7  A7  D\n        Em7  A7  D"
+  },
+  {
+    "id": "cc-14",
+    "title": "Vigia Esperando A Aurora",
+    "artist": "Monsenhor Jonas Abib",
+    "originalKey": "D",
+    "currentKey": "D",
+    "momentoMissa": "Entrada",
+    "tempoLiturgico": "Advento",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: D\n\n[Intro] D  G  F#m7  Em7\n        D  G  F#m7  Em7\n        D  A4  A\n\n[Refrão]\n\n   D     G           D\nVigia esperando a aurora\n              G          D  D7\nQual noiva esperando o amor\n     G         F#m7     Bm7\nÉ assim que o servo espera\n   Em7   A         D  Em7  D/F#\nA vinda do seu Senhor\n     G         F#m7     Bm7\nÉ assim que o servo espera\n   Em7   A         D\nA vinda do seu Senhor\n\n[Primeira Parte]\n\n              A        A/G        D\nAo longe, um galo vai cantar seu canto\n          B         B/D#       Em7\nO sol no céu vai estender seu manto\n         G         A        D\nNa madrugada eu estarei desperto\n            E        E/G#     A  G  F#m7  Em7\nQue já vem perto o dia do Senhor!\n\n[Refrão]\n\n   D     G           D\nVigia esperando a aurora\n              G          D  D7\nQual noiva esperando o amor\n     G         F#m7     Bm7\nÉ assim que o servo espera\n   Em7   A         D  Em7  D/F#\nA vinda do seu Senhor\n     G         F#m7     Bm7\nÉ assim que o servo espera\n   Em7   A         D\nA vinda do seu Senhor\n\n[Segunda Parte]\n\n         A        A/G        D\nA minha voz vai acordar meu povo\n            B           B/D#      Em7\nLouvando a Deus que faz um mundo novo\n           G           A         D\nNão vou ligar se a madrugada é fria\n             E     E/G#      A  G  F#m7  Em7\nQue um novo dia logo vai chegar\n\n[Refrão]\n\n   D       G         D\nVigia esperando a aurora\n                G        D  D7\nQual noiva esperando o amor\n     G         F#m7     Bm7\nÉ assim que o servo espera\n   Em7      A      D  Em7  D/F#\nA vinda do seu Senhor\n     G         F#m7     Bm7\nÉ assim que o servo espera\n   Em7      A      D\nA vinda do seu Senhor\n\n( A  G  D )\n( A  G  D )\n( E  E/G#  A )\n( G  F#m7  Em7  D/F# )\n\n[Terceira Parte]\n\n              A           A/G      D\nSe é noite escura, acendo a minha tocha\n           B           B/D#    Em7\nDentro do peito o sol já desabrocha\n          G               A      D\nFilho da luz, não vou dormir, vigio\n           E         E/G#   A  G  F#m7  Em7\nAo mundo frio vou levar o amor!\n\n[Refrão]\n\n   D       G         D\nVigia esperando a aurora\n                G        D  D7\nQual noiva esperando o amor\n     G         F#m7     Bm7\nÉ assim que o servo espera\n   Em7      A      D  Em7  D/F#\nA vinda do seu Senhor\n     G         F#m7     Bm7\nÉ assim que o servo espera\n   Em7      A      D\nA vinda do seu Senhor\n\n[Final] G  F#m7  Em7  D\n        G  F#m7  Em7  D\n        G  F#m7  Em7  D\n        G  F#m7  A/E  D"
+  },
+  {
+    "id": "cc-15",
+    "title": "Hino da Infância Missionária",
+    "artist": "Paulo Roberto (Gospel)",
+    "originalKey": "E",
+    "currentKey": "E",
+    "momentoMissa": "Outro",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "Tom real: D • Afinação: 1 tom abaixo",
+    "content": "Tom: E\n\n[Refrão]\n\nG                          D7\nVida abundante ao mundo ofereço\n                          G\nQuero acender a chama do amor\n        G7                        C\nSou missionário(a) e mesmo pequeno(a)\n        G         D7        G\nSirvo alegre ao reino de Deus\n\nG      C        D7      G\nMãe de Jesus e das crianças\nG        C        D7         G\nQue mais precisam do nosso amor\n         C      D7     Bm\nAcolhe a todos sob teu manto\nEm        Am        D7     G\nGuia-nos sempre para o Senhor\n\n[Refrão]\n\nG                          D7\nVida abundante ao mundo ofereço\n                          G\nQuero acender a chama do amor\n        G7                        C\nSou missionário(a) e mesmo pequeno(a)\n        G         D7        G\nSirvo alegre ao reino de Deus\n\nG           C       D7      G\nSeguindo os passos do padroeiro\nG        C     D7      G\nVamos a vida inteira doar\n       C       D7    Bm\nComo Francisco e Teresinha\nEm        Am   D7          G\nNossa missão é Cristo anunciar\n\n[Refrão]\n\nG                          D7\nVida abundante ao mundo ofereço\n                          G\nQuero acender a chama do amor\n        G7                        C\nSou missionário(a) e mesmo pequeno(a)\n        G         D7        G\nSirvo alegre ao reino de Deus\n\nG      C     D7      G\nCom alegria construiremos\nG        C       D7         G\nSenhor Jesus, teu reino de amor!\n       C   D7       Bm\nA boa nova anunciaremos\nEm        Am        D7         G\nCom nossa vida, em teu nome, Senhor!"
+  },
+  {
+    "id": "cc-16",
+    "title": "Uma Vela Acendemos Neste Momento",
+    "artist": "Ministério São Miguel Arcanjo",
+    "originalKey": "A",
+    "currentKey": "A",
+    "momentoMissa": "Outro",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: A\n\n[Intro] A\n\nA               D               A\nUma vela acendemos neste momento\n                E7                    A E7\nÉ a primeira vela da coroa do advento\n    A           D                A\nUma vela acendemos neste momento\n                E7            D       E A\nÉ a primeira vela da coroa do advento\n\nA      E                           A\n uma voz que clamava no deserto falou\n        E                     A\nPreparai os caminhos do Senhor\n\nA     E                            A\n uma voz que clamava no deserto falou\n        E             D   E   A\nPreparai os caminhos do Senhor\n\nA         Bm      E7         A\nVem, vem Jesus, vem, vem Jesus\n             E7            A\nQue nos ilumine  a tua luz\nA         Bm      E7           A\nVem, vem Jesus, vem, vem Jesus\n             E7         D E A\nQue nos ilumine a  tua luz\n\nDuas velas acendemos neste momento\n\nÉ a segunda vela da coroa do advento"
+  },
+  {
+    "id": "cc-17",
+    "title": "Aleluia (Tempo da Quaresma Ou Advento)",
+    "artist": "Vinicius Araujo",
+    "originalKey": "Em",
+    "currentKey": "Em",
+    "momentoMissa": "Aclamação ao Evangelho",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: Em\n\nEm   Bm  Em   Bm  Em G  B\nAleluia  aleluia  aleluia\nEm   Bm  Em   Bm  Em G  B\nAleluia  aleluia  aleluia\n G                               D\nMostrai-nos, ó Senhor, vossa bondade\nC                           D\nE a vossa salvação nos concedei\nEm   Bm  Em   Bm  Em G  B\nAleluia  aleluia  aleluia"
+  },
+  {
+    "id": "cc-18",
+    "title": "A Nossa Oferta Apresentamos No Altar",
+    "artist": "Músicas Católicas",
+    "originalKey": "G",
+    "currentKey": "G",
+    "momentoMissa": "Ofertório",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: G\n\n[Intro] A#°  Bm  C  A7\n        D4  D  G  C  G\n\n[Refrão]\n\n          Bm      C    D          Em\nA nossa oferta apresentamos no altar\n   Am          Em               Am  D  G  C/D  G\nE te pedimos: Vem, Senhor, nos li__bertar\n\n[Primeira Parte]\n\n    Am   D        G\nA chuva molhou a terra\n   C         G/B     D\nO homem plantou um grão\n    A#°        Bm     C  G\nA planta deu flor e fru_tos\n     Am      D     G  C  G\nDo trigo se fez o pão\n\n[Refrão]\n\n          Bm      C    D          Em\nA nossa oferta apresentamos no altar\n   Am          Em               Am  D  G  C/D  G\nE te pedimos: Vem, Senhor, nos li__bertar\n\n[Segunda Parte]\n\n     Am      D     G\nO homem plantou videiras\n    C          G/B     D\nCercou-as com seu carinho\n    A#°      Bm   C  G\nDa vinha brotou a u_va\n   Am      D     G\nDa uva se fez o vinho\n\n[Interlúdio] A#°  Bm  C  A7\n             D4  D  G  C  G\n\n[Refrão]\n\n          Bm      C    D          Em\nA nossa oferta apresentamos no altar\n   Am          Em               Am  D  G  C/D  G\nE te pedimos: Vem, Senhor, nos li__bertar\n\n[Terceira Parte]\n\n     Am       D     G\nOs frutos de nossa terra\n      C         G/B     D\nE as lutas dos filhos teus\n   A#°      Bm   C  G\nSerão pela tua gra_ça\n     Am       D      G\nPão vivo que vem do céu\n\n[Refrão]\n\n          Bm      C    D          Em\nA nossa oferta apresentamos no altar\n   Am          Em               Am  D  G  C/D  G\nE te pedimos: Vem, Senhor, nos li__bertar\n\n[Quarta Parte]\n\n   Am        D      G\nRecebe, Pai nossas vidas\n  C        G/B   D\nUnidas ao pão e vinho\n   A#°      Bm      C  G\nE vem conduzir teu po_vo\n   Am         D     G\nGuiando-o em teu caminho\n\n[Refrão]\n\n          Bm      C    D          Em\nA nossa oferta apresentamos no altar\n   Am          Em               Am  D  G  C/D  G\nE te pedimos: Vem, Senhor, nos li__bertar"
+  },
+  {
+    "id": "cc-19",
+    "title": "Ouço Uma Voz Lá No Deserto",
+    "artist": "Músicas Católicas",
+    "originalKey": "Bm",
+    "currentKey": "Bm",
+    "momentoMissa": "Comunhão",
+    "tempoLiturgico": "Advento",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: Bm\n\n[Intro] Bm  E  A  Bm\n        E  G  A  Bm\n\n[Refrão]\n\n          Bm   Em      Bm  Em      Bm\nOuço uma voz, lá no deser_to a gritar\nEm      Bm  G      F#             Bm\nUma estra__da preparai para o Senhor\n           Em         Bm      Em       Bm\nEndireitai os seus caminhos, pois ele vem\n            A     D  F#m      Bm  G  A\nE logo mais avistareis o Salvador!\n\n[Primeira Parte]\n\n Bm      F#m  Bm              F#m      Bm\nLouva Jerusalém, louva o Senhor teu Deus\n             F#m   Bm  D          E   F#4\nTuas portas reforçou, e os teus abençoou\n Bm     E      Bm    Em        F#m      Bm  A  Bm\nTe cumulou de paz, e o pão do céu te traz\n\n[Refrão]\n\n          Bm   Em      Bm  Em      Bm\nOuço uma voz, lá no deser_to a gritar\nEm      Bm  G      F#             Bm\nUma estra__da preparai para o Senhor\n           Em         Bm      Em       Bm\nEndireitai os seus caminhos, pois ele vem\n            A     D  F#m      Bm  G  A\nE logo mais avistareis o Salvador!\n\n[Segunda Parte]\n\n Bm    F#m      Bm           F#m      Bm\nSua Palavra envia, corre veloz sua voz\n          F#m      Bm  D        E         F#4\nDa névoa desce o véu, unindo a terra e o céu\nBm         E     Bm      Em       F#m       Bm   A  Bm\nAs nuvens se desmancham, o vento sopra e avança\n\n( Bm  E  A  Bm )\n( E  G  A  Bm )\n\n[Refrão]\n\n          Bm   Em      Bm  Em      Bm\nOuço uma voz, lá no deser_to a gritar\nEm      Bm  G      F#             Bm\nUma estra__da preparai para o Senhor\n           Em         Bm      Em       Bm\nEndireitai os seus caminhos, pois ele vem\n            A     D  F#m      Bm  G  A\nE logo mais avistareis o Salvador!\n\n[Terceira Parte]\n\nBm       F#m  Bm           F#m  Bm\nAo povo revelou palavras de amor\n       F#m      Bm  D        E     F#4\nA sua Lei nos deu  e o mandamento seu\n Bm          E     Bm    Em   F#m   Bm  A  Bm\nCom ninguém fez assim, amou até o fim\n\n[Refrão]\n\n          Bm   Em      Bm  Em      Bm\nOuço uma voz, lá no deser_to a gritar\nEm      Bm  G      F#             Bm\nUma estra__da preparai para o Senhor\n           Em         Bm      Em       Bm\nEndireitai os seus caminhos, pois ele vem\n            A     D  F#m      Bm  G  A\nE logo mais avistareis o Salvador!\n\n[Quarta Parte]\n\nBm         F#m    Bm             F#m    Bm\nA Virgem, Mãe será, um Filho à luz dará\n            F#m  Bm   D      E       F#4\nSeu nome, Emanu_el, conosco Deus do céu\nBm         E   Bm  Em       F#m   Bm  A  Bm\nO mal desprezará,  o bem escolherá\n\n[Refrão]\n\n          Bm   Em      Bm  Em      Bm\nOuço uma voz, lá no deser_to a gritar\nEm      Bm  G      F#             Bm\nUma estra__da preparai para o Senhor\n           Em         Bm      Em       Bm\nEndireitai os seus caminhos, pois ele vem\n            A     D  F#m      Bm  G  A\nE logo mais avistareis o Salvador!\n\n[Quinta Parte]\n\nBm         F#m     Bm\nAo Pai do céu louvemos\n          F#m      Bm\nE ao que vem, cantemos\n        F#m      Bm  D       E    F#4\nE ao divino, então, a nossa louvação\nBm            E      Bm\nOs três, que são um Deus\nEm        F#m   Bm  A  Bm\nExalte o povo seu!\n\n[Refrão]\n\n          Bm   Em      Bm  Em      Bm\nOuço uma voz, lá no deser_to a gritar\nEm      Bm  G      F#             Bm\nUma estra__da preparai para o Senhor\n           Em         Bm      Em       Bm\nEndireitai os seus caminhos, pois ele vem\n            A     D  F#m      Bm\nE logo mais avistareis o Salvador!"
+  },
+  {
+    "id": "cc-20",
+    "title": "Romanos 12",
+    "artist": "Fraternidade São João Paulo II",
+    "originalKey": "A",
+    "currentKey": "A",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: A\n\n[Intro] D7M  Bm  F#m  E\n        D7M  Bm  F#m  E\n\nD7M                          Bm\n    Não posso mais conter em mim\n               F#m\nEsse desejo de ti\n               E\nEstá crescendo mais\nD7M                             Bm\n    Não posso mais fingir que não vi\n                  F#m\nHá um incômodo em mim\n                    E\nQue não me deixa em paz\n\nD7M                           Bm\n     Não posso mais conter em mim\n               F#m\nEsse desejo de ti\n               E\nEstá crescendo mais\nD7M                             Bm\n    Não posso mais fingir que não vi\n                  F#m\nHá um incômodo em mim\n                    E\nQue não me deixa em paz\n\nD7M\nVem e traz pra fora\nBm\nTudo que há um tempo\nF#m\nArde em mim\n                 E\nO Amor que eu conheci\nD7M\nVem e me transforma\nBm\nE me impulsiona\n          F#m\nA transformar\n                     E\nO mundo a partir de mim\n\n[Refrão]\n\nA9\n    O teu Espírito me tira do conforto\nD7M\n    E me revela a tua vontade\nBm      F#m             E\nBoa, perfeita, agradável\nA9\n    A tua obra em mim será conhecida\nD7M\n    A tua mão que faz nova criatura\n        Bm         F#m\nJá não sou quem eu era\n    E         D7M      Bm  F#m  E\nEu sou novo em ti\n\n  D7M\nO primeiro dom O meu coração\n  Bm\nEntrega de amor\nF#m\nTudo o que sou Pela renovação\n   E\nDo meu interior\n\n[Refrão]\n\nA9\n   O teu Espírito me tira do conforto\nD7M\n   E me revela a tua vontade\nBm     F#m          E\nBoa, perfeita, agradável\nA9\n   A tua obra em mim será conhecida\nD7M\n   A tua mão que faz nova criatura\n       Bm          F#m\nJá não sou quem eu era\n    E          D7M  Bm\nEu sou novo em ti\n        F#m  E\nNovo em ti\n        D7M  Bm\nNovo em ti\n        F#m  E\nNovo em ti\n\n[Refrão]\n\nA9\n   O teu Espírito me tira do conforto\nD7M\n   E me revela a tua vontade\nBm     F#m          E\nBoa, perfeita, agradável\nA9\n   A tua obra em mim será conhecida\nD7M\n   A tua mão que faz nova criatura\n       Bm         F#m\nJá não sou quem eu era\n    E          D7M  Bm F#m E  D7M\nEu sou novo em ti"
+  },
+  {
+    "id": "cc-21",
+    "title": "Paisagem",
+    "artist": "Déia e Tiba",
+    "originalKey": "A",
+    "currentKey": "A",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Capotraste na 4ª casa",
+    "notes": "Capotraste na 4ª casa • Tom real: Db",
+    "content": "Tom: A\n\nA                  F#m   A              F#m\n  Lá no alto da montanha, observo a paisagem\n    D            E          A\nA miragem de um mundo que é bom\n\nA                F#m    A                F#m\n  Onde tudo é alegria, onde a noite vira dia\n       D          E          A\nOnde o sol é a presença do Senhor\n\nD   A9        E    F#m\n É lá que eu vou morar\nD   A9     E    F#m\nO céu é o meu lugar\n        D         E          A\nOnde o sol é a presença do Senhor\n\nA                F#m    A               F#m\n  Amparado na promessa, embora não tenha pressa\n       D          E             A\nVou cantando e seguindo rumo ao céu\n\nA               F#m     A                 F#m\n  Abro a Bíblia e começo, vou orando verso a verso\n       D          E             A\nVou cantando e seguindo rumo ao céu\n\nD   A9        E    F#m\n É lá que eu vou morar\nD   A9     E    F#m\nO céu é o meu lugar\n        D          E         A\nOnde o sol é a presença do Senhor\n\n        D          E         A\nOnde o sol é a presença do Senhor\n        D          E         A\nOnde o sol é a presença do Senhor"
+  },
+  {
+    "id": "cc-22",
+    "title": "Estrangeiro Aqui",
+    "artist": "Comunidade Católica Shalom",
+    "originalKey": "Em",
+    "currentKey": "Em",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: Em\n\n[Intro] G  Am7  C  D\n        G  Am7  C  D\n        G  Am7  C  G\n\n[Primeira Parte]\n\nG                              Em7\nEu tenho os meus pés no chão\n                 D          Am7      G/B\nMas sei que o meu coração está muito além do céu\n        C            D\nE do que se possa ver\nG                        Em7\nBusco o que no alto está\n               D          Am7\nBusco o que não passará jamais\n      G/B      C       D\nMinha vida está  escondida\n         G\nEm Jesus\n\n[Refrão]\n\nG          D/F#     Em7            C\nSou estrangeiro aqui,   o Céu é o meu lugar\nAm7          G/B           C\nÉ de onde vim,  é pra onde vou\n      D             G\nÉ lá onde eu vou morar\nG          D/F#     Em7            C\nSou estrangeiro aqui,   o Céu é o meu lugar\nAm7          G/B           C\nÉ de onde vim,  é pra onde vou\n      D             G Am7 C\nÉ lá onde eu vou morar\n\n[Segunda Parte]\n\nE                            C#m\nEu tenho os meus pés no chão\n                 B         F#m7      E/G#\nMas sei que o meu coração está muito além do céu\n        A          B7\nE do que se possa ver\n E                       C#m                B           F#m7\nBusco o que no alto está,    busco o que não passará jamais\n      E/G#    A        B7\nMinha vida está  escondida\n       E\nEm Jesus\n\n[Refrão]\n\nE          B/D#     C#m7           A\nSou estrangeiro aqui,   o Céu é o meu lugar\nF#m7         E/G#              A      B              E\nÉ de onde vim,  é pra onde vou,  é lá onde eu vou morar\n E         B/D#     C#m7           A\nSou estrangeiro aqui,   o céu é o meu lugar\nF#m7         E/G#              A      B              E B A\nÉ de onde vim,  é pra onde vou,  é lá onde eu vou morar\n\nE                F#m7           A               B\nO Senhor é minha Luz e Salvação, de quem terei medo?\nF#m              E/G#           A\nO Senhor é a segurança da minha vida\nE                F#m7           A               B\nO Senhor é minha Luz e Salvação, de quem terei medo?\nF#m              E/G#           A\nO Senhor é a segurança da minha vida\n   C#m          B\nA quem eu temerei?\n\n[Terceira Parte]\n\nG          D/F#     Em7            C\nSou estrangeiro aqui,   o Céu é o meu lugar\nAm7          G/B           C\nÉ de onde vim,  é pra onde vou\n      D             G\nÉ lá onde eu vou morar\nG          D/F#     Em7            C\nSou estrangeiro aqui,   o Céu é o meu lugar\nAm7          G/B           C\nÉ de onde vim,  é pra onde vou\n      D             G Am7 C G\nÉ lá onde eu vou morar\n\n[Final]\n\nG          D/F#     Em7            C\nSou estrangeiro aqui,   o Céu é o meu lugar\nAm7          G/B           C\nÉ de onde vim,  é pra onde vou\n      D             G\nÉ lá onde eu vou morar\nG          D/F#     Em7            C\nSou estrangeiro aqui,   o Céu é o meu lugar\nAm7          G/B           C\nÉ de onde vim,  é pra onde vou\n      D             G  D/F#  Em7\nÉ lá onde eu vou morar\n\nC              G  D/F#  Em7\nOnde eu vou morar\nC              G\nOnde eu vou morar"
+  },
+  {
+    "id": "cc-23",
+    "title": "Te Buscar",
+    "artist": "Juninho Cassimiro",
+    "originalKey": "D",
+    "currentKey": "D",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: D\n\nD7M             F#m7\nÉs a luz que eu busco toda noite\nG7M           A#7M        A7(4/9)\nÉs a voz que preciso nas manhãs\nD7M             F#m7\nO abrigo que eu busco no cansaço\nG7M           A#7M        A  D/F#\nÉs a força que me faz levantar\n\nG7M                             F#m7\nA companhia que eu preciso no deserto\n                                 Em11\nÉ o calor que eu procuro no inverno\n       A#7M      A  D/F#\nSempre ouço que Tu és\n\nG7M                              F#m7\nA companhia que eu preciso no deserto\n                                 Em11\nÉ o calor que eu procuro no inverno\n       A#7M      A  D/F#\nSim eu sei que Tu és\n\nG7M\nO cordeiro de Deus\n       Em7\nÉs a estrela da manhã\n     F#m7\nÉs o Leão de Judá\n     G7M\nOnde moras?\nA  D/F#              G7M\nOnde estás que eu irei\n      Bm            A        G7M\nNão espero mais um segundo eu irei\n A     D/F#           G7M\nOnde estás, que eu irei\n\n(Bm  A)\n\nA#7M                Am7\nDurante as noites busquei\n                        A#7M\nNo meu leito eu sempre busquei\n                     Am7  Dm7  (Am7)\nAquele que meu coração ama\nA#7M            Am7\nVou levantar e correr por todo canto\n           Gm7     A#7M      A   D/F#\nEm todo lugar... até O encontrar\n\nG7M\nO cordeiro de Deus\n       Em7\nÉs a estrela da manhã\n     F#m7\nÉs o Leão de Judá\n     G7M\nOnde moras?\nA  D/F#              G7M\nOnde estás que eu irei\n      Bm            A        G7M\nNão espero mais um segundo eu irei\n A     D/F#           G7M\nOnde estás, que eu irei\n\n( Bm  A )\n\nG7M\nHoje eu quero te encontrar\n\nF#m7\nCom toda força venho te buscar\n\nEm7     Bm    A    D/F#\nIê, Iê, Iê, Iê\n\nG7M\nHoje eu quero te encontrar\n\nF#m7\nCom toda força venho te buscar\n\nEm7     Bm    A    D/F#\nIê, Iê, Iê, Iê"
+  },
+  {
+    "id": "cc-24",
+    "title": "Senhor, Quem Entrará?",
+    "artist": "Monsenhor Jonas Abib",
+    "originalKey": "C",
+    "currentKey": "C",
+    "momentoMissa": "Entrada",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: C\n\nC                Am          F      G     C\nSenhor, quem entrará no santuário pra te louvar?\n   C7             F        G          Em  Am\nQuem tem as mãos limpas, e o coração puro\n            Dm           G    (Gm  C7)\nQuem não é vaidoso, e sabe amar\n   C7             F        G          Em  Am\nQuem tem as mãos limpas, e o coração puro\n             Dm        G7    C\nQuem não é vaidoso, e sabe amar\n\nC                Am          Dm        G7     C\nSenhor, eu quero entrar no santuário pra te louvar\n C7            F        G         Em  Am\nÓ dá-me mãos limpas, e um coração puro\n            Dm           G        (Gm  C7)\nArranca a vaidade, ensina-me a amar\n C7            F        G         Em  Am\nÓ dá-me mãos limpas, e um coração puro\n           Dm           G7      C\nArranca a vaidade, ensina-me a amar\n\nC                Am          Dm        G7     C\nSenhor, já posso entrar no santuário pra te louvar\n C7            F        G         Em  Am\nTeu sangue me lava, teu fogo me queima\n            Dm           G    (Gm  C7)\nO espírito santo inunda meu ser\n C7            F        G         Em  Am\nTeu sangue me lava, teu fogo me queima\n      Dm        G7        C\nO espírito santo inunda meu ser"
+  },
+  {
+    "id": "cc-25",
+    "title": "Glória a Deus Nas Alturas",
+    "artist": "Eliana Ribeiro",
+    "originalKey": "G",
+    "currentKey": "G",
+    "momentoMissa": "Glória",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: G\n\n[Intro] D9  C9  D9\n        C9  D9  C9\n\n[Primeira Parte]\n\n  D9                 C9\nGlória a Deus nas alturas\n   G\nE paz na Terra\n                     D9   ( D4  D )\nAos homens por Ele amados\n    D9        C9\nSenhor Deus, rei dos céus\n G                D9\nDeus Pai Todo Poderoso\n\n[Ponte 1]\n\n            Am  D9\nNós vos louva__mos\n              Am  D9\nNós vos bendize__mos\n            Am  D9\nNós vos adora__mos\n                Am  D9\nNós vos glorifica__mos\n                C9\nNós vos damos graças\n     G             D9\nPor vossa imensa glória\n\n[Segunda Parte]\n\n               C9\nSenhor Jesus Cristo\n G        D9    ( D4  D )\nFilho Unigênito\n    D9           C9\nSenhor Deus, Cordeiro de Deus\n G             D9\nFilho de Deus Pai\n\n[Ponte 2]\n\n Am                  G\nVós, que tirais o pecado do mundo\n C9               D9\nTende piedade de nós\n Am                  G\nVós, que tirais o pecado do mundo\nC9               D9\nAcolhei a nossa súplica\n Am                  G\nVós, que estais à direita do Pai\n C9               D9\nTende piedade de nós\n\n[Refrão]\n\n               Am  D9\nSó vós sois o Sa_nto\n              Am  D9\nSó vós, o Senhor\n             C9              D9\nSó vós, o Altíssimo, Jesus Cristo\n E              A\nCom o Espírito Santo\n\n[Final]\n\n                  G       D9\nNa glória de Deus   Pai amém!\n                  G       D9\nNa glória de Deus   Pai amém!\n                  G       D9\nNa glória de Deus   Pai amém!\n                  G       D9\nNa glória de Deus   Pai amém!"
+  },
+  {
+    "id": "cc-26",
+    "title": "Quem Nos Separará?",
+    "artist": "Músicas Católicas",
+    "originalKey": "G",
+    "currentKey": "G",
+    "momentoMissa": "Comunhão",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: G\n\n[Refrão]\n\nG\n  Quem nos separará?\n              E7  Am\nQuem vai nos separar\n             D7\nDo amor de Cristo?\n                G\nQuem nos separará?\n\nSe ele é por nós\n        G7                   C\nQuem será, quem será contra nós?\n  Am              Em\nQuem vai nos separar\n             D7            G\nDo amor de Cristo, quem será?\n\n[Primeira Parte]\n\n                   Em\nNem a espada ou perigo\n       G7              C\nNem os erros do meu irmão\n    Am           Em\nNenhuma das criaturas\n D7           G  D7\nNem a condenação\n\n[Refrão]\n\n  G\nQuem nos separará?\n              E7  Am\nQuem vai nos separar\n             D7\nDo amor de Cristo?\n                G\nQuem nos separará?\n\nSe ele é por nós\n        G7                   C\nQuem será, quem será contra nós?\n  Am              Em\nQuem vai nos separar\n             D7            G\nDo amor de Cristo, quem será?\n\n[Segunda Parte]\n\n                   Em\nNem a vida, nem a morte\n       G7            C\nA tristeza ou a aflição\n       Am                Em\nNem o passado, nem o presente\n     D7             G  D7\nO futuro, nem opressão\n\n[Refrão]\n\n  G\nQuem nos separará?\n              E7  Am\nQuem vai nos separar\n             D7\nDo amor de Cristo?\n                G\nQuem nos separará?\n\nSe ele é por nós\n        G7                   C\nQuem será, quem será contra nós?\n  Am              Em\nQuem vai nos separar\n             D7            G\nDo amor de Cristo, quem será?\n\n[Terceira Parte]\n\n                         Em\nNem as alturas, nem os abismos\n        G7              C\nNem tampouco a perseguição\n         Am               Em\nNem a angústia, a dor, a fome\n D7           G  D7\nNem a tribulação\n\n[Refrão]\n\n  G\nQuem nos separará?\n              E7  Am\nQuem vai nos separar\n             D7\nDo amor de Cristo?\n                G\nQuem nos separará?\n\nSe ele é por nós\n        G7                   C\nQuem será, quem será contra nós?\n  Am              Em\nQuem vai nos separar\n             D7            G\nDo amor de Cristo, quem será?"
+  },
+  {
+    "id": "cc-27",
+    "title": "Bem-aventurados Os Que Têm Um Coração de Pobre",
+    "artist": "Músicas Católicas",
+    "originalKey": "G",
+    "currentKey": "G",
+    "momentoMissa": "Comunhão",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: G\n\nG         D            Em         B7     Em\nBem-aventurados os que têm um coração de pobre\n       Am                   B\nPorque deles é o reino dos céus\n       B7                  Em\nPorque deles é o reino dos céus\n\n          G                         D\n1. Senhor Deus, a vós elevo a minha alma\n          Em              Bm          Em\nEm Vós confio: que eu não seja envergonhado!\n\nG         D            Em         B7     Em\nBem-aventurados os que têm um coração de pobre\n       Am                   B\nPorque deles é o reino dos céus\n       B7                  Em\nPorque deles é o reino dos céus\n\n      G                           D\n2. Mostrai-me, ó Senhor, Vossos caminhos\n    Em          Bm            Em\nE fazei-me conhecer a Vossa estrada\n\nG         D            Em         B7     Em\nBem-aventurados os que têm um coração de pobre\n       Am                  B\nPorque deles é o reino dos céus\n       B7                  Em\nPorque deles é o reino dos céus\n\n            G                       D\n3. Vossa verdade me oriente e me conduza\n       Em             Bm         Em\nPorque sois o Deus da minha salvação\n\nG         D            Em         B7     Em\nBem-aventurados os que têm um coração de pobre\n       Am                  B\nPorque deles é o reino dos céus\n       B7                  Em\nPorque deles é o reino dos céus\n\n        G                              D\n4. Recordai, Senhor meu Deus, Vossa ternura\n    Em          Bm           Em\nE a Vossa compaixão que são eternas\n\nG         D            Em         B7     Em\nBem-aventurados os que têm um coração de pobre\n       Am                  B\nPorque deles é o reino dos céus\n       B7                  Em\nPorque deles é o reino dos céus\n\n       G                    D\n5. O Senhor é piedade e retidão\n       Em           Bm           Em\nE reconduz ao bom caminho os pecadores\n\nG         D            Em         B7     Em\nBem-aventurados os que têm um coração de pobre\n       Am                  B\nPorque deles é o reino dos céus\n       B7                  Em\nPorque deles é o reino dos céus\n\n         G                      D\n6. Ele dirige os humildes na justiça\n      Em           Bm           Em\nE aos pobres Ele ensina o seu caminho\n\nG         D            Em         B7     Em\nBem-aventurados os que têm um coração de pobre\n       Am                  B\nPorque deles é o reino dos céus\n       B7                  Em\nPorque deles é o reino dos céus\n\n       G                              D\n7. O Senhor se torna íntimo aos que O temem\n       Em        Bm         Em\nE lhes dá a conhecer Sua aliança\n\nG         D            Em         B7     Em\nBem-aventurados os que têm um coração de pobre\n       Am                  B\nPorque deles é o reino dos céus\n       B7                  Em\nPorque deles é o reino dos céus"
+  },
+  {
+    "id": "cc-28",
+    "title": "A Certeza Que Vive Em Mim",
+    "artist": "Músicas Católicas",
+    "originalKey": "C",
+    "currentKey": "C",
+    "momentoMissa": "Comunhão",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: C\n\nC         F       C\nA certeza que vive em mim\n               A7     Dm  A7\nÉ que um dia verei a Deus\n       Dm           G     C\nContemplá-lo com os olhos meus\n  A7  Dm  G7        C\nÉ a felicidade sem fim\n\nE    Am      E7     Am\nO sentido de todo viver\n     D7                 G7\nEu encontro na fé e no amor\n     F            Em\nCada passo que eu der\n  A7    Dm      G7     C\nSerá buscando o meu Senhor\n\nE    Am        E7     Am\nPeregrinos nós somos aqui\n       D7              G7\nConstruindo morada no céu\n        F            Em\nQuando Deus chamar a si\n A7         Dm     G7    C\nQuem foi na terra amigo seu"
+  },
+  {
+    "id": "cc-29",
+    "title": "Pescador de Homens",
+    "artist": "Frei Gilson",
+    "originalKey": "Am",
+    "currentKey": "Am",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: Am\n\n[Intro] Am  F  Am  F\n\n[Primeira Parte]\n\nAm                       F\n   Pescador de homens farei de ti\nG                   Am\n  Te conduzirei ao reino do meu pai\n                         F\nA face do pai é esta que olha pra ti\nG                   Am\n  Pois quem me vê, vê o pai\n\n                 F\nSimão, filho de Jonas, tu me amas?\nG                 Am\n  Sim Senhor, tu sabes que sou teu amigo\n                 F\nSimão, filho de Jonas, tu me amas?\nG                 Am\n  Sim Senhor, tu sabes que sou teu amigo\n                  F                G\nSimão, filho de Jonas, tu me amas?\n\n( Am  F  G  Am )\n( F  G  Am )\n\n[Primeira Parte]\n\nAm                       F\n   Pescador de homens farei de ti\nG                   Am\n  Te conduzirei ao reino do meu pai\n                         F\nA face do pai é esta que olha pra ti\nG                   Am\n  Pois quem me vê, vê o pai\n\n                 F\nSimão, filho de Jonas, tu me amas?\nG                 Am\n  Sim Senhor, tu sabes que sou teu amigo\n                 F\nSimão, filho de Jonas, tu me amas?\nG                 Am\n  Sim Senhor, tu sabes que sou teu amigo\n                  F                G\nSimão, filho de Jonas, tu me amas?\n\n[Segunda Parte]\n\n    Am            F\nSenhor, Tu sabes tudo\n    G       Am\nSenhor, Tu sabes que eu te amo\n                  F\nSenhor, Tu sabes tudo\n    G       Am\nSenhor, Tu sabes que eu te amo\n\n                   F\nApascenta minhas ovelhas\n                   G\nApascenta o meu rebanho\n                      Am\nApascenta os meus cordeiros\n\nApascenta minhas ovelhas\n                   F\nApascenta minhas ovelhas\n                   G\nApascenta o meu rebanho\n                      Am\nApascenta os meus cordeiros\n\n[Ponte]\n\n              F\nEu te amo, Jesus\n              G\nEu te amo, Jesus\n              Am\nEu te amo, Jesus\n              F\nEu te amo, Jesus\n              G\nEu te amo, Jesus\n              Am\nEu te amo, Jesus\n\n[Segunda Parte]\n\n    Am            F\nSenhor, Tu sabes tudo\n    G       Am\nSenhor, Tu sabes que eu te amo\n                  F\nSenhor, Tu sabes tudo\n    G       Am\nSenhor, Tu sabes que eu te amo\n\n                   F\nApascenta minhas ovelhas\n                   G\nApascenta o meu rebanho\n                      Am\nApascenta os meus cordeiros\n\nApascenta minhas ovelhas\n                   F\nApascenta minhas ovelhas\n                   G\nApascenta o meu rebanho\n                      Am\nApascenta os meus cordeiros\n\n[Ponte]\n\n              F\nEu te amo, Jesus\n              G\nEu te amo, Jesus\n              Am\nEu te amo, Jesus\n              F\nEu te amo, Jesus\n              G\nEu te amo, Jesus\n              Am\nEu te amo, Jesus\n\n[Final] F  G  Am\n        F  G  Am"
+  },
+  {
+    "id": "cc-30",
+    "title": "Augusta Rainha",
+    "artist": "Irmã Kelly Patrícia",
+    "originalKey": "D",
+    "currentKey": "D",
+    "momentoMissa": "Cântico Mariano",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: D\n\n[Intro] Bm  A  G\n        Bm  A  G\n\n      D9             A9\nÓ Augusta Rainha do Céu\n             G9\nSoberana dos Anjos\n     D9                  A9      G9\nRecebestes de Deus o poder e a missão\n    Bm                 A\nDe pisar à cabeça do mal\n     G              Bm\nE por isso rogamos a vós\n        G               A               G9  A  A4\nQue envieis o exército celeste para nos ajudar\n\nD9       A   Bm              G9\nSalve, Maria, Augusta Rainha do Céu!\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\nD9       A   Bm              G9\nSalve, Maria, Augusta Rainha do Céu!\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\n\n     D9            A\nÓ Augusta Rainha do Céu\n             G9\nSoberana dos Anjos\n    D9        A               G9\nRecebestes de Deus o poder e a missão\n   D9                  A9\nDe pisar à cabeça do mal\n    Bm              G9\nE por isso rogamos a vós\n       Em9                A               G9  A A4\nQue envieis o exército celeste para nos ajudar\n\nD9       A   Bm              G9\nSalve, Maria, Augusta Rainha do Céu!\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\nD9       A   Bm              G9\nSalve, Maria, Augusta Rainha do Céu!\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\n\n( Bm  D9  Em  G9  A )\n\n     A\nPerseguindo os demônios\n      Bm\nCombatendo todos eles\n       G\nReprimindo sua audácia\n         A\nPrecipitando no abismo\n\nD9       A   Bm              G9\nSalve, Maria, Augusta Rainha do Céu!\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\nD9       A   Bm              G9\nSalve, Maria, Augusta Rainha do Céu!\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão"
+  },
+  {
+    "id": "cc-31",
+    "title": "Fogo Abrasador",
+    "artist": "Toca de Assis",
+    "originalKey": "A",
+    "currentKey": "A",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: A\n\nE        B/D#            C#m7\n Se tu inflamas o meu coração\n         B9               A9\nSe tu somente é a minha razão\n    E/G#     F#m  B4  B9\nDe viver e amar\nE         B/D#            C#m7\n  Em tuas mãos minha vida esta\n        B9                  A9\nTeu coração é onde quero morar\n  E/G#      F#m\nE unir-me em amor\n\n        B9    E/G#  A9\nComo um fogo abrasador\n E/G#\nInflama\n   F#m            B9   E/G#   A9\nFaz subir suas centelhas de amor\n  E/G#\nEm chamas\n    F#m           B9   E/G#   A9\nNo teu coração aberto meu Senhor\n  E/G#\nInflama\n   F#m             B9   E/G#   A9\nFaz subir suas centelhas de amor\n  E/G#\nEm chamas\n    F#m          B9          E\nNo teu coração aberto meu Senhor\n\nE      B/D#              C#m\nSeja adorado pra sempre ó Senhor\n           B9               A9\nQuero te amar como amado eu sou\n      E/G#    F#m  B4  B\nEm louvor me darei\nE        B/D#             C#m\n   Tua vontade a minha uma só\n        B9                  A9\nTeu coração e o meu sejam um só\n  E/G#       F#m\nMovimento de amor\n\n    B9        E/G#  A\nComo um fogo abrasador\n  E/G#\nInflama\n   F#m7            B9   E/G# A\nFaz subir suas centelhas de amor\n  E/G#\nEm chamas\n    F#m7        B9     E/G#  A\nNo teu coração aberto meu Senhor\n  E/G#\nInflama\n    F#m7          B9    E/G#  A\nFaz subir suas centelhas de amor\n  E/G#\nEm chamas\n     F#m7        B9         E\nNo teu coração aberto meu Senhor"
+  },
+  {
+    "id": "cc-32",
+    "title": "Teus Planos",
+    "artist": "Juninho Cassimiro",
+    "originalKey": "D",
+    "currentKey": "D",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: D\n\n[Intro] D  Em  F#m7\n        Em  A/C#\n\n[Primeira Parte]\n\nD\n   Eu me abro ao Teu querer\n                   Em\nEu me rendo a Tua voz\n               F#m7\nQuero me submeter\n                      Em  G/A  A\nQuero conhecer Teus planos\n\nD\n   Os passos que dei sem você\n                     Em7\nSó me fizeram fracassar\n                      F#m7\nO tanto que eu já chorei\n                        Em7  A4\nMe arrependo dos meus planos\n\n[Pré-Refrão]\n\n     E   G/D      A/C#\nSem Ti   nada posso fazer\n         D/F#  G\nOnde eu posso  ir\n      Em7\nSe o céu que eu procuro\n      Bm         C  G  A  D\nSó virá por Tua voz?\n\n[Refrão]\n\nD                     C7M\n   Os meus passos são Teus\n                        G7M\nO meu próximo minuto é Teu\n A                            D\nSe não for assim, não me deixe ir\n                    C7M\nDou minha mão para Ti\n                     D/F#   G7M\nFecho os olhos e confio em Ti\n A          D  C7M  G  A4\nLeva-me, Senhor\n\n[Pré-Refrão]\n\n     Em  G/D      A/C#\nSem Ti   nada posso fazer\n         D/F#  G\nOnde eu posso  ir\n      Em\nSe o céu que eu procuro\n      Bm         C  G  A\nSó virá por Tua voz?\n\n[Refrão Final]\n\nD                     C7M\n   Os meus passos são Teus\n                 D/F#   G\nO meu próximo minuto é Teu\n A                            D\nSe não for assim, não me deixe ir\n                    C7M\nDou minha mão para Ti\n                            G7M\nFecho os olhos e confio em Ti\n A\nLeva-me Senhor\n\nD                     C7M\n   Os meus passos são Teus\n                 D/F#   G\nO meu próximo minuto é Teu\n A                            D\nSe não for assim, não me deixe ir\n                    C7M\nDou minha mão para Ti\n                            G7M\nFecho os olhos e confio em Ti\n A\nLeva-me, Senhor\n\n( D  Em )\n\n               F#m7\nQuero me submeter\n                      Em  Bm  A\nQuero conhecer teus pla___nos"
+  },
+  {
+    "id": "cc-33",
+    "title": "Acalma Minha Tempestade",
+    "artist": "Frei Gilson",
+    "originalKey": "D",
+    "currentKey": "D",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: D\n\n[Intro] D  A  Bm7  G9\n\n[Primeira Parte]\n\nD\n  Quando estou em alto mar\n                      G9\nE as ondas vêm me agitar\n\nMinha fé começa a fraquejar\n                       D\nO medo se instala no lugar\n\nEsqueço da Sua promessa\n                      G9\nDe que sempre estás comigo\n\nPosso ouvir a Tua voz\n          Bm7\nMe dizendo\n\n[Pré-Refrão]\n\n                G9\nPor que tendes medo?\n                D\nPor que tendes medo?\n                A\nPor que tendes medo?\n\nBm7                 G9\n    Por que tendes medo?\n                D\nPor que tendes medo?\n                A\nPor que tendes medo?\n\n( D  A  Bm7  G9 )\n\n[Primeira Parte]\n\nD\n  Quando estou em alto mar\n                      G9\nE as ondas vêm me agitar\n\nMinha fé começa a fraquejar\n                        D\nO medo se instala no lugar\n\nEsqueço da Sua promessa\n                       G9\nDe que sempre estás comigo\n\nPosso ouvir a Tua voz\n           Bm7\nMe dizendo\n\n[Pré-Refrão]\n\n                G9\nPor que tendes medo?\n                D\nPor que tendes medo?\n                A\nPor que tendes medo?\n\nBm7                 G9\n    Por que tendes medo?\n                D\nPor que tendes medo?\n                A\nPor que tendes medo?\n\n[Refrão]\n\n  D\nAcalma minha tempestade\n  Bm7\nAcalma o meu coração\n   G9                            A\nDevolve a paz que vem de Ti, Senhor\n               D     A\nAumenta minha fé em Ti\n                    Bm7   A\nNão me deixa fraquejar jamais\n               D\nAo som da Tua voz\n          A\nTudo vai calar\n           Bm7  G9\nSó preciso esperar\n                 A   D   A\nA tempestade vai acalmar\n\n  D\nAcalma minha tempestade\n  Bm7\nAcalma o meu coração\n   G9                            A\nDevolve a paz que vem de Ti, Senhor\n               D     A\nAumenta minha fé em Ti\n                    Bm7   A\nNão me deixa fraquejar jamais\n               D\nAo som da Tua voz\n          A\nTudo vai calar\n           Bm7  G9\nSó preciso esperar\n         A            D   A  Bm7  G9\nA tempestade vai acalmar\n\n[Solo] D  A  Bm7  G9\n       D  A  Bm7  G9\n\n[Pré-Refrão]\n\nBm7                 G9\n    Por que tendes medo?\n                D\nPor que tendes medo filho?\n                A\nPor que tendes medo?\n\nBm7                 G9\n    Por que tendes medo?\n                D\nPor que tendes medo?\n                A\nPor que tendes medo?\n\n[Refrão]\n\n  D\nAcalma minha tempestade\n  Bm7\nAcalma o meu coração\n   G9                            A\nDevolve a paz que vem de Ti, Senhor\n               D     A\nAumenta minha fé em Ti\n                    Bm7   A\nNão me deixa fraquejar jamais\n               D\nAo som da Tua voz\n          A\nTudo vai calar\n           Bm7  G9\nSó preciso esperar\n         A            D   A\nA tempestade vai acalmar\n\n  D\nAcalma minha tempestade\n  Bm7\nAcalma o meu coração\n   G9                            A\nDevolve a paz que vem de Ti, Senhor\n               D     A\nAumenta minha fé em Ti\n                    Bm7   A\nNão me deixa fraquejar jamais\n               D\nAo som da Tua voz\n          A\nTudo vai calar\n           Bm7  G9\nSó preciso esperar\n         A            D\nA tempestade vai acalmar\n\n         A\nVai acalmar\n         Bm7  G9\nVai acalmar\n         A            D\nA tempestade vai acalmar"
+  },
+  {
+    "id": "cc-34",
+    "title": "Em Teu Altar",
+    "artist": "Walmir Alencar",
+    "originalKey": "E",
+    "currentKey": "E",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: E\n\n[Intro] G#m  A  B/D#  E\n        B  C#m  A  B/D#  A/C#\n        E  C#m  B  A9\n\n E9               G#m       E/G#        A             C#m B\nDiante de Tua presença me encontro, Senhor, Deus infinito\nE                   G#m    E/G#        A\nO Teu olhar me acompanha e sabes quem sou\nE                   G#m       E/G#     A            C#m B\nAo enxergar Tua grandeza e minha pequenez, eu reconheço\nE                     G#m             A9\nQue minha história é nada sem o Teu amor\n          G#m        C#m\nPor isso venho Te buscar\n             F#m                       B4      B\nPorque eu preciso, meu Deus, em Teus braços estar\nG#m              C#m        F#m7                 C#m B\nMorar em Teu coração e entregar-me a Ti, inteiramente\n    G#m      A    B/D#    E\nMe abandonarei em Ti, Senhor\nG#m            A\nEm Ti repousarei\n   B/D#  A/C#      E\nA Tua ternura me acolhe\n     G#m               A\nUm refúgio seguro encontrei\n  G#m      A          B/D#   E\nO meu coração venho a Ti render\n G#m                  A\nToma meu ser, meu querer\n   B/D#     A/C#       E\nRecebe, Senhor, minha vida\n      G#m            A\nComo prova viva de amor\n          C#m  B  E/G# A B/D# E B C#m A D A/C# A9\nEm Teu altar, Senhor\n\n          G#m         C#m\nPor isso venho Te buscar\n              F#m                      B4      B\nPorque eu preciso, meu Deus, em Teus braços estar\n   G#m           C#m         F#m7                C#m B\nMorar em Teu coração e entregar-me a Ti, inteiramente\n\n    G#m     A     B/D#    E\nMe abandonarei em Ti, Senhor\nG#m           A\nEm Ti repousarei\n   B/D#   A/C#     E\nA Tua ternura me acolhe\n     G#m                A\nUm refúgio seguro encontrei\nG#m        A          B/D#   E\nO meu coração venho a Ti render\nG#m                   A\nToma meu ser, meu querer\n   B/D#    A/C#        E\nRecebe, Senhor, minha vida\n      G#m            A\nComo prova viva de amor\n          C#m  B  F#m7\nEm Teu altar, Senhor\n\n            E/G#        A\nMe abandonarei no Teu amor\n          C#m  B  F#m7\nEm Teu altar, Senhor\n            E/G#        A\nMe abandonarei no Teu amor\n          C#m B  E A B/D# E B C#m A9\nEm Teu altar Senhor"
+  },
+  {
+    "id": "cc-35",
+    "title": "Eu Te Levantarei",
+    "artist": "Frei Gilson",
+    "originalKey": "D",
+    "currentKey": "D",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: D\n\n[Intro] D  Bm  G  Em7  A\n\nD\nEu te levantarei\nBm\nEu te levantarei\n         G  Em7          A\nFilho amado,     filho querido\nD\nEu te levantarei\nBm\nEu te levantarei\n         G   Em7          A  ( A7 )\nFilho amado,     filho querido\n        G        A\nRestituirei tuas forças\n         G      A\nE te atrairei a mim\n       G          A             G  A\nE te darei novas vestes, filho amado\n         G       A\nRestituirei tuas forças\n           G    A\nE te atrairei a mim\n       G          A             G  A7\nE te darei novas vestes, filho amado"
+  },
+  {
+    "id": "cc-36",
+    "title": "99 Ovelhas",
+    "artist": "Fraternidade São João Paulo II",
+    "originalKey": "Am",
+    "currentKey": "Am",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Capotraste na 5ª casa",
+    "notes": "Capotraste na 5ª casa • Tom real: Dm",
+    "content": "Tom: Am\n\n[Intro] Am  C  G11  F7M\n\n(Sem Capotraste, Drop D)\n\n[Primeira Parte]\n\nAm7\n    Não compreendo como me acolhes\nC\n  E não entendo como me escolhes\n      G11                 F7M\nSe o meu amor ainda é tão     pequeno\n\nAm7\n    Noventa e nove estão no aprisco\nC\n  E só tem uma correndo risco\n     G11                    F7M\nNão valeria a pena se arris_____car\n\nAm7\n    Não compreendo como me acolhes\nC\n  E não entendo como me escolhes\n      G11                 F7M\nSe o meu amor ainda é tão     pequeno\n\nAm7\n    Noventa e nove estão no aprisco\nC\n  E só tem uma correndo risco\n     G11                    F7M\nNão valeria a pena se arris_____car\n\n[Ponte]\n\n G6\nMas Você não calcula a um valor supremo\nF7M/C\n      E paga o preço\n\nPelo valor que eu tenho\n       Dm       F7M/C\nQue é bem maior\n                      Am7  G\nDo que eu posso enxergar\n\n G6\nMas Você não calcula a um valor supremo\nF7M/C\n      E paga o preço\n\nPelo valor que eu tenho\n       Dm       F7M/C\nQue é bem maior\n                      Am7  G\nDo que eu posso enxergar\n\n[Refrão]\n\n   C\nNoventa e nove ovelhas\n\nVocê veio atrás de mim\n   F7M\nE logo eu que sempre achei\n\nQue não tinha valor\n              Dm  F7M      G\nMas Você me amou,     me amou\n\n   C\nE nada do que eu faça\n\nVai mudar o Teu amor\n   F7M\nEnxerga em mim um santo\n\nQuando eu vejo um pecador\n               Dm  F7M      G\nSó porque me amou,     me amou\n\n[Interlúdio] Am  C  G  F\n\n(Com Capotraste)\n\n[Ponte]\n\n G6\nMas Você não calcula a um valor supremo\nF7M/C\n      E paga o preço\n\nPelo valor que eu tenho\n       Dm       F7M/C\nQue é bem maior\n                      Am7  G\nDo que eu posso enxergar\n\n G6\nMas Você não calcula a um valor supremo\nF7M/C\n      E paga o preço\n\nPelo valor que eu tenho\n       Dm       F7M/C\nQue é bem maior\n                      Am7  G\nDo que eu posso enxergar\n\n[Refrão]\n\n   C\nNoventa e nove ovelhas\n\nVocê veio atrás de mim\n   F7M\nE logo eu que sempre achei\n\nQue não tinha valor\n              Dm  F7M      G\nMas Você me amou,     me amou\n\n   C\nE nada do que eu faça\n\nVai mudar o Teu amor\n   F7M\nEnxerga em mim um santo\n\nQuando eu vejo um pecador\n               Dm  F7M      G\nSó porque me amou,     me amou\n\n[Refrão Final]\n\n   C\nNoventa e nove ovelhas\n\nVocê veio atrás de mim\n   F7M\nE logo eu que sempre achei\n\nQue não tinha valor\n              Dm  F7M      G\nMas Você me amou,     me amou\n\n   C\nE nada do que eu faça\n\nVai mudar o Teu amor\n   F7M\nEnxerga em mim um santo\n\nQuando eu vejo um pecador\n               Dm  F7M      G\nSó porque me amou,     me amou\n\n[Final] C  G  F7M  G6"
+  },
+  {
+    "id": "cc-37",
+    "title": "Terra Seca",
+    "artist": "Fraternidade São João Paulo II",
+    "originalKey": "A",
+    "currentKey": "A",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: A\n\n[Intro] D  E  C#m  A\n        Bm  E  A\n        D  A  D\n\n[Primeira Parte]\n\n            A                      D\nSomente em ti construirei a minha casa\n            A                      D\nSomente em ti colocarei minha esperança\n            A                      D\nSomente em ti construirei a minha casa\n            A                      D\nSomente em ti colocarei minha esperança\n\n[Ponte]\n\n            F#m\nPois só em ti\n                    E\nMinh'alma achou descanso\n       D\nSó em ti\n    E         A\nEu pude respirar\n\n       F#m\nSó em ti\n                    E\nMinh'alma achou descanso\n       D\nSó em ti\n    E         A\nEu pude respirar\n\n[Refrão]\n\n           D                   E\nO meu coração deseja te encontrar\n              C#m                 F#m\nComo a terra seca anseia pela chuva\n           Bm\nVem me saciar\n               E\nPois eu descobri\n                    A\nQue aqui é o meu lugar\n\n           D                   E\nO meu coração deseja te encontrar\n              C#m                 F#m\nComo a terra seca anseia pela chuva\n           Bm\nVem me saciar\n               E\nPois eu descobri\n                    A\nQue aqui é o meu lugar\n\n( D  A  D )\n\n[Primeira Parte]\n\n            A                      D\nSomente em ti construirei a minha casa\n            A                      D\nSomente em ti colocarei minha esperança\n            A                      D\nSomente em ti construirei a minha casa\n            A                      D\nSomente em ti colocarei minha esperança\n\n[Ponte]\n\n            F#m\nPois só em ti\n                    E\nMinh'alma achou descanso\n       D\nSó em ti\n    E    A\nEu pude respirar\n\n       F#m\nSó em ti\n                    E\nMinh'alma achou descanso\n       D\nSó em ti\n         E    A\nEu pude respirar\n\n[Refrão]\n\n           D                   E\nO meu coração deseja te encontrar\n              C#m                 F#m\nComo a terra seca anseia pela chuva\n           Bm\nVem me saciar\n               E\nPois eu descobri\n                    A\nQue aqui é o meu lugar\n\n           D                   E\nO meu coração deseja te encontrar\n              C#m                 F#m\nComo a terra seca anseia pela chuva\n           Bm\nVem me saciar\n               E\nPois eu descobri\n                    A\nQue aqui é o meu lugar\n\n           D                   E\nO meu coração deseja te encontrar\n              C#m                 F#m\nComo a terra seca anseia pela chuva\n           Bm\nVem me saciar\n               E\nPois eu descobri\n                    A  D\nQue aqui é o meu lugar\n\n[Final] A  D  A  D  A  D"
+  },
+  {
+    "id": "cc-38",
+    "title": "Deixa Deus Sonhar Em Ti",
+    "artist": "Frei Gilson",
+    "originalKey": "G#m",
+    "currentKey": "G#m",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: G#m\n\n[Intro] G#m\n\n[Primeira Parte]\n\n                      E      F#\nDeixa Deus sonhar em ti, deixa!\n                      G#m\nDeixa Deus sonhar em ti\n            E  F#                   G#m\nNão tenhas me_do é Deus quem te segura\n\n( E  F#  G#m  E  F#  G#m )\n\n                      E      F#\nDeixa Deus sonhar em ti, deixa!\n                      G#m\nDeixa Deus sonhar em ti\n            E  F#                   G#m\nNão tenhas me_do é Deus quem te segura\n\n[Refrão]\n\n        E  F#            G#m\nSegue alé____m, segue além\n        E  F#            G#m\nSegue alé____m, segue além\n\n[Segunda Parte]\n\n            E               F#\nVerás um caminho difícil demais\n             B           F#/A#    G#m\nVerás tempestades que te assustarão\n                         E\nMas quando o sonho é de Deus\n                F#\nNinguém destruirá\n             B      F#/A#      G#m\nSe Ele prometeu também cumprirá\n          E                  F#\nTenha paciência e saiba esperar\n                    B\nO melhor de Deus virá\n\n[Refrão]\n\n        E  F#            G#m\nSegue alé____m, segue além\n        E  F#            G#m\nSegue alé____m, segue além\n\n[Primeira Parte]\n\n                      E      F#\nDeixa Deus sonhar em ti, deixa!\n                      G#m\nDeixa Deus sonhar em ti\n            E  F#                   G#m\nNão tenhas me_do é Deus quem te segura\n\n[Refrão]\n\n        E  F#            G#m\nSegue alé____m, segue além\n        E  F#            G#m\nSegue alé____m, segue além\n\n        E  F#            G#m\nSegue alé____m, segue além\n        E  F#            G#m\nSegue alé____m, segue além\n\n[Segunda Parte]\n\n            E               F#\nVerás um caminho difícil demais\n             B           F#/A#    G#m\nVerás tempestades que te assustarão\n                         E\nMas quando o sonho é de Deus\n                F#\nNinguém destruirá\n             B      F#/A#      G#m\nSe Ele prometeu também cumprirá\n          E                  F#\nTenha paciência e saiba esperar\n                    B\nO melhor de Deus virá"
+  },
+  {
+    "id": "cc-39",
+    "title": "Casa",
+    "artist": "Colo de Deus",
+    "originalKey": "Am",
+    "currentKey": "Am",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: Am\n\n[Intro] Am7  F7M  C\n        Am7  F7M  C\n\n[Primeira Parte]\n\n         Am7          F7M\nAndei falando de Você\n         C\nAndei falando do que Você fez em mim\n              Am7\nE eles perguntaram\n      F7M              C\nComo pode Deus amar assim?\n\n         Am7          F7M\nAndei falando de Você\n           C\nAndei mostrando o que o amor fez em mim\n    C/B       Am\nE eles perguntaram\n           F7M              C\nQue Deus é esse e onde Ele mora?\n\n[Pré-Refrão]\n\n        Am7          F7M    C\nE eu falei que Você mora aqui\n              C/B  Am7\nQue você mora em  mim\n         F7M\nTá destruída\n                  C\nMas eu sou a Tua casa, casa\n\n      Am7          F7M     C\nEu falei que Você me escolheu\n           C/B  Am7\nE decidiu mo___rar\n         F7M\nEu só falei que é amor\n      C7M\nSó falei que é amor\n\n[Refrão]\n\n            Am7\nEu não mereci\n          F7M            C\nFoi Tua graça que me salvou\n             G\nQue me escolheu\n\n             Am7\nE eu Te recebi\n           F7M               C7M\nFoi pela graça que agora eu sei\n             G\nTua casa sou eu\n\n[Terceira Parte]\n\n    F7M                      C\nEu não consigo entender, tá tudo bem\n        Am7            G\nPode morar, serei Tua casa\n\n    F7M                      C\nEu não consigo entender, tá tudo bem\n        Am7            G4  G\nPode morar, serei Tua casa\n\n    F7M                      C\nEu não consigo entender, tá tudo bem\n        Am7            G4  G\nPode morar, serei Tua casa\n\n    F7M                      C\nEu não consigo entender, tá tudo bem\n        Am7            G4  G\nPode morar, serei Tua casa\n\n[Refrão]\n\n            Am7\nEu não mereci\n          F7M            C\nFoi Tua graça que me salvou\n             G\nQue me escolheu\n\n             Am7\nE eu Te recebi\n           F7M               C7M\nFoi pela graça que agora eu sei\n             G\nTua casa sou eu\n\n[Ponte]\n\n    F7M                      C\nEu não consigo entender, tá tudo bem\n        Am7            G4\nPode morar, serei Tua casa\n\n[Quarta Parte]\n\n     F7M  C\nPra sem_pre\n     Am7  G\nPra sem_pre\n\n     F7M  C\nPra sem_pre\n           Am7  G\nSerei Tua ca___sa\n\n     F7M  C\nPra sem_pre\n     Am7  G\nPra sem_pre\n\n     F7M  C\nPra sem_pre\n           Am7  G\nSerei Tua ca___sa\n\n[Refrão]\n\n            Am7\nEu não mereci\n          F7M            C\nFoi Tua graça que me salvou\n             G\nQue me escolheu\n\n             Am7\nE eu Te recebi\n           F7M               C7M\nFoi pela graça que agora eu sei\n             G\nTua casa sou eu\n\n[Final]\n\n    F7M                      C\nEu não consigo entender, tá tudo bem\n        Am7            G4\nPode morar, serei Tua casa"
+  },
+  {
+    "id": "cc-40",
+    "title": "Não Há Outro Além de Ti",
+    "artist": "Fraternidade São João Paulo II",
+    "originalKey": "C",
+    "currentKey": "C",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: C\n\n[Intro] Am7  G/B  C  G\n        F7M  Em  Am7  G4  G  C\n\n[Primeira Parte]\n\n            F                        Dm\nSe o Teu Espírito habitar... no mais íntimo de mim\n            Am                       C\nUm caminho novo me mostrar.... Tuas mãos a me conduzir\n           F                    Dm\nMinha juventude... se transformará\n            Am                 C\nEm um dom divino... que apontará\n                  Dm    F\nPara aquele que é Santo\n              Am   C\nAquele que é Santo\n\n[Segunda Parte]\n\n         F                    Dm\nSe minha boca anunciar... a Palavra que eu conheci\n          Am                        C\nCom fidelidade caminhar... e com coragem prosseguir\n         F                 Dm\nA Tua vontade... se realizará\n               Am                   C\nPois minha esperança... sempre estará\n               Dm   F\nNaquele que é Santo\n               Am   C\nNaquele que é Santo\n\n[Refrão]\n\n            F                     Dm\nPor isso eu vou gritar... que Teu nome é o mais sublime!\n     C                C\nVou declarar: \"não há outro além de Ti\n  F           Dm                   C    C\nJesus! Não há outro além de Ti, Jesus!\"\n            F                     Dm\nPor isso eu vou gritar... que Teu nome é o mais sublime!\n     C                C\nVou declarar: \"não há outro além de Ti\n  F           Dm                   C    C\nJesus! Não há outro além de Ti, Jesus!\"\n\n[Interlúdio]\n\n       Dm        F          C         G\nÔôôôôôôô... Ô -- ô! ÔôôÔôôôÔ... Ô -- ô!\n       Dm        F          C         G\nÔôôôôôôô... Ô -- ô! ÔôôÔôôôÔ... Ô -- ô!\n\n( F  Dm  Am  C )\n\n[Pós-Refrão]\n\n        F                          Dm\nQue ninguém... te julgue ou te despreze\n                        Am                 C\nPorque tens tua vida entregue... tão intensamente!\n\n[Refrão]\n\n            F                     Dm\nPor isso eu vou gritar... que Teu nome é o mais sublime!\n     C                C\nVou declarar: \"não há outro além de Ti\n  F           Dm                   C    C\nJesus! Não há outro além de Ti, Jesus!\"\n            F                     Dm\nPor isso eu vou gritar... que Teu nome é o mais sublime!\n     C                C\nVou declarar: \"não há outro além de Ti\n  F           Dm                   C    C\nJesus! Não há outro além de Ti, Jesus!\"\n\n[Final] F"
+  },
+  {
+    "id": "cc-41",
+    "title": "Coração Novo",
+    "artist": "Banda Arkanjos",
+    "originalKey": "E",
+    "currentKey": "E",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: E\n\n[Intro] E  B/E  A  E/G#  F#m  C#m  B\n\n  E                B/E  A9  E/G#\nJesus, manso e humilde de coração\nF#m           C#m          B\nDá-me um coração igual ao Teu\n  E                B/E    A9  E/G#\nJesus, manso e humilde de coração\nF#m           C#m          B\nDá-me um coração igual ao Teu\n             A9\nUm coração novo\n               G#m7\nUm coração de carne\n               A9      B\nUm coração que ama\n             C#m\nUm coração novo\n                G#m7\nUm coração de carne\n                  A   B\nUm coração que ama\n\n         A                        B\nCriai em mim um coração que seja puro\n      A                          B\nE renovai em mim o Vosso Santo Espírito\n              E          G#m        C#m\nDe Vossa face não me rejeiteis, ó Senhor\n                        G#m        A  B\nDe Vossa face não me rejeiteis, ó Senhor\n\n E                B/E   A9  E/G#\nJesus, manso e humilde de coração\nF#m           C#m          B\nDá-me um coração igual ao Teu\nE                B/E   A9  E/G#\nJesus, manso e humilde de coração\nF#m           C#m          B\nDá-me um coração igual ao Teu\n             A9\nUm coração novo\n               G#m\nUm coração de carne\n               A      B\nUm coração que ama\n             C#m\nUm coração novo\n                B/D#\nUm coração de carne\n                  A   B\nUm coração que ama\n\n         A9                        B\nCriai em mim um coração que seja puro\n      A              F#m            B\nE renovai em mim o Vosso Santo Espírito\n               E          G#m        C#m\nDe Vossa face não me rejeiteis, ó Senhor\n                     G#m         B\nDe Vossa face não me rejeiteis, ó Senhor\n\n E                B/E     A E/G#\nJesus, manso e humilde de coração\nF#m           C#m          B\nDá-me um coração igual ao Teu"
+  },
+  {
+    "id": "cc-42",
+    "title": "Hino de Nossa Senhora",
+    "artist": "Coral Nossa Senhora de Fatima Monte Alegre do Piauí",
+    "originalKey": "C",
+    "currentKey": "C",
+    "momentoMissa": "Cântico Mariano",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: C\n\nC                       Dm\nNossa senhora, celeste aurora\n  Em    Dm        G\nA toda hora, o teu olhar\n C           Dm\nTão indulgente e tão clemente\nEm          F       C  C7\nA toda gente vem confortar\n\nF   G           Em      Am\nÀ fátima vieste, ó mãe querida\n    Dm      G       C\nCompadecida do povo teu\nF   G           Em      Am\nE já o mundo inteiro te venera\n    Dm      G       C\nE considera o amparo teu\n\nC                       Dm\nNeste recanto, tranquilo e santo\n  Em    Dm        G\nAbre teu manto sobre o Brasil\n C           Dm\nNele pairando vai derramando\nEm          F       C  C7\nVai espalhando favores mil\n\nC                       Dm\nTu és Maria conforto e guia\n  Em    Dm        G\nNa travessia que ao céu conduz\n C           Dm\nNo mar da vida, ó mãe querida\nEm          F       C  C7\nDoce guarida ser nossa luz\n\nC                       Dm\nÓ virgem pura, com que ternura\n  Em    Dm        G\nCom que ventura celestial\n C           Dm\nPra venerar-te, e mais amar-te\nEm          F       C  C7\nFomos buscar-te em Portugal"
+  },
+  {
+    "id": "cc-43",
+    "title": "Salmo 17 - Eu vos amo, ó Senhor, sois minha força e salvação",
+    "artist": "Maria Ritta",
+    "originalKey": "G",
+    "currentKey": "G",
+    "momentoMissa": "Salmo Responsorial",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Capotraste na 3ª casa",
+    "notes": "Capotraste na 3ª casa • Tom real: Bb",
+    "content": "Tom: G\n\n[Intro] G  D/F#  Em7  Am7  C  D\n\n         G    D/F#  Em7\n— Eu vos amo, ó Senhor\n            Am7     C    D\nSois minha força e salvação\n\n         G          D/F#            Em7\n— Eu vos amo, ó Senhor! Sois minha força\n       C            Am7          D\nMinha rocha, meu refúgio e Salvador!\n       C               D             G D/F# Em\nÓ meu Deus, sois o rochedo que me abrigaaaa\n       C           D         G   D\nMinha força e poderosa salvação\n\n         G               D/F#          Em7\n— Ó meu Deus, sois o rochedo que me abriga\n            C           Am7           D\nSois meu escudo e proteção: em vós espero!\n       C            D             G  D/F# Em\nInvocarei o meu Senhor: a ele a glóriiiaaaaa\n       C            D           G     D\nE dos meus perseguidores serei salvo!\n\n             G            D/F#          Em7\n— Viva o Senhor! Bendito seja o meu Rochedo!\n      C         Am7            D\nE louvado seja Deus, meu Salvador\n      C             D             G D/F# Em\nConcedeis ao vosso rei grandes vitóriaaaas\n       C          D                 G   D\nE mostrais misericórdia ao vosso Ungido"
+  },
+  {
+    "id": "cc-44",
+    "title": "Aleluia, quando estamos unidos",
+    "artist": "Padre Zeca",
+    "originalKey": "D",
+    "currentKey": "D",
+    "momentoMissa": "Aclamação ao Evangelho",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: D\n\nD   A7  Bm  F#m  G    D  A7\nAleluia,  aleluia,  aleluia\nD   A7   Bm  F#m  G   D  A7\nAleluia,  aleluia,  aleluia\n\nEm            F#m    G           F#m\nQuando estamos unidos, estás entre nós\nG       Em           A7(4) A7\nE nos falarás da Tua vida\n\nD   A   Bm  F#m  G    D  A  A7\nAleluia,  aleluia,  aleluia\nD   A   Bm  F#m  G    D  A  A7\nAleluia,  aleluia,  aleluia\n\nEm         F#m G        Bm\nEste nosso mundo sentido terá\nG       Em         A7(4)  A7\nSe Tua palavra renovar"
+  },
+  {
+    "id": "cc-45",
+    "title": "Um Coração Para Amar",
+    "artist": "Padre Zezinho",
+    "originalKey": "F",
+    "currentKey": "F",
+    "momentoMissa": "Ofertório",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: F\n\n[Intro] F  D#  A#/D  A#\n        Gm  C  Am\n        F  Gm  F/A\n        A#m  D#  F\n\n[Primeira parte]\n\nF\n  Um coração para amar\n                  Gm  C7\nPra perdoar e sentir\n Gm      C7       Gm\nPara chorar e sorrir\nC7                 F\nAo me criar tu me deste\n\nUm coração pra sonhar\n                       Gm  C7\nInquieto e sempre a bater\nGm       C7    Gm\nAnsioso por entender\nC7                   F\nAs coisas que tu disseste\n\n[Refrão]\n\nF7                     A#\nEis o que eu venho te dar\nC                        F  C/E\nEis o que eu ponho no altar\n Dm                    Gm\nToma senhor que ele é teu\n C                 D#  F7\nMeu coração não é meu\n\n                       A#\nEis o que eu venho te dar\nC                        F  C/E\nEis o que eu ponho no altar\n Dm                    Gm  C\nToma senhor que ele é teu\n Gm      C         F  F7\nMeu coração não é meu\n\n[Interlúdio] A#  F/A  Gm  F\n             A#  F/A  C7  F\n\nParte 1 de 2\n\nParte 2 de 2\n\n[Segunda parte]\n\n  F\nQuero que o meu coração\n                   Gm  C7\nSeja tão cheio de paz\n Gm         C7      Gm\nQue não se sinta capaz\n C7                F\nDe sentir ódio ou rancor\n\nQuero que a minha oração\n                 Gm  C7\nPossa me amadurecer\n Gm        C7      Gm\nLeve-me a compreender\n          C           F\nAs consequências do amor\n\n[Refrão Final]\n\nF7                     A#\nEis o que eu venho te dar\nC                        F  C/E\nEis o que eu ponho no altar\n Dm                    Gm\nToma senhor que ele é teu\n C                 D#  F7\nMeu coração não é meu\n\nF/C           F7       A#\nEis o que eu venho te dar\nC7                       F  C/E\nEis o que eu ponho no altar\n Dm                    Gm  C\nToma senhor que ele é teu\n Gm      C         F  F/A\nMeu coração não é meu\n\nF/C           F7       A#\nEis o que eu venho te dar\nC7                       F  C/E\nEis o que eu ponho no altar\n Dm                    Gm  C\nToma senhor que ele é teu\n Gm      C         F\nMeu coração não é meu\n\n[Final] A#  F"
+  },
+  {
+    "id": "cc-46",
+    "title": "Quero Te Dar a Paz",
+    "artist": "Padre Zeca",
+    "originalKey": "E",
+    "currentKey": "E",
+    "momentoMissa": "Paz",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: E\n\n[Intro] E\n\nE               C#m\nQuero te dar a paz\n           A  F#m\nDo meu Senhor\n            B\nCom muito amor\n\nE               C#m\nQuero te dar a paz\n           A  F#m\nDo meu Senhor\n            B\nCom muito amor\n\n   E\nNa flor vejo manifestar\nE B  C#m\nO po_der da criação\n          A               F#m\nNos teus lábios eu vejo estar\n      B\nO sorriso de um irmão\n\n E\nToda vez que eu te abraço\nE B C#m\nE a_perto a tua mão\n       A                 F#m\nSinto forte o poder do amor\n        B\nDentro do meu coração\n\nE               C#m\nQuero te dar a paz\n           A  F#m\nDo meu Senhor\n            B\nCom muito amor\n\nE               C#m\nQuero te dar a paz\n           A  F#m\nDo meu Senhor\n            B\nCom muito amor\n\n E\nDeus é Pai e nos protege\n E     B   C#m\nCristo é o Filho e salvação\n         A           F#m\nSanto Espírito consolador\n        B\nNa Trindade somos irmãos\n\nE\nToda vez que eu te abraço\nE B C#m\nE a_perto a tua mão\n       A                F#m\nSinto forte o poder do amor\n        B\nDentro do meu coração\n\n  E             C#m\nQuero te dar a paz\n           A   F#m\nDo meu Senhor\n            B  E\nCom muito amor"
+  },
+  {
+    "id": "cc-47",
+    "title": "Cordeiro de Deus",
+    "artist": "Ministério Amor e Adoração",
+    "originalKey": "G",
+    "currentKey": "G",
+    "momentoMissa": "Cordeiro de Deus",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: G\n\n[Intro] C/E  D/F#  G\n\n             G         Bm7               C9\nCordeiro de Deus que tirais o pecado do mundo\n         Am7       D       G  C/G  D/G\nTende piedade, piedade de nós\n\n             G         Bm7               C9\nCordeiro de Deus que tirais o pecado do mundo\n         Am7       D       G  C/G  D/G\nTende piedade, piedade de nós\n\n             G         Bm7               C9\nCordeiro de Deus que tirais o pecado do mundo\n          Am7     D D7 C G\nDai-nos a paz, a vossa paz"
+  },
+  {
+    "id": "cc-48",
+    "title": "Eu Sou o Pão Que Vem do Céu",
+    "artist": "Músicas Católicas",
+    "originalKey": "Am",
+    "currentKey": "Am",
+    "momentoMissa": "Comunhão",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "",
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: Am\n\nAm    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n  E7          Am        G                C\n1- Nós reconhecemos o Senhor, partindo o pão\n         B7 Em          C  Am    E7\nMistério de amor a nossa refeição\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n   E7        Am  F       G            C\n2- O Senhor Jesus no sacramento nos deixou\n    B7     Em            C  Am    E7\nMemorial da cruz morte e ressurreição\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n   E7         Am     F      G           C\n3- Tão grande mistério adoramos, neste altar\n        B7       Em          C Am E7\nQue nossa fé sustente o nosso caminhar\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n      E7     Am   F        G                    C\n4- Ao povo de Deus lá no deserto, sem pão, sem lar\n         B7     Em        C  Am  E7\nDeus fez cair do céu comida salutar\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n   E7           Am    F      G             C\n5- Todos se assentaram todos comeram, até fartar\n            B7    Em              C Am  E7\nGlória e louvor a Deus que vem nos saciar\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n   E7          Am      F         G       C\n6- Corpo do Senhor é o pão que temos no altar\n         B7    Em              C  Am   E7\nE o vinho consagrado é o Sangue Redentor\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver"
   }
 ];
 
@@ -625,7 +1249,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v5';
+const DB_VERSION = 'ejc-v6';
 
 // Mescla os dados padrão com o que já está no aparelho, sem apagar cifras
 // criadas pelo usuário. Só completa o que estiver faltando.
@@ -866,6 +1490,7 @@ function isChordLine(line) {
   // Exclude tablines or section headers like [Intro] or 1.
   const trimmed = line.trim();
   if (trimmed.startsWith('[') && trimmed.endsWith(']')) return true; // section intro chords
+  if (/^tom\s*:/i.test(trimmed)) return true; // "Tom: Em" (transpõe junto com a cifra)
   if (/^[0-9]\./.test(trimmed)) return false; // verse numbers
 
   // Tokens by whitespace
@@ -873,18 +1498,22 @@ function isChordLine(line) {
   if (tokens.length === 0) return false;
 
   let chordCount = 0;
-  const chordRegex = /^[A-G](#|b)?(m|M|maj|min|dim|aug|sus|add|º|ø)?[0-9]*((\+|-)?[0-9]*)?(\/[A-G](#|b)?)?$/;
+  let validTokens = 0;
+  // Suporta notação do Cifra Club: 7M, acordes com parênteses como Bm7(5+) e D7(4/9), ° e º
+  const chordRegex = /^[|(]*[A-G][#b]?(?:m|M|maj|min|dim|aug|sus|add|º|°|ø)?[0-9]*(?:[Mm])?(?:(?:\+|-)?[0-9]*)?(?:\([^)]*\))?(?:\/[A-G][#b]?)?[|)]*$/;
 
   for (let t of tokens) {
     // clean punctuation like |, (, )
-    let cleanT = t.replace(/[|()]/g, '');
-    if (!cleanT) continue;
+    const cleanT = t.replace(/^\|+|\|+$/g, '');
+    if (!cleanT || /^[()]+$/.test(cleanT)) continue;
+    validTokens++;
     if (chordRegex.test(cleanT)) {
       chordCount++;
     }
   }
 
-  return (chordCount / tokens.length) >= 0.5;
+  // Maioria estrita evita confundir versos como "Em Jesus" ou "A transformar" com acordes.
+  return validTokens > 0 && (chordCount / validTokens) > 0.5;
 }
 
 // Transpose a single chord token string (e.g. "C#m7/G#")
@@ -900,7 +1529,7 @@ function transposeChordToken(chordStr, semitones) {
 // Render formatted chord sheet with highlights
 function formatChordSheet(text, semitones) {
   const lines = String(text == null ? '' : text).split('\n');
-  const chordRegex = /([A-G][#b]?(?:m|M|maj|min|dim|aug|sus|add|º|ø)?[0-9]*(?:(?:\+|-)?[0-9]*)?(?:\/[A-G][#b]?)?)/g;
+  const chordRegex = /([A-G][#b]?(?:m|M|maj|min|dim|aug|sus|add|º|°|ø)?[0-9]*(?:[Mm])?(?:(?:\+|-)?[0-9]*)?(?:\([^)]*\))?(?:\/[A-G][#b]?)?)/g;
 
   return lines.map(line => {
     // Escapa TODO o conteúdo antes de inserir HTML. Sem isso, uma cifra
