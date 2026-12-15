@@ -93,6 +93,14 @@ test('música pode pertencer a mais de um momento da missa', () => {
   );
 });
 
+test('normalizeCapoFromNotes acompanha a observação editada', () => {
+  assert.equal(evaluate('normalizeCapoFromNotes("Capotraste na 2ª casa • Tom real: Bm")'), 'Capotraste na 2ª casa');
+  assert.equal(evaluate('normalizeCapoFromNotes("Capo na 4ª casa")'), 'Capotraste na 4ª casa');
+  assert.equal(evaluate('normalizeCapoFromNotes("Capotraste: 3ª casa")'), 'Capotraste na 3ª casa');
+  assert.equal(evaluate('normalizeCapoFromNotes("")'), 'Sem capotraste');
+  assert.equal(evaluate('normalizeCapoFromNotes("Solo no teclado")'), 'Sem capotraste');
+});
+
 test('helpers de data e liturgia', () => {
   assert.equal(evaluate('formatEscalaDate("2026-12-08")'), '08/12/2026');
   assert.equal(evaluate('getDayOfWeekName("2026-12-08")'), 'Terça-feira');

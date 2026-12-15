@@ -76,6 +76,14 @@ function formatMomentosMissa(list) {
   return valid.length > 0 ? valid.join(MOMENTO_MISSA_SEPARATOR) : 'Outro';
 }
 
+// Mantém o campo capo coerente com a observação digitada no formulário.
+// Ex.: "Capotraste na 2ª casa" -> capo ativo; observação sem capo -> "Sem capotraste".
+function normalizeCapoFromNotes(notes) {
+  const match = /capo(?:traste)?(?:\s+na)?\s*:?\s*(\d+[ªºa°]?\s*casa)/i.exec(String(notes || ''));
+  if (!match) return 'Sem capotraste';
+  return 'Capotraste na ' + match[1].replace(/\s+/g, ' ').trim();
+}
+
 // Sample songs to get started immediately
 const DEFAULT_SONGS = [
   {
@@ -694,14 +702,14 @@ const DEFAULT_SONGS = [
     "id": "cc-07",
     "title": "Santo III",
     "artist": "CNBB",
-    "originalKey": "Am",
-    "currentKey": "Am",
+    "originalKey": "Bm",
+    "currentKey": "Bm",
     "momentoMissa": "Santo",
     "tempoLiturgico": "Geral / Qualquer Tempo",
     "bpm": "",
-    "capo": "Capotraste na 2ª casa",
-    "notes": "Capotraste na 2ª casa • Tom real: Bm",
-    "content": "Tom: Am\n\nAm      G      F\nSanto, Santo, Santo\n   Dm               E\nSenhor, Deus do universo!\n   Am      Dm       G            C\nO céu e a terra proclamam a vossa glória\nAm      G         C\nHo____sana nas alturas!\n\nAm              Dm\nBen__dito o que vem\nG               C\nEm nome do Senhor!\nAm      G      C\nHo____sana nas alturas!\n Em           A\nHosana nas alturas!"
+    "capo": "Sem capotraste",
+    "notes": "",
+    "content": "Tom: Bm\n\nBm      A      G\nSanto, Santo, Santo\n   Em               F#\nSenhor, Deus do universo!\n   Bm      Em       A            D\nO céu e a terra proclamam a vossa glória\nBm      A         D\nHo____sana nas alturas!\n\nBm              Em\nBen__dito o que vem\nA               D\nEm nome do Senhor!\nBm      A      D\nHo____sana nas alturas!\n F#m           B\nHosana nas alturas!"
   },
   {
     "id": "cc-08",
@@ -1346,7 +1354,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v9';
+const DB_VERSION = 'ejc-v10';
 
 // Mescla os dados padrão com o que já está no aparelho, sem apagar cifras
 // criadas pelo usuário. Só completa o que estiver faltando.
@@ -3849,14 +3857,17 @@ function saveEditedSong(e) {
     return;
   }
 
+  const editNotes = document.getElementById('edit-notes').value.trim();
   song.title = document.getElementById('edit-title').value.trim();
   song.artist = document.getElementById('edit-artist').value.trim();
   const rawEditKey = document.getElementById('edit-key').value.trim();
   song.originalKey = rawEditKey ? normalizeMusicalKey(rawEditKey) : 'C';
+  song.currentKey = song.originalKey;
   song.momentoMissa = formatMomentosMissa(editMomentos);
   song.tempoLiturgico = document.getElementById('edit-tempo').value;
   song.bpm = document.getElementById('edit-bpm').value.trim();
-  song.notes = document.getElementById('edit-notes').value.trim();
+  song.notes = editNotes;
+  song.capo = normalizeCapoFromNotes(editNotes);
   song.content = document.getElementById('edit-content').value;
   song.partituras = collectPartiturasFromEditor('edit');
 
