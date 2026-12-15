@@ -3973,7 +3973,7 @@ function showToast(msg) {
 
 function applyThemeColor(theme) {
   const meta = document.getElementById('meta-theme-color');
-  if (meta) meta.setAttribute('content', theme === 'dark' ? '#171613' : '#F6F2E9');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#141311' : '#F6F2E9');
 }
 
 function toggleTheme() {
@@ -4126,7 +4126,7 @@ function watchExternalWatermarks() {
 
 // Initialize on Load
 window.addEventListener('DOMContentLoaded', () => {
-  const savedTheme = localStorage.getItem('cifras_theme') || 'light';
+  const savedTheme = localStorage.getItem('cifras_theme') || 'dark';
   document.documentElement.setAttribute('data-theme', savedTheme);
   applyThemeColor(savedTheme);
   setupModalAccessibility();
