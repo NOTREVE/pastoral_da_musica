@@ -7,7 +7,7 @@
 const { executePipeline, parseRows } = require('./db');
 const migrationData = require('./default-songs-sync.json');
 
-const MIGRATION_KEY = 'default_songs_sync_2026_12_v10';
+const MIGRATION_KEY = 'default_songs_sync_2026_12_v11';
 let migrationChecked = false;
 
 function contentHash(str) {
@@ -76,6 +76,15 @@ async function applyDefaultSongSync() {
         }
       }
       statements.push(buildUpsertSongStmt(song, now));
+    }
+
+    const momentUpdates = Array.isArray(migrationData.momentUpdates) ? migrationData.momentUpdates : [];
+    for (const update of momentUpdates) {
+      if (!update || !update.id || !update.to) continue;
+      statements.push({
+        sql: 'UPDATE songs SET momentoMissa = ?, updated_at = ? WHERE id = ? AND momentoMissa = ?;',
+        args: [String(update.to), now, String(update.id), String(update.from || '')]
+      });
     }
 
     for (let i = 0; i < statements.length; i += 40) {
