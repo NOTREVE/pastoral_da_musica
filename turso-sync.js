@@ -6,50 +6,6 @@
 
 const OUTBOX_KEY = 'turso_outbox';
 
-// Hashes (FNV-1a) de conteúdos antigos das cifras padrão (placeholders originais
-// e versões principais do Cifra Club antes da simplificação). Se a nuvem ainda
-// tiver um desses conteúdos intactos, o app usa a versão nova; se alguém editou
-// na nuvem, a edição é preservada.
-const LEGACY_DEFAULT_CONTENT_HASHES = {
-  'ejc-3': ['aaa68448', '980104bf'],
-  'ejc-4': ['7d7761d7', 'ebb5485a'],
-  'ejc-5': ['4c99e249', '1191a148'],
-  'ejc-8': ['541a0987', '61a19771'],
-  'ejc-16': ['b0c64d28', '131d735e'],
-  'ejc-21': ['05330ba5'],
-  'ejc-24': ['79b74487', 'f596a7b5'],
-  'ejc-26': ['da8c0e09', '2e1c8ebd'],
-  'ejc-34': ['a5019364', 'e76c64e4'],
-  'ejc-35': ['692b3220', '6ba413a4'],
-  'cc-02': ['153650ac'],
-  'cc-07': ['cb734718'],
-  'cc-11': ['024f8346'],
-  'cc-12': ['49737db5'],
-  'cc-13': ['be69114c'],
-  'cc-14': ['23f86dd4'],
-  'cc-15': ['3bdd34ff'],
-  'cc-18': ['f427b7f2'],
-  'cc-19': ['5402ea97'],
-  'cc-26': ['2fbfa537'],
-  'cc-31': ['f627d272'],
-  'cc-32': ['539d3e86'],
-  'cc-35': ['701784af'],
-  'cc-36': ['727bf181'],
-  'cc-38': ['09107680'],
-  'cc-39': ['e97b54dd'],
-  'cc-45': ['19913b1d'],
-  'cc-47': ['19325933']
-};
-
-function legacyContentHash(str) {
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < str.length; i++) {
-    hash ^= str.charCodeAt(i);
-    hash = Math.imul(hash, 0x01000193);
-  }
-  return (hash >>> 0).toString(16).padStart(8, '0');
-}
-
 class TursoSync {
   constructor() {
     this.isOnline = navigator.onLine;
@@ -431,15 +387,8 @@ class TursoSync {
         );
         const mergedRemote = [...remoteSongs, ...missingDefaults].map(rs => {
           const def = defaultsById.get(rs.id);
-          if (def) {
-            const staleHashes = LEGACY_DEFAULT_CONTENT_HASHES[rs.id];
-            if (staleHashes && staleHashes.includes(legacyContentHash(String(rs.content || '')))) {
-              const remotePartituras = Array.isArray(rs.partituras) && rs.partituras.length > 0 ? rs.partituras : null;
-              return { ...rs, ...def, partituras: remotePartituras || def.partituras || [] };
-            }
-            if ((!Array.isArray(rs.partituras) || rs.partituras.length === 0) && Array.isArray(def.partituras) && def.partituras.length > 0) {
-              return { ...rs, partituras: def.partituras };
-            }
+          if (def && (!Array.isArray(rs.partituras) || rs.partituras.length === 0) && Array.isArray(def.partituras) && def.partituras.length > 0) {
+            return { ...rs, partituras: def.partituras };
           }
           return rs;
         });
