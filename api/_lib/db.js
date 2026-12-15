@@ -168,7 +168,18 @@ async function ensureDatabaseSchema() {
 
   if (admRows.length === 0) {
     const defaultUser = (process.env.ADMIN_USERNAME || 'admin').trim().toLowerCase();
-    const defaultPass = process.env.ADMIN_PASSWORD || 'Ejc@2026';
+    const configuredPass = (process.env.ADMIN_PASSWORD || '').trim();
+    const isProduction = Boolean(process.env.VERCEL || process.env.NODE_ENV === 'production');
+
+    if (!configuredPass && isProduction) {
+      throw new Error('ADMIN_PASSWORD não configurado. Defina a senha inicial do ADM nas variáveis de ambiente antes de criar o primeiro usuário.');
+    }
+
+    const defaultPass = configuredPass || 'Ejc@2026';
+    if (!configuredPass) {
+      console.warn('ADMIN_PASSWORD não definido: usando senha padrão apenas em ambiente local. Troque-a antes de publicar.');
+    }
+
     const now = Date.now();
     const admHash = hashPassword(defaultPass);
     const admEnc = encryptPassword(defaultPass);

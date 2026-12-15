@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ejc-cifras-v34';
+const CACHE_NAME = 'ejc-cifras-v35';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -7,15 +7,9 @@ const ASSETS_TO_CACHE = [
   './turso-sync.js',
   './manifest.json',
   './logo.jpg',
-  './partitura-exemplo-violino.svg',
-  './partitura-exemplo-sax.svg',
-  './partituras/alegres-vamos-a-casa-do-pai-p1.svg',
-  './partituras/alegres-vamos-a-casa-do-pai-p2.svg',
-  './partituras/kyrie-eleison-jmj-rio-2013-p1.svg',
-  './partituras/tao-sublime-sacramento-p1.svg',
-  './partituras/alegres-vamos-a-casa-do-pai.pdf',
-  './partituras/kyrie-eleison-jmj-rio-2013.pdf',
-  './partituras/tao-sublime-sacramento.pdf'
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -40,6 +34,12 @@ self.addEventListener('activate', (event) => {
     })
   );
   self.clients.claim();
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('fetch', (event) => {
@@ -90,8 +90,8 @@ self.addEventListener('push', (event) => {
   const title = data.title || 'Novo acesso no Cifras Liturgia';
   const options = {
     body: data.body || 'Um usuário entrou no sistema.',
-    icon: './logo.jpg',
-    badge: './logo.jpg',
+    icon: './icon-192.png',
+    badge: './icon-192.png',
     tag: data.tag || 'adm-login',
     renotify: true,
     vibrate: [200, 100, 200],

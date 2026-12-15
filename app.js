@@ -627,24 +627,54 @@ const DEFAULT_ESCALAS = [
 // Init Database
 const DB_VERSION = 'ejc-v5';
 
+// Mescla os dados padrão com o que já está no aparelho, sem apagar cifras
+// criadas pelo usuário. Só completa o que estiver faltando.
+function mergeSongsWithDefaults(storedSongs) {
+  const byId = new Map();
+  (Array.isArray(storedSongs) ? storedSongs : []).forEach(song => {
+    if (song && song.id) byId.set(song.id, song);
+  });
+
+  DEFAULT_SONGS.forEach(def => {
+    const existing = byId.get(def.id);
+    if (!existing) {
+      byId.set(def.id, { ...def });
+      return;
+    }
+    // Mantém o que o usuário editou, mas recupera partituras novas dos padrões
+    if ((!Array.isArray(existing.partituras) || existing.partituras.length === 0)
+        && Array.isArray(def.partituras) && def.partituras.length > 0) {
+      existing.partituras = def.partituras.map(p => ({ ...p }));
+    }
+  });
+
+  return Array.from(byId.values());
+}
+
 function initStorage() {
   const version = localStorage.getItem('cifras_version');
+  const stored = localStorage.getItem('cifras_liturgia_songs');
+  let storedSongs = null;
+
+  if (stored) {
+    try {
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed)) storedSongs = parsed;
+    } catch(e) {
+      storedSongs = null;
+    }
+  }
+
   if (version !== DB_VERSION) {
-    songs = [...DEFAULT_SONGS];
+    // Atualização de versão: nunca descarta o repertório local.
+    songs = mergeSongsWithDefaults(storedSongs || []);
     saveSongs();
     localStorage.setItem('cifras_version', DB_VERSION);
+  } else if (storedSongs) {
+    songs = storedSongs;
   } else {
-    const stored = localStorage.getItem('cifras_liturgia_songs');
-    if (stored) {
-      try {
-        songs = JSON.parse(stored);
-      } catch(e) {
-        songs = [...DEFAULT_SONGS];
-      }
-    } else {
-      songs = [...DEFAULT_SONGS];
-      saveSongs();
-    }
+    songs = [...DEFAULT_SONGS];
+    saveSongs();
   }
 
   // Load Escalas (respects empty array if user deleted all)
@@ -687,16 +717,35 @@ function initStorage() {
   }
 }
 
+let storageWarningShown = false;
+function safeLocalStorageSet(key, value) {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch (err) {
+    const isQuota = err && (err.name === 'QuotaExceededError' || err.code === 22 || err.code === 1014);
+    console.error('Falha ao salvar no armazenamento local:', err);
+    if (!storageWarningShown && typeof window.showToast === 'function' && document.getElementById('toast')) {
+      storageWarningShown = true;
+      window.showToast(isQuota
+        ? 'Armazenamento do aparelho cheio. Remova partituras antigas para continuar salvando.'
+        : 'Não foi possível salvar os dados neste aparelho.');
+      setTimeout(() => { storageWarningShown = false; }, 6000);
+    }
+    return false;
+  }
+}
+
 function saveSongs() {
-  localStorage.setItem('cifras_liturgia_songs', JSON.stringify(songs));
+  return safeLocalStorageSet('cifras_liturgia_songs', JSON.stringify(songs));
 }
 
 function saveSongsLocally() {
-  localStorage.setItem('cifras_liturgia_songs', JSON.stringify(songs));
+  return saveSongs();
 }
 
 function saveEscalas() {
-  localStorage.setItem('cifras_liturgia_escalas', JSON.stringify(escalas));
+  const ok = safeLocalStorageSet('cifras_liturgia_escalas', JSON.stringify(escalas));
   if (activeEscalaId) {
     localStorage.setItem('cifras_liturgia_active_escala_id', activeEscalaId);
   } else {
@@ -704,14 +753,15 @@ function saveEscalas() {
   }
   const active = getActiveEscala();
   if (active) {
-    localStorage.setItem('cifras_liturgia_roteiro', JSON.stringify(active.songs || {}));
+    safeLocalStorageSet('cifras_liturgia_roteiro', JSON.stringify(active.songs || {}));
   } else {
     localStorage.removeItem('cifras_liturgia_roteiro');
   }
+  return ok;
 }
 
 function saveEscalasLocally() {
-  saveEscalas();
+  return saveEscalas();
 }
 
 window.saveSongsLocally = saveSongsLocally;
@@ -849,30 +899,34 @@ function transposeChordToken(chordStr, semitones) {
 
 // Render formatted chord sheet with highlights
 function formatChordSheet(text, semitones) {
-  const lines = text.split('\n');
+  const lines = String(text == null ? '' : text).split('\n');
   const chordRegex = /([A-G][#b]?(?:m|M|maj|min|dim|aug|sus|add|º|ø)?[0-9]*(?:(?:\+|-)?[0-9]*)?(?:\/[A-G][#b]?)?)/g;
 
   return lines.map(line => {
+    // Escapa TODO o conteúdo antes de inserir HTML. Sem isso, uma cifra
+    // importada com <script> executaria código no navegador.
+    const safeLine = escapeHtml(line);
+
     // Section headers like [Intro] C G Am F
     if (line.includes('[') && line.includes(']')) {
-      return line.replace(/\[([^\]]+)\]/g, (m, content) => {
+      return safeLine.replace(/\[([^\]]+)\]/g, (m, content) => {
         return `<span style="color:var(--text-muted);font-weight:bold;">[${content}]</span>`;
       }).replace(chordRegex, match => {
         let transposed = transposeChordToken(match, semitones);
-        return `<span class="chord-token">${transposed}</span>`;
+        return `<span class="chord-token">${escapeHtml(transposed)}</span>`;
       });
     }
 
     if (isChordLine(line)) {
       // It's a chord line: replace chords with highlighted & transposed spans
-      return line.replace(chordRegex, match => {
+      return safeLine.replace(chordRegex, match => {
         let transposed = transposeChordToken(match, semitones);
-        return `<span class="chord-token">${transposed}</span>`;
+        return `<span class="chord-token">${escapeHtml(transposed)}</span>`;
       });
-    } else {
-      // Lyrics line
-      return line;
     }
+
+    // Lyrics line
+    return safeLine;
   }).join('\n');
 }
 
@@ -1190,16 +1244,16 @@ function getTempoColor(t) {
 function renderSongCardHTML(s) {
   const borderClass = getLiturgicalBadgeClass(s.tempoLiturgico || '');
   return `
-    <div class="song-card ${borderClass}" onclick="openSongViewer('${s.id}')">
+    <div class="song-card ${borderClass}" role="button" tabindex="0" onclick="openSongViewer(${jsArg(s.id)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
       <div class="song-info">
-        <div class="song-title">${s.title}</div>
+        <div class="song-title">${escapeHtml(s.title)}</div>
         <div class="song-meta">
-          ${s.artist ? `<span>${s.artist}</span> • ` : ''}
-          <span class="badge badge-key">Tom: ${s.originalKey || 'C'}</span>
-          <span class="badge badge-momento">${s.momentoMissa || 'Momento'}</span>
-          <span class="badge badge-liturgico">${s.tempoLiturgico || 'Geral'}</span>
-          ${s.bpm ? `<span>${s.bpm} BPM</span>` : ''}
-          ${s.capo && s.capo !== 'Sem capotraste' ? `<span class="badge badge-momento">${s.capo}</span>` : ''}
+          ${s.artist ? `<span>${escapeHtml(s.artist)}</span> • ` : ''}
+          <span class="badge badge-key">Tom: ${escapeHtml(s.originalKey || 'C')}</span>
+          <span class="badge badge-momento">${escapeHtml(s.momentoMissa || 'Momento')}</span>
+          <span class="badge badge-liturgico">${escapeHtml(s.tempoLiturgico || 'Geral')}</span>
+          ${s.bpm ? `<span>${escapeHtml(s.bpm)} BPM</span>` : ''}
+          ${s.capo && s.capo !== 'Sem capotraste' ? `<span class="badge badge-momento">${escapeHtml(s.capo)}</span>` : ''}
           ${Array.isArray(s.partituras) && s.partituras.length > 0 ? `<span class="badge badge-partitura">🎼 Partitura${s.partituras.length > 1 ? ` (${s.partituras.length})` : ''}</span>` : ''}
         </div>
       </div>
@@ -1225,7 +1279,7 @@ function renderSongList() {
     if (results.length === 0) {
       container.innerHTML = `
         <div style="text-align:center; padding: 2.5rem 1rem; color: var(--text-muted);">
-          <p style="font-weight:700; margin-bottom:0.25rem; color:var(--text-main);">Nenhuma cifra encontrada para "${query}"</p>
+          <p style="font-weight:700; margin-bottom:0.25rem; color:var(--text-main);">Nenhuma cifra encontrada para "${escapeHtml(query)}"</p>
           <p style="font-size:0.85rem; margin-bottom:1rem;">Tente buscar por título, trecho da letra ou artista.</p>
           <button class="btn-secondary" onclick="clearSearch()" style="font-size:0.85rem; margin:0 auto;">Limpar Busca</button>
         </div>
@@ -1264,7 +1318,7 @@ function renderSongList() {
           <span>‹ Voltar às Pastas</span>
         </button>
         <div style="text-align:right;">
-          <div style="font-weight:800; font-size:1.05rem; color:var(--text-main);">${activeFolder}</div>
+          <div style="font-weight:800; font-size:1.05rem; color:var(--text-main);">${escapeHtml(activeFolder)}</div>
           <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">${folderSongs.length} ${folderSongs.length === 1 ? 'cifra' : 'cifras'}</div>
         </div>
       </div>
@@ -1316,12 +1370,12 @@ function renderSongList() {
       </div>
       <div class="folder-grid">
         ${folderItems.map(f => `
-          <div class="folder-card" style="--folder-color:${f.color};" onclick="openFolder('${f.key}')">
+          <div class="folder-card" style="--folder-color:${f.color};" role="button" tabindex="0" onclick="openFolder(${jsArg(f.key)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
             <div class="folder-card-top">
               <div class="folder-card-icon">${f.icon}</div>
               <span class="folder-card-dot"></span>
             </div>
-            <div class="folder-card-name">${f.key}</div>
+            <div class="folder-card-name">${escapeHtml(f.key)}</div>
             <div class="folder-card-count">${f.count} ${f.count === 1 ? 'cifra' : 'cifras'}</div>
           </div>
         `).join('')}
@@ -1353,12 +1407,12 @@ function renderSongList() {
       </div>
       <div class="folder-grid">
         ${folderItems.map(f => `
-          <div class="folder-card" style="--folder-color:${f.color};" onclick="openFolder('${f.key}')">
+          <div class="folder-card" style="--folder-color:${f.color};" role="button" tabindex="0" onclick="openFolder(${jsArg(f.key)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
             <div class="folder-card-top">
               <div class="folder-card-icon">${f.icon}</div>
               <span class="folder-card-dot"></span>
             </div>
-            <div class="folder-card-name">${f.key}</div>
+            <div class="folder-card-name">${escapeHtml(f.key)}</div>
             <div class="folder-card-count">${f.count} ${f.count === 1 ? 'cifra' : 'cifras'}</div>
           </div>
         `).join('')}
@@ -1630,6 +1684,40 @@ function escapeHtmlAttr(str) {
     .replace(/>/g, '&gt;');
 }
 
+// Monta um argumento seguro para handlers inline (onclick="fn('...')").
+function jsArg(value) {
+  const str = String(value == null ? '' : value)
+    .replace(/\\/g, '\\\\')
+    .replace(/'/g, "\\'")
+    .replace(/\r/g, '')
+    .replace(/\n/g, '\\n')
+    .replace(/</g, '\\x3C')
+    .replace(/>/g, '\\x3E');
+  return escapeHtmlAttr("'" + str + "'");
+}
+
+// Só permite fontes de partitura/embed conhecidas e seguras.
+function sanitizeUrlForEmbed(rawUrl) {
+  const url = String(rawUrl || '').trim();
+  if (!url) return '';
+  if (/^data:image\/(?:png|jpe?g|gif|webp|svg\+xml);base64,[a-z0-9+/=\s]+$/i.test(url)) return url;
+  if (/^data:application\/pdf;base64,[a-z0-9+/=\s]+$/i.test(url)) return url;
+  if (/^https?:\/\//i.test(url)) return url;
+  if (url.startsWith('//')) return '';
+  if (/^[a-z][a-z0-9+.-]*:/i.test(url)) return '';
+  return url;
+}
+
+function safeFileName(str, fallback = 'partitura') {
+  const clean = String(str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9._-]+/gi, '_')
+    .replace(/^_+|_+$/g, '')
+    .slice(0, 80);
+  return clean || fallback;
+}
+
 function updatePartituraButtonVisibility(song) {
   const btn = document.getElementById('btn-toggle-partitura');
   if (!btn) return;
@@ -1684,10 +1772,10 @@ function selectPartituraIndex(idx) {
 }
 
 function normalizePartituraSource(rawUrl) {
-  const url = String(rawUrl || '').trim();
+  const url = sanitizeUrlForEmbed(rawUrl);
   if (!url) return { type: 'empty', previewUrl: '', externalUrl: '' };
 
-  if (url.startsWith('data:image/') || /\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(url)) {
+  if (/^data:image\//i.test(url) || /\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(url)) {
     return { type: 'image', previewUrl: url, externalUrl: url };
   }
 
@@ -1732,10 +1820,14 @@ function renderActivePartitura() {
   if (extLink) {
     if (src.externalUrl && !src.externalUrl.startsWith('data:')) {
       extLink.href = src.externalUrl;
+      extLink.setAttribute('rel', 'noopener noreferrer');
+      extLink.removeAttribute('download');
       extLink.style.display = 'inline-flex';
     } else if (src.externalUrl && src.externalUrl.startsWith('data:')) {
+      const downloadName = `${safeFileName(song.title, 'partitura')}_${safeFileName(current.instrument, 'geral')}`;
       extLink.href = src.externalUrl;
-      extLink.setAttribute('download', `${(song.title || 'partitura').replace(/\s+/g, '_')}_${current.instrument || 'geral'}`);
+      extLink.setAttribute('download', downloadName);
+      extLink.setAttribute('rel', 'noopener noreferrer');
       extLink.style.display = 'inline-flex';
     } else {
       extLink.style.display = 'none';
@@ -1743,9 +1835,9 @@ function renderActivePartitura() {
   }
 
   if (src.type === 'image') {
-    displayEl.innerHTML = `<img src="${escapeHtmlAttr(src.previewUrl)}" alt="Partitura ${escapeHtmlAttr(current.instrument || '')}" class="partitura-img">`;
+    displayEl.innerHTML = `<img src="${escapeHtmlAttr(src.previewUrl)}" alt="Partitura ${escapeHtmlAttr(current.instrument || '')}" class="partitura-img" loading="lazy" referrerpolicy="no-referrer">`;
   } else if (src.type === 'iframe') {
-    displayEl.innerHTML = `<iframe src="${escapeHtmlAttr(src.previewUrl)}" class="partitura-frame" allow="autoplay"></iframe>`;
+    displayEl.innerHTML = `<iframe src="${escapeHtmlAttr(src.previewUrl)}" class="partitura-frame" allow="autoplay" loading="lazy" referrerpolicy="no-referrer"></iframe>`;
   } else {
     displayEl.innerHTML = '<p style="color:var(--text-muted); padding:2rem; text-align:center;">Link de partitura inválido.</p>';
   }
@@ -2173,7 +2265,7 @@ function renderRoteiro() {
     selectEl.innerHTML = escalas.map(e => {
       const fDate = formatEscalaDate(e.date);
       const isSelected = e.id === activeEscala.id ? 'selected' : '';
-      return `<option value="${e.id}" ${isSelected}>📅 ${fDate} - ${e.title} ${e.time ? '(' + e.time + ')' : ''}</option>`;
+      return `<option value="${escapeHtmlAttr(e.id)}" ${isSelected}>📅 ${escapeHtml(fDate)} - ${escapeHtml(e.title)} ${e.time ? '(' + escapeHtml(e.time) + ')' : ''}</option>`;
     }).join('');
   }
 
@@ -2191,11 +2283,11 @@ function renderRoteiro() {
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.4rem;">
         <div>
           <h3 style="font-size:1.05rem; font-weight:800; color:var(--text-main); margin-bottom:0.25rem;">
-            ${activeEscala.title}
+            ${escapeHtml(activeEscala.title)}
           </h3>
           <div style="font-size:0.85rem; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
-            <span><b>${dayName ? dayName + ', ' : ''}${fDate}</b> ${activeEscala.time ? 'às ' + activeEscala.time : ''}</span>
-            <span class="badge badge-liturgico">${activeEscala.tempoLiturgico || 'Tempo Comum'}</span>
+            <span><b>${escapeHtml(dayName ? dayName + ', ' : '')}${escapeHtml(fDate)}</b> ${activeEscala.time ? 'às ' + escapeHtml(activeEscala.time) : ''}</span>
+            <span class="badge badge-liturgico">${escapeHtml(activeEscala.tempoLiturgico || 'Tempo Comum')}</span>
           </div>
         </div>
         <div class="escala-counter-pill">
@@ -2204,7 +2296,7 @@ function renderRoteiro() {
       </div>
       ${activeEscala.notes ? `
         <div style="font-size:0.82rem; color:var(--text-muted); border-top:1px dashed var(--border-color); padding-top:0.4rem; margin-top:0.4rem;">
-          <b>Equipe / Obs:</b> ${activeEscala.notes}
+          <b>Equipe / Obs:</b> ${escapeHtml(activeEscala.notes)}
         </div>
       ` : ''}
     `;
@@ -2230,13 +2322,13 @@ function renderRoteiro() {
               <div class="roteiro-multi-list">
                 ${selectedSongs.map((s, idx) => `
                   <div class="roteiro-multi-item">
-                    <div class="roteiro-multi-item-info" onclick="openSongViewer('${s.id}')" style="cursor:pointer;">
+                    <div class="roteiro-multi-item-info" role="button" tabindex="0" onclick="openSongViewer(${jsArg(s.id)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" style="cursor:pointer;">
                       <span style="color:var(--text-muted); font-size:0.78rem;">${idx + 1}.</span>
-                      <span style="color:var(--text-main); font-weight:700;">${s.title}</span>
-                      <span class="badge badge-key">${s.originalKey}</span>
-                      ${s.capo && s.capo !== 'Sem capotraste' ? `<span class="badge badge-momento">${s.capo}</span>` : ''}
+                      <span style="color:var(--text-main); font-weight:700;">${escapeHtml(s.title)}</span>
+                      <span class="badge badge-key">${escapeHtml(s.originalKey)}</span>
+                      ${s.capo && s.capo !== 'Sem capotraste' ? `<span class="badge badge-momento">${escapeHtml(s.capo)}</span>` : ''}
                     </div>
-                    ${editable ? `<button class="control-btn" style="color:var(--danger); padding:0.2rem 0.45rem;" onclick="removeRoteiroSong('${moment}', '${s.id}')" title="Remover música">✕</button>` : ''}
+                    ${editable ? `<button class="control-btn" style="color:var(--danger); padding:0.2rem 0.45rem;" onclick="removeRoteiroSong(${jsArg(moment)}, ${jsArg(s.id)})" title="Remover música">✕</button>` : ''}
                   </div>
                 `).join('')}
               </div>
@@ -2260,11 +2352,11 @@ function renderRoteiro() {
     return `
       <div class="roteiro-card">
         <div class="roteiro-moment-name">${moment}</div>
-        <div class="roteiro-song-selected" ${selectedSong ? `onclick="openSongViewer('${selectedSong.id}')" style="cursor:pointer;"` : ''}>
+        <div class="roteiro-song-selected" ${selectedSong ? `role="button" tabindex="0" onclick="openSongViewer(${jsArg(selectedSong.id)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" style="cursor:pointer;"` : ''}>
           ${selectedSong ? `
-            <span style="color:var(--text-main); font-weight:700;">${selectedSong.title}</span>
-            <span class="badge badge-key" style="margin-left:0.5rem;">${selectedSong.originalKey}</span>
-            ${selectedSong.capo && selectedSong.capo !== 'Sem capotraste' ? `<span class="badge badge-momento" style="margin-left:0.3rem;">${selectedSong.capo}</span>` : ''}
+            <span style="color:var(--text-main); font-weight:700;">${escapeHtml(selectedSong.title)}</span>
+            <span class="badge badge-key" style="margin-left:0.5rem;">${escapeHtml(selectedSong.originalKey)}</span>
+            ${selectedSong.capo && selectedSong.capo !== 'Sem capotraste' ? `<span class="badge badge-momento" style="margin-left:0.3rem;">${escapeHtml(selectedSong.capo)}</span>` : ''}
           ` : `<span style="color:var(--text-muted);font-style:italic;">Nenhuma música selecionada</span>`}
         </div>
         ${editable ? `
@@ -2521,7 +2613,7 @@ function renderSongPickerList() {
       <div style="text-align:center; padding: 1.8rem 1rem; color: var(--text-muted);">
         <div style="font-size:2rem; margin-bottom:0.4rem;">🎵</div>
         <p style="font-weight:700; margin-bottom:0.35rem; color:var(--text-main);">
-          Nenhuma música de "${moment}"${selectedTempo ? ` em "${selectedTempo}"` : ''}.
+          Nenhuma música de "${escapeHtml(moment)}"${selectedTempo ? ` em "${escapeHtml(selectedTempo)}"` : ''}.
         </p>
         <p style="font-size:0.82rem; margin-bottom:1rem;">
           ${selectedTempo
@@ -2533,7 +2625,7 @@ function renderSongPickerList() {
             <button type="button" class="btn-secondary" onclick="resetPickerTempoFilter()" style="font-size:0.82rem;">Ver todos os tempos</button>
           ` : ''}
           <button type="button" class="btn-primary" onclick="quickAddSongForMoment('${safeMoment}')" style="font-size:0.82rem;">
-            ➕ Cadastrar em ${moment}
+            ➕ Cadastrar em ${escapeHtml(moment)}
           </button>
         </div>
       </div>
@@ -2545,12 +2637,12 @@ function renderSongPickerList() {
   listEl.innerHTML = filtered.map(s => {
     const isAdded = alreadySelected.has(s.id);
     return `
-      <div class="song-card" style="margin-bottom:0.5rem;" onclick="assignSongToRoteiro('${safeMoment}', '${s.id}')">
+      <div class="song-card" style="margin-bottom:0.5rem;" role="button" tabindex="0" onclick="assignSongToRoteiro('${safeMoment}', ${jsArg(s.id)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
         <div class="song-info">
-          <div class="song-title">${s.title}</div>
+          <div class="song-title">${escapeHtml(s.title)}</div>
           <div class="song-meta">
-            <span class="badge badge-key">${s.originalKey}</span>
-            <span class="badge badge-liturgico">${s.tempoLiturgico}</span>
+            <span class="badge badge-key">${escapeHtml(s.originalKey)}</span>
+            <span class="badge badge-liturgico">${escapeHtml(s.tempoLiturgico)}</span>
           </div>
         </div>
         <button class="control-btn">${isMulti && isAdded ? '✓ Na lista' : (isMulti ? '+ Adicionar' : 'Selecionar')}</button>
@@ -3079,6 +3171,86 @@ function saveEditedSong(e) {
 // ------------------------------------------
 // BACKUP & RESTORE (WHATSAPP COMPATIBLE)
 // ------------------------------------------
+function sanitizeMusicalKey(value, fallback = 'C') {
+  const key = normalizeMusicalKey(String(value || ''));
+  return /^[A-G][#b]?m?$/.test(key) ? key : fallback;
+}
+
+function sanitizeEntityId(value, fallbackPrefix) {
+  const id = String(value || '').trim().slice(0, 120);
+  if (/^[a-zA-Z0-9._:-]+$/.test(id)) return id;
+  return `${fallbackPrefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
+function sanitizeSongRecord(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const title = String(raw.title || '').trim().slice(0, 300);
+  const content = String(raw.content || '');
+  if (!title || !content.trim()) return null;
+
+  const partituras = (Array.isArray(raw.partituras) ? raw.partituras : [])
+    .slice(0, 20)
+    .map(p => ({
+      instrument: String((p && p.instrument) || 'Geral / Melodia').slice(0, 80),
+      url: sanitizeUrlForEmbed(p && p.url),
+      fileName: String((p && p.fileName) || '').slice(0, 160)
+    }))
+    .filter(p => p.url);
+
+  return {
+    id: sanitizeEntityId(raw.id, 'song'),
+    title,
+    artist: String(raw.artist || '').slice(0, 200),
+    originalKey: sanitizeMusicalKey(raw.originalKey, 'C'),
+    currentKey: sanitizeMusicalKey(raw.currentKey || raw.originalKey, 'C'),
+    momentoMissa: MOMENTOS_MISSA.includes(raw.momentoMissa) ? raw.momentoMissa : 'Outro',
+    tempoLiturgico: TEMPOS_LITURGICOS.includes(raw.tempoLiturgico) ? raw.tempoLiturgico : 'Geral / Qualquer Tempo',
+    bpm: String(raw.bpm || '').slice(0, 10),
+    capo: String(raw.capo || 'Sem capotraste').slice(0, 120),
+    notes: String(raw.notes || '').slice(0, 1000),
+    content: content.slice(0, 200000),
+    partituras
+  };
+}
+
+function sanitizeEscalaRecord(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const title = String(raw.title || '').trim().slice(0, 300);
+  const date = String(raw.date || '').trim();
+  if (!title || !parseIsoDate(date)) return null;
+
+  const songsMap = {};
+  if (raw.songs && typeof raw.songs === 'object' && !Array.isArray(raw.songs)) {
+    MOMENTOS_MISSA.forEach(moment => {
+      const value = raw.songs[moment];
+      if (Array.isArray(value)) {
+        const ids = value
+          .map(id => String(id || '').trim().slice(0, 120))
+          .filter(Boolean)
+          .slice(0, 30);
+        if (ids.length > 0) songsMap[moment] = ids;
+      } else if (typeof value === 'string' && value.trim()) {
+        songsMap[moment] = value.trim().slice(0, 120);
+      }
+    });
+  }
+
+  const season = getLiturgicalSeason(date);
+  const time = String(raw.time || '').trim();
+
+  return {
+    id: sanitizeEntityId(raw.id, 'escala'),
+    title,
+    date,
+    time: /^\d{2}:\d{2}$/.test(time) ? time : '19:30',
+    tempoLiturgico: TEMPOS_LITURGICOS.includes(raw.tempoLiturgico)
+      ? raw.tempoLiturgico
+      : ((season && season.tempo) || 'Tempo Comum'),
+    notes: String(raw.notes || '').slice(0, 1000),
+    songs: songsMap
+  };
+}
+
 function exportRepertoire() {
   const active = getActiveEscala();
   const data = {
@@ -3116,9 +3288,12 @@ function importRepertoire(event) {
         const existingSongIds = new Set(songs.map(s => s.id));
         let addedCount = 0;
 
-        for (let s of data.songs) {
+        for (let rawSong of data.songs) {
+          const s = sanitizeSongRecord(rawSong);
+          if (!s) continue;
           if (!existingSongIds.has(s.id)) {
             songs.push(s);
+            existingSongIds.add(s.id);
             addedCount++;
           }
         }
@@ -3127,9 +3302,12 @@ function importRepertoire(event) {
         // Merge escalas if present
         if (data.escalas && Array.isArray(data.escalas)) {
           const existingEscalaIds = new Set(escalas.map(esc => esc.id));
-          for (let esc of data.escalas) {
+          for (let rawEscala of data.escalas) {
+            const esc = sanitizeEscalaRecord(rawEscala);
+            if (!esc) continue;
             if (!existingEscalaIds.has(esc.id)) {
               escalas.push(esc);
+              existingEscalaIds.add(esc.id);
             }
           }
           if (data.activeEscalaId) {
@@ -3161,7 +3339,49 @@ function importRepertoire(event) {
 // HELPERS & MODALS
 // ------------------------------------------
 function closeModal(id) {
-  document.getElementById(id).style.display = 'none';
+  const el = document.getElementById(id);
+  if (el) el.style.display = 'none';
+}
+
+function getOpenModal() {
+  return Array.from(document.querySelectorAll('.modal-overlay'))
+    .find(el => el.style.display !== 'none' && getComputedStyle(el).display !== 'none') || null;
+}
+
+function setupModalAccessibility() {
+  document.querySelectorAll('.modal-content').forEach(content => {
+    content.setAttribute('role', 'dialog');
+    content.setAttribute('aria-modal', 'true');
+    if (!content.hasAttribute('tabindex')) content.setAttribute('tabindex', '-1');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const open = getOpenModal();
+    if (!open) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeModal(open.id);
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const focusables = Array.from(open.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      )).filter(el => !el.disabled && el.offsetParent !== null);
+      if (focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
 }
 
 function showToast(msg) {
@@ -3173,11 +3393,17 @@ function showToast(msg) {
   }, 2500);
 }
 
+function applyThemeColor(theme) {
+  const meta = document.getElementById('meta-theme-color');
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#FEFCFF' : '#020003');
+}
+
 function toggleTheme() {
   const current = document.documentElement.getAttribute('data-theme');
   const target = current === 'light' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', target);
   localStorage.setItem('cifras_theme', target);
+  applyThemeColor(target);
 }
 
 // Fullscreen
@@ -3324,6 +3550,8 @@ function watchExternalWatermarks() {
 window.addEventListener('DOMContentLoaded', () => {
   const savedTheme = localStorage.getItem('cifras_theme') || 'dark';
   document.documentElement.setAttribute('data-theme', savedTheme);
+  applyThemeColor(savedTheme);
+  setupModalAccessibility();
 
   initAuthSession();
   initStorage();
@@ -3500,6 +3728,14 @@ function setupTursoSyncUI() {
         cloudBadge.style.background = 'rgba(239, 68, 68, 0.2)';
         cloudBadge.innerText = '⚠️ Erro ao conectar';
       }
+    } else if (status === 'pending') {
+      syncBtn.classList.add('syncing');
+      if (textEl) textEl.innerText = 'Pendente';
+      if (cloudBadge) {
+        cloudBadge.style.color = 'var(--accent)';
+        cloudBadge.style.background = 'var(--accent-soft)';
+        cloudBadge.innerText = '⏳ Alterações aguardando envio';
+      }
     } else {
       // Synced / online
       if (textEl) textEl.innerText = 'Sincronizado';
@@ -3542,6 +3778,8 @@ function triggerManualSync(userTriggered = false) {
   window.tursoSync.sync(true).then(success => {
     if (success) {
       showToast('✅ Sincronizado com o Turso com sucesso!');
+    } else if (window.tursoSync.hasPending()) {
+      showToast('Alterações salvas neste aparelho. Serão enviadas quando a conexão voltar.');
     } else {
       showToast('Não foi possível conectar ao Turso. Usando cópia offline.');
     }
@@ -3916,16 +4154,15 @@ async function loadUsersList() {
     container.innerHTML = users.map(u => {
       const isSelf = currentAuthUser && u.id === currentAuthUser.id;
       const roleLabel = u.role === 'adm' ? 'ADM' : 'Coordenação';
-      const safeName = (u.username || '').replace(/'/g, "\\'");
       return `
         <div class="user-row-card">
           <div>
             <div style="font-weight:700; font-size:0.95rem;">
-              ${u.name || u.username}
+              ${escapeHtml(u.name || u.username)}
               ${isSelf ? '<span style="font-size:0.72rem; color:var(--text-main); font-weight:600; margin-left:0.35rem;">(Você)</span>' : ''}
             </div>
             <div style="font-size:0.78rem; color:var(--text-muted); display:flex; gap:0.45rem; flex-wrap:wrap; margin-top:0.2rem; align-items:center;">
-              <span>Login: <b>${u.username}</b></span>
+              <span>Login: <b>${escapeHtml(u.username)}</b></span>
               <span class="badge badge-momento">${roleLabel}</span>
               <span class="badge" style="${u.active ? 'background:rgba(34,197,94,0.12);color:#22c55e;border:1px solid rgba(34,197,94,0.3);' : 'background:rgba(239,68,68,0.12);color:#ef4444;border:1px solid rgba(239,68,68,0.3);'}">
                 ${u.active ? 'Ativo' : 'Desativado'}
@@ -3933,18 +4170,18 @@ async function loadUsersList() {
             </div>
           </div>
           <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-            <button type="button" class="control-btn" onclick="viewUserCredentials('${u.id}')">Ver Dados</button>
-            <button type="button" class="control-btn" onclick="openResetUserPasswordModal('${u.id}', '${safeName}')">Nova Senha</button>
+            <button type="button" class="control-btn" onclick="viewUserCredentials(${jsArg(u.id)})">Ver Dados</button>
+            <button type="button" class="control-btn" onclick="openResetUserPasswordModal(${jsArg(u.id)}, ${jsArg(u.username)})">Nova Senha</button>
             ${!isSelf ? `
-              <button type="button" class="control-btn" onclick="toggleUserActive('${u.id}', ${u.active})">${u.active ? 'Desativar' : 'Ativar'}</button>
-              <button type="button" class="control-btn" style="color:var(--danger);" onclick="deleteUserAccount('${u.id}', '${safeName}')">Excluir</button>
+              <button type="button" class="control-btn" onclick="toggleUserActive(${jsArg(u.id)}, ${u.active})">${u.active ? 'Desativar' : 'Ativar'}</button>
+              <button type="button" class="control-btn" style="color:var(--danger);" onclick="deleteUserAccount(${jsArg(u.id)}, ${jsArg(u.username)})">Excluir</button>
             ` : ''}
           </div>
         </div>
       `;
     }).join('');
   } catch (err) {
-    container.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">${err.message}</p>`;
+    container.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">${escapeHtml(err.message)}</p>`;
   }
 }
 
@@ -4029,16 +4266,16 @@ async function viewUserCredentials(id) {
       <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:10px; padding:0.9rem; display:flex; flex-direction:column; gap:0.55rem;">
         <div>
           <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">NOME / PERFIL</div>
-          <div style="font-weight:700; font-size:0.95rem;">${u.name} <span class="badge badge-momento" style="margin-left:0.3rem;">${roleLabel}</span></div>
+          <div style="font-weight:700; font-size:0.95rem;">${escapeHtml(u.name || u.username)} <span class="badge badge-momento" style="margin-left:0.3rem;">${roleLabel}</span></div>
         </div>
         <div>
           <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">LOGIN (USUÁRIO)</div>
-          <div style="font-family:monospace; font-size:1rem; font-weight:700; color:var(--text-main);">${u.username}</div>
+          <div style="font-family:monospace; font-size:1rem; font-weight:700; color:var(--text-main);">${escapeHtml(u.username)}</div>
         </div>
         <div>
           <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">SENHA</div>
           ${u.password
-            ? `<div style="font-family:monospace; font-size:1rem; font-weight:700; color:var(--text-main);">${u.password}</div>`
+            ? `<div style="font-family:monospace; font-size:1rem; font-weight:700; color:var(--text-main);">${escapeHtml(u.password)}</div>`
             : `<div style="font-size:0.82rem; color:var(--text-muted); font-style:italic;">Senha anterior a esta atualização (protegida). Use "Nova Senha" para definir uma nova visível aqui.</div>`
           }
         </div>
@@ -4049,7 +4286,7 @@ async function viewUserCredentials(id) {
       </div>
     `;
   } catch (err) {
-    bodyEl.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">${err.message}</p>`;
+    bodyEl.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">${escapeHtml(err.message)}</p>`;
   }
 }
 
@@ -4172,8 +4409,8 @@ function renderLoginLogs(logs) {
       <div class="login-log-item ${isNew ? 'is-new' : ''}">
         <div>
           <div style="font-weight:700; font-size:0.92rem; display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
-            <span>${log.name || log.username}</span>
-            <span style="font-size:0.78rem; color:var(--text-muted); font-weight:500;">(@${log.username})</span>
+            <span>${escapeHtml(log.name || log.username)}</span>
+            <span style="font-size:0.78rem; color:var(--text-muted); font-weight:500;">(@${escapeHtml(log.username)})</span>
             <span class="badge badge-momento">${roleLabel}</span>
             ${isNew ? '<span class="badge" style="background:rgba(34,197,94,0.18); color:#22c55e; border:1px solid rgba(34,197,94,0.4);">Novo</span>' : ''}
           </div>
@@ -4225,7 +4462,7 @@ async function loadLoginLogs(showToastNotice = false) {
     }
   } catch (err) {
     if (container) {
-      container.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">${err.message}</p>`;
+      container.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">${escapeHtml(err.message)}</p>`;
     }
   }
 }

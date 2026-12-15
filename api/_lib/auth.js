@@ -8,9 +8,19 @@ const COORD_SESSION_TTL_MS = 30 * 60 * 1000; // 30 minutes (Coord)
 function getSigningSecret() {
   const configured = (process.env.AUTH_SECRET || '').trim();
   if (configured) return configured;
-  // Deterministic fallback derived from Turso token if AUTH_SECRET isn't set yet
-  const seed = process.env.TURSO_AUTH_TOKEN || 'pastoral-ejc-local-secret';
-  return crypto.createHash('sha256').update('ejc-session-key:' + seed).digest('hex');
+
+  // Fallback derivado do token do Turso (continua secreto), mas nunca use o
+  // literal público abaixo em produção: ele permitiria forjar sessões.
+  const tursoSeed = (process.env.TURSO_AUTH_TOKEN || '').trim();
+  if (tursoSeed) {
+    return crypto.createHash('sha256').update('ejc-session-key:' + tursoSeed).digest('hex');
+  }
+
+  if (process.env.VERCEL || process.env.NODE_ENV === 'production') {
+    throw new Error('AUTH_SECRET não configurado. Defina uma chave secreta nas variáveis de ambiente.');
+  }
+
+  return crypto.createHash('sha256').update('ejc-dev-only-secret').digest('hex');
 }
 
 function hashPassword(password) {
@@ -120,8 +130,30 @@ function extractBearerToken(req) {
   return match ? match[1].trim() : null;
 }
 
-function setCorsHeaders(res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+function setCorsHeaders(req, res) {
+  // CORS restrito: mesmo origin não precisa de cabeçalho; origens externas
+  // só são liberadas se estiverem em APP_ORIGIN, forem previews da Vercel
+  // ou localhost (desenvolvimento).
+  if (!req || !res || typeof res.setHeader !== 'function') return;
+
+  const rawOrigin = req.headers && (req.headers.origin || req.headers.Origin);
+  const origin = typeof rawOrigin === 'string' ? rawOrigin.trim() : '';
+  if (!origin) return;
+
+  const configured = (process.env.APP_ORIGIN || '')
+    .split(',')
+    .map(item => item.trim())
+    .filter(Boolean);
+
+  const isAllowed =
+    configured.includes(origin) ||
+    /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin) ||
+    /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+
+  if (!isAllowed) return;
+
+  res.setHeader('Access-Control-Allow-Origin', origin);
+  res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
 }
