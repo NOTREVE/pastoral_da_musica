@@ -1045,6 +1045,31 @@ pre.chord-sheet {
   cursor: pointer;
 }
 
+/* Modo Só Letra (para cantores no Modo Missa) */
+#btn-toggle-lyrics.active {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--text-main);
+}
+
+.song-viewer.lyrics-mode #control-group-key {
+  display: none;
+}
+
+.chord-container.lyrics-mode pre.chord-sheet {
+  font-family: var(--font-ui);
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  letter-spacing: 0.005em;
+}
+
+.chord-container.lyrics-mode .lyrics-section {
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-style: italic;
+}
+
 /* Botões */
 .btn-primary {
   background-color: var(--accent);

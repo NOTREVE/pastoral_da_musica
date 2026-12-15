@@ -337,6 +337,9 @@
             <button id="btn-toggle-partitura" class="control-btn btn-partitura-toggle" onclick="togglePartituraView()" style="display:none;" title="Alternar entre Cifra e Partitura">
               <span>Partitura</span>
             </button>
+            <button id="btn-toggle-lyrics" class="control-btn" onclick="toggleLyricsOnlyMode()" title="Mostrar somente a letra para os cantores">
+              <span>Só Letra</span>
+            </button>
             <button class="control-btn" onclick="printCurrentSong()" title="Imprimir cifra ou salvar em PDF">
               <span>Imprimir</span>
             </button>
@@ -370,7 +373,7 @@
       <div class="control-bar">
         
         <!-- Transposição de Tom -->
-        <div class="control-group">
+        <div class="control-group" id="control-group-key">
           <span class="control-label">Tom:</span>
           <button class="control-btn" onclick="changeKey(-1)" title="Diminuir meio-tom">－</button>
           <button type="button" id="btn-key-picker" class="current-key-btn" onclick="toggleKeyPopover(event)" title="Escolher Tom (Maiores e Menores)">

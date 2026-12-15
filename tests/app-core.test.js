@@ -101,6 +101,24 @@ test('normalizeCapoFromNotes acompanha a observação editada', () => {
   assert.equal(evaluate('normalizeCapoFromNotes("Solo no teclado")'), 'Sem capotraste');
 });
 
+test('extractLyricsOnly remove acordes e mantém a letra limpa', () => {
+  const sample = [
+    'Tom: G',
+    '',
+    '[Intro] G  D  Em  C',
+    '',
+    '[Refrão]',
+    '',
+    'G              D',
+    'Canta essa letra',
+    'Em     C',
+    'A__mém, Senhor'
+  ].join('\n');
+  const result = evaluate(`extractLyricsOnly(${JSON.stringify(sample)})`);
+  assert.equal(result, '[Refrão]\n\nCanta essa letra\nAmém, Senhor');
+  assert.equal(evaluate('extractLyricsOnly("Tom: C\\n\\nC  G\\n")'), '[Música instrumental]');
+});
+
 test('helpers de data e liturgia', () => {
   assert.equal(evaluate('formatEscalaDate("2026-12-08")'), '08/12/2026');
   assert.equal(evaluate('getDayOfWeekName("2026-12-08")'), 'Terça-feira');
