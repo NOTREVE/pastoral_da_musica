@@ -630,7 +630,7 @@ body[data-role="coord"] [data-requires-role="adm"] {
 
 .search-bar input {
   width: 100%;
-  padding: 0.78rem 1rem 0.78rem 2.5rem;
+  padding: 0.78rem 2.7rem 0.78rem 2.5rem;
   border-radius: 8px;
   border: 1px solid var(--border-color);
   background-color: var(--bg-card);
@@ -638,6 +638,91 @@ body[data-role="coord"] [data-requires-role="adm"] {
   font-size: 0.93rem;
   box-shadow: var(--shadow-sm);
   transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 0.55rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.search-clear-btn:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+  color: var(--text-main);
+}
+
+.picker-search-bar {
+  margin-bottom: 0.75rem;
+}
+
+.picker-search-bar input {
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+  font-size: 0.88rem;
+}
+
+/* Atalho para a próxima missa */
+.next-missa-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--accent-ink);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.next-missa-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.next-missa-kicker {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.next-missa-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-main);
+  line-height: 1.3;
+}
+
+.next-missa-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.next-missa-btn {
+  padding: 0.55rem 0.85rem;
+  font-size: 0.82rem;
+  flex-shrink: 0;
 }
 
 .search-bar input::placeholder {
@@ -2034,6 +2119,14 @@ div[style*="bottom: 0px"]:not(nav):not(footer) {
   .calendar-day {
     min-height: 38px;
     font-size: 0.85rem;
+  }
+
+  .next-missa-card {
+    align-items: stretch;
+  }
+
+  .next-missa-btn {
+    width: 100%;
   }
 }
 
