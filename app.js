@@ -1327,6 +1327,8 @@ let escalas = [];
 let activeEscalaId = null;
 let activeRoteiroOrder = [];
 let currentRoteiroIndex = -1;
+let escalaCalendarMonth = null; // 'YYYY-MM' exibido no mini calendário
+let calendarLastActiveId = null;
 let folderMode = 'momento'; // 'momento', 'tempo', 'all'
 let activeFolder = null;    // null or string folder name
 
@@ -2992,28 +2994,146 @@ function getEscalaMomentSongIds(escalaSongs, moment) {
   return [];
 }
 
+const CALENDAR_MONTH_NAMES = [
+  'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+  'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+];
+const CALENDAR_WEEKDAY_NAMES = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+
+function getEscalasByDate() {
+  const byDate = new Map();
+  (escalas || []).forEach(e => {
+    if (!e || !/^\d{4}-\d{2}-\d{2}$/.test(e.date || '')) return;
+    if (!byDate.has(e.date)) byDate.set(e.date, []);
+    byDate.get(e.date).push(e);
+  });
+  byDate.forEach(list => {
+    list.sort((a, b) => (a.time || '').localeCompare(b.time || '') || (a.title || '').localeCompare(b.title || ''));
+  });
+  return byDate;
+}
+
+function renderEscalaCalendar() {
+  const el = document.getElementById('escala-calendar');
+  if (!el) return;
+
+  const active = getActiveEscala();
+  const fallbackMonth = formatIsoDate(new Date()).slice(0, 7);
+  const month = escalaCalendarMonth || ((active && active.date) ? active.date.slice(0, 7) : fallbackMonth);
+  escalaCalendarMonth = month;
+
+  const [year, monthNum] = month.split('-').map(Number);
+  if (!year || !monthNum || monthNum < 1 || monthNum > 12) return;
+
+  const firstDay = new Date(year, monthNum - 1, 1, 12, 0, 0, 0);
+  const daysInMonth = new Date(year, monthNum, 0, 12, 0, 0, 0).getDate();
+  const byDate = getEscalasByDate();
+  const monthLabel = `${CALENDAR_MONTH_NAMES[monthNum - 1]} ${year}`;
+
+  let cells = '';
+  for (let i = 0; i < firstDay.getDay(); i++) {
+    cells += '<span class="calendar-day-empty" aria-hidden="true"></span>';
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const isoDate = `${year}-${pad2(monthNum)}-${pad2(day)}`;
+    const masses = byDate.get(isoDate) || [];
+    const isSelected = Boolean(active && active.date === isoDate);
+
+    if (masses.length > 0) {
+      const firstMass = isSelected ? (masses.find(e => e.id === active.id) || masses[0]) : masses[0];
+      const liturgicClass = getLiturgicalBadgeClass(firstMass.tempoLiturgico || '');
+      const label = `${day} de ${CALENDAR_MONTH_NAMES[monthNum - 1]} — ${masses.length} ${masses.length === 1 ? 'missa' : 'missas'}`;
+      cells += `
+        <button type="button" class="calendar-day has-masses${isSelected ? ' is-selected' : ''}" onclick="selectCalendarDate(${jsArg(isoDate)})" aria-label="${escapeHtmlAttr(label)}" title="${escapeHtmlAttr(label)}">
+          <span class="calendar-day-num">${day}</span>
+          <span class="calendar-dot ${liturgicClass}" aria-hidden="true"></span>
+        </button>
+      `;
+    } else {
+      cells += `
+        <button type="button" class="calendar-day" disabled aria-label="${day} de ${CALENDAR_MONTH_NAMES[monthNum - 1]} — sem missa">
+          <span class="calendar-day-num">${day}</span>
+        </button>
+      `;
+    }
+  }
+
+  let choicesHtml = '';
+  if (active) {
+    const dayMasses = byDate.get(active.date) || [];
+    if (dayMasses.length > 1) {
+      choicesHtml = `
+        <div class="mini-calendar-choices" aria-label="Missas neste dia">
+          ${dayMasses.map(e => `
+            <button type="button" class="calendar-choice-btn${e.id === active.id ? ' active' : ''}" onclick="switchEscala(${jsArg(e.id)})">
+              ${escapeHtml(e.title)}${e.time ? ` · ${escapeHtml(e.time)}` : ''}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+  }
+
+  el.innerHTML = `
+    <div class="mini-calendar-header">
+      <button type="button" class="calendar-nav-btn" onclick="changeEscalaCalendarMonth(-1)" aria-label="Mês anterior">‹</button>
+      <span class="mini-calendar-title">${monthLabel}</span>
+      <button type="button" class="calendar-nav-btn" onclick="changeEscalaCalendarMonth(1)" aria-label="Próximo mês">›</button>
+    </div>
+    <div class="mini-calendar-weekdays" aria-hidden="true">
+      ${CALENDAR_WEEKDAY_NAMES.map(d => `<span>${d}</span>`).join('')}
+    </div>
+    <div class="mini-calendar-grid">
+      ${cells}
+    </div>
+    ${choicesHtml}
+  `;
+}
+
+function changeEscalaCalendarMonth(delta) {
+  const active = getActiveEscala();
+  const current = escalaCalendarMonth || ((active && active.date) ? active.date.slice(0, 7) : formatIsoDate(new Date()).slice(0, 7));
+  const [year, monthNum] = current.split('-').map(Number);
+  if (!year || !monthNum) return;
+  const next = new Date(year, monthNum - 1 + delta, 1, 12, 0, 0, 0);
+  escalaCalendarMonth = `${next.getFullYear()}-${pad2(next.getMonth() + 1)}`;
+  renderEscalaCalendar();
+}
+
+function selectCalendarDate(dateStr) {
+  const masses = (escalas || []).filter(e => e && e.date === dateStr)
+    .sort((a, b) => (a.time || '').localeCompare(b.time || '') || (a.title || '').localeCompare(b.title || ''));
+  if (masses.length === 0) return;
+  const active = getActiveEscala();
+  const target = active && active.date === dateStr
+    ? (masses.find(e => e.id === active.id) || masses[0])
+    : masses[0];
+  if (target) switchEscala(target.id);
+}
+
 function renderRoteiro() {
   const activeEscala = getActiveEscala();
-  const selectEl = document.getElementById('select-active-escala');
   const detailsEl = document.getElementById('active-escala-details');
   const container = document.getElementById('roteiro-list-container');
   const actionsEl = document.getElementById('roteiro-action-buttons');
 
   if (!escalas || escalas.length === 0 || !activeEscala) {
-    if (selectEl) {
-      selectEl.innerHTML = '<option value="">(Nenhuma missa agendada)</option>';
-      selectEl.disabled = true;
-    }
+    calendarLastActiveId = null;
+    if (!escalaCalendarMonth) escalaCalendarMonth = formatIsoDate(new Date()).slice(0, 7);
+    renderEscalaCalendar();
     if (detailsEl) {
       detailsEl.innerHTML = `
         <div style="text-align:center; padding:1.4rem 0.5rem;">
           <h3 style="font-size:1.1rem; font-weight:600; margin-bottom:0.3rem;">Nenhuma celebração agendada</h3>
-          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
-            Não há escalas ativas no momento. Quando houver uma missa para planejar, agende abaixo:
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:${canEditContent() ? '1rem' : '0'};">
+            Não há escalas ativas no momento.${canEditContent() ? ' Quando houver uma missa para planejar, agende abaixo:' : ''}
           </p>
-          <button class="btn-primary" onclick="openNewEscalaModal()" style="margin:0 auto; font-size:0.85rem;">
-            <span>Agendar Nova Missa</span>
-          </button>
+          ${canEditContent() ? `
+            <button class="btn-primary" onclick="openNewEscalaModal()" style="margin:0 auto; font-size:0.85rem;">
+              <span>Agendar Nova Missa</span>
+            </button>
+          ` : ''}
         </div>
       `;
     }
@@ -3025,15 +3145,12 @@ function renderRoteiro() {
   // Active escala exists
   if (actionsEl) actionsEl.style.display = 'flex';
 
-  // 1. Render Escalas Dropdown Selector
-  if (selectEl) {
-    selectEl.disabled = false;
-    selectEl.innerHTML = escalas.map(e => {
-      const fDate = formatEscalaDate(e.date);
-      const isSelected = e.id === activeEscala.id ? 'selected' : '';
-      return `<option value="${escapeHtmlAttr(e.id)}" ${isSelected}>${escapeHtml(fDate)} - ${escapeHtml(e.title)} ${e.time ? '(' + escapeHtml(e.time) + ')' : ''}</option>`;
-    }).join('');
+  // 1. Mini calendário: abre no mês da celebração ativa quando ela muda
+  if (activeEscala.id !== calendarLastActiveId || !escalaCalendarMonth) {
+    escalaCalendarMonth = (activeEscala.date || formatIsoDate(new Date())).slice(0, 7);
   }
+  calendarLastActiveId = activeEscala.id;
+  renderEscalaCalendar();
 
   const momentsToInclude = MOMENTOS_MISSA.filter(m => m !== 'Outro' && m !== 'Cântico Mariano');
   const escalaSongs = activeEscala.songs || {};
