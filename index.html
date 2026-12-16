@@ -105,6 +105,8 @@
         <span class="studio-strip-sub">Everton T. e Damares · #FAZQUEÉBOM!</span>
       </div>
 
+      <div id="next-missa-shortcut" class="next-missa-card" style="display:none;"></div>
+
       <div class="filters-section">
         <div class="search-bar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -112,6 +114,7 @@
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
           <input type="text" id="search-input" placeholder="Buscar por música, letra ou trecho..." oninput="renderSongList()">
+          <button type="button" id="search-clear-btn" class="search-clear-btn" onclick="clearSearch()" aria-label="Limpar busca" title="Limpar busca" style="display:none;">×</button>
         </div>
 
         <!-- Seletor do Modo de Pastas -->
@@ -558,6 +561,14 @@
       <div class="modal-header">
         <h3 id="modal-select-moment-title" style="font-size:1.1rem; font-weight:700;">Escolher música</h3>
         <button class="control-btn" onclick="closeModal('modal-song-picker')">✕</button>
+      </div>
+      <div class="search-bar picker-search-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="picker-search-input" placeholder="Buscar música, artista ou trecho..." oninput="renderSongPickerList()">
+        <button type="button" id="picker-search-clear-btn" class="search-clear-btn" onclick="clearPickerSearch()" aria-label="Limpar busca" title="Limpar busca" style="display:none;">×</button>
       </div>
       <div class="form-group" style="margin-bottom:0.85rem;">
         <label for="picker-tempo-filter" style="font-size:0.8rem; font-weight:700;">Tempo Litúrgico:</label>

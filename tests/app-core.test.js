@@ -119,6 +119,22 @@ test('extractLyricsOnly remove acordes e mantém a letra limpa', () => {
   assert.equal(evaluate('extractLyricsOnly("Tom: C\\n\\nC  G\\n")'), '[Música instrumental]');
 });
 
+test('busca ignora acentos e maiúsculas', () => {
+  assert.equal(evaluate('normalizeSearchText("Glória, Glória Anjos do Céu")'), 'gloria, gloria anjos do ceu');
+  assert.equal(evaluate('songMatchesSearch({ title: "Glória, Glória Anjos do Céu", artist: "CNBB", content: "Cantam todos" }, "gloria")'), true);
+  assert.equal(evaluate('songMatchesSearch({ title: "Amém", artist: "Músicas Católicas", content: "Amém" }, "amem")'), true);
+  assert.equal(evaluate('songMatchesSearch({ title: "Casa", artist: "Colo de Deus", content: "Andei falando de Você" }, "voce")'), true);
+  assert.equal(evaluate('songMatchesSearch({ title: "Santo III", artist: "CNBB", content: "Santo" }, "gloria")'), false);
+});
+
+test('carrega preferências do visualizador salvas', () => {
+  evaluate('localStorage.setItem("cifras_viewer_font_size", "21"); localStorage.setItem("cifras_viewer_scroll_speed", "5"); localStorage.setItem("cifras_viewer_lyrics_only", "1"); loadViewerPreferences();');
+  assert.equal(evaluate('fontSize'), 21);
+  assert.equal(evaluate('autoScrollSpeed'), 5);
+  assert.equal(evaluate('viewerLyricsOnly'), true);
+  evaluate('localStorage.removeItem("cifras_viewer_font_size"); localStorage.removeItem("cifras_viewer_scroll_speed"); localStorage.removeItem("cifras_viewer_lyrics_only"); fontSize = 15; autoScrollSpeed = 2; viewerLyricsOnly = false;');
+});
+
 test('helpers de data e liturgia', () => {
   assert.equal(evaluate('formatEscalaDate("2026-12-08")'), '08/12/2026');
   assert.equal(evaluate('getDayOfWeekName("2026-12-08")'), 'Terça-feira');

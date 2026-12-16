@@ -1329,6 +1329,44 @@ let activeRoteiroOrder = [];
 let currentRoteiroIndex = -1;
 let escalaCalendarMonth = null; // 'YYYY-MM' exibido no mini calendário
 let calendarLastActiveId = null;
+
+const LAST_TAB_KEY = 'cifras_last_tab';
+const PREF_FONT_SIZE_KEY = 'cifras_viewer_font_size';
+const PREF_SCROLL_SPEED_KEY = 'cifras_viewer_scroll_speed';
+const PREF_LYRICS_ONLY_KEY = 'cifras_viewer_lyrics_only';
+
+function loadViewerPreferences() {
+  const savedFont = Number(localStorage.getItem(PREF_FONT_SIZE_KEY));
+  if (Number.isFinite(savedFont) && savedFont >= 11 && savedFont <= 26) {
+    fontSize = Math.round(savedFont);
+  }
+  const savedSpeed = Number(localStorage.getItem(PREF_SCROLL_SPEED_KEY));
+  if (Number.isFinite(savedSpeed) && savedSpeed >= 1 && savedSpeed <= 8) {
+    autoScrollSpeed = Math.round(savedSpeed);
+  }
+  const savedLyrics = localStorage.getItem(PREF_LYRICS_ONLY_KEY);
+  if (savedLyrics === '1' || savedLyrics === 'true') viewerLyricsOnly = true;
+  else if (savedLyrics === '0' || savedLyrics === 'false') viewerLyricsOnly = false;
+
+  const speedLabel = document.getElementById('scroll-speed-label');
+  if (speedLabel) speedLabel.innerText = `${autoScrollSpeed}x`;
+}
+
+function normalizeSearchText(value) {
+  return String(value == null ? '' : value)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
+function songMatchesSearch(song, query) {
+  const q = normalizeSearchText(query);
+  if (!q) return true;
+  return normalizeSearchText(song && song.title).includes(q) ||
+    normalizeSearchText(song && song.artist).includes(q) ||
+    normalizeSearchText(song && song.content).includes(q);
+}
 let folderMode = 'momento'; // 'momento', 'tempo', 'all'
 let activeFolder = null;    // null or string folder name
 
@@ -1730,10 +1768,10 @@ function switchTab(tabName) {
   }
 
   document.body.classList.remove('in-viewer');
-  viewerLyricsOnly = false;
-  const viewerEl = document.getElementById('view-viewer');
-  if (viewerEl) viewerEl.classList.remove('lyrics-mode');
   clearSongUrlParam();
+  if (tabName === 'songs' || tabName === 'roteiro' || tabName === 'add' || tabName === 'backup' || tabName === 'users') {
+    localStorage.setItem(LAST_TAB_KEY, tabName);
+  }
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabName);
   });
@@ -1751,6 +1789,7 @@ function switchTab(tabName) {
 
   if (tabName === 'songs') {
     renderSongList();
+    renderNextMissaShortcut();
   } else if (tabName === 'roteiro') {
     renderRoteiro();
   } else if (tabName === 'users') {
@@ -1955,8 +1994,20 @@ function closeFolder() {
 
 function clearSearch() {
   const input = document.getElementById('search-input');
-  if (input) input.value = '';
+  if (input) {
+    input.value = '';
+    input.focus();
+  }
   renderSongList();
+}
+
+function clearPickerSearch() {
+  const input = document.getElementById('picker-search-input');
+  if (input) {
+    input.value = '';
+    input.focus();
+  }
+  renderSongPickerList();
 }
 
 function getMomentoColor(m) {
@@ -2019,20 +2070,18 @@ function renderSongList() {
   const container = document.getElementById('song-list-container');
   if (!container) return;
   const searchInput = document.getElementById('search-input');
-  const query = (searchInput ? searchInput.value : '').toLowerCase().trim();
+  const rawQuery = searchInput ? searchInput.value.trim() : '';
+  const clearBtn = document.getElementById('search-clear-btn');
+  if (clearBtn) clearBtn.style.display = rawQuery ? 'inline-flex' : 'none';
 
   // 1. DIRECT SEARCH (when query has text)
-  if (query.length > 0) {
-    const results = songs.filter(s => {
-      return (s.title && s.title.toLowerCase().includes(query)) ||
-             (s.artist && s.artist.toLowerCase().includes(query)) ||
-             (s.content && s.content.toLowerCase().includes(query));
-    });
+  if (rawQuery.length > 0) {
+    const results = songs.filter(s => songMatchesSearch(s, rawQuery));
 
     if (results.length === 0) {
       container.innerHTML = `
         <div style="text-align:center; padding: 2.5rem 1rem; color: var(--text-muted);">
-          <p style="font-weight:700; margin-bottom:0.25rem; color:var(--text-main);">Nenhuma cifra encontrada para "${escapeHtml(query)}"</p>
+          <p style="font-weight:700; margin-bottom:0.25rem; color:var(--text-main);">Nenhuma cifra encontrada para "${escapeHtml(rawQuery)}"</p>
           <p style="font-size:0.85rem; margin-bottom:1rem;">Tente buscar por título, trecho da letra ou artista.</p>
           <button class="btn-secondary" onclick="clearSearch()" style="font-size:0.85rem; margin:0 auto;">Limpar Busca</button>
         </div>
@@ -2826,6 +2875,7 @@ function updateLyricsOnlyButton() {
 
 function toggleLyricsOnlyMode() {
   viewerLyricsOnly = !viewerLyricsOnly;
+  localStorage.setItem(PREF_LYRICS_ONLY_KEY, viewerLyricsOnly ? '1' : '0');
   if (viewerLyricsOnly && viewerPartituraMode) {
     showPartituraMode(false);
   }
@@ -2911,6 +2961,7 @@ function resetKey() {
 // Font Size
 function changeFontSize(delta) {
   fontSize = Math.max(11, Math.min(26, fontSize + delta));
+  localStorage.setItem(PREF_FONT_SIZE_KEY, String(fontSize));
   document.getElementById('chord-sheet-display').style.fontSize = `${getViewerFontSizePx()}px`;
 }
 
@@ -2953,6 +3004,7 @@ function stopAutoScroll() {
 
 function changeScrollSpeed(delta) {
   autoScrollSpeed = Math.max(1, Math.min(8, autoScrollSpeed + delta));
+  localStorage.setItem(PREF_SCROLL_SPEED_KEY, String(autoScrollSpeed));
   document.getElementById('scroll-speed-label').innerText = `${autoScrollSpeed}x`;
   if (isAutoScrolling) {
     stopAutoScroll();
@@ -3112,6 +3164,77 @@ function selectCalendarDate(dateStr) {
   if (target) switchEscala(target.id);
 }
 
+function getNextMissaShortcutInfo() {
+  const valid = (escalas || []).filter(e => e && /^\d{4}-\d{2}-\d{2}$/.test(e.date || ''));
+  if (valid.length === 0) return null;
+
+  const today = formatIsoDate(new Date());
+  const todayMasses = valid.filter(e => e.date === today)
+    .sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+  if (todayMasses.length > 0) {
+    const now = new Date();
+    const nowHM = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+    const upcoming = todayMasses.find(e => /^\d{2}:\d{2}$/.test(e.time || '') && e.time >= nowHM);
+    return { escala: upcoming || todayMasses[0], isToday: true };
+  }
+
+  const future = valid.filter(e => e.date > today)
+    .sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
+  if (future.length > 0) return { escala: future[0], isToday: false };
+  return null;
+}
+
+function renderNextMissaShortcut() {
+  const el = document.getElementById('next-missa-shortcut');
+  if (!el) return;
+  const info = getNextMissaShortcutInfo();
+  if (!info) {
+    el.style.display = 'none';
+    el.innerHTML = '';
+    return;
+  }
+
+  const e = info.escala;
+  const kicker = info.isToday ? 'Missa de hoje' : 'Próxima missa';
+  const dateText = info.isToday
+    ? (e.time ? `hoje · ${e.time}` : 'hoje')
+    : `${formatEscalaDate(e.date)}${e.time ? ` · ${e.time}` : ''}`;
+
+  el.style.display = 'flex';
+  el.innerHTML = `
+    <div class="next-missa-info">
+      <span class="next-missa-kicker">${kicker}</span>
+      <span class="next-missa-title">${escapeHtml(e.title)}</span>
+      <span class="next-missa-meta">${escapeHtml(dateText)}${e.tempoLiturgico ? ` · ${escapeHtml(e.tempoLiturgico)}` : ''}</span>
+    </div>
+    <button type="button" class="btn-primary next-missa-btn" onclick="openNextMissaLive()">Iniciar Modo Missa</button>
+  `;
+}
+
+function openNextMissaLive() {
+  const info = getNextMissaShortcutInfo();
+  if (!info) {
+    showToast('Nenhuma missa futura agendada.');
+    return;
+  }
+  activeEscalaId = info.escala.id;
+  localStorage.setItem('cifras_liturgia_active_escala_id', activeEscalaId);
+  renderRoteiro();
+  startRoteiroLive();
+}
+
+function restoreLastTab() {
+  const params = new URLSearchParams(window.location.search || '');
+  if (params.get('song') || params.get('missa') || params.get('escala')) return;
+
+  const savedTab = localStorage.getItem(LAST_TAB_KEY);
+  if (!savedTab || savedTab === 'songs') return;
+  const allowed = savedTab === 'roteiro' ||
+    ((savedTab === 'add' || savedTab === 'backup') && canEditContent()) ||
+    (savedTab === 'users' && isAdmin());
+  if (allowed) switchTab(savedTab);
+}
+
 function renderRoteiro() {
   const activeEscala = getActiveEscala();
   const detailsEl = document.getElementById('active-escala-details');
@@ -3122,6 +3245,7 @@ function renderRoteiro() {
     calendarLastActiveId = null;
     if (!escalaCalendarMonth) escalaCalendarMonth = formatIsoDate(new Date()).slice(0, 7);
     renderEscalaCalendar();
+    renderNextMissaShortcut();
     if (detailsEl) {
       detailsEl.innerHTML = `
         <div style="text-align:center; padding:1.4rem 0.5rem;">
@@ -3151,6 +3275,7 @@ function renderRoteiro() {
   }
   calendarLastActiveId = activeEscala.id;
   renderEscalaCalendar();
+  renderNextMissaShortcut();
 
   const momentsToInclude = MOMENTOS_MISSA.filter(m => m !== 'Outro' && m !== 'Cântico Mariano');
   const escalaSongs = activeEscala.songs || {};
@@ -3479,6 +3604,8 @@ function openSelectSongModal(moment) {
   ensurePickerTempoOptions();
   const tempoSelect = document.getElementById('picker-tempo-filter');
   if (tempoSelect) tempoSelect.value = '';
+  const pickerSearch = document.getElementById('picker-search-input');
+  if (pickerSearch) pickerSearch.value = '';
 
   renderSongPickerList();
   document.getElementById('modal-song-picker').style.display = 'flex';
@@ -3492,32 +3619,43 @@ function renderSongPickerList() {
   const listEl = document.getElementById('modal-song-picker-list');
   const tempoSelect = document.getElementById('picker-tempo-filter');
   const selectedTempo = tempoSelect ? tempoSelect.value : '';
+  const pickerSearchInput = document.getElementById('picker-search-input');
+  const pickerQuery = pickerSearchInput ? pickerSearchInput.value.trim() : '';
+  const pickerClearBtn = document.getElementById('picker-search-clear-btn');
+  if (pickerClearBtn) pickerClearBtn.style.display = pickerQuery ? 'inline-flex' : 'none';
 
   const active = getActiveEscala();
   const alreadySelected = new Set(active ? getEscalaMomentSongIds(active.songs, moment) : []);
 
-  // Filter strictly by the current moment (and optional Tempo Litúrgico)
+  // Filter strictly by the current moment, optional Tempo Litúrgico and search text
   const filtered = songs
     .filter(s => {
       if (!getSongMomentos(s).includes(moment)) return false;
       if (selectedTempo && s.tempoLiturgico !== selectedTempo) return false;
+      if (!songMatchesSearch(s, pickerQuery)) return false;
       return true;
     })
     .sort((a, b) => a.title.localeCompare(b.title));
 
   if (filtered.length === 0) {
     const safeMoment = moment.replace(/'/g, "\\'");
+    const hasFilters = Boolean(pickerQuery || selectedTempo);
     listEl.innerHTML = `
       <div style="text-align:center; padding: 1.8rem 1rem; color: var(--text-muted);">
         <p style="font-weight:600; margin-bottom:0.35rem; color:var(--text-main); font-family:var(--font-display); font-size:1.05rem;">
-          Nenhuma música de "${escapeHtml(moment)}"${selectedTempo ? ` em "${escapeHtml(selectedTempo)}"` : ''}.
+          ${hasFilters
+            ? `Nenhuma música encontrada${pickerQuery ? ` para "${escapeHtml(pickerQuery)}"` : ''} em "${escapeHtml(moment)}".`
+            : `Nenhuma música de "${escapeHtml(moment)}".`}
         </p>
         <p style="font-size:0.82rem; margin-bottom:1rem;">
-          ${selectedTempo
-            ? 'Tente escolher outro Tempo Litúrgico ou ver todos os tempos deste momento.'
+          ${hasFilters
+            ? 'Tente outro termo de busca, outro Tempo Litúrgico ou ver todas as músicas deste momento.'
             : 'Cadastre uma cifra com este momento para ela aparecer aqui.'}
         </p>
         <div style="display:flex; justify-content:center; gap:0.5rem; flex-wrap:wrap;">
+          ${pickerQuery ? `
+            <button type="button" class="btn-secondary" onclick="clearPickerSearch()" style="font-size:0.82rem;">Limpar busca</button>
+          ` : ''}
           ${selectedTempo ? `
             <button type="button" class="btn-secondary" onclick="resetPickerTempoFilter()" style="font-size:0.82rem;">Ver todos os tempos</button>
           ` : ''}
@@ -4462,6 +4600,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const savedTheme = localStorage.getItem('cifras_theme') || 'dark';
   document.documentElement.setAttribute('data-theme', savedTheme);
   applyThemeColor(savedTheme);
+  loadViewerPreferences();
   setupModalAccessibility();
 
   initAuthSession();
@@ -4469,6 +4608,7 @@ window.addEventListener('DOMContentLoaded', () => {
   checkUrlEscalaImport();
   renderSongList();
   renderRoteiro();
+  restoreLastTab();
   checkUrlSongImport();
   renderPartituraEditor('add', []);
 
