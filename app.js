@@ -1370,6 +1370,14 @@ function songMatchesSearch(song, query) {
 let folderMode = 'momento'; // 'momento', 'tempo', 'all'
 let activeFolder = null;    // null or string folder name
 
+// Histórico de navegação (botão Voltar do celular/navegador)
+let currentMainTab = 'songs';
+let viewerFromRoteiro = false;
+let appHistoryReady = false;
+let isApplyingHistory = false;
+const APP_HISTORY_TAG = 'cifras-app-history';
+const APP_TAB_NAMES = ['songs', 'roteiro', 'add', 'backup', 'users'];
+
 // Default Escalas (includes pre-scheduled celebration on first run)
 const DEFAULT_ESCALAS = [
   {
@@ -1756,33 +1764,84 @@ function formatLyricsSheet(text) {
 // ------------------------------------------
 // UI LOGIC & NAVIGATION
 // ------------------------------------------
-function switchTab(tabName) {
-  if ((tabName === 'add' || tabName === 'backup') && !canEditContent()) {
-    showToast('Faça login como Coordenação ou ADM para acessar.');
-    openAuthModal();
-    return;
+function getCurrentAppHistoryState(overrides = {}) {
+  const viewerOpen = document.body.classList.contains('in-viewer') && Boolean(activeSongId);
+  const modalEl = getOpenModal();
+  const tab = currentMainTab || 'songs';
+  const base = {
+    appNav: APP_HISTORY_TAG,
+    tab,
+    folder: tab === 'songs' ? (activeFolder || null) : null,
+    folderMode,
+    viewer: viewerOpen ? activeSongId : null,
+    fromRoteiro: viewerOpen ? Boolean(viewerFromRoteiro) : false,
+    modal: modalEl ? modalEl.id : null
+  };
+  return { ...base, ...overrides };
+}
+
+function buildAppHistoryUrl(state) {
+  const base = window.location.origin + window.location.pathname;
+  if (state && state.viewer) {
+    return `${base}?song=${encodeURIComponent(state.viewer)}`;
   }
-  if (tabName === 'users' && !isAdmin()) {
-    showToast('Apenas o Administrador pode gerenciar usuários.');
-    return;
-  }
+  return base;
+}
+
+function pushAppHistoryState(overrides = {}) {
+  if (!appHistoryReady || isApplyingHistory) return;
+  const next = getCurrentAppHistoryState(overrides);
+  window.history.pushState(next, document.title, buildAppHistoryUrl(next));
+}
+
+function replaceAppHistoryState(overrides = {}) {
+  if (!appHistoryReady || isApplyingHistory) return;
+  const next = getCurrentAppHistoryState(overrides);
+  window.history.replaceState(next, document.title, buildAppHistoryUrl(next));
+}
+
+function recordModalOpen(modalId) {
+  if (!appHistoryReady || isApplyingHistory) return;
+  const current = window.history.state;
+  if (current && current.appNav === APP_HISTORY_TAG && current.modal === modalId) return;
+  pushAppHistoryState({ modal: modalId });
+}
+
+function initHistoryNavigation() {
+  const baseState = getCurrentAppHistoryState({
+    tab: currentMainTab || 'songs',
+    folder: (currentMainTab || 'songs') === 'songs' ? (activeFolder || null) : null,
+    viewer: null,
+    fromRoteiro: false,
+    modal: null
+  });
+  window.history.replaceState(baseState, document.title, buildAppHistoryUrl(baseState));
+  appHistoryReady = true;
+}
+
+function applyTabView(tabName, options = {}) {
+  currentMainTab = tabName;
+  if (options.folder !== undefined) activeFolder = options.folder;
+  if (options.folderMode) folderMode = options.folderMode;
+  if (APP_TAB_NAMES.includes(tabName)) localStorage.setItem(LAST_TAB_KEY, tabName);
 
   document.body.classList.remove('in-viewer');
-  clearSongUrlParam();
-  if (tabName === 'songs' || tabName === 'roteiro' || tabName === 'add' || tabName === 'backup' || tabName === 'users') {
-    localStorage.setItem(LAST_TAB_KEY, tabName);
-  }
+  viewerFromRoteiro = false;
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabName);
   });
 
-  document.getElementById('view-songs').style.display = tabName === 'songs' ? 'block' : 'none';
-  document.getElementById('view-roteiro').style.display = tabName === 'roteiro' ? 'block' : 'none';
-  document.getElementById('view-add').style.display = tabName === 'add' ? 'block' : 'none';
-  document.getElementById('view-backup').style.display = tabName === 'backup' ? 'block' : 'none';
-  const usersView = document.getElementById('view-users');
-  if (usersView) usersView.style.display = tabName === 'users' ? 'block' : 'none';
-  document.getElementById('view-viewer').style.display = 'none';
+  const setView = (id, show) => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = show ? 'block' : 'none';
+  };
+  setView('view-songs', tabName === 'songs');
+  setView('view-roteiro', tabName === 'roteiro');
+  setView('view-add', tabName === 'add');
+  setView('view-backup', tabName === 'backup');
+  setView('view-users', tabName === 'users');
+  const viewer = document.getElementById('view-viewer');
+  if (viewer) viewer.style.display = 'none';
 
   stopAutoScroll();
   if (typeof closeKeyPopover === 'function') closeKeyPopover();
@@ -1798,6 +1857,82 @@ function switchTab(tabName) {
     initAdmPushUI();
     loadUsersList();
   }
+}
+
+function switchTab(tabName, options = {}) {
+  if ((tabName === 'add' || tabName === 'backup') && !canEditContent()) {
+    showToast('Faça login como Coordenação ou ADM para acessar.');
+    openAuthModal();
+    return;
+  }
+  if (tabName === 'users' && !isAdmin()) {
+    showToast('Apenas o Administrador pode gerenciar usuários.');
+    return;
+  }
+
+  const wasViewer = document.body.classList.contains('in-viewer');
+  const sameTab = !wasViewer && currentMainTab === tabName;
+
+  applyTabView(tabName, {
+    folder: tabName === 'songs' ? activeFolder : null,
+    folderMode: options.folderMode
+  });
+
+  if (appHistoryReady && !isApplyingHistory && !options.fromHistory && !options.skipHistory) {
+    const nextState = {
+      tab: tabName,
+      folder: tabName === 'songs' ? activeFolder : null,
+      folderMode,
+      viewer: null,
+      fromRoteiro: false,
+      modal: null
+    };
+    if (options.replaceHistory || wasViewer) {
+      replaceAppHistoryState(nextState);
+    } else if (!sameTab) {
+      pushAppHistoryState(nextState);
+    }
+  }
+}
+
+function applyAppHistoryState(state) {
+  if (!state || state.appNav !== APP_HISTORY_TAG) return;
+  isApplyingHistory = true;
+  try {
+    let targetTab = APP_TAB_NAMES.includes(state.tab) ? state.tab : 'songs';
+    if ((targetTab === 'add' || targetTab === 'backup') && !canEditContent()) targetTab = 'songs';
+    if (targetTab === 'users' && !isAdmin()) targetTab = 'songs';
+
+    applyTabView(targetTab, {
+      folder: state.folder || null,
+      folderMode: state.folderMode || null
+    });
+
+    if (state.viewer && songs.some(s => s.id === state.viewer)) {
+      openSongViewer(state.viewer, Boolean(state.fromRoteiro), { skipHistory: true });
+    }
+
+    document.querySelectorAll('.modal-overlay').forEach(el => {
+      if (el.style.display !== 'none' && el.id !== state.modal) {
+        el.style.display = 'none';
+      }
+    });
+    if (state.modal) {
+      const modalEl = document.getElementById(state.modal);
+      if (modalEl) modalEl.style.display = 'flex';
+    }
+  } finally {
+    isApplyingHistory = false;
+  }
+}
+
+function goBackFromViewer() {
+  const st = window.history.state;
+  if (appHistoryReady && st && st.appNav === APP_HISTORY_TAG && st.viewer) {
+    window.history.back();
+    return;
+  }
+  switchTab(viewerFromRoteiro ? 'roteiro' : 'songs', { skipHistory: true });
 }
 
 function getLiturgicalBadgeClass(tempo) {
@@ -1979,15 +2114,40 @@ function setFolderMode(mode) {
   const activeBtn = document.getElementById(`tab-folder-${mode}`);
   if (activeBtn) activeBtn.classList.add('active');
   renderSongList();
+  if (appHistoryReady && !isApplyingHistory) {
+    replaceAppHistoryState({
+      tab: 'songs',
+      folder: null,
+      folderMode: mode,
+      viewer: null,
+      fromRoteiro: false,
+      modal: null
+    });
+  }
 }
 
 function openFolder(folderName) {
   activeFolder = folderName;
   renderSongList();
   window.scrollTo({ top: 120, behavior: 'smooth' });
+  if (appHistoryReady && !isApplyingHistory) {
+    pushAppHistoryState({
+      tab: 'songs',
+      folder: folderName,
+      folderMode,
+      viewer: null,
+      fromRoteiro: false,
+      modal: null
+    });
+  }
 }
 
 function closeFolder() {
+  const st = window.history.state;
+  if (appHistoryReady && !isApplyingHistory && st && st.appNav === APP_HISTORY_TAG && st.tab === 'songs' && st.folder) {
+    window.history.back();
+    return;
+  }
   activeFolder = null;
   renderSongList();
 }
@@ -2212,13 +2372,23 @@ function renderSongList() {
 }
 
 // Open Song Viewer Mode
-function openSongViewer(songId, fromRoteiro = false) {
+function openSongViewer(songId, fromRoteiro = false, options = {}) {
   const song = songs.find(s => s.id === songId);
   if (!song) return;
 
+  const viewerAlreadyOpen = document.body.classList.contains('in-viewer');
+  if (appHistoryReady && !isApplyingHistory && !options.skipHistory) {
+    const overrides = { viewer: songId, fromRoteiro: Boolean(fromRoteiro), modal: null };
+    if (options.replaceHistory || viewerAlreadyOpen) {
+      replaceAppHistoryState(overrides);
+    } else {
+      pushAppHistoryState(overrides);
+    }
+  }
+  viewerFromRoteiro = Boolean(fromRoteiro);
+
   document.body.classList.add('in-viewer');
   activeSongId = songId;
-  updateSongUrlParam(songId);
   semitoneDelta = 0;
   viewerMinorMode = isMinorKey(song.originalKey || 'C');
 
@@ -2259,18 +2429,6 @@ function openSongViewer(songId, fromRoteiro = false) {
 // ------------------------------------------
 function getSongShareUrl(songId) {
   return `${window.location.origin}${window.location.pathname}?song=${encodeURIComponent(songId)}`;
-}
-
-function updateSongUrlParam(songId) {
-  const url = getSongShareUrl(songId);
-  if (window.location.href === url) return;
-  window.history.replaceState({}, document.title, url);
-}
-
-function clearSongUrlParam() {
-  const params = new URLSearchParams(window.location.search || '');
-  if (!params.has('song')) return;
-  window.history.replaceState({}, document.title, window.location.origin + window.location.pathname);
 }
 
 async function copyTextToClipboard(text) {
@@ -3391,6 +3549,7 @@ function openNewEscalaModal() {
   document.getElementById('escala-notes').value = '';
   updateEscalaLiturgicalSuggestion();
   document.getElementById('modal-new-escala').style.display = 'flex';
+  recordModalOpen('modal-new-escala');
 }
 
 function saveNewEscala(e) {
@@ -3489,6 +3648,7 @@ function openDuplicateEscalaModal() {
 
   updateDuplicateLiturgicalSuggestion();
   document.getElementById('modal-duplicate-escala').style.display = 'flex';
+  recordModalOpen('modal-duplicate-escala');
 }
 
 function confirmDuplicateEscala(e) {
@@ -3582,8 +3742,8 @@ function getCheckedMomentos(containerId) {
 }
 
 function quickAddSongForMoment(moment) {
-  closeModal('modal-song-picker');
-  switchTab('add');
+  closeModal('modal-song-picker', { skipHistory: true });
+  switchTab('add', { replaceHistory: true });
   if (moment) renderMomentoChecklist('input-momento-list', [moment]);
 }
 
@@ -3609,6 +3769,7 @@ function openSelectSongModal(moment) {
 
   renderSongPickerList();
   document.getElementById('modal-song-picker').style.display = 'flex';
+  recordModalOpen('modal-song-picker');
 }
 
 function renderSongPickerList() {
@@ -3772,14 +3933,14 @@ function startRoteiroLive() {
 function nextRoteiroSong() {
   if (currentRoteiroIndex < activeRoteiroOrder.length - 1) {
     currentRoteiroIndex++;
-    openSongViewer(activeRoteiroOrder[currentRoteiroIndex].songId, true);
+    openSongViewer(activeRoteiroOrder[currentRoteiroIndex].songId, true, { replaceHistory: true });
   }
 }
 
 function prevRoteiroSong() {
   if (currentRoteiroIndex > 0) {
     currentRoteiroIndex--;
-    openSongViewer(activeRoteiroOrder[currentRoteiroIndex].songId, true);
+    openSongViewer(activeRoteiroOrder[currentRoteiroIndex].songId, true, { replaceHistory: true });
   }
 }
 
@@ -4179,6 +4340,7 @@ function openEditSongModal(songId) {
   renderPartituraEditor('edit', song.partituras || []);
 
   document.getElementById('modal-edit-song').style.display = 'flex';
+  recordModalOpen('modal-edit-song');
 }
 
 function saveEditedSong(e) {
@@ -4212,7 +4374,7 @@ function saveEditedSong(e) {
     window.tursoSync.pushSong(song);
   }
   closeModal('modal-edit-song');
-  openSongViewer(song.id);
+  openSongViewer(song.id, false, { skipHistory: true });
   renderSongList();
   showToast('Cifra atualizada com sucesso!');
 }
@@ -4387,9 +4549,17 @@ function importRepertoire(event) {
 // ------------------------------------------
 // HELPERS & MODALS
 // ------------------------------------------
-function closeModal(id) {
+function closeModal(id, options = {}) {
   const el = document.getElementById(id);
-  if (el) el.style.display = 'none';
+  if (!el) return;
+  const st = window.history.state;
+  const isOpen = el.style.display !== 'none';
+  if (!options.skipHistory && isOpen && appHistoryReady && !isApplyingHistory &&
+      st && st.appNav === APP_HISTORY_TAG && st.modal === id) {
+    window.history.back();
+    return;
+  }
+  el.style.display = 'none';
 }
 
 function getOpenModal() {
@@ -4468,6 +4638,10 @@ let pendingMissaId = null;
 let pendingSongId = null;
 
 function checkUrlSongImport() {
+  if (pendingSongId) {
+    tryOpenPendingSong();
+    return;
+  }
   const params = new URLSearchParams(window.location.search || '');
   if (params.get('missa') || params.get('escala')) return;
 
@@ -4595,6 +4769,13 @@ function watchExternalWatermarks() {
   observer.observe(document.body, { childList: true, subtree: true });
 }
 
+window.addEventListener('popstate', (event) => {
+  if (!appHistoryReady) return;
+  if (event.state && event.state.appNav === APP_HISTORY_TAG) {
+    applyAppHistoryState(event.state);
+  }
+});
+
 // Initialize on Load
 window.addEventListener('DOMContentLoaded', () => {
   const savedTheme = localStorage.getItem('cifras_theme') || 'dark';
@@ -4603,12 +4784,18 @@ window.addEventListener('DOMContentLoaded', () => {
   loadViewerPreferences();
   setupModalAccessibility();
 
+  const initialParams = new URLSearchParams(window.location.search || '');
+  if (initialParams.get('song') && !initialParams.get('missa') && !initialParams.get('escala')) {
+    pendingSongId = initialParams.get('song');
+  }
+
   initAuthSession();
   initStorage();
   checkUrlEscalaImport();
   renderSongList();
   renderRoteiro();
   restoreLastTab();
+  initHistoryNavigation();
   checkUrlSongImport();
   renderPartituraEditor('add', []);
 
@@ -5012,6 +5199,7 @@ function openAuthModal() {
   }
 
   document.getElementById('modal-auth').style.display = 'flex';
+  recordModalOpen('modal-auth');
 }
 
 async function submitLogin(e) {
@@ -5278,6 +5466,7 @@ async function viewUserCredentials(id) {
 
   bodyEl.innerHTML = '<p style="color:var(--text-muted); font-size:0.86rem;">Carregando dados...</p>';
   document.getElementById('modal-view-user-data').style.display = 'flex';
+  recordModalOpen('modal-view-user-data');
 
   try {
     const res = await fetch(`./api/users?id=${encodeURIComponent(id)}&reveal=1`, {
@@ -5338,6 +5527,7 @@ function openResetUserPasswordModal(id, username) {
   document.getElementById('reset-pw-user-label').innerText = `Definir nova senha para: ${username}`;
   document.getElementById('reset-pw-new-value').value = '';
   document.getElementById('modal-reset-user-pw').style.display = 'flex';
+  recordModalOpen('modal-reset-user-pw');
 }
 
 async function submitResetUserPassword(e) {
