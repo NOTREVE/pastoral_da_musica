@@ -135,6 +135,46 @@ test('carrega preferências do visualizador salvas', () => {
   evaluate('localStorage.removeItem("cifras_viewer_font_size"); localStorage.removeItem("cifras_viewer_scroll_speed"); localStorage.removeItem("cifras_viewer_lyrics_only"); fontSize = 15; autoScrollSpeed = 2; viewerLyricsOnly = false;');
 });
 
+test('transposeChordSheetText transpõe acordes e preserva seções e letra', () => {
+  const sample = [
+    'Tom: A',
+    '',
+    '[Intro] A  D/F#  E7(4)',
+    '[Ponte] A',
+    '',
+    '[Refrão]',
+    'A            D',
+    'Todos reunidos na casa de Deus',
+    '[Final] F#m  Bm  E  A  (2x)'
+  ].join('\n');
+
+  const expected = [
+    'Tom: G',
+    '',
+    '[Intro] G  C/E  D7(4)',
+    '[Ponte] G',
+    '',
+    '[Refrão]',
+    'G            C',
+    'Todos reunidos na casa de Deus',
+    '[Final] Em  Am  D  G  (2x)'
+  ].join('\n');
+
+  assert.equal(evaluate(`transposeChordSheetText(${JSON.stringify(sample)}, -2)`), expected);
+  assert.equal(evaluate(`transposeChordSheetText(${JSON.stringify(sample)}, 0)`), sample);
+  assert.equal(evaluate(`transposeChordSheetText(${JSON.stringify(sample)}, 12)`), sample);
+});
+
+test('hasUnsavedKeyChange detecta alteração de tom temporária', () => {
+  evaluate('semitoneDelta = 0; viewerMinorMode = false;');
+  assert.equal(evaluate('hasUnsavedKeyChange({ originalKey: "A" })'), false);
+  evaluate('semitoneDelta = -2; viewerMinorMode = false;');
+  assert.equal(evaluate('hasUnsavedKeyChange({ originalKey: "A" })'), true);
+  evaluate('semitoneDelta = 0; viewerMinorMode = true;');
+  assert.equal(evaluate('hasUnsavedKeyChange({ originalKey: "C" })'), true);
+  evaluate('semitoneDelta = 0; viewerMinorMode = false;');
+});
+
 test('helpers de data e liturgia', () => {
   assert.equal(evaluate('formatEscalaDate("2026-12-08")'), '08/12/2026');
   assert.equal(evaluate('getDayOfWeekName("2026-12-08")'), 'Terça-feira');

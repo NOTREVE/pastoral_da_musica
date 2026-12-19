@@ -1680,6 +1680,27 @@ function transposeChordToken(chordStr, semitones) {
   });
 }
 
+// Transpõe o texto puro de uma cifra (usado ao salvar novo tom permanentemente).
+// Preserva trechos entre colchetes ([Intro], [Refrão], [Final]) e linhas de letra.
+function transposeChordSheetText(text, semitones) {
+  const shift = ((semitones % 12) + 12) % 12;
+  if (shift === 0) return String(text == null ? '' : text);
+
+  const chordTokenRegex = /(?<![A-Za-zÀ-ÿ0-9])([A-G][#b]?(?:m|M|maj|min|dim|aug|sus|add|º|°|ø)?[0-9]*(?:[Mm])?(?:(?:\+|-)?[0-9]*)?(?:\([^)]*\))?(?:\/[A-G][#b]?)?)(?![A-Za-zÀ-ÿ0-9])/g;
+
+  return String(text == null ? '' : text).split('\n').map(line => {
+    const hasBrackets = line.includes('[') && line.includes(']');
+    const checkLine = hasBrackets ? line.replace(/\[[^\]]*\]/g, ' ').trim() : line;
+    if (!checkLine || !isChordLine(checkLine)) return line;
+    const parts = line.split(/(\[[^\]]*\])/g);
+    return parts.map((part, idx) => {
+      // Índices ímpares são seções entre colchetes: mantém intactas.
+      if (idx % 2 === 1) return part;
+      return part.replace(chordTokenRegex, match => transposeChordToken(match, shift));
+    }).join('');
+  }).join('\n');
+}
+
 // Render formatted chord sheet with highlights
 function formatChordSheet(text, semitones) {
   const lines = String(text == null ? '' : text).split('\n');
@@ -2982,11 +3003,7 @@ function renderKeyPopover(origKey, currentKey) {
   if (!majorGrid || !minorGrid) return;
 
   const normOrig = normalizeMusicalKey(origKey || 'C');
-  const origPitch = getNoteIndex(normOrig);
-  const origIsMinor = isMinorKey(normOrig);
-  const canonicalOrig = origPitch !== -1
-    ? (origIsMinor ? MINOR_KEYS[origPitch] : MAJOR_KEYS[origPitch])
-    : normOrig;
+  const canonicalOrig = getCanonicalKey(normOrig);
 
   if (origHint) {
     origHint.innerText = `(Original: ${normOrig})`;
@@ -3045,6 +3062,36 @@ function getViewerFontSizePx() {
   return viewerLyricsOnly ? fontSize + 2 : fontSize;
 }
 
+function getCanonicalKey(keyStr) {
+  const normOrig = normalizeMusicalKey(keyStr || 'C');
+  const origPitch = getNoteIndex(normOrig);
+  const origIsMinor = isMinorKey(normOrig);
+  return origPitch !== -1
+    ? (origIsMinor ? MINOR_KEYS[origPitch] : MAJOR_KEYS[origPitch])
+    : normOrig;
+}
+
+function hasUnsavedKeyChange(song) {
+  if (!song) return false;
+  const normOrig = normalizeMusicalKey(song.originalKey || 'C');
+  const canonicalOrig = getCanonicalKey(normOrig);
+  const displayedKey = getCurrentDisplayedKey(normOrig);
+  return displayedKey !== canonicalOrig || (semitoneDelta % 12) !== 0;
+}
+
+function updateSaveKeyButton(song) {
+  const btn = document.getElementById('btn-save-key');
+  if (!btn) return;
+  if (!song || !hasUnsavedKeyChange(song)) {
+    btn.style.display = 'none';
+    return;
+  }
+  const displayedKey = getCurrentDisplayedKey(song.originalKey || 'C');
+  btn.textContent = `Salvar ${displayedKey}`;
+  btn.title = `Salvar ${displayedKey} como tom permanente para todos os músicos`;
+  btn.style.display = 'inline-flex';
+}
+
 function updateViewerChords() {
   const song = songs.find(s => s.id === activeSongId);
   if (!song) return;
@@ -3055,6 +3102,7 @@ function updateViewerChords() {
     keyEl.innerText = currentKey;
   }
   renderKeyPopover(song.originalKey || 'C', currentKey);
+  updateSaveKeyButton(song);
 
   const sheetEl = document.getElementById('chord-sheet-display');
   const container = document.getElementById('chord-container-box');
@@ -3114,6 +3162,41 @@ function resetKey() {
   updateViewerChords();
   closeKeyPopover();
   showToast('Tom original restaurado');
+}
+
+async function saveCurrentKeyPermanently() {
+  if (!requireEditorAccess()) return;
+  const song = songs.find(s => s.id === activeSongId);
+  if (!song || !hasUnsavedKeyChange(song)) return;
+
+  const oldKey = normalizeMusicalKey(song.originalKey || 'C');
+  const newKey = getCurrentDisplayedKey(oldKey);
+  if (!confirm(`Salvar o tom de "${song.title}" permanentemente em ${newKey} (era ${oldKey})?\n\nIsso atualiza a cifra para todos os músicos.`)) {
+    return;
+  }
+
+  const normalizedDelta = ((semitoneDelta % 12) + 12) % 12;
+  if (normalizedDelta !== 0) {
+    song.content = transposeChordSheetText(song.content || '', normalizedDelta);
+  }
+  song.originalKey = newKey;
+  song.currentKey = newKey;
+  semitoneDelta = 0;
+  viewerMinorMode = isMinorKey(newKey);
+
+  saveSongs();
+  updateViewerChords();
+  if (typeof renderSongList === 'function') renderSongList();
+  if (typeof renderRoteiro === 'function') renderRoteiro();
+
+  if (window.tursoSync) {
+    const synced = await window.tursoSync.pushSong(song);
+    if (synced) {
+      showToast(`Tom salvo permanentemente em ${newKey}!`);
+    }
+  } else {
+    showToast(`Tom salvo permanentemente em ${newKey}!`);
+  }
 }
 
 // Font Size

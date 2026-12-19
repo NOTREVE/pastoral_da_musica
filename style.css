@@ -1297,6 +1297,22 @@ pre.chord-sheet {
   cursor: pointer;
 }
 
+/* Botão Salvar Tom Permanente (Coord / ADM) */
+.control-btn.btn-save-key {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+}
+
+.control-btn.btn-save-key:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--accent-text);
+}
+
 /* Modo Só Letra (para cantores no Modo Missa) */
 #btn-toggle-lyrics.active {
   background-color: var(--accent-soft);
