@@ -165,6 +165,24 @@ test('transposeChordSheetText transpõe acordes e preserva seções e letra', ()
   assert.equal(evaluate(`transposeChordSheetText(${JSON.stringify(sample)}, 12)`), sample);
 });
 
+test('wrapChordSheetText quebra linhas longas mantendo acordes alinhados', () => {
+  const sample = [
+    'F               C               Dm',
+    'Povo de Deus foi assim Deus cumpriu a palavra',
+    '',
+    'Bb              F               C',
+    'Uma virgem irá conceber e a visita de Deus'
+  ].join('\n');
+
+  const wrapped = evaluate(`wrapChordSheetText(${JSON.stringify(sample)}, 32)`);
+  const lines = wrapped.split('\n');
+  assert.ok(lines.every(line => line.length <= 32), `Linha excedeu 32 colunas: ${wrapped}`);
+  assert.equal(lines[0], 'F               C');
+  assert.equal(lines[1], 'Povo de Deus foi assim Deus');
+  assert.equal(lines[2], '    Dm');
+  assert.equal(lines[3], 'cumpriu a palavra');
+});
+
 test('hasUnsavedKeyChange detecta alteração de tom temporária', () => {
   evaluate('semitoneDelta = 0; viewerMinorMode = false;');
   assert.equal(evaluate('hasUnsavedKeyChange({ originalKey: "A" })'), false);

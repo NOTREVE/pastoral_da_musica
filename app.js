@@ -1701,6 +1701,143 @@ function transposeChordSheetText(text, semitones) {
   }).join('\n');
 }
 
+// Quebra linhas longas da cifra mantendo acordes e letra alinhados coluna a coluna.
+function isInsideChordToken(line, col) {
+  if (!line || col <= 0 || col >= line.length) return false;
+  return line[col] !== ' ' && line[col - 1] !== ' ';
+}
+
+function findPairedWrapBreak(chordLine, lyricLine, maxCols) {
+  const minCol = Math.max(1, Math.floor(maxCols * 0.35));
+
+  // 1) Melhor caso: espaço na letra sem cortar um acorde no meio.
+  for (let col = maxCols; col >= minCol; col--) {
+    const lyricCanBreak = col >= lyricLine.length || lyricLine[col] === ' ' || lyricLine[col - 1] === ' ';
+    if (lyricCanBreak && !isInsideChordToken(chordLine, col)) {
+      return col;
+    }
+  }
+
+  // 2) Espaço na letra (mesmo que precise quebrar antes/perto do acorde).
+  for (let col = maxCols; col >= minCol; col--) {
+    if (col >= lyricLine.length || lyricLine[col] === ' ') {
+      return col;
+    }
+  }
+
+  // 3) Espaço na linha de acordes (ex.: linha de acordes mais longa que a letra).
+  for (let col = maxCols; col >= minCol; col--) {
+    if (col >= chordLine.length || chordLine[col] === ' ') {
+      return col;
+    }
+  }
+
+  return maxCols;
+}
+
+function findSingleWrapBreak(line, maxCols) {
+  const minCol = Math.max(1, Math.floor(maxCols * 0.35));
+  for (let col = maxCols; col >= minCol; col--) {
+    if (line[col] === ' ') return col;
+  }
+  return maxCols;
+}
+
+function wrapPairedLines(chordLine, lyricLine, maxCols) {
+  const out = [];
+  let c = chordLine;
+  let l = lyricLine;
+
+  while (Math.max(c.length, l.length) > maxCols) {
+    const br = findPairedWrapBreak(c, l, maxCols);
+    const cHead = c.slice(0, br).trimEnd();
+    const lHead = l.slice(0, br).trimEnd();
+    if (cHead || c.length > 0) out.push(cHead);
+    if (lHead || l.length > 0) out.push(lHead);
+
+    let nextStart = br;
+    if ((l[nextStart] === ' ' || nextStart >= l.length) && (c[nextStart] === ' ' || nextStart >= c.length)) {
+      nextStart += 1;
+    }
+    c = c.slice(nextStart);
+    l = l.slice(nextStart);
+
+    // Remove apenas espaços à esquerda em comum para manter o alinhamento exato.
+    let commonSpaces = 0;
+    while (
+      commonSpaces < c.length &&
+      commonSpaces < l.length &&
+      c[commonSpaces] === ' ' &&
+      l[commonSpaces] === ' '
+    ) {
+      commonSpaces += 1;
+    }
+    if (commonSpaces > 0) {
+      c = c.slice(commonSpaces);
+      l = l.slice(commonSpaces);
+    }
+
+    c = c.trimEnd();
+    l = l.trimEnd();
+  }
+
+  if (c.length > 0) out.push(c);
+  if (l.length > 0) out.push(l);
+  return out;
+}
+
+function wrapSingleLine(line, maxCols) {
+  const out = [];
+  let rest = line.trimEnd();
+  while (rest.length > maxCols) {
+    const br = findSingleWrapBreak(rest, maxCols);
+    out.push(rest.slice(0, br).trimEnd());
+    rest = rest.slice(br).trimStart();
+  }
+  if (rest.length > 0 || out.length === 0) out.push(rest);
+  return out;
+}
+
+function wrapChordSheetText(text, maxCols) {
+  const source = String(text == null ? '' : text).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  if (!maxCols || maxCols < 12) return source;
+
+  const lines = source.split('\n');
+  const out = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const next = i + 1 < lines.length ? lines[i + 1] : null;
+    const isSectionOnly = next !== null && /^\[[^\]]+\]$/.test(next.trim());
+    const isPaired = next !== null &&
+      line.trim() !== '' &&
+      next.trim() !== '' &&
+      isChordLine(line) &&
+      !isChordLine(next) &&
+      !isSectionOnly;
+
+    if (isPaired) {
+      if (Math.max(line.length, next.length) > maxCols) {
+        out.push(...wrapPairedLines(line, next, maxCols));
+      } else {
+        out.push(line, next);
+      }
+      i += 2;
+      continue;
+    }
+
+    if (line.length > maxCols) {
+      out.push(...wrapSingleLine(line, maxCols));
+    } else {
+      out.push(line);
+    }
+    i += 1;
+  }
+
+  return out.join('\n');
+}
+
 // Render formatted chord sheet with highlights
 function formatChordSheet(text, semitones) {
   const lines = String(text == null ? '' : text).split('\n');
@@ -2437,9 +2574,9 @@ function openSongViewer(songId, fromRoteiro = false, options = {}) {
     navArea.style.display = 'none';
   }
 
-  updateViewerChords();
   updatePartituraButtonVisibility(song);
   showPartituraMode(false);
+  updateViewerChords();
   updateLyricsOnlyButton();
   closeKeyPopover();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2556,7 +2693,9 @@ function printCurrentSong() {
 
   const currentKey = getCurrentDisplayedKey(song.originalKey || 'C');
   const sheet = document.getElementById('chord-sheet-display');
-  const sheetHtml = sheet ? sheet.innerHTML : formatChordSheet(song.content || '', semitoneDelta);
+  const sheetHtml = viewerLyricsOnly && sheet
+    ? sheet.innerHTML
+    : formatChordSheet(song.content || '', semitoneDelta);
   const capo = song.capo && song.capo !== 'Sem capotraste' ? ` · ${escapeHtml(song.capo)}` : '';
   const notes = song.notes ? `<div class="print-notes"><b>Obs:</b> ${escapeHtml(song.notes)}</div>` : '';
 
@@ -2725,12 +2864,16 @@ function showPartituraMode(show) {
     if (activePartituraIndex >= list.length) activePartituraIndex = 0;
     renderActivePartitura();
   } else {
+    const wasHidden = chordBox && chordBox.style.display === 'none';
     if (chordBox) chordBox.style.display = 'block';
     if (controlBar) controlBar.style.display = 'flex';
     if (panel) panel.style.display = 'none';
     if (btn) {
       btn.classList.remove('active');
       btn.innerHTML = `<span>Partitura${list.length > 1 ? ` (${list.length})` : ''}</span>`;
+    }
+    if (wasHidden && activeSongId && typeof updateViewerChords === 'function') {
+      updateViewerChords();
     }
   }
 }
@@ -3092,6 +3235,36 @@ function updateSaveKeyButton(song) {
   btn.style.display = 'inline-flex';
 }
 
+let lastChordSheetMaxCols = 0;
+let chordResizeTimer = null;
+
+function getChordSheetMaxCols() {
+  const container = document.getElementById('chord-container-box');
+  const sheetEl = document.getElementById('chord-sheet-display');
+  if (!container || !sheetEl) return 0;
+
+  const containerStyle = window.getComputedStyle(container);
+  const padLeft = parseFloat(containerStyle.paddingLeft) || 0;
+  const padRight = parseFloat(containerStyle.paddingRight) || 0;
+  const innerWidth = container.clientWidth - padLeft - padRight;
+  if (innerWidth <= 0) return 0;
+
+  const currentFontPx = getViewerFontSizePx();
+  const sample = document.createElement('span');
+  sample.style.fontFamily = window.getComputedStyle(sheetEl).fontFamily || 'monospace';
+  sample.style.fontSize = `${currentFontPx}px`;
+  sample.style.position = 'absolute';
+  sample.style.visibility = 'hidden';
+  sample.style.whiteSpace = 'pre';
+  sample.textContent = '0000000000';
+  document.body.appendChild(sample);
+  const charWidth = sample.getBoundingClientRect().width / 10;
+  document.body.removeChild(sample);
+
+  if (!charWidth || charWidth <= 0) return 0;
+  return Math.max(20, Math.floor(innerWidth / charWidth) - 1);
+}
+
 function updateViewerChords() {
   const song = songs.find(s => s.id === activeSongId);
   if (!song) return;
@@ -3107,15 +3280,34 @@ function updateViewerChords() {
   const sheetEl = document.getElementById('chord-sheet-display');
   const container = document.getElementById('chord-container-box');
   const viewerEl = document.getElementById('view-viewer');
-  if (viewerLyricsOnly) {
-    sheetEl.innerHTML = formatLyricsSheet(extractLyricsOnly(song.content));
-  } else {
-    sheetEl.innerHTML = formatChordSheet(song.content, semitoneDelta);
-  }
   if (container) container.classList.toggle('lyrics-mode', viewerLyricsOnly);
   if (viewerEl) viewerEl.classList.toggle('lyrics-mode', viewerLyricsOnly);
   sheetEl.style.fontSize = `${getViewerFontSizePx()}px`;
+
+  if (viewerLyricsOnly) {
+    lastChordSheetMaxCols = 0;
+    sheetEl.innerHTML = formatLyricsSheet(extractLyricsOnly(song.content));
+  } else {
+    const maxCols = getChordSheetMaxCols();
+    lastChordSheetMaxCols = maxCols;
+    const transposed = semitoneDelta !== 0
+      ? transposeChordSheetText(song.content, semitoneDelta)
+      : String(song.content == null ? '' : song.content);
+    const displayText = maxCols > 0 ? wrapChordSheetText(transposed, maxCols) : transposed;
+    sheetEl.innerHTML = formatChordSheet(displayText, 0);
+  }
 }
+
+window.addEventListener('resize', () => {
+  if (!document.body.classList.contains('in-viewer') || viewerPartituraMode || viewerLyricsOnly) return;
+  clearTimeout(chordResizeTimer);
+  chordResizeTimer = setTimeout(() => {
+    const nextMaxCols = getChordSheetMaxCols();
+    if (nextMaxCols > 0 && nextMaxCols !== lastChordSheetMaxCols) {
+      updateViewerChords();
+    }
+  }, 120);
+});
 
 // Transpose buttons & direct selector
 function changeKey(semitones) {
@@ -3203,7 +3395,11 @@ async function saveCurrentKeyPermanently() {
 function changeFontSize(delta) {
   fontSize = Math.max(11, Math.min(26, fontSize + delta));
   localStorage.setItem(PREF_FONT_SIZE_KEY, String(fontSize));
-  document.getElementById('chord-sheet-display').style.fontSize = `${getViewerFontSizePx()}px`;
+  if (activeSongId) {
+    updateViewerChords();
+  } else {
+    document.getElementById('chord-sheet-display').style.fontSize = `${getViewerFontSizePx()}px`;
+  }
 }
 
 // Auto Scroll
