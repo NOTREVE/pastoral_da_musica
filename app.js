@@ -1888,12 +1888,15 @@ function formatChordSheet(text, semitones) {
 
     // Section headers like [Intro] C G Am F
     if (line.includes('[') && line.includes(']')) {
-      return safeLine.replace(/\[([^\]]+)\]/g, (m, content) => {
-        return `<span style="color:var(--text-muted);font-weight:bold;">[${content}]</span>`;
-      }).replace(chordRegex, match => {
-        let transposed = transposeChordToken(match, semitones);
-        return `<span class="chord-token">${escapeHtml(transposed)}</span>`;
-      });
+      return safeLine.split(/(\[[^\]]+\])/g).map(part => {
+        if (/^\[[^\]]+\]$/.test(part)) {
+          return `<span class="section-token" style="color:var(--text-muted);font-weight:bold;">${part}</span>`;
+        }
+        return part.replace(chordRegex, match => {
+          let transposed = transposeChordToken(match, semitones);
+          return `<span class="chord-token">${escapeHtml(transposed)}</span>`;
+        });
+      }).join('');
     }
 
     if (isChordLine(line)) {
@@ -2768,11 +2771,15 @@ function buildRoteiroPrintHtml(active) {
   const moments = MOMENTOS_MISSA.filter(m => m !== 'Outro' && m !== 'Cântico Mariano');
   const summarySections = [];
   const cifraSections = [];
+  let totalSongs = 0;
+  let filledMoments = 0;
 
   moments.forEach(moment => {
     const ids = getEscalaMomentSongIds(active.songs, moment);
     const resolved = ids.map(id => songs.find(s => s.id === id)).filter(Boolean);
     if (resolved.length === 0) return;
+    filledMoments += 1;
+    totalSongs += resolved.length;
 
     const songRows = resolved.map(song => {
       const capo = song.capo && song.capo !== 'Sem capotraste' ? `<span class="print-capo">[${escapeHtml(song.capo)}]</span>` : '';
@@ -2801,10 +2808,12 @@ function buildRoteiroPrintHtml(active) {
       const sheetHtml = formatChordSheet(wrapped, 0);
       cifraSections.push(`
         <section class="print-cifra">
-          <div class="print-cifra-moment">${escapeHtml(momentLabel)}</div>
-          <h2>${escapeHtml(song.title)}</h2>
-          <div class="print-sub">${escapeHtml(song.artist || 'Música Litúrgica')} · Tom: <b>${escapeHtml(song.originalKey || 'C')}</b>${capo}</div>
-          ${notes}
+          <div class="print-cifra-head">
+            <div class="print-cifra-moment">${escapeHtml(momentLabel)}</div>
+            <h2>${escapeHtml(song.title)}</h2>
+            <div class="print-sub">${escapeHtml(song.artist || 'Música Litúrgica')} · Tom: <b>${escapeHtml(song.originalKey || 'C')}</b>${capo}</div>
+            ${notes}
+          </div>
           <pre class="print-chords">${sheetHtml}</pre>
         </section>
       `);
@@ -2813,12 +2822,15 @@ function buildRoteiroPrintHtml(active) {
 
   const dayName = getDayOfWeekName(active.date);
   const formattedDate = formatEscalaDate(active.date);
+  const countLabel = totalSongs > 0
+    ? ` <span class="print-count">· ${totalSongs} ${totalSongs === 1 ? 'música' : 'músicas'} em ${filledMoments} ${filledMoments === 1 ? 'momento' : 'momentos'}</span>`
+    : '';
   return `
     <div class="print-doc">
       <h1>${escapeHtml(active.title)}</h1>
       <div class="print-sub">${escapeHtml(dayName ? dayName + ', ' : '')}${formattedDate}${active.time ? ' às ' + escapeHtml(active.time) : ''} · ${escapeHtml(active.tempoLiturgico || 'Tempo Comum')}</div>
       ${active.notes ? `<div class="print-notes"><b>Equipe / Obs:</b> ${escapeHtml(active.notes)}</div>` : ''}
-      <h2>Repertório da Celebração</h2>
+      <h2>Repertório da Celebração${countLabel}</h2>
       ${summarySections.join('') || '<p>Nenhuma música definida para esta celebração.</p>'}
       ${cifraSections.join('')}
     </div>

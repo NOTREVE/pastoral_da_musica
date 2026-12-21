@@ -1967,6 +1967,8 @@ div[style*="bottom: 0px"]:not(nav):not(footer) {
     background: #ffffff !important;
     color: #000000 !important;
     font-family: Arial, Helvetica, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   #print-area,
@@ -2017,11 +2019,27 @@ div[style*="bottom: 0px"]:not(nav):not(footer) {
     margin: 0;
     font-family: "Courier New", Courier, monospace;
     font-size: 9.5pt;
-    line-height: 1.35;
+    line-height: 1.45;
   }
 
+  /* Acordes em laranja e marcações de seção em cinza-azulado para facilitar a leitura no papel */
   #print-area .print-chords .chord-token {
+    color: #9C4A1E !important;
     font-weight: 700;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #print-area .print-chords .section-token {
+    color: #4F6272 !important;
+    font-weight: 700;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #print-area .print-count {
+    font-size: 10pt;
+    font-weight: 400;
   }
 
   #print-area .print-moment {
@@ -2059,14 +2077,28 @@ div[style*="bottom: 0px"]:not(nav):not(footer) {
     margin-bottom: 1mm;
   }
 
-  #print-area .print-cifra h2 {
+  #print-area .print-cifra-head {
+    border-left: 2.5px solid #9C4A1E;
+    padding-left: 3mm;
+    margin-bottom: 3mm;
+    page-break-after: avoid;
+    break-after: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #print-area .print-cifra-head h2 {
     font-size: 16pt;
     margin: 0 0 1.5mm;
     padding-bottom: 1mm;
   }
 
-  #print-area .print-cifra .print-sub {
-    margin-bottom: 3mm;
+  #print-area .print-cifra-head .print-sub {
+    margin-bottom: 0;
+  }
+
+  #print-area .print-cifra-head .print-notes {
+    margin: 1.5mm 0 0;
   }
 
   #print-area .print-cifra .print-chords {

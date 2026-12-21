@@ -234,6 +234,13 @@ test('atalho de próxima missa ignora missas concluídas', () => {
   assert.equal(result, 'futura');
 });
 
+test('formatChordSheet destaca seções e acordes sem quebrar o texto da seção', () => {
+  const html = evaluate('formatChordSheet("[Final] F  C\\nF        C\\nLetra da música", 0)');
+  assert.match(html, /<span class="section-token" style="color:var\(--text-muted\);font-weight:bold;">\[Final\]<\/span>/);
+  assert.equal((html.match(/class="chord-token"/g) || []).length, 4);
+  assert.match(html, /Letra da música/);
+});
+
 test('impressão do roteiro inclui resumo e cifras completas', () => {
   const result = evaluate(`(() => {
     const prev = songs;
@@ -249,8 +256,11 @@ test('impressão do roteiro inclui resumo e cifras completas', () => {
     return html;
   })()`);
   assert.match(result, /Repertório da Celebração/);
+  assert.match(result, /3 músicas em 2 momentos/);
   assert.equal((result.match(/class="print-cifra"/g) || []).length, 3);
+  assert.equal((result.match(/class="print-cifra-head"/g) || []).length, 3);
   assert.match(result, /class="print-chords"/);
+  assert.match(result, /<span class="section-token"[^>]*>\[Intro\]<\/span>/);
   assert.match(result, /Tom: <b>G<\/b>/);
   assert.match(result, /Tom: <b>Am<\/b>/);
   assert.match(result, /Louvor \/ Adoração \(2\/2\)/);

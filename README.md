@@ -40,7 +40,7 @@ Você pode abrir de duas formas simples:
 - Na aba **"📋 Roteiro da Missa"**, defina a música de cada momento com antecedência.
 - Toque em **"▶ Iniciar Modo Missa"**: o app abre a primeira música (Entrada) e adiciona os botões `◀ Anterior` e `Próxima ▶` para você navegar durante a missa sem precisar ficar buscando no índice.
 - **Missa concluída:** depois que o dia/horário da missa passa, Coordenação/ADM pode marcar a celebração como concluída pelo botão **"Missa concluída"**. Ela fica verde no calendário e no roteiro; depois disso fica somente para consulta (músicas usadas e tons), sem iniciar o Modo Missa nem abrir cifras. Pode ser reaberta se precisar.
-- **Imprimir / PDF:** imprime o roteiro da celebração com o resumo (músicas e tons) e as cifras completas de cada música em páginas separadas.
+- **Imprimir / PDF:** imprime o roteiro da celebração com o resumo (músicas e tons) e as cifras completas de cada música em páginas separadas, com acordes em laranja e marcações de seção destacadas para facilitar a leitura.
 
 ### 5. Compartilhar com Todos os Integrantes
 - **Exportar:** Na aba **"☁️ Compartilhar"**, clique em *Baixar Arquivo de Repertório (.json)* e envie no grupo do WhatsApp da banda.
