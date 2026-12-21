@@ -2577,6 +2577,13 @@ function openSongViewer(songId, fromRoteiro = false, options = {}) {
   const song = songs.find(s => s.id === songId);
   if (!song) return;
 
+  // Missa concluída fica somente para consulta (músicas e tons), sem abrir cifras pelo Roteiro.
+  const activeForGuard = getActiveEscala();
+  if ((fromRoteiro || currentMainTab === 'roteiro') && activeForGuard && !canPlayEscala(activeForGuard)) {
+    showToast('Missa concluída: somente consulta das músicas e tons.');
+    return;
+  }
+
   const viewerAlreadyOpen = document.body.classList.contains('in-viewer');
   if (appHistoryReady && !isApplyingHistory && !options.skipHistory) {
     const overrides = { viewer: songId, fromRoteiro: Boolean(fromRoteiro), modal: null };
@@ -3532,6 +3539,11 @@ function isEscalaCompleted(escala) {
     escala.completed === '1' || escala.completed === 'true';
 }
 
+// Missa concluída fica somente para consulta (músicas e tons): não inicia Modo Missa nem abre cifras.
+function canPlayEscala(escala) {
+  return Boolean(escala) && !isEscalaCompleted(escala);
+}
+
 // A missa pode ser marcada como concluída depois que o dia/horário dela passou.
 function isEscalaPast(escala, now = new Date()) {
   if (!escala || !parseIsoDate(escala.date)) return false;
@@ -3816,6 +3828,11 @@ function renderRoteiro() {
   }
 
   // Active escala exists
+  const completedActive = isEscalaCompleted(activeEscala);
+  const canOpenSongs = canPlayEscala(activeEscala);
+  const startBtn = document.getElementById('btn-start-roteiro-live');
+  if (startBtn) startBtn.style.display = canOpenSongs ? 'inline-flex' : 'none';
+
   if (actionsEl) actionsEl.style.display = 'flex';
   updateEscalaCompletedButton(activeEscala);
 
@@ -3831,7 +3848,6 @@ function renderRoteiro() {
   const escalaSongs = activeEscala.songs || {};
 
   // 2. Render Active Escala Details Header Card
-  const completedActive = isEscalaCompleted(activeEscala);
   if (detailsEl) {
     const fDate = formatEscalaDate(activeEscala.date);
     const dayName = getDayOfWeekName(activeEscala.date);
@@ -3855,6 +3871,7 @@ function renderRoteiro() {
           ${countFilled} de ${totalMoments} momentos
         </div>
       </div>
+      ${completedActive ? `<div class="escala-completed-note">Missa concluída — somente consulta das músicas e tons.</div>` : ''}
       ${activeEscala.notes ? `
         <div style="font-size:0.82rem; color:var(--text-muted); border-top:1px dashed var(--border-color); padding-top:0.4rem; margin-top:0.4rem;">
           <b>Equipe / Obs:</b> ${escapeHtml(activeEscala.notes)}
@@ -3864,7 +3881,8 @@ function renderRoteiro() {
   }
 
   // 3. Render Song Moment Cards for the Active Escala
-  const editable = canEditContent();
+  // Em missa concluída fica somente leitura: mostra músicas e tons, sem abrir cifras nem editar.
+  const editable = canEditContent() && canOpenSongs;
 
   container.innerHTML = momentsToInclude.map(moment => {
     const isMulti = moment === MULTI_SONG_MOMENT;
@@ -3883,7 +3901,7 @@ function renderRoteiro() {
               <div class="roteiro-multi-list">
                 ${selectedSongs.map((s, idx) => `
                   <div class="roteiro-multi-item">
-                    <div class="roteiro-multi-item-info" role="button" tabindex="0" onclick="openSongViewer(${jsArg(s.id)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" style="cursor:pointer;">
+                    <div class="roteiro-multi-item-info" ${canOpenSongs ? `role="button" tabindex="0" onclick="openSongViewer(${jsArg(s.id)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" style="cursor:pointer;"` : ''}>
                       <span style="color:var(--text-muted); font-size:0.78rem;">${idx + 1}.</span>
                       <span style="color:var(--text-main); font-weight:700;">${escapeHtml(s.title)}</span>
                       <span class="badge badge-key">${escapeHtml(s.originalKey)}</span>
@@ -3913,7 +3931,7 @@ function renderRoteiro() {
     return `
       <div class="roteiro-card">
         <div class="roteiro-moment-name">${moment}</div>
-        <div class="roteiro-song-selected" ${selectedSong ? `role="button" tabindex="0" onclick="openSongViewer(${jsArg(selectedSong.id)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" style="cursor:pointer;"` : ''}>
+        <div class="roteiro-song-selected" ${selectedSong && canOpenSongs ? `role="button" tabindex="0" onclick="openSongViewer(${jsArg(selectedSong.id)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" style="cursor:pointer;"` : ''}>
           ${selectedSong ? `
             <span style="color:var(--text-main); font-weight:700;">${escapeHtml(selectedSong.title)}</span>
             <span class="badge badge-key" style="margin-left:0.5rem;">${escapeHtml(selectedSong.originalKey)}</span>
@@ -4304,6 +4322,10 @@ function startRoteiroLive() {
   const active = getActiveEscala();
   if (!active) {
     showToast('Nenhuma missa agendada! Agende uma celebração primeiro.');
+    return;
+  }
+  if (!canPlayEscala(active)) {
+    showToast('Esta missa já foi concluída. Reabra a missa para iniciar o Modo Missa.');
     return;
   }
 

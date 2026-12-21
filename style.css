@@ -393,6 +393,13 @@ main {
   border-left-color: var(--success);
 }
 
+.escala-completed-note {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--success);
+  margin-top: 0.35rem;
+}
+
 .badge-concluida {
   color: var(--success);
   font-weight: 700;

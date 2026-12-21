@@ -212,6 +212,14 @@ test('missa só pode ser concluída depois de passar e fica marcada', () => {
   assert.equal(evaluate('sanitizeEscalaRecord({ title: "Missa", date: "2026-12-20" }).completed'), false);
 });
 
+test('missa concluída fica somente para consulta e não pode ser executada', () => {
+  assert.equal(evaluate('canPlayEscala({ completed: true })'), false);
+  assert.equal(evaluate('canPlayEscala({ completed: "1" })'), false);
+  assert.equal(evaluate('canPlayEscala({ completed: false })'), true);
+  assert.equal(evaluate('canPlayEscala({})'), true);
+  assert.equal(evaluate('canPlayEscala(null)'), false);
+});
+
 test('atalho de próxima missa ignora missas concluídas', () => {
   const result = evaluate(`(() => {
     const prev = escalas;
