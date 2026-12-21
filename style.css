@@ -2045,6 +2045,33 @@ div[style*="bottom: 0px"]:not(nav):not(footer) {
   #print-area .print-capo {
     font-style: italic;
   }
+
+  #print-area .print-cifra {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  #print-area .print-cifra-moment {
+    font-size: 9pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 1mm;
+  }
+
+  #print-area .print-cifra h2 {
+    font-size: 16pt;
+    margin: 0 0 1.5mm;
+    padding-bottom: 1mm;
+  }
+
+  #print-area .print-cifra .print-sub {
+    margin-bottom: 3mm;
+  }
+
+  #print-area .print-cifra .print-chords {
+    overflow: visible;
+  }
 }
 
 /* Responsivo / celular */

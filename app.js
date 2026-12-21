@@ -2761,18 +2761,18 @@ function printCurrentSong() {
   runPrintDocument(html, `${song.title} - Cifras EJC`);
 }
 
-function printRoteiro() {
-  const active = getActiveEscala();
-  if (!active) {
-    showToast('Nenhuma missa agendada para imprimir.');
-    return;
-  }
+const PRINT_CHORD_SHEET_COLS = 88;
 
+// Monta o HTML do roteiro impresso: resumo com músicas/tons + cifras completas em páginas separadas.
+function buildRoteiroPrintHtml(active) {
   const moments = MOMENTOS_MISSA.filter(m => m !== 'Outro' && m !== 'Cântico Mariano');
-  const sections = moments.map(moment => {
+  const summarySections = [];
+  const cifraSections = [];
+
+  moments.forEach(moment => {
     const ids = getEscalaMomentSongIds(active.songs, moment);
     const resolved = ids.map(id => songs.find(s => s.id === id)).filter(Boolean);
-    if (resolved.length === 0) return '';
+    if (resolved.length === 0) return;
 
     const songRows = resolved.map(song => {
       const capo = song.capo && song.capo !== 'Sem capotraste' ? `<span class="print-capo">[${escapeHtml(song.capo)}]</span>` : '';
@@ -2785,27 +2785,54 @@ function printRoteiro() {
       `;
     }).join('');
 
-    return `
+    summarySections.push(`
       <div class="print-moment">
         <h3>${escapeHtml(moment)}</h3>
         ${songRows}
       </div>
-    `;
-  }).filter(Boolean).join('');
+    `);
+
+    resolved.forEach((song, idx) => {
+      const momentLabel = resolved.length > 1 ? `${moment} (${idx + 1}/${resolved.length})` : moment;
+      const capo = song.capo && song.capo !== 'Sem capotraste' ? ` · ${escapeHtml(song.capo)}` : '';
+      const notes = song.notes ? `<div class="print-notes"><b>Obs:</b> ${escapeHtml(song.notes)}</div>` : '';
+      const content = String(song.content || '');
+      const wrapped = wrapChordSheetText(content, PRINT_CHORD_SHEET_COLS);
+      const sheetHtml = formatChordSheet(wrapped, 0);
+      cifraSections.push(`
+        <section class="print-cifra">
+          <div class="print-cifra-moment">${escapeHtml(momentLabel)}</div>
+          <h2>${escapeHtml(song.title)}</h2>
+          <div class="print-sub">${escapeHtml(song.artist || 'Música Litúrgica')} · Tom: <b>${escapeHtml(song.originalKey || 'C')}</b>${capo}</div>
+          ${notes}
+          <pre class="print-chords">${sheetHtml}</pre>
+        </section>
+      `);
+    });
+  });
 
   const dayName = getDayOfWeekName(active.date);
   const formattedDate = formatEscalaDate(active.date);
-  const html = `
+  return `
     <div class="print-doc">
       <h1>${escapeHtml(active.title)}</h1>
       <div class="print-sub">${escapeHtml(dayName ? dayName + ', ' : '')}${formattedDate}${active.time ? ' às ' + escapeHtml(active.time) : ''} · ${escapeHtml(active.tempoLiturgico || 'Tempo Comum')}</div>
       ${active.notes ? `<div class="print-notes"><b>Equipe / Obs:</b> ${escapeHtml(active.notes)}</div>` : ''}
       <h2>Repertório da Celebração</h2>
-      ${sections || '<p>Nenhuma música definida para esta celebração.</p>'}
+      ${summarySections.join('') || '<p>Nenhuma música definida para esta celebração.</p>'}
+      ${cifraSections.join('')}
     </div>
   `;
+}
 
-  runPrintDocument(html, `${active.title} - Roteiro`);
+function printRoteiro() {
+  const active = getActiveEscala();
+  if (!active) {
+    showToast('Nenhuma missa agendada para imprimir.');
+    return;
+  }
+
+  runPrintDocument(buildRoteiroPrintHtml(active), `${active.title} - Roteiro`);
 }
 
 // ==========================================
@@ -4363,81 +4390,6 @@ function prevRoteiroSong() {
     currentRoteiroIndex--;
     saveModoMissaSession();
     openSongViewer(activeRoteiroOrder[currentRoteiroIndex].songId, true, { replaceHistory: true });
-  }
-}
-
-function getEscalaSyncUrl(active) {
-  const baseHref = window.location.origin + window.location.pathname;
-  if (!active || !active.id) return baseHref;
-  return `${baseHref}?missa=${encodeURIComponent(active.id)}`;
-}
-
-function copyEscalaLink() {
-  const active = getActiveEscala();
-  if (!active) {
-    showToast('Nenhuma celebração selecionada!');
-    return;
-  }
-  const syncUrl = getEscalaSyncUrl(active);
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(syncUrl);
-    showToast('Link copiado! Envie no WhatsApp para os músicos salvarem no aparelho.');
-  } else {
-    alert('Copie o link: ' + syncUrl);
-  }
-}
-
-function shareRoteiroWhatsApp() {
-  const active = getActiveEscala();
-  if (!active) {
-    showToast('Nenhuma missa agendada para compartilhar!');
-    return;
-  }
-
-  const formattedDate = formatEscalaDate(active.date);
-  const dayName = getDayOfWeekName(active.date);
-  const syncUrl = getEscalaSyncUrl(active);
-
-  let text = `⛪ *PASTORAL DA MÚSICA - EJC GLÓRIA DO GOITÁ*\n`;
-  text += `📋 *ESCALA DA CELEBRAÇÃO*\n\n`;
-  text += `✨ *${active.title}*\n`;
-  text += `📅 *Data:* ${dayName ? dayName + ', ' : ''}${formattedDate}\n`;
-  if (active.time) text += `⏰ *Horário:* ${active.time}\n`;
-  if (active.tempoLiturgico) text += `💜 *Tempo Litúrgico:* ${active.tempoLiturgico}\n`;
-  if (active.notes) text += `👥 *Equipe:* ${active.notes}\n`;
-  text += `\n─────────────────────\n*MÚSICAS DA MISSA:*\n─────────────────────\n`;
-
-  let count = 0;
-  for (let m of MOMENTOS_MISSA) {
-    const ids = getEscalaMomentSongIds(active.songs, m);
-    const resolved = ids.map(id => songs.find(x => x.id === id)).filter(Boolean);
-    if (resolved.length === 1) {
-      const s = resolved[0];
-      text += `\n🎵 *${m}:*\n   👉 *${s.title}* (Tom: *${s.originalKey}*)${s.capo && s.capo !== 'Sem capotraste' ? ' [' + s.capo + ']' : ''}\n`;
-      count++;
-    } else if (resolved.length > 1) {
-      text += `\n🎵 *${m}:*\n`;
-      resolved.forEach((s, idx) => {
-        text += `   ${idx + 1}. *${s.title}* (Tom: *${s.originalKey}*)${s.capo && s.capo !== 'Sem capotraste' ? ' [' + s.capo + ']' : ''}\n`;
-        count++;
-      });
-    }
-  }
-
-  if (count === 0) {
-    showToast('Ainda não há músicas definidas para esta celebração!');
-    return;
-  }
-
-  text += `\n─────────────────────\n`;
-  text += `📲 *Toque no link abaixo para abrir e salvar esta escala no seu celular:*\n`;
-  text += `${syncUrl}\n`;
-
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(text);
-    showToast('Escala com link copiada. Cole no grupo do WhatsApp.');
-  } else {
-    alert(text);
   }
 }
 

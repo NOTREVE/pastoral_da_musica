@@ -40,7 +40,7 @@ Você pode abrir de duas formas simples:
 - Na aba **"📋 Roteiro da Missa"**, defina a música de cada momento com antecedência.
 - Toque em **"▶ Iniciar Modo Missa"**: o app abre a primeira música (Entrada) e adiciona os botões `◀ Anterior` e `Próxima ▶` para você navegar durante a missa sem precisar ficar buscando no índice.
 - **Missa concluída:** depois que o dia/horário da missa passa, Coordenação/ADM pode marcar a celebração como concluída pelo botão **"Missa concluída"**. Ela fica verde no calendário e no roteiro; depois disso fica somente para consulta (músicas usadas e tons), sem iniciar o Modo Missa nem abrir cifras. Pode ser reaberta se precisar.
-- Botão **"Copiar p/ WhatsApp"**: cria um resumo organizado para mandar no grupo da paróquia/banda.
+- **Imprimir / PDF:** imprime o roteiro da celebração com o resumo (músicas e tons) e as cifras completas de cada música em páginas separadas.
 
 ### 5. Compartilhar com Todos os Integrantes
 - **Exportar:** Na aba **"☁️ Compartilhar"**, clique em *Baixar Arquivo de Repertório (.json)* e envie no grupo do WhatsApp da banda.
@@ -48,7 +48,7 @@ Você pode abrir de duas formas simples:
 
 ### 6. Novidades da Versão 1.1
 - **Compartilhar cifra (Coordenação/ADM):** botão no visualizador gera um link direto (`?song=...`) para enviar à equipe.
-- **Imprimir / Salvar PDF:** cifra e roteiro da missa com layout limpo, em fundo branco e sem menus.
+- **Imprimir / Salvar PDF:** cifra e roteiro da missa com layout limpo, em fundo branco e sem menus — o roteiro inclui o resumo das músicas/tons e as cifras completas de cada música.
 - **Duplicar celebração:** copia a escala inteira (data, horário, equipe e repertório) para uma nova data.
 - **Calendário litúrgico automático:** ao escolher a data de uma celebração, o app sugere o tempo litúrgico e a cor (Advento, Natal, Quaresma, Páscoa/Pentecostes, Tempo Comum e Festas).
 

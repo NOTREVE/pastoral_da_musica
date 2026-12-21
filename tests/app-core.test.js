@@ -234,6 +234,30 @@ test('atalho de próxima missa ignora missas concluídas', () => {
   assert.equal(result, 'futura');
 });
 
+test('impressão do roteiro inclui resumo e cifras completas', () => {
+  const result = evaluate(`(() => {
+    const prev = songs;
+    songs = [
+      { id: 's1', title: 'Música Um', artist: 'Artista', originalKey: 'G', capo: 'Sem capotraste', notes: '', content: '[Intro] G  D\\nG        D\\nLetra da música' },
+      { id: 's2', title: 'Música Dois', artist: 'Artista 2', originalKey: 'Am', capo: 'Capotraste na 2ª casa', notes: 'Obs', content: 'Am  F\\nOutra letra' }
+    ];
+    const html = buildRoteiroPrintHtml({
+      id: 'e1', title: 'Missa Teste', date: '2026-12-20', time: '19:30', tempoLiturgico: 'Advento', notes: 'Equipe',
+      songs: { Entrada: 's1', 'Louvor / Adoração': ['s2', 's1'] }
+    });
+    songs = prev;
+    return html;
+  })()`);
+  assert.match(result, /Repertório da Celebração/);
+  assert.equal((result.match(/class="print-cifra"/g) || []).length, 3);
+  assert.match(result, /class="print-chords"/);
+  assert.match(result, /Tom: <b>G<\/b>/);
+  assert.match(result, /Tom: <b>Am<\/b>/);
+  assert.match(result, /Louvor \/ Adoração \(2\/2\)/);
+  assert.match(result, /chord-token/);
+  assert.match(result, /Letra da música/);
+});
+
 test('helpers de data e liturgia', () => {
   assert.equal(evaluate('formatEscalaDate("2026-12-08")'), '08/12/2026');
   assert.equal(evaluate('getDayOfWeekName("2026-12-08")'), 'Terça-feira');
