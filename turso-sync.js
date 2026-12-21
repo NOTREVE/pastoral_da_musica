@@ -8,7 +8,8 @@ const OUTBOX_KEY = 'turso_outbox';
 
 // Partituras padrão antigas (exemplos ou versão com 2 páginas) que podem ser
 // substituídas pelas versões simplificadas atuais; personalizadas são mantidas.
-const LEGACY_DEFAULT_PARTITURAS = {
+// (Prefixos TURSO_ para não colidir com os nomes globais de app.js.)
+const TURSO_LEGACY_DEFAULT_PARTITURAS = {
   'ejc-1': [
     ['./partituras/vamos-celebrar-p1.svg', './partituras/vamos-celebrar-p2.svg', './partituras/vamos-celebrar.pdf']
   ],
@@ -21,11 +22,11 @@ const LEGACY_DEFAULT_PARTITURAS = {
   ]
 };
 
-function shouldReplaceRemotePartituras(songId, list) {
+function tursoShouldReplacePartituras(songId, list) {
   if (!Array.isArray(list) || list.length === 0) return true;
   const urls = list.map(p => String((p && (p.url || p.fileName)) || ''));
   if (urls.every(url => /(^|\/)partitura-exemplo-[^/]+\.svg$/i.test(url))) return true;
-  const legacySets = LEGACY_DEFAULT_PARTITURAS[songId] || [];
+  const legacySets = TURSO_LEGACY_DEFAULT_PARTITURAS[songId] || [];
   return legacySets.some(set => set.length === urls.length && set.every((url, idx) => url === urls[idx]));
 }
 
@@ -411,7 +412,7 @@ class TursoSync {
         const mergedRemote = [...remoteSongs, ...missingDefaults].map(rs => {
           const def = defaultsById.get(rs.id);
           if (def && Array.isArray(def.partituras) && def.partituras.length > 0 &&
-              shouldReplaceRemotePartituras(rs.id, rs.partituras)) {
+              tursoShouldReplacePartituras(rs.id, rs.partituras)) {
             return { ...rs, partituras: def.partituras };
           }
           return rs;
