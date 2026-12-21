@@ -31,11 +31,15 @@ function buildUpsertSongStmt(song, now) {
   };
 }
 
+function isEscalaCompletedFlag(value) {
+  return value === true || value === 1 || value === '1' || value === 'true';
+}
+
 function buildUpsertEscalaStmt(escala, now) {
   return {
     sql: `INSERT OR REPLACE INTO escalas
-          (id, title, date, time, tempoLiturgico, notes, songs, updated_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?);`,
+          (id, title, date, time, tempoLiturgico, notes, songs, completed, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);`,
     args: [
       String(escala.id),
       String(escala.title || ''),
@@ -44,6 +48,7 @@ function buildUpsertEscalaStmt(escala, now) {
       String(escala.tempoLiturgico || ''),
       String(escala.notes || ''),
       JSON.stringify(escala.songs || {}),
+      isEscalaCompletedFlag(escala.completed) ? 1 : 0,
       now
     ]
   };
@@ -100,6 +105,7 @@ module.exports = async function handler(req, res) {
           tempoLiturgico: r.tempoLiturgico || 'Tempo Comum',
           notes: r.notes || '',
           songs: songsMap,
+          completed: isEscalaCompletedFlag(r.completed),
           updated_at: r.updated_at ? Number(r.updated_at) : Date.now()
         };
       });

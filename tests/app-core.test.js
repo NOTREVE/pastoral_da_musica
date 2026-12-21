@@ -193,6 +193,39 @@ test('hasUnsavedKeyChange detecta alteração de tom temporária', () => {
   evaluate('semitoneDelta = 0; viewerMinorMode = false;');
 });
 
+test('missa só pode ser concluída depois de passar e fica marcada', () => {
+  assert.equal(evaluate('isEscalaCompleted({ completed: true })'), true);
+  assert.equal(evaluate('isEscalaCompleted({ completed: 1 })'), true);
+  assert.equal(evaluate('isEscalaCompleted({ completed: "1" })'), true);
+  assert.equal(evaluate('isEscalaCompleted({ completed: false })'), false);
+  assert.equal(evaluate('isEscalaCompleted({})'), false);
+  assert.equal(evaluate('isEscalaCompleted(null)'), false);
+
+  assert.equal(evaluate('isEscalaPast({ date: "2026-12-20", time: "19:30" }, new Date(2026, 11, 21, 8, 0))'), true);
+  assert.equal(evaluate('isEscalaPast({ date: "2026-12-20", time: "19:30" }, new Date(2026, 11, 20, 19, 29))'), false);
+  assert.equal(evaluate('isEscalaPast({ date: "2026-12-20", time: "19:30" }, new Date(2026, 11, 20, 19, 30))'), true);
+  assert.equal(evaluate('isEscalaPast({ date: "2026-12-20", time: "" }, new Date(2026, 11, 20, 23, 0))'), false);
+  assert.equal(evaluate('isEscalaPast({ date: "2026-12-21", time: "19:30" }, new Date(2026, 11, 20, 23, 0))'), false);
+  assert.equal(evaluate('isEscalaPast({ date: "data-invalida", time: "19:30" }, new Date(2026, 11, 20, 23, 0))'), false);
+
+  assert.equal(evaluate('sanitizeEscalaRecord({ title: "Missa", date: "2026-12-20", completed: true }).completed'), true);
+  assert.equal(evaluate('sanitizeEscalaRecord({ title: "Missa", date: "2026-12-20" }).completed'), false);
+});
+
+test('atalho de próxima missa ignora missas concluídas', () => {
+  const result = evaluate(`(() => {
+    const prev = escalas;
+    escalas = [
+      { id: 'concluida', title: 'Concluída', date: '2026-12-25', time: '19:30', completed: true },
+      { id: 'futura', title: 'Futura', date: '2026-12-28', time: '19:30' }
+    ];
+    const info = getNextMissaShortcutInfo();
+    escalas = prev;
+    return info && info.escala && info.escala.id;
+  })()`);
+  assert.equal(result, 'futura');
+});
+
 test('helpers de data e liturgia', () => {
   assert.equal(evaluate('formatEscalaDate("2026-12-08")'), '08/12/2026');
   assert.equal(evaluate('getDayOfWeekName("2026-12-08")'), 'Terça-feira');

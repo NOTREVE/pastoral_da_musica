@@ -23,6 +23,9 @@
   --chord-bold: 700;
   --danger: #B23A32;
   --success: #3F7A5C;
+  --success-soft: rgba(63, 122, 92, 0.12);
+  --success-border: rgba(63, 122, 92, 0.45);
+  --success-text: #FBF9F4;
   --shadow-sm: 0 1px 2px rgba(18, 25, 33, 0.06);
   --shadow-md: 0 12px 32px rgba(18, 25, 33, 0.15);
 
@@ -57,6 +60,9 @@
   --chord-color: #DE9A63;
   --danger: #DB7B72;
   --success: #7DB592;
+  --success-soft: rgba(125, 181, 146, 0.16);
+  --success-border: rgba(125, 181, 146, 0.45);
+  --success-text: #10161A;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.5);
 
@@ -382,6 +388,37 @@ main {
   margin-bottom: 1rem;
 }
 
+.escala-details-box.is-completed {
+  background-color: var(--success-soft);
+  border-left-color: var(--success);
+}
+
+.badge-concluida {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.badge-concluida::before {
+  content: '✓';
+}
+
+.control-btn.btn-escala-completed {
+  color: var(--success);
+  border-color: var(--success-border);
+  font-weight: 600;
+}
+
+.control-btn.btn-escala-completed:hover {
+  background-color: var(--success-soft);
+  border-color: var(--success);
+}
+
+.control-btn.btn-escala-completed.is-completed {
+  background-color: var(--success-soft);
+  border-color: var(--success);
+  color: var(--success);
+}
+
 .paste-banner-box {
   background-color: var(--bg-input);
   border: 1px solid var(--border-color);
@@ -520,6 +557,28 @@ main {
   color: var(--accent-text);
 }
 
+.calendar-day.has-masses.is-completed {
+  background: var(--success-soft);
+  border-color: var(--success-border);
+  color: var(--success);
+}
+
+.calendar-day.has-masses.is-completed:hover {
+  background: var(--success-soft);
+  border-color: var(--success);
+}
+
+.calendar-day.has-masses.is-completed.is-selected {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--success-text);
+}
+
+.calendar-day.has-masses.is-completed.is-selected .calendar-dot {
+  background-color: var(--success-text);
+  opacity: 0.9;
+}
+
 .calendar-dot {
   width: 4px;
   height: 4px;
@@ -570,6 +629,17 @@ main {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-text);
+}
+
+.calendar-choice-btn.completed {
+  border-color: var(--success-border);
+  color: var(--success);
+}
+
+.calendar-choice-btn.completed.active {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--success-text);
 }
 
 /* Visibilidade por perfil */

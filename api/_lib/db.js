@@ -113,6 +113,7 @@ async function ensureDatabaseSchema() {
       tempoLiturgico TEXT,
       notes TEXT,
       songs TEXT,
+      completed INTEGER DEFAULT 0,
       updated_at INTEGER
     );`,
     `CREATE TABLE IF NOT EXISTS users (
@@ -147,9 +148,10 @@ async function ensureDatabaseSchema() {
   ]);
 
   // Migrate existing tables if new columns weren't present yet
-  const [userColRes, songColRes] = await executePipeline([
+  const [userColRes, songColRes, escalaColRes] = await executePipeline([
     `PRAGMA table_info(users);`,
-    `PRAGMA table_info(songs);`
+    `PRAGMA table_info(songs);`,
+    `PRAGMA table_info(escalas);`
   ]);
   const userCols = parseRows(userColRes);
   if (userCols.length > 0 && !userCols.some(c => c.name === 'encryptedPassword')) {
@@ -158,6 +160,10 @@ async function ensureDatabaseSchema() {
   const songCols = parseRows(songColRes);
   if (songCols.length > 0 && !songCols.some(c => c.name === 'partituras')) {
     await executePipeline([`ALTER TABLE songs ADD COLUMN partituras TEXT;`]);
+  }
+  const escalaCols = parseRows(escalaColRes);
+  if (escalaCols.length > 0 && !escalaCols.some(c => c.name === 'completed')) {
+    await executePipeline([`ALTER TABLE escalas ADD COLUMN completed INTEGER DEFAULT 0;`]);
   }
 
   // Bootstrap initial ADM account if none exists yet

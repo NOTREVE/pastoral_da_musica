@@ -39,6 +39,7 @@ Você pode abrir de duas formas simples:
 ### 4. Montador de Roteiro da Missa
 - Na aba **"📋 Roteiro da Missa"**, defina a música de cada momento com antecedência.
 - Toque em **"▶ Iniciar Modo Missa"**: o app abre a primeira música (Entrada) e adiciona os botões `◀ Anterior` e `Próxima ▶` para você navegar durante a missa sem precisar ficar buscando no índice.
+- **Missa concluída:** depois que o dia/horário da missa passa, Coordenação/ADM pode marcar a celebração como concluída pelo botão **"Missa concluída"**. Ela fica verde no calendário e no roteiro (e pode ser reaberta se precisar).
 - Botão **"Copiar p/ WhatsApp"**: cria um resumo organizado para mandar no grupo da paróquia/banda.
 
 ### 5. Compartilhar com Todos os Integrantes

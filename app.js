@@ -3526,6 +3526,70 @@ function getEscalaMomentSongIds(escalaSongs, moment) {
   return [];
 }
 
+function isEscalaCompleted(escala) {
+  if (!escala) return false;
+  return escala.completed === true || escala.completed === 1 ||
+    escala.completed === '1' || escala.completed === 'true';
+}
+
+// A missa pode ser marcada como concluída depois que o dia/horário dela passou.
+function isEscalaPast(escala, now = new Date()) {
+  if (!escala || !parseIsoDate(escala.date)) return false;
+  const today = formatIsoDate(now);
+  if (escala.date < today) return true;
+  if (escala.date > today) return false;
+  const timeMatch = String(escala.time || '').trim().match(/^(\d{1,2}):(\d{2})/);
+  if (!timeMatch) return false;
+  const nowHM = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+  const timeHM = `${pad2(Number(timeMatch[1]))}:${timeMatch[2]}`;
+  return nowHM >= timeHM;
+}
+
+function updateEscalaCompletedButton(activeEscala) {
+  const btn = document.getElementById('btn-escala-completed');
+  const label = document.getElementById('btn-escala-completed-label');
+  if (!btn) return;
+  if (!activeEscala) {
+    btn.style.display = 'none';
+    return;
+  }
+  const completed = isEscalaCompleted(activeEscala);
+  if (!completed && !isEscalaPast(activeEscala)) {
+    btn.style.display = 'none';
+    return;
+  }
+  btn.style.display = 'inline-flex';
+  btn.classList.toggle('is-completed', completed);
+  if (label) label.textContent = completed ? 'Reabrir missa' : 'Missa concluída';
+  btn.title = completed ? 'Desmarcar como concluída' : 'Marcar esta missa como concluída';
+}
+
+function toggleEscalaCompleted() {
+  if (!requireEditorAccess()) return;
+  const active = getActiveEscala();
+  if (!active) return;
+
+  const completed = isEscalaCompleted(active);
+  if (!completed && !isEscalaPast(active)) {
+    showToast('Só é possível marcar como concluída depois do dia/horário da missa.');
+    return;
+  }
+
+  active.completed = !completed;
+  saveEscalas();
+  if (window.tursoSync) {
+    window.tursoSync.pushEscala(active);
+  }
+  renderRoteiro();
+  showToast(active.completed ? 'Missa marcada como concluída.' : 'Missa reaberta.');
+}
+
+// Atualiza o botão "Missa concluída" quando o horário da missa passa com o app aberto.
+function refreshEscalaCompletedButtonIfNeeded() {
+  if (currentMainTab !== 'roteiro' || document.body.classList.contains('in-viewer')) return;
+  updateEscalaCompletedButton(getActiveEscala());
+}
+
 const CALENDAR_MONTH_NAMES = [
   'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
   'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
@@ -3575,9 +3639,10 @@ function renderEscalaCalendar() {
     if (masses.length > 0) {
       const firstMass = isSelected ? (masses.find(e => e.id === active.id) || masses[0]) : masses[0];
       const liturgicClass = getLiturgicalBadgeClass(firstMass.tempoLiturgico || '');
-      const label = `${day} de ${CALENDAR_MONTH_NAMES[monthNum - 1]} — ${masses.length} ${masses.length === 1 ? 'missa' : 'missas'}`;
+      const allCompleted = masses.every(isEscalaCompleted);
+      const label = `${day} de ${CALENDAR_MONTH_NAMES[monthNum - 1]} — ${masses.length} ${masses.length === 1 ? 'missa' : 'missas'}${allCompleted ? ' — concluída' : ''}`;
       cells += `
-        <button type="button" class="calendar-day has-masses${isSelected ? ' is-selected' : ''}" onclick="selectCalendarDate(${jsArg(isoDate)})" aria-label="${escapeHtmlAttr(label)}" title="${escapeHtmlAttr(label)}">
+        <button type="button" class="calendar-day has-masses${isSelected ? ' is-selected' : ''}${allCompleted ? ' is-completed' : ''}" onclick="selectCalendarDate(${jsArg(isoDate)})" aria-label="${escapeHtmlAttr(label)}" title="${escapeHtmlAttr(label)}">
           <span class="calendar-day-num">${day}</span>
           <span class="calendar-dot ${liturgicClass}" aria-hidden="true"></span>
         </button>
@@ -3597,11 +3662,14 @@ function renderEscalaCalendar() {
     if (dayMasses.length > 1) {
       choicesHtml = `
         <div class="mini-calendar-choices" aria-label="Missas neste dia">
-          ${dayMasses.map(e => `
-            <button type="button" class="calendar-choice-btn${e.id === active.id ? ' active' : ''}" onclick="switchEscala(${jsArg(e.id)})">
-              ${escapeHtml(e.title)}${e.time ? ` · ${escapeHtml(e.time)}` : ''}
+          ${dayMasses.map(e => {
+            const done = isEscalaCompleted(e);
+            return `
+            <button type="button" class="calendar-choice-btn${e.id === active.id ? ' active' : ''}${done ? ' completed' : ''}" onclick="switchEscala(${jsArg(e.id)})">
+              ${escapeHtml(e.title)}${e.time ? ` · ${escapeHtml(e.time)}` : ''}${done ? ' · Concluída' : ''}
             </button>
-          `).join('')}
+          `;
+          }).join('')}
         </div>
       `;
     }
@@ -3645,7 +3713,7 @@ function selectCalendarDate(dateStr) {
 }
 
 function getNextMissaShortcutInfo() {
-  const valid = (escalas || []).filter(e => e && /^\d{4}-\d{2}-\d{2}$/.test(e.date || ''));
+  const valid = (escalas || []).filter(e => e && !isEscalaCompleted(e) && /^\d{4}-\d{2}-\d{2}$/.test(e.date || ''));
   if (valid.length === 0) return null;
 
   const today = formatIsoDate(new Date());
@@ -3742,12 +3810,14 @@ function renderRoteiro() {
       `;
     }
     if (actionsEl) actionsEl.style.display = 'none';
+    updateEscalaCompletedButton(null);
     if (container) container.innerHTML = '';
     return;
   }
 
   // Active escala exists
   if (actionsEl) actionsEl.style.display = 'flex';
+  updateEscalaCompletedButton(activeEscala);
 
   // 1. Mini calendário: abre no mês da celebração ativa quando ela muda
   if (activeEscala.id !== calendarLastActiveId || !escalaCalendarMonth) {
@@ -3761,11 +3831,13 @@ function renderRoteiro() {
   const escalaSongs = activeEscala.songs || {};
 
   // 2. Render Active Escala Details Header Card
+  const completedActive = isEscalaCompleted(activeEscala);
   if (detailsEl) {
     const fDate = formatEscalaDate(activeEscala.date);
     const dayName = getDayOfWeekName(activeEscala.date);
     const countFilled = momentsToInclude.filter(m => getEscalaMomentSongIds(escalaSongs, m).length > 0).length;
     const totalMoments = momentsToInclude.length;
+    detailsEl.classList.toggle('is-completed', completedActive);
 
     detailsEl.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.4rem;">
@@ -3776,6 +3848,7 @@ function renderRoteiro() {
           <div style="font-size:0.85rem; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
             <span><b>${escapeHtml(dayName ? dayName + ', ' : '')}${escapeHtml(fDate)}</b> ${activeEscala.time ? 'às ' + escapeHtml(activeEscala.time) : ''}</span>
             <span class="badge badge-liturgico">${escapeHtml(activeEscala.tempoLiturgico || 'Tempo Comum')}</span>
+            ${completedActive ? '<span class="badge badge-concluida">Concluída</span>' : ''}
           </div>
         </div>
         <div class="escala-counter-pill">
@@ -3895,7 +3968,8 @@ function saveNewEscala(e) {
     time,
     tempoLiturgico,
     notes,
-    songs: {}
+    songs: {},
+    completed: false
   };
 
   escalas.push(newEscala);
@@ -3940,7 +4014,8 @@ function buildEscalaCopy(source, options = {}) {
     time: options.time || source.time || '19:30',
     tempoLiturgico: options.tempoLiturgico || (season && season.tempo) || source.tempoLiturgico || 'Tempo Comum',
     notes: source.notes || '',
-    songs: cloneEscalaSongs(source.songs)
+    songs: cloneEscalaSongs(source.songs),
+    completed: false
   };
 }
 
@@ -4784,7 +4859,8 @@ function sanitizeEscalaRecord(raw) {
       ? raw.tempoLiturgico
       : ((season && season.tempo) || 'Tempo Comum'),
     notes: String(raw.notes || '').slice(0, 1000),
-    songs: songsMap
+    songs: songsMap,
+    completed: isEscalaCompleted(raw)
   };
 }
 
@@ -5133,6 +5209,11 @@ window.addEventListener('DOMContentLoaded', () => {
   applyThemeColor(savedTheme);
   loadViewerPreferences();
   setupModalAccessibility();
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshEscalaCompletedButtonIfNeeded();
+  });
+  window.addEventListener('focus', refreshEscalaCompletedButtonIfNeeded);
 
   const initialParams = new URLSearchParams(window.location.search || '');
   if (initialParams.get('song') && !initialParams.get('missa') && !initialParams.get('escala')) {
