@@ -100,14 +100,19 @@ const DEFAULT_SONGS = [
     "content": "Tom: E\n\n[Intro] E  A  E  D\n        E  A  E  D  A\n\nE                     A                 E\nTodos reunidos na casa de Deus\nA                             B\nCom cantos de alegria e grande louvor\nA                             B\nVamos celebrar os feitos do Senhor\nA                         E\nE sua bondade que nunca tem fim\n\nE                     A                 E\nTodos reunidos na casa de Deus\nA                             B\nCom cantos de alegria e grande louvor\nA                             B\nVamos celebrar os feitos do Senhor\nA                         E\nE sua bondade que nunca tem fim\n\n[Refrão]\nE              A\nVamos celebrar, Deus está aqui\nE              A\nVamos celebrar, Deus está aqui\nB\nNo meio de nós\nE              A\nVamos celebrar, Deus está aqui\nE              A\nVamos celebrar, Deus está aqui\nB\nNo meio de nós\nA    B          E\nEle está presente aqui!\n\nE                         A           E\nQuando estamos juntos unidos a Ti\nA                         B\nPara elevar a nossa oração\nA                         B\nUm canto de alegria surge entre nós\nA                         E\nEm adoração ao Teu eterno amor",
     "partituras": [
       {
-        "instrument": "Violino (Dó)",
-        "url": "./partitura-exemplo-violino.svg",
-        "fileName": "partitura-exemplo-violino.svg"
+        "instrument": "Prévia (p. 1)",
+        "url": "./partituras/vamos-celebrar-p1.svg",
+        "fileName": "vamos-celebrar-p1.svg"
       },
       {
-        "instrument": "Sax Alto (Mib)",
-        "url": "./partitura-exemplo-sax.svg",
-        "fileName": "partitura-exemplo-sax.svg"
+        "instrument": "Prévia (p. 2)",
+        "url": "./partituras/vamos-celebrar-p2.svg",
+        "fileName": "vamos-celebrar-p2.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/vamos-celebrar.pdf",
+        "fileName": "vamos-celebrar.pdf"
       }
     ]
   },
@@ -1441,7 +1446,14 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v10';
+const DB_VERSION = 'ejc-v11';
+
+// Partituras de exemplo antigas (Violino Dó / Sax Alto Mib) podem ser trocadas
+// pelas partituras reais dos padrões, sem tocar em partituras personalizadas.
+function isExamplePartituras(list) {
+  return Array.isArray(list) && list.length > 0 &&
+    list.every(p => /(^|\/)partitura-exemplo-[^/]+\.svg$/i.test(String((p && p.url) || (p && p.fileName) || '')));
+}
 
 // Mescla os dados padrão com o que já está no aparelho, sem apagar cifras
 // criadas pelo usuário. Só completa o que estiver faltando.
@@ -1458,7 +1470,8 @@ function mergeSongsWithDefaults(storedSongs) {
       return;
     }
     // Mantém o que o usuário editou, mas recupera partituras novas dos padrões
-    if ((!Array.isArray(existing.partituras) || existing.partituras.length === 0)
+    const hasNoPartituras = !Array.isArray(existing.partituras) || existing.partituras.length === 0;
+    if ((hasNoPartituras || isExamplePartituras(existing.partituras))
         && Array.isArray(def.partituras) && def.partituras.length > 0) {
       existing.partituras = def.partituras.map(p => ({ ...p }));
     }

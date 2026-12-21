@@ -7,7 +7,7 @@
 const { executePipeline, parseRows } = require('./db');
 const migrationData = require('./default-songs-sync.json');
 
-const MIGRATION_KEY = 'default_songs_sync_2026_12_v12';
+const MIGRATION_KEY = 'default_songs_sync_2026_12_v13';
 let migrationChecked = false;
 
 function contentHash(str) {
@@ -56,11 +56,11 @@ async function applyDefaultSongSync() {
     }
 
     const existingRes = await executePipeline([
-      { sql: 'SELECT id, content FROM songs;' }
+      { sql: 'SELECT id, content, partituras FROM songs;' }
     ]);
-    const existingContent = new Map(
-      parseRows(existingRes[0]).map(row => [row.id, row.content || ''])
-    );
+    const existingRows = parseRows(existingRes[0]);
+    const existingContent = new Map(existingRows.map(row => [row.id, row.content || '']));
+    const existingPartituras = new Map(existingRows.map(row => [row.id, row.partituras || '[]']));
 
     const staleHashes = migrationData.staleHashes || {};
     const songs = Array.isArray(migrationData.songs) ? migrationData.songs : [];
@@ -84,6 +84,29 @@ async function applyDefaultSongSync() {
       statements.push({
         sql: 'UPDATE songs SET momentoMissa = ?, updated_at = ? WHERE id = ? AND momentoMissa = ?;',
         args: [String(update.to), now, String(update.id), String(update.from || '')]
+      });
+    }
+
+    // Troca partituras de exemplo antigas pelas reais, preservando partituras personalizadas.
+    const partiturasUpdates = Array.isArray(migrationData.partiturasUpdates) ? migrationData.partiturasUpdates : [];
+    for (const update of partiturasUpdates) {
+      if (!update || !update.id || !Array.isArray(update.to) || update.to.length === 0) continue;
+      let current = [];
+      try {
+        current = JSON.parse(existingPartituras.get(update.id) || '[]');
+      } catch (e) {
+        current = [];
+      }
+      if (!Array.isArray(current)) current = [];
+      const fromUrls = Array.isArray(update.from) ? update.from : [];
+      const replaceable = current.length === 0 || current.every(p => {
+        const url = String((p && (p.url || p.fileName)) || '');
+        return /partitura-exemplo-[^/]+\.svg$/i.test(url) || fromUrls.includes(url);
+      });
+      if (!replaceable) continue;
+      statements.push({
+        sql: 'UPDATE songs SET partituras = ?, updated_at = ? WHERE id = ?;',
+        args: [JSON.stringify(update.to), now, String(update.id)]
       });
     }
 

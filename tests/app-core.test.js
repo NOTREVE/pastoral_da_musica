@@ -241,6 +241,37 @@ test('formatChordSheet destaca seções e acordes sem quebrar o texto da seção
   assert.match(html, /Letra da música/);
 });
 
+test('Vamos Celebrar tem partituras reais e exemplos antigos são substituídos', () => {
+  const info = evaluate(`(() => {
+    const def = DEFAULT_SONGS.find(s => s.id === 'ejc-1');
+    return {
+      files: (def.partituras || []).map(p => p.fileName),
+      instruments: (def.partituras || []).map(p => p.instrument),
+      exampleUsedByAny: DEFAULT_SONGS.some(s => (s.partituras || []).some(p => /partitura-exemplo-/.test(p.url || '')))
+    };
+  })()`);
+  assert.deepEqual(Array.from(info.files), ['vamos-celebrar-p1.svg', 'vamos-celebrar-p2.svg', 'vamos-celebrar.pdf']);
+  assert.deepEqual(Array.from(info.instruments), ['Prévia (p. 1)', 'Prévia (p. 2)', 'Partitura completa (PDF)']);
+  assert.equal(info.exampleUsedByAny, false);
+
+  const migrated = evaluate(`(() => {
+    const old = [{ id: 'ejc-1', title: 'Vamos Celebrar', partituras: [
+      { instrument: 'Violino (Dó)', url: './partitura-exemplo-violino.svg', fileName: 'partitura-exemplo-violino.svg' },
+      { instrument: 'Sax Alto (Mib)', url: './partitura-exemplo-sax.svg', fileName: 'partitura-exemplo-sax.svg' }
+    ] }];
+    return mergeSongsWithDefaults(old).find(x => x.id === 'ejc-1').partituras.map(p => p.fileName);
+  })()`);
+  assert.deepEqual(Array.from(migrated), ['vamos-celebrar-p1.svg', 'vamos-celebrar-p2.svg', 'vamos-celebrar.pdf']);
+
+  const custom = evaluate(`(() => {
+    const old = [{ id: 'ejc-1', title: 'Vamos Celebrar', partituras: [
+      { instrument: 'Personalizada', url: './partituras/custom.pdf', fileName: 'custom.pdf' }
+    ] }];
+    return mergeSongsWithDefaults(old).find(x => x.id === 'ejc-1').partituras[0].fileName;
+  })()`);
+  assert.equal(custom, 'custom.pdf');
+});
+
 test('impressão do roteiro inclui resumo e cifras completas', () => {
   const result = evaluate(`(() => {
     const prev = songs;

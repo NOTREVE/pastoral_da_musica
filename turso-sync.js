@@ -387,8 +387,13 @@ class TursoSync {
         );
         const mergedRemote = [...remoteSongs, ...missingDefaults].map(rs => {
           const def = defaultsById.get(rs.id);
-          if (def && (!Array.isArray(rs.partituras) || rs.partituras.length === 0) && Array.isArray(def.partituras) && def.partituras.length > 0) {
-            return { ...rs, partituras: def.partituras };
+          if (def && Array.isArray(def.partituras) && def.partituras.length > 0) {
+            const remoteHasNoPartituras = !Array.isArray(rs.partituras) || rs.partituras.length === 0;
+            const remoteOnlyExamples = Array.isArray(rs.partituras) && rs.partituras.length > 0 &&
+              rs.partituras.every(p => /(^|\/)partitura-exemplo-[^/]+\.svg$/i.test(String((p && p.url) || (p && p.fileName) || '')));
+            if (remoteHasNoPartituras || remoteOnlyExamples) {
+              return { ...rs, partituras: def.partituras };
+            }
           }
           return rs;
         });

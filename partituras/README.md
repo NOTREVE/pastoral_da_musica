@@ -15,6 +15,7 @@ ao arquivo selecionado.
 | Alegres Vamos à Casa do Pai (ejc-2) | `alegres-vamos-a-casa-do-pai.pdf` | `alegres-vamos-a-casa-do-pai.musicxml` | `alegres-vamos-a-casa-do-pai-p1.svg`, `-p2.svg` |
 | Kyrie Eleison (JMJ Rio 2013) (ejc-3) | `kyrie-eleison-jmj-rio-2013.pdf` | `kyrie-eleison-jmj-rio-2013.musicxml` | `kyrie-eleison-jmj-rio-2013-p1.svg` |
 | Tão Sublime Sacramento (ejc-31) | `tao-sublime-sacramento.pdf` | `tao-sublime-sacramento.musicxml` | `tao-sublime-sacramento-p1.svg` |
+| Vamos Celebrar (ejc-1) | `vamos-celebrar.pdf` | `vamos-celebrar.musicxml` | `vamos-celebrar-p1.svg`, `vamos-celebrar-p2.svg` |
 
 ## Tons, forma e fontes
 
@@ -32,6 +33,12 @@ ao arquivo selecionado.
   partitura traz a 1ª estrofe como letra-guia; a 2ª está no app. Melodia de
   J. F. Wade (tune *St. Thomas* / *Tantum ergo*, domínio público); harmonia conforme
   a cifra do app. O compasso final “Amém” pertence à 2ª estrofe.
+- **Vamos Celebrar** — Mi maior, 4/4, semínima = 118. Forma: Intro → Versos →
+  Refrão. Melodia extraída da cifra melódica de `ciframelodica.com.br`
+  (transcrição do colaborador Security), conferida com o vídeo de referência
+  (`youtube.com/watch?v=EjiJtKA2_O4`); harmonia e letra conforme a cifra do app.
+  O ritmo é uma transcrição simplificada da equipe (a cifra melódica informa as
+  alturas, não as figuras rítmicas).
 
 ## Revisão sugerida
 
