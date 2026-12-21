@@ -241,27 +241,47 @@ test('formatChordSheet destaca seções e acordes sem quebrar o texto da seção
   assert.match(html, /Letra da música/);
 });
 
-test('Vamos Celebrar tem partituras reais e exemplos antigos são substituídos', () => {
+test('partituras simplificadas substituem listas antigas e preservam personalizadas', () => {
   const info = evaluate(`(() => {
-    const def = DEFAULT_SONGS.find(s => s.id === 'ejc-1');
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    const instrumentsOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.instrument);
     return {
-      files: (def.partituras || []).map(p => p.fileName),
-      instruments: (def.partituras || []).map(p => p.instrument),
+      vamosFiles: filesOf('ejc-1'),
+      vamosInstruments: instrumentsOf('ejc-1'),
+      alegresFiles: filesOf('ejc-2'),
       exampleUsedByAny: DEFAULT_SONGS.some(s => (s.partituras || []).some(p => /partitura-exemplo-/.test(p.url || '')))
     };
   })()`);
-  assert.deepEqual(Array.from(info.files), ['vamos-celebrar-p1.svg', 'vamos-celebrar-p2.svg', 'vamos-celebrar.pdf']);
-  assert.deepEqual(Array.from(info.instruments), ['Prévia (p. 1)', 'Prévia (p. 2)', 'Partitura completa (PDF)']);
+  assert.deepEqual(Array.from(info.vamosFiles), ['vamos-celebrar-p1.svg', 'vamos-celebrar.pdf']);
+  assert.deepEqual(Array.from(info.vamosInstruments), ['Prévia', 'Partitura completa (PDF)']);
+  assert.deepEqual(Array.from(info.alegresFiles), ['alegres-vamos-a-casa-do-pai-p1.svg', 'alegres-vamos-a-casa-do-pai.pdf']);
   assert.equal(info.exampleUsedByAny, false);
 
   const migrated = evaluate(`(() => {
-    const old = [{ id: 'ejc-1', title: 'Vamos Celebrar', partituras: [
-      { instrument: 'Violino (Dó)', url: './partitura-exemplo-violino.svg', fileName: 'partitura-exemplo-violino.svg' },
-      { instrument: 'Sax Alto (Mib)', url: './partitura-exemplo-sax.svg', fileName: 'partitura-exemplo-sax.svg' }
-    ] }];
-    return mergeSongsWithDefaults(old).find(x => x.id === 'ejc-1').partituras.map(p => p.fileName);
+    const old = [
+      { id: 'ejc-1', title: 'Vamos Celebrar', partituras: [
+        { instrument: 'Violino (Dó)', url: './partitura-exemplo-violino.svg', fileName: 'partitura-exemplo-violino.svg' },
+        { instrument: 'Sax Alto (Mib)', url: './partitura-exemplo-sax.svg', fileName: 'partitura-exemplo-sax.svg' }
+      ] },
+      { id: 'ejc-1', title: 'Vamos Celebrar 2 páginas', partituras: [
+        { instrument: 'Prévia (p. 1)', url: './partituras/vamos-celebrar-p1.svg', fileName: 'vamos-celebrar-p1.svg' },
+        { instrument: 'Prévia (p. 2)', url: './partituras/vamos-celebrar-p2.svg', fileName: 'vamos-celebrar-p2.svg' },
+        { instrument: 'Partitura completa (PDF)', url: './partituras/vamos-celebrar.pdf', fileName: 'vamos-celebrar.pdf' }
+      ] },
+      { id: 'ejc-2', title: 'Alegres', partituras: [
+        { instrument: 'Prévia (p. 1)', url: './partituras/alegres-vamos-a-casa-do-pai-p1.svg', fileName: 'alegres-vamos-a-casa-do-pai-p1.svg' },
+        { instrument: 'Prévia (p. 2)', url: './partituras/alegres-vamos-a-casa-do-pai-p2.svg', fileName: 'alegres-vamos-a-casa-do-pai-p2.svg' },
+        { instrument: 'Partitura completa (PDF)', url: './partituras/alegres-vamos-a-casa-do-pai.pdf', fileName: 'alegres-vamos-a-casa-do-pai.pdf' }
+      ] }
+    ];
+    const merged = mergeSongsWithDefaults(old);
+    return {
+      vamos: merged.find(x => x.id === 'ejc-1').partituras.map(p => p.fileName),
+      alegres: merged.find(x => x.id === 'ejc-2').partituras.map(p => p.fileName)
+    };
   })()`);
-  assert.deepEqual(Array.from(migrated), ['vamos-celebrar-p1.svg', 'vamos-celebrar-p2.svg', 'vamos-celebrar.pdf']);
+  assert.deepEqual(Array.from(migrated.vamos), ['vamos-celebrar-p1.svg', 'vamos-celebrar.pdf']);
+  assert.deepEqual(Array.from(migrated.alegres), ['alegres-vamos-a-casa-do-pai-p1.svg', 'alegres-vamos-a-casa-do-pai.pdf']);
 
   const custom = evaluate(`(() => {
     const old = [{ id: 'ejc-1', title: 'Vamos Celebrar', partituras: [

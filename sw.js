@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ejc-cifras-v57';
+const CACHE_NAME = 'ejc-cifras-v58';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -13,14 +13,12 @@ const ASSETS_TO_CACHE = [
   './partitura-exemplo-violino.svg',
   './partitura-exemplo-sax.svg',
   './partituras/alegres-vamos-a-casa-do-pai-p1.svg',
-  './partituras/alegres-vamos-a-casa-do-pai-p2.svg',
   './partituras/kyrie-eleison-jmj-rio-2013-p1.svg',
   './partituras/tao-sublime-sacramento-p1.svg',
   './partituras/alegres-vamos-a-casa-do-pai.pdf',
   './partituras/kyrie-eleison-jmj-rio-2013.pdf',
   './partituras/tao-sublime-sacramento.pdf',
   './partituras/vamos-celebrar-p1.svg',
-  './partituras/vamos-celebrar-p2.svg',
   './partituras/vamos-celebrar.pdf'
 ];
 

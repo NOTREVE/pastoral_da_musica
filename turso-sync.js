@@ -6,6 +6,29 @@
 
 const OUTBOX_KEY = 'turso_outbox';
 
+// Partituras padrão antigas (exemplos ou versão com 2 páginas) que podem ser
+// substituídas pelas versões simplificadas atuais; personalizadas são mantidas.
+const LEGACY_DEFAULT_PARTITURAS = {
+  'ejc-1': [
+    ['./partituras/vamos-celebrar-p1.svg', './partituras/vamos-celebrar-p2.svg', './partituras/vamos-celebrar.pdf']
+  ],
+  'ejc-2': [
+    [
+      './partituras/alegres-vamos-a-casa-do-pai-p1.svg',
+      './partituras/alegres-vamos-a-casa-do-pai-p2.svg',
+      './partituras/alegres-vamos-a-casa-do-pai.pdf'
+    ]
+  ]
+};
+
+function shouldReplaceRemotePartituras(songId, list) {
+  if (!Array.isArray(list) || list.length === 0) return true;
+  const urls = list.map(p => String((p && (p.url || p.fileName)) || ''));
+  if (urls.every(url => /(^|\/)partitura-exemplo-[^/]+\.svg$/i.test(url))) return true;
+  const legacySets = LEGACY_DEFAULT_PARTITURAS[songId] || [];
+  return legacySets.some(set => set.length === urls.length && set.every((url, idx) => url === urls[idx]));
+}
+
 class TursoSync {
   constructor() {
     this.isOnline = navigator.onLine;
@@ -387,13 +410,9 @@ class TursoSync {
         );
         const mergedRemote = [...remoteSongs, ...missingDefaults].map(rs => {
           const def = defaultsById.get(rs.id);
-          if (def && Array.isArray(def.partituras) && def.partituras.length > 0) {
-            const remoteHasNoPartituras = !Array.isArray(rs.partituras) || rs.partituras.length === 0;
-            const remoteOnlyExamples = Array.isArray(rs.partituras) && rs.partituras.length > 0 &&
-              rs.partituras.every(p => /(^|\/)partitura-exemplo-[^/]+\.svg$/i.test(String((p && p.url) || (p && p.fileName) || '')));
-            if (remoteHasNoPartituras || remoteOnlyExamples) {
-              return { ...rs, partituras: def.partituras };
-            }
+          if (def && Array.isArray(def.partituras) && def.partituras.length > 0 &&
+              shouldReplaceRemotePartituras(rs.id, rs.partituras)) {
+            return { ...rs, partituras: def.partituras };
           }
           return rs;
         });

@@ -100,14 +100,9 @@ const DEFAULT_SONGS = [
     "content": "Tom: E\n\n[Intro] E  A  E  D\n        E  A  E  D  A\n\nE                     A                 E\nTodos reunidos na casa de Deus\nA                             B\nCom cantos de alegria e grande louvor\nA                             B\nVamos celebrar os feitos do Senhor\nA                         E\nE sua bondade que nunca tem fim\n\nE                     A                 E\nTodos reunidos na casa de Deus\nA                             B\nCom cantos de alegria e grande louvor\nA                             B\nVamos celebrar os feitos do Senhor\nA                         E\nE sua bondade que nunca tem fim\n\n[Refrão]\nE              A\nVamos celebrar, Deus está aqui\nE              A\nVamos celebrar, Deus está aqui\nB\nNo meio de nós\nE              A\nVamos celebrar, Deus está aqui\nE              A\nVamos celebrar, Deus está aqui\nB\nNo meio de nós\nA    B          E\nEle está presente aqui!\n\nE                         A           E\nQuando estamos juntos unidos a Ti\nA                         B\nPara elevar a nossa oração\nA                         B\nUm canto de alegria surge entre nós\nA                         E\nEm adoração ao Teu eterno amor",
     "partituras": [
       {
-        "instrument": "Prévia (p. 1)",
+        "instrument": "Prévia",
         "url": "./partituras/vamos-celebrar-p1.svg",
         "fileName": "vamos-celebrar-p1.svg"
-      },
-      {
-        "instrument": "Prévia (p. 2)",
-        "url": "./partituras/vamos-celebrar-p2.svg",
-        "fileName": "vamos-celebrar-p2.svg"
       },
       {
         "instrument": "Partitura completa (PDF)",
@@ -130,14 +125,9 @@ const DEFAULT_SONGS = [
     "content": "Tom: C\n\n[Intro] C  G  F  G  C\n\n[Refrão]\nC7    F        C7      F\nAlegres vamos à casa do Pai;\n    Bb       F\nE na alegria cantar seu louvor!\n    Gm     F    Dm\nEm sua casa, somos felizes:\n    Gm    C7       F\nParticipamos da ceia do amor.\n\n    Dm     Gm\n1. A alegria nos vem do Senhor,\n    C7                 F\nSeu amor nos conduz pela mão.\n    D7     Gm\nEle é luz que ilumina o seu povo,\n    G7              C7\nCom segurança lhe dá a salvação!\n\n    Dm     Gm\n2. O Senhor nos concede os seus bens,\n    C7                  F\nNos convida à sua mesa sentar.\n    D7     Gm\nE partilha conosco o seu Pão,\n    G7              C7\nSomos irmãos ao redor deste altar.\n\n    Dm     Gm\n3. Voltarei sempre à casa do Pai,\n    C7                 F\nDe meu Deus cantarei o louvor.\n    D7     Gm\nSó será bem feliz uma vida\n    G7                C7\nQue busque em Deus sua fonte de amor.",
     "partituras": [
       {
-        "instrument": "Prévia (p. 1)",
+        "instrument": "Prévia",
         "url": "./partituras/alegres-vamos-a-casa-do-pai-p1.svg",
         "fileName": "alegres-vamos-a-casa-do-pai-p1.svg"
-      },
-      {
-        "instrument": "Prévia (p. 2)",
-        "url": "./partituras/alegres-vamos-a-casa-do-pai-p2.svg",
-        "fileName": "alegres-vamos-a-casa-do-pai-p2.svg"
       },
       {
         "instrument": "Partitura completa (PDF)",
@@ -1446,13 +1436,37 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v11';
+const DB_VERSION = 'ejc-v12';
 
-// Partituras de exemplo antigas (Violino Dó / Sax Alto Mib) podem ser trocadas
-// pelas partituras reais dos padrões, sem tocar em partituras personalizadas.
-function isExamplePartituras(list) {
-  return Array.isArray(list) && list.length > 0 &&
-    list.every(p => /(^|\/)partitura-exemplo-[^/]+\.svg$/i.test(String((p && p.url) || (p && p.fileName) || '')));
+// Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
+// podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).
+// Partituras personalizadas não entram aqui e são preservadas.
+const LEGACY_DEFAULT_PARTITURAS = {
+  'ejc-1': [
+    ['./partitura-exemplo-violino.svg', './partitura-exemplo-sax.svg'],
+    ['./partituras/vamos-celebrar-p1.svg', './partituras/vamos-celebrar-p2.svg', './partituras/vamos-celebrar.pdf']
+  ],
+  'ejc-2': [
+    [
+      './partituras/alegres-vamos-a-casa-do-pai-p1.svg',
+      './partituras/alegres-vamos-a-casa-do-pai-p2.svg',
+      './partituras/alegres-vamos-a-casa-do-pai.pdf'
+    ]
+  ]
+};
+
+function partiturasUrlList(list) {
+  return (Array.isArray(list) ? list : []).map(p => String((p && (p.url || p.fileName)) || ''));
+}
+
+function matchesPartiturasSet(list, urls) {
+  const current = partiturasUrlList(list);
+  return current.length === urls.length && current.every((url, idx) => url === urls[idx]);
+}
+
+function usesLegacyDefaultPartituras(songId, list) {
+  const legacySets = LEGACY_DEFAULT_PARTITURAS[songId] || [];
+  return legacySets.some(urls => matchesPartiturasSet(list, urls));
 }
 
 // Mescla os dados padrão com o que já está no aparelho, sem apagar cifras
@@ -1471,7 +1485,8 @@ function mergeSongsWithDefaults(storedSongs) {
     }
     // Mantém o que o usuário editou, mas recupera partituras novas dos padrões
     const hasNoPartituras = !Array.isArray(existing.partituras) || existing.partituras.length === 0;
-    if ((hasNoPartituras || isExamplePartituras(existing.partituras))
+    const isLegacy = usesLegacyDefaultPartituras(def.id, existing.partituras);
+    if ((hasNoPartituras || isLegacy)
         && Array.isArray(def.partituras) && def.partituras.length > 0) {
       existing.partituras = def.partituras.map(p => ({ ...p }));
     }
