@@ -1334,6 +1334,44 @@ const LAST_TAB_KEY = 'cifras_last_tab';
 const PREF_FONT_SIZE_KEY = 'cifras_viewer_font_size';
 const PREF_SCROLL_SPEED_KEY = 'cifras_viewer_scroll_speed';
 const PREF_LYRICS_ONLY_KEY = 'cifras_viewer_lyrics_only';
+const MODO_MISSA_SESSION_KEY = 'cifras_modo_missa_session';
+
+function saveModoMissaSession() {
+  if (!Array.isArray(activeRoteiroOrder) || activeRoteiroOrder.length === 0) return;
+  try {
+    sessionStorage.setItem(MODO_MISSA_SESSION_KEY, JSON.stringify({
+      order: activeRoteiroOrder,
+      index: currentRoteiroIndex,
+      escalaId: activeEscalaId || null
+    }));
+  } catch (e) {
+    // sessionStorage indisponível: segue sem persistir a sessão do Modo Missa
+  }
+}
+
+function loadModoMissaSession() {
+  try {
+    const raw = sessionStorage.getItem(MODO_MISSA_SESSION_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw);
+    if (!data || !Array.isArray(data.order)) return null;
+    const order = data.order.filter(item => item && item.songId);
+    if (order.length === 0) return null;
+    return {
+      order,
+      index: Number.isInteger(data.index) ? data.index : 0,
+      escalaId: data.escalaId || null
+    };
+  } catch (e) {
+    return null;
+  }
+}
+
+function clearModoMissaSession() {
+  try {
+    sessionStorage.removeItem(MODO_MISSA_SESSION_KEY);
+  } catch (e) {}
+}
 
 function loadViewerPreferences() {
   const savedFont = Number(localStorage.getItem(PREF_FONT_SIZE_KEY));
@@ -2030,6 +2068,7 @@ function switchTab(tabName, options = {}) {
 
   const wasViewer = document.body.classList.contains('in-viewer');
   const sameTab = !wasViewer && currentMainTab === tabName;
+  if (wasViewer) clearModoMissaSession();
 
   applyTabView(tabName, {
     folder: tabName === 'songs' ? activeFolder : null,
@@ -2060,6 +2099,10 @@ function applyAppHistoryState(state) {
     let targetTab = APP_TAB_NAMES.includes(state.tab) ? state.tab : 'songs';
     if ((targetTab === 'add' || targetTab === 'backup') && !canEditContent()) targetTab = 'songs';
     if (targetTab === 'users' && !isAdmin()) targetTab = 'songs';
+
+    if (!state.viewer || !state.fromRoteiro) {
+      clearModoMissaSession();
+    }
 
     applyTabView(targetTab, {
       folder: state.folder || null,
@@ -3660,9 +3703,9 @@ function openNextMissaLive() {
   startRoteiroLive();
 }
 
-function restoreLastTab() {
+function restoreLastTab(ignoreUrlParams = false) {
   const params = new URLSearchParams(window.location.search || '');
-  if (params.get('song') || params.get('missa') || params.get('escala')) return;
+  if (!ignoreUrlParams && (params.get('song') || params.get('missa') || params.get('escala'))) return;
 
   const savedTab = localStorage.getItem(LAST_TAB_KEY);
   if (!savedTab || savedTab === 'songs') return;
@@ -4206,12 +4249,14 @@ function startRoteiroLive() {
   }
 
   currentRoteiroIndex = 0;
+  saveModoMissaSession();
   openSongViewer(activeRoteiroOrder[0].songId, true);
 }
 
 function nextRoteiroSong() {
   if (currentRoteiroIndex < activeRoteiroOrder.length - 1) {
     currentRoteiroIndex++;
+    saveModoMissaSession();
     openSongViewer(activeRoteiroOrder[currentRoteiroIndex].songId, true, { replaceHistory: true });
   }
 }
@@ -4219,6 +4264,7 @@ function nextRoteiroSong() {
 function prevRoteiroSong() {
   if (currentRoteiroIndex > 0) {
     currentRoteiroIndex--;
+    saveModoMissaSession();
     openSongViewer(activeRoteiroOrder[currentRoteiroIndex].songId, true, { replaceHistory: true });
   }
 }
@@ -4652,8 +4698,9 @@ function saveEditedSong(e) {
   if (window.tursoSync) {
     window.tursoSync.pushSong(song);
   }
+  const keepRoteiroMode = viewerFromRoteiro;
   closeModal('modal-edit-song');
-  openSongViewer(song.id, false, { skipHistory: true });
+  openSongViewer(song.id, keepRoteiroMode, { skipHistory: true });
   renderSongList();
   showToast('Cifra atualizada com sucesso!');
 }
@@ -4939,6 +4986,30 @@ function tryOpenPendingSong() {
 
   const songId = pendingSongId;
   pendingSongId = null;
+
+  const savedSession = loadModoMissaSession();
+  if (savedSession) {
+    let idx = -1;
+    if (Number.isInteger(savedSession.index) &&
+        savedSession.order[savedSession.index] &&
+        savedSession.order[savedSession.index].songId === songId) {
+      idx = savedSession.index;
+    } else {
+      idx = savedSession.order.findIndex(item => item.songId === songId);
+    }
+    if (idx !== -1) {
+      activeRoteiroOrder = savedSession.order;
+      currentRoteiroIndex = idx;
+      if (savedSession.escalaId && escalas.some(e => e.id === savedSession.escalaId)) {
+        activeEscalaId = savedSession.escalaId;
+        localStorage.setItem('cifras_liturgia_active_escala_id', activeEscalaId);
+      }
+      openSongViewer(songId, true);
+      return;
+    }
+    clearModoMissaSession();
+  }
+
   openSongViewer(songId);
 }
 
@@ -5073,7 +5144,10 @@ window.addEventListener('DOMContentLoaded', () => {
   checkUrlEscalaImport();
   renderSongList();
   renderRoteiro();
-  restoreLastTab();
+  const savedModoMissa = pendingSongId ? loadModoMissaSession() : null;
+  const pendingIsModoMissa = Boolean(savedModoMissa &&
+    savedModoMissa.order.some(item => item && item.songId === pendingSongId));
+  restoreLastTab(pendingIsModoMissa);
   initHistoryNavigation();
   checkUrlSongImport();
   renderPartituraEditor('add', []);
