@@ -19,6 +19,9 @@ ao arquivo selecionado.
 | Eu Te Levantarei (cc-35) | `eu-te-levantarei.pdf` | `eu-te-levantarei.musicxml` | `eu-te-levantarei-p1.svg` |
 | Um Coração Para Amar (cc-45) | `um-coracao-para-amar.pdf` | `um-coracao-para-amar.musicxml` | `um-coracao-para-amar-p1.svg` |
 | Senhor, Que Vieste Salvar (ejc-4) | `senhor-que-vieste-salvar.pdf` | `senhor-que-vieste-salvar.musicxml` | `senhor-que-vieste-salvar-p1.svg` |
+| Sobe a Jerusalém (cc-06) | `sobe-a-jerusalem.pdf` | `sobe-a-jerusalem.musicxml` | `sobe-a-jerusalem-p1.svg` |
+| Glória, Glória Anjos do Céu (ejc-5) | `gloria-gloria-anjos-do-ceu.pdf` | `gloria-gloria-anjos-do-ceu.musicxml` | `gloria-gloria-anjos-do-ceu-p1.svg` |
+| Vigia Esperando A Aurora (cc-14) | `vigia-esperando-a-aurora.pdf` | `vigia-esperando-a-aurora.musicxml` | `vigia-esperando-a-aurora-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -52,6 +55,17 @@ ao arquivo selecionado.
   Melódica (colaboradora Juliana Vieira; original em Sol, transposta para Ré); harmonia
   conforme a cifra do app; ritmo simplificado. A partitura traz o Verso 1 e a resposta
   “Piedade” (2x); os Versos 2–3 estão no app.
+- **Sobe a Jerusalém** — Dó maior, 4/4, semínima = 80. Melodia do Cifra Melódica
+  (original em Ré, transposta para Dó, tom do app); harmonia conforme a cifra do app;
+  ritmo simplificado. A partitura traz as Estrofes 1–2; as Estrofes 3–4 estão no app.
+- **Glória, Glória Anjos do Céu** — Mi maior, 4/4, semínima = 95. Melodia do Cifra
+  Melódica (Liturgia em Canção; original em Ré, transposta para Mi); harmonia conforme
+  a cifra do app; ritmo simplificado. A partitura traz “Glória” e “Deus e Pai...”; as
+  demais estrofes estão no app.
+- **Vigia Esperando A Aurora** — Sol maior, 4/4, semínima = 80. Melodia do Cifra
+  Melódica (original em Ré, transposta para Sol); harmonia conforme a cifra do app;
+  ritmo simplificado. A partitura traz o Refrão e o Verso (1–3); repetições e letras
+  completas no app.
 
 ## Revisão sugerida
 

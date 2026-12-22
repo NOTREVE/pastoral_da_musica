@@ -7,7 +7,7 @@
 const { executePipeline, parseRows } = require('./db');
 const migrationData = require('./default-songs-sync.json');
 
-const MIGRATION_KEY = 'default_songs_sync_2026_12_v15';
+const MIGRATION_KEY = 'default_songs_sync_2026_12_v16';
 let migrationChecked = false;
 
 function contentHash(str) {

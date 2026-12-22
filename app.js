@@ -197,7 +197,19 @@ const DEFAULT_SONGS = [
     "bpm": "95",
     "capo": "Sem capotraste",
     "notes": "Hino de Louvor festivo",
-    "content": "Tom: E\n\n[Intro] E  D#  C#  A\n        B  D#  E\n\n  E      C#m     G#m\nGlória, glória, anjos no céu\n A       E         F#7   B7\nCantam, todos, seu amor\nE     C#m    G#m\nE, na terra, homens de paz\n A      B7         E\n\"Deus merece o louvor\"\n\n G#                   C#m\nDeus e pai nós vos louvamos\nF#             B7\nAdoramos, bendizemos\nA    Am             C#m\nDamos glória ao vosso nome\n        F#        B7\nVossos dons agradecemos\n\n G#                   C#m\nSenhor nosso, Jesus Cristo\nF#             B7\nUnigênito do pai\nA    Am              C#m\nVós, de Deus, cordeiro santo\n        F#        B7\nNossas culpas perdoai\n\n  E      C#m     G#m\nGlória, glória\n\n G#                   C#m\nVós, que estais junto do pai\nF#             B7\nComo nosso intercessor\nA    Am             C#m\nAcolhei nossos pedidos\n        F#        B7\nAtendei nosso clamor\n\n G#                   C#m\nVós, somente, sois o Santo\nF#             B7\nO Altíssimo, o Senhor\nA    Am           C#m\nCom o Espírito Divino\n        F#        B7\nDe Deus pai no esplendor\n\n  E      C#m\nGlória, glória"
+    "content": "Tom: E\n\n[Intro] E  D#  C#  A\n        B  D#  E\n\n  E      C#m     G#m\nGlória, glória, anjos no céu\n A       E         F#7   B7\nCantam, todos, seu amor\nE     C#m    G#m\nE, na terra, homens de paz\n A      B7         E\n\"Deus merece o louvor\"\n\n G#                   C#m\nDeus e pai nós vos louvamos\nF#             B7\nAdoramos, bendizemos\nA    Am             C#m\nDamos glória ao vosso nome\n        F#        B7\nVossos dons agradecemos\n\n G#                   C#m\nSenhor nosso, Jesus Cristo\nF#             B7\nUnigênito do pai\nA    Am              C#m\nVós, de Deus, cordeiro santo\n        F#        B7\nNossas culpas perdoai\n\n  E      C#m     G#m\nGlória, glória\n\n G#                   C#m\nVós, que estais junto do pai\nF#             B7\nComo nosso intercessor\nA    Am             C#m\nAcolhei nossos pedidos\n        F#        B7\nAtendei nosso clamor\n\n G#                   C#m\nVós, somente, sois o Santo\nF#             B7\nO Altíssimo, o Senhor\nA    Am           C#m\nCom o Espírito Divino\n        F#        B7\nDe Deus pai no esplendor\n\n  E      C#m\nGlória, glória",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/gloria-gloria-anjos-do-ceu-p1.svg",
+        "fileName": "gloria-gloria-anjos-do-ceu-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/gloria-gloria-anjos-do-ceu.pdf",
+        "fileName": "gloria-gloria-anjos-do-ceu.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-6",
@@ -703,7 +715,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: C\n\nC    G        Am             F       G7   C\n1.Sobe a Jerusalém, Virgem oferente e sem igual\nEm              Am              Dm                  G7\nVai apresenta ao Pai, Teu Menino Luz que chegou no Natal\n\n  C     G.        Am                   F     G7    C\n2.E junto a sua cruz, quando Deus morrer fica de pé\nEm            Am              Dm        G7             C\nSim, Ele te salvou, Mas o ofereceste por nós com toda a fé\n\n  C      G       Am            F     G7   C\n3.Nós vamos renovar este sacrifício de Jesus\nEm              Am               Dm                   G7\nMorte e Ressurreição, Vida que brotou de sua oferta na cruz\n\n  C       G        Am             F        G7  C\n4.Mãe vem nos ensinar a fazer da vida uma oblação\nEm               Am              Dm       G7          C\nCulto agradável a Deus é fazer a oferta do próprio coração"
+    "content": "Tom: C\n\nC    G        Am             F       G7   C\n1.Sobe a Jerusalém, Virgem oferente e sem igual\nEm              Am              Dm                  G7\nVai apresenta ao Pai, Teu Menino Luz que chegou no Natal\n\n  C     G.        Am                   F     G7    C\n2.E junto a sua cruz, quando Deus morrer fica de pé\nEm            Am              Dm        G7             C\nSim, Ele te salvou, Mas o ofereceste por nós com toda a fé\n\n  C      G       Am            F     G7   C\n3.Nós vamos renovar este sacrifício de Jesus\nEm              Am               Dm                   G7\nMorte e Ressurreição, Vida que brotou de sua oferta na cruz\n\n  C       G        Am             F        G7  C\n4.Mãe vem nos ensinar a fazer da vida uma oblação\nEm               Am              Dm       G7          C\nCulto agradável a Deus é fazer a oferta do próprio coração",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/sobe-a-jerusalem-p1.svg",
+        "fileName": "sobe-a-jerusalem-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/sobe-a-jerusalem.pdf",
+        "fileName": "sobe-a-jerusalem.pdf"
+      }
+    ]
   },
   {
     "id": "cc-07",
@@ -807,7 +831,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: G\n\n[Intro] G  C  Bm  Am\n        G  C  Bm  Am\n        G  D4  D\n\n[Refrão]\n\n   G     C           G\nVigia esperando a aurora\n              C          G\nQual noiva esperando o amor\n     C         Bm      Em\nÉ assim que o servo espera\n   Am    D         G  Am  G\nA vinda do seu Senhor\n     C         Bm      Em\nÉ assim que o servo espera\n   Am    D         G\nA vinda do seu Senhor\n\n[Primeira Parte]\n\n              D                   G\nAo longe, um galo vai cantar seu canto\n          E                    Am\nO sol no céu vai estender seu manto\n         C         D        G\nNa madrugada eu estarei desperto\n            A                 D  C  Bm  Am\nQue já vem perto o dia do Senhor!\n\n[Refrão]\n\n   G     C           G\nVigia esperando a aurora\n              C          G\nQual noiva esperando o amor\n     C         Bm      Em\nÉ assim que o servo espera\n   Am    D         G  Am  G\nA vinda do seu Senhor\n     C         Bm      Em\nÉ assim que o servo espera\n   Am    D         G\nA vinda do seu Senhor\n\n[Segunda Parte]\n\n         D                   G\nA minha voz vai acordar meu povo\n            E                     Am\nLouvando a Deus que faz um mundo novo\n           C           D         G\nNão vou ligar se a madrugada é fria\n             A               D  C  Bm  Am\nQue um novo dia logo vai chegar\n\n[Refrão]\n\n   G       C         G\nVigia esperando a aurora\n                C        G\nQual noiva esperando o amor\n     C         Bm      Em\nÉ assim que o servo espera\n   Am       D      G  Am  G\nA vinda do seu Senhor\n     C         Bm      Em\nÉ assim que o servo espera\n   Am       D      G\nA vinda do seu Senhor\n\n( D  C  G )\n( D  C  G )\n( A  D )\n( C  Bm  Am  G )\n\n[Terceira Parte]\n\n              D                    G\nSe é noite escura, acendo a minha tocha\n           E                   Am\nDentro do peito o sol já desabrocha\n          C               D      G\nFilho da luz, não vou dormir, vigio\n           A                D  C  Bm  Am\nAo mundo frio vou levar o amor!\n\n[Refrão]\n\n   G       C         G\nVigia esperando a aurora\n                C        G\nQual noiva esperando o amor\n     C         Bm      Em\nÉ assim que o servo espera\n   Am       D      G  Am  G\nA vinda do seu Senhor\n     C         Bm      Em\nÉ assim que o servo espera\n   Am       D      G\nA vinda do seu Senhor\n\n[Final] C  Bm  Am  G\n        C  Bm  Am  G\n        C  Bm  Am  G\n        C  Bm  D  G"
+    "content": "Tom: G\n\n[Intro] G  C  Bm  Am\n        G  C  Bm  Am\n        G  D4  D\n\n[Refrão]\n\n   G     C           G\nVigia esperando a aurora\n              C          G\nQual noiva esperando o amor\n     C         Bm      Em\nÉ assim que o servo espera\n   Am    D         G  Am  G\nA vinda do seu Senhor\n     C         Bm      Em\nÉ assim que o servo espera\n   Am    D         G\nA vinda do seu Senhor\n\n[Primeira Parte]\n\n              D                   G\nAo longe, um galo vai cantar seu canto\n          E                    Am\nO sol no céu vai estender seu manto\n         C         D        G\nNa madrugada eu estarei desperto\n            A                 D  C  Bm  Am\nQue já vem perto o dia do Senhor!\n\n[Refrão]\n\n   G     C           G\nVigia esperando a aurora\n              C          G\nQual noiva esperando o amor\n     C         Bm      Em\nÉ assim que o servo espera\n   Am    D         G  Am  G\nA vinda do seu Senhor\n     C         Bm      Em\nÉ assim que o servo espera\n   Am    D         G\nA vinda do seu Senhor\n\n[Segunda Parte]\n\n         D                   G\nA minha voz vai acordar meu povo\n            E                     Am\nLouvando a Deus que faz um mundo novo\n           C           D         G\nNão vou ligar se a madrugada é fria\n             A               D  C  Bm  Am\nQue um novo dia logo vai chegar\n\n[Refrão]\n\n   G       C         G\nVigia esperando a aurora\n                C        G\nQual noiva esperando o amor\n     C         Bm      Em\nÉ assim que o servo espera\n   Am       D      G  Am  G\nA vinda do seu Senhor\n     C         Bm      Em\nÉ assim que o servo espera\n   Am       D      G\nA vinda do seu Senhor\n\n( D  C  G )\n( D  C  G )\n( A  D )\n( C  Bm  Am  G )\n\n[Terceira Parte]\n\n              D                    G\nSe é noite escura, acendo a minha tocha\n           E                   Am\nDentro do peito o sol já desabrocha\n          C               D      G\nFilho da luz, não vou dormir, vigio\n           A                D  C  Bm  Am\nAo mundo frio vou levar o amor!\n\n[Refrão]\n\n   G       C         G\nVigia esperando a aurora\n                C        G\nQual noiva esperando o amor\n     C         Bm      Em\nÉ assim que o servo espera\n   Am       D      G  Am  G\nA vinda do seu Senhor\n     C         Bm      Em\nÉ assim que o servo espera\n   Am       D      G\nA vinda do seu Senhor\n\n[Final] C  Bm  Am  G\n        C  Bm  Am  G\n        C  Bm  Am  G\n        C  Bm  D  G",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/vigia-esperando-a-aurora-p1.svg",
+        "fileName": "vigia-esperando-a-aurora-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/vigia-esperando-a-aurora.pdf",
+        "fileName": "vigia-esperando-a-aurora.pdf"
+      }
+    ]
   },
   {
     "id": "cc-15",
@@ -1472,7 +1508,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v13';
+const DB_VERSION = 'ejc-v14';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

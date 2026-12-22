@@ -309,6 +309,16 @@ test('lote 2 de partituras simplificadas anexado a três músicas', () => {
   assert.deepEqual(Array.from(info.mergedCc35), ['eu-te-levantarei-p1.svg', 'eu-te-levantarei.pdf']);
 });
 
+test('lote 3 de partituras simplificadas anexado a mais três músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { cc06: filesOf('cc-06'), ejc5: filesOf('ejc-5'), cc14: filesOf('cc-14') };
+  })()`);
+  assert.deepEqual(Array.from(info.cc06), ['sobe-a-jerusalem-p1.svg', 'sobe-a-jerusalem.pdf']);
+  assert.deepEqual(Array.from(info.ejc5), ['gloria-gloria-anjos-do-ceu-p1.svg', 'gloria-gloria-anjos-do-ceu.pdf']);
+  assert.deepEqual(Array.from(info.cc14), ['vigia-esperando-a-aurora-p1.svg', 'vigia-esperando-a-aurora.pdf']);
+});
+
 test('impressão do roteiro inclui resumo e cifras completas', () => {
   const result = evaluate(`(() => {
     const prev = songs;
