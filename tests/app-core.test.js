@@ -371,6 +371,27 @@ test('lote 7 de partituras simplificadas anexado a mais seis músicas', () => {
   assert.deepEqual(Array.from(info.cc03), ['kyrie-capella-p1.svg', 'kyrie-capella.pdf']);
 });
 
+test('lote 8 de partituras simplificadas anexado a mais quatro músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    const maria = DEFAULT_SONGS.find(s => s.id === 'cc-13');
+    return {
+      ejc8: filesOf('ejc-8'),
+      ejc33: filesOf('ejc-33'),
+      cc13: filesOf('cc-13'),
+      cc34: filesOf('cc-34'),
+      mariaKey: maria.originalKey,
+      mariaCapo: maria.capo
+    };
+  })()`);
+  assert.deepEqual(Array.from(info.ejc8), ['aleluia-a-minha-alma-abrirei-p1.svg', 'aleluia-a-minha-alma-abrirei.pdf']);
+  assert.deepEqual(Array.from(info.ejc33), ['podes-reinar-p1.svg', 'podes-reinar.pdf']);
+  assert.deepEqual(Array.from(info.cc13), ['maria-de-nazare-p1.svg', 'maria-de-nazare.pdf']);
+  assert.deepEqual(Array.from(info.cc34), ['em-teu-altar-p1.svg', 'em-teu-altar.pdf']);
+  assert.equal(info.mariaKey, 'D');
+  assert.match(info.mariaCapo, /2ª casa/);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');

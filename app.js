@@ -260,7 +260,19 @@ const DEFAULT_SONGS = [
     "bpm": "90",
     "capo": "Sem capotraste",
     "notes": "Aleluia tradicional",
-    "content": "Tom: C\n\n[Intro] C\n\n[Primeira Parte]\n\nC   Em   F   C\nAleluia, aleluia\nF      Dm   G\nA minh'alma abrirei\nC   Em   F   C\nAleluia, aleluia\n  F    G      C  A\nCristo é meu Rei\n\n[Segunda Parte]\n\nD   F#m  G   D\nAleluia, aleluia\nG      Em   A\nA minh'alma abrirei\nD   F#m  G   D\nAleluia, aleluia\n  G    A      D  B\nCristo é meu Rei\n\n[Terceira Parte]\n\nE   G#m  A   E\nAleluia, aleluia\nA      F#m  B\nA minh'alma abrirei\nE   G#m  A   E\nAleluia, aleluia\n  A    B      E\nCristo é meu Rei"
+    "content": "Tom: C\n\n[Intro] C\n\n[Primeira Parte]\n\nC   Em   F   C\nAleluia, aleluia\nF      Dm   G\nA minh'alma abrirei\nC   Em   F   C\nAleluia, aleluia\n  F    G      C  A\nCristo é meu Rei\n\n[Segunda Parte]\n\nD   F#m  G   D\nAleluia, aleluia\nG      Em   A\nA minh'alma abrirei\nD   F#m  G   D\nAleluia, aleluia\n  G    A      D  B\nCristo é meu Rei\n\n[Terceira Parte]\n\nE   G#m  A   E\nAleluia, aleluia\nA      F#m  B\nA minh'alma abrirei\nE   G#m  A   E\nAleluia, aleluia\n  A    B      E\nCristo é meu Rei",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/aleluia-a-minha-alma-abrirei-p1.svg",
+        "fileName": "aleluia-a-minha-alma-abrirei-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/aleluia-a-minha-alma-abrirei.pdf",
+        "fileName": "aleluia-a-minha-alma-abrirei.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-9",
@@ -645,7 +657,19 @@ const DEFAULT_SONGS = [
     "bpm": "70",
     "capo": "Sem capotraste",
     "notes": "Oração ao Senhor",
-    "content": "Tom: E\n\n[Intro] E  B  C#m  A  B  E\n\nE           B              C#m\nSenhor, eu sei que é Teu este lugar,\nA           F#m            B\nTodos querem Te adorar, toma Tua direção!\nE           B              C#m\nSim, ó vem, ó Santo Espírito, os espaços preencher,\nA           B              E    B\nReverência à Tua voz vamos fazer!\n\n[Refrão]\nE              B            C#m\nPodes reinar, Senhor Jesus, ó sim!\nA              F#m          B\nO Teu poder Teu povo sentirá!\nE              B            C#m\nQue bom, Senhor, saber que estás presente aqui,\nA              B            E\nReina, Senhor, neste lugar!"
+    "content": "Tom: E\n\n[Intro] E  B  C#m  A  B  E\n\nE           B              C#m\nSenhor, eu sei que é Teu este lugar,\nA           F#m            B\nTodos querem Te adorar, toma Tua direção!\nE           B              C#m\nSim, ó vem, ó Santo Espírito, os espaços preencher,\nA           B              E    B\nReverência à Tua voz vamos fazer!\n\n[Refrão]\nE              B            C#m\nPodes reinar, Senhor Jesus, ó sim!\nA              F#m          B\nO Teu poder Teu povo sentirá!\nE              B            C#m\nQue bom, Senhor, saber que estás presente aqui,\nA              B            E\nReina, Senhor, neste lugar!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/podes-reinar-p1.svg",
+        "fileName": "podes-reinar-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/podes-reinar.pdf",
+        "fileName": "podes-reinar.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-34",
@@ -914,7 +938,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Capotraste na 2ª casa",
     "notes": "Capotraste na 2ª casa • Tom real: E",
-    "content": "Tom: D\n\n[Intro] D\n\n[Primeira Parte]\n\n              Em    A          D\nMaria de Nazaré, Maria me cativou\n                        Em\nFez mais forte a minha fé\n   A               D\nE por filho me adotou\n\n[Refrão]\n\n    Am       D      G\nÀs vezes eu paro e fico a pensar\n   Gm              D\nE sem perceber me vejo a rezar\n   Bm             Em\nE meu coração se põe a cantar\n     A             D\nPra virgem de Nazaré\n\n   Am       D     G\nMenina que Deus amou e escolheu\n     Gm              D\nPra mãe de Jesus, o filho de Deus\n   Bm               Em\nMaria que o povo inteiro elegeu\n    A             D  A\nSenhora e mãe do céu\n\n( D  Em  A  D )\n( Em  A  D  A )\n\n[Segunda Parte]\n\n   D                Em\nMaria que eu quero bem\n   A            D\nMaria do puro amor\n                   Em\nIgual a você, ninguém\n     A              D\nMãe pura do meu Senhor\n\n[Refrão 2]\n\n    Am      D         G\nEm cada mulher que a terra criou\n     Gm             D\nUm traço de Deus Maria deixou\n    Bm             Em\nUm sonho de mãe Maria plantou\n     A                 D\nPro mundo encontrar a paz\n\n    Am     D      G\nMaria que fez o Cristo falar\n   Gm            D\nMaria que fez Jesus caminhar\n   Bm           Em\nMaria que só viveu pra seu Deus\n   A           D  A\nMaria do povo meu\n\n[Final] D  Em  A  D\n        Em  A  D  A\n        D  Em  A  D\n        Em  A  D  A\n        D  Em  A  D\n        Em  A  D"
+    "content": "Tom: D\n\n[Intro] D\n\n[Primeira Parte]\n\n              Em    A          D\nMaria de Nazaré, Maria me cativou\n                        Em\nFez mais forte a minha fé\n   A               D\nE por filho me adotou\n\n[Refrão]\n\n    Am       D      G\nÀs vezes eu paro e fico a pensar\n   Gm              D\nE sem perceber me vejo a rezar\n   Bm             Em\nE meu coração se põe a cantar\n     A             D\nPra virgem de Nazaré\n\n   Am       D     G\nMenina que Deus amou e escolheu\n     Gm              D\nPra mãe de Jesus, o filho de Deus\n   Bm               Em\nMaria que o povo inteiro elegeu\n    A             D  A\nSenhora e mãe do céu\n\n( D  Em  A  D )\n( Em  A  D  A )\n\n[Segunda Parte]\n\n   D                Em\nMaria que eu quero bem\n   A            D\nMaria do puro amor\n                   Em\nIgual a você, ninguém\n     A              D\nMãe pura do meu Senhor\n\n[Refrão 2]\n\n    Am      D         G\nEm cada mulher que a terra criou\n     Gm             D\nUm traço de Deus Maria deixou\n    Bm             Em\nUm sonho de mãe Maria plantou\n     A                 D\nPro mundo encontrar a paz\n\n    Am     D      G\nMaria que fez o Cristo falar\n   Gm            D\nMaria que fez Jesus caminhar\n   Bm           Em\nMaria que só viveu pra seu Deus\n   A           D  A\nMaria do povo meu\n\n[Final] D  Em  A  D\n        Em  A  D  A\n        D  Em  A  D\n        Em  A  D  A\n        D  Em  A  D\n        Em  A  D",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/maria-de-nazare-p1.svg",
+        "fileName": "maria-de-nazare-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/maria-de-nazare.pdf",
+        "fileName": "maria-de-nazare.pdf"
+      }
+    ]
   },
   {
     "id": "cc-14",
@@ -1223,7 +1259,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: E\n\n[Intro] G#m  A  B/D#  E\n        B  C#m  A  B/D#  A/C#\n        E  C#m  B  A9\n\n E9               G#m       E/G#        A             C#m B\nDiante de Tua presença me encontro, Senhor, Deus infinito\nE                   G#m    E/G#        A\nO Teu olhar me acompanha e sabes quem sou\nE                   G#m       E/G#     A            C#m B\nAo enxergar Tua grandeza e minha pequenez, eu reconheço\nE                     G#m             A9\nQue minha história é nada sem o Teu amor\n          G#m        C#m\nPor isso venho Te buscar\n             F#m                       B4      B\nPorque eu preciso, meu Deus, em Teus braços estar\nG#m              C#m        F#m7                 C#m B\nMorar em Teu coração e entregar-me a Ti, inteiramente\n    G#m      A    B/D#    E\nMe abandonarei em Ti, Senhor\nG#m            A\nEm Ti repousarei\n   B/D#  A/C#      E\nA Tua ternura me acolhe\n     G#m               A\nUm refúgio seguro encontrei\n  G#m      A          B/D#   E\nO meu coração venho a Ti render\n G#m                  A\nToma meu ser, meu querer\n   B/D#     A/C#       E\nRecebe, Senhor, minha vida\n      G#m            A\nComo prova viva de amor\n          C#m  B  E/G# A B/D# E B C#m A D A/C# A9\nEm Teu altar, Senhor\n\n          G#m         C#m\nPor isso venho Te buscar\n              F#m                      B4      B\nPorque eu preciso, meu Deus, em Teus braços estar\n   G#m           C#m         F#m7                C#m B\nMorar em Teu coração e entregar-me a Ti, inteiramente\n\n    G#m     A     B/D#    E\nMe abandonarei em Ti, Senhor\nG#m           A\nEm Ti repousarei\n   B/D#   A/C#     E\nA Tua ternura me acolhe\n     G#m                A\nUm refúgio seguro encontrei\nG#m        A          B/D#   E\nO meu coração venho a Ti render\nG#m                   A\nToma meu ser, meu querer\n   B/D#    A/C#        E\nRecebe, Senhor, minha vida\n      G#m            A\nComo prova viva de amor\n          C#m  B  F#m7\nEm Teu altar, Senhor\n\n            E/G#        A\nMe abandonarei no Teu amor\n          C#m  B  F#m7\nEm Teu altar, Senhor\n            E/G#        A\nMe abandonarei no Teu amor\n          C#m B  E A B/D# E B C#m A9\nEm Teu altar Senhor"
+    "content": "Tom: E\n\n[Intro] G#m  A  B/D#  E\n        B  C#m  A  B/D#  A/C#\n        E  C#m  B  A9\n\n E9               G#m       E/G#        A             C#m B\nDiante de Tua presença me encontro, Senhor, Deus infinito\nE                   G#m    E/G#        A\nO Teu olhar me acompanha e sabes quem sou\nE                   G#m       E/G#     A            C#m B\nAo enxergar Tua grandeza e minha pequenez, eu reconheço\nE                     G#m             A9\nQue minha história é nada sem o Teu amor\n          G#m        C#m\nPor isso venho Te buscar\n             F#m                       B4      B\nPorque eu preciso, meu Deus, em Teus braços estar\nG#m              C#m        F#m7                 C#m B\nMorar em Teu coração e entregar-me a Ti, inteiramente\n    G#m      A    B/D#    E\nMe abandonarei em Ti, Senhor\nG#m            A\nEm Ti repousarei\n   B/D#  A/C#      E\nA Tua ternura me acolhe\n     G#m               A\nUm refúgio seguro encontrei\n  G#m      A          B/D#   E\nO meu coração venho a Ti render\n G#m                  A\nToma meu ser, meu querer\n   B/D#     A/C#       E\nRecebe, Senhor, minha vida\n      G#m            A\nComo prova viva de amor\n          C#m  B  E/G# A B/D# E B C#m A D A/C# A9\nEm Teu altar, Senhor\n\n          G#m         C#m\nPor isso venho Te buscar\n              F#m                      B4      B\nPorque eu preciso, meu Deus, em Teus braços estar\n   G#m           C#m         F#m7                C#m B\nMorar em Teu coração e entregar-me a Ti, inteiramente\n\n    G#m     A     B/D#    E\nMe abandonarei em Ti, Senhor\nG#m           A\nEm Ti repousarei\n   B/D#   A/C#     E\nA Tua ternura me acolhe\n     G#m                A\nUm refúgio seguro encontrei\nG#m        A          B/D#   E\nO meu coração venho a Ti render\nG#m                   A\nToma meu ser, meu querer\n   B/D#    A/C#        E\nRecebe, Senhor, minha vida\n      G#m            A\nComo prova viva de amor\n          C#m  B  F#m7\nEm Teu altar, Senhor\n\n            E/G#        A\nMe abandonarei no Teu amor\n          C#m  B  F#m7\nEm Teu altar, Senhor\n            E/G#        A\nMe abandonarei no Teu amor\n          C#m B  E A B/D# E B C#m A9\nEm Teu altar Senhor",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/em-teu-altar-p1.svg",
+        "fileName": "em-teu-altar-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/em-teu-altar.pdf",
+        "fileName": "em-teu-altar.pdf"
+      }
+    ]
   },
   {
     "id": "cc-35",
@@ -1689,7 +1737,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v18';
+const DB_VERSION = 'ejc-v19';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

@@ -36,6 +36,10 @@ ao arquivo selecionado.
 | Terra Seca (cc-37) | `terra-seca.pdf` | `terra-seca.musicxml` | `terra-seca-p1.svg` |
 | Santo III (cc-07) | `santo-iii.pdf` | `santo-iii.musicxml` | `santo-iii-p1.svg` |
 | Kyrie (Capella) (cc-03) | `kyrie-capella.pdf` | `kyrie-capella.musicxml` | `kyrie-capella-p1.svg` |
+| Aleluia, a Minh'alma Abrirei (ejc-8) | `aleluia-a-minha-alma-abrirei.pdf` | `aleluia-a-minha-alma-abrirei.musicxml` | `aleluia-a-minha-alma-abrirei-p1.svg` |
+| Podes Reinar (ejc-33) | `podes-reinar.pdf` | `podes-reinar.musicxml` | `podes-reinar-p1.svg` |
+| Maria de Nazaré (cc-13) | `maria-de-nazare.pdf` | `maria-de-nazare.musicxml` | `maria-de-nazare-p1.svg` |
+| Em Teu Altar (cc-34) | `em-teu-altar.pdf` | `em-teu-altar.musicxml` | `em-teu-altar-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -128,6 +132,22 @@ ao arquivo selecionado.
   (Capella, já em Lá maior); harmonia conforme a cifra do app; ritmo simplificado. Traz
   a introdução, as três invocações (Senhor, Ó Cristo e Senhor, que vireis) e os refrões
   Kyrie/Christe, com a melodia repetida nas invocações (como na cifra do app).
+- **Aleluia, a Minh'alma Abrirei** — Dó maior, 4/4, semínima = 90. Melodia do Cifra
+  Melódica (Igreja Católica, já em Dó); harmonia conforme a cifra do app; ritmo
+  simplificado. Traz as três partes com as modulações da cifra do app: Dó → Ré → Mi.
+- **Podes Reinar** — Mi maior, 4/4, semínima = 70. Melodia do Cifra Melódica (Agnus
+  Dei; site em Sol maior, transposta para Mi, tom do app); harmonia conforme a cifra do
+  app; ritmo simplificado. Traz a Introdução, a Primeira Parte e o Refrão.
+- **Maria de Nazaré** — Mi maior (tom real), 4/4, semínima = 76. A cifra do app está
+  em Ré com capotraste na 2ª casa (soa em Mi); a partitura segue o **tom real** em que o
+  grupo toca. Melodia do Cifra Melódica (site em Fá maior, transposta para Mi); harmonia
+  conforme a cifra do app (acordes no tom real); ritmo simplificado. Traz a Introdução,
+  a Primeira Parte e o Refrão; a Segunda Parte e o Refrão 2 estão no app.
+- **Em Teu Altar** — Mi maior, 4/4, semínima = 72. Melodia do Cifra Melódica (Ministério
+  Adoração e Vida; site em Dó maior, transposta para Mi, tom do app); harmonia conforme
+  a cifra do app; ritmo simplificado. Traz o início do Verso 1 ("Diante de Tua
+  presença..." até "Em Teus braços estar") e o Refrão; as demais estrofes e repetições
+  estão no app.
 
 ## Revisão sugerida
 
