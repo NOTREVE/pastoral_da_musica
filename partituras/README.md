@@ -22,6 +22,10 @@ ao arquivo selecionado.
 | Sobe a Jerusalém (cc-06) | `sobe-a-jerusalem.pdf` | `sobe-a-jerusalem.musicxml` | `sobe-a-jerusalem-p1.svg` |
 | Glória, Glória Anjos do Céu (ejc-5) | `gloria-gloria-anjos-do-ceu.pdf` | `gloria-gloria-anjos-do-ceu.musicxml` | `gloria-gloria-anjos-do-ceu-p1.svg` |
 | Vigia Esperando A Aurora (cc-14) | `vigia-esperando-a-aurora.pdf` | `vigia-esperando-a-aurora.musicxml` | `vigia-esperando-a-aurora-p1.svg` |
+| Quero Te Dar a Paz (cc-46) | `quero-te-dar-a-paz.pdf` | `quero-te-dar-a-paz.musicxml` | `quero-te-dar-a-paz-p1.svg` |
+| Acalma Minha Tempestade (cc-33) | `acalma-minha-tempestade.pdf` | `acalma-minha-tempestade.musicxml` | `acalma-minha-tempestade-p1.svg` |
+| Ninguém Te Ama Como Eu (ejc-22) | `ninguem-te-ama-como-eu.pdf` | `ninguem-te-ama-como-eu.musicxml` | `ninguem-te-ama-como-eu-p1.svg` |
+| O Senhor É Rei (ejc-26) | `o-senhor-e-rei.pdf` | `o-senhor-e-rei.musicxml` | `o-senhor-e-rei-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -66,6 +70,18 @@ ao arquivo selecionado.
   Melódica (original em Ré, transposta para Sol); harmonia conforme a cifra do app;
   ritmo simplificado. A partitura traz o Refrão e o Verso (1–3); repetições e letras
   completas no app.
+- **Quero Te Dar a Paz** — Mi maior, 4/4, semínima = 80. Melodia do Cifra Melódica
+  (original em Sol, transposta para Mi); harmonia conforme a cifra do app; ritmo
+  simplificado. Traz o Refrão, o Verso 1, “Toda vez...” e “Deus é Pai...”.
+- **Acalma Minha Tempestade** — Ré maior, 4/4, semínima = 72. Melodia do Cifra Melódica
+  (original em Sol, transposta para Ré); harmonia conforme a cifra do app; ritmo
+  simplificado. Traz a Primeira Parte, o Pré-Refrão e o Refrão.
+- **Ninguém Te Ama Como Eu** — Dó maior, 4/4, semínima = 68. Melodia do Cifra Melódica
+  (tom Dó); harmonia conforme a cifra do app; ritmo simplificado. Traz o Verso 1 e o
+  Refrão; o Verso 2 e a 2ª parte estão no app.
+- **O Senhor É Rei** — Mi menor, 4/4, semínima = 125. Melodia do Cifra Melódica
+  (site em Sol maior; mesma armadura de Mi menor); harmonia conforme a cifra do app;
+  ritmo simplificado. Traz a Primeira Parte, o Refrão e “Quando eu vacilar...”.
 
 ## Revisão sugerida
 

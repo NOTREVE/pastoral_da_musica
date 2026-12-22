@@ -430,7 +430,19 @@ const DEFAULT_SONGS = [
     "bpm": "68",
     "capo": "Sem capotraste",
     "notes": "Adoração ao Santíssimo",
-    "content": "Tom: C\n\n[Intro] C  G/B  Am  F  G  C\n\nC           G/B            Am\nTenho esperado este momento,\nF           Dm             G\nTenho esperado que viesses a mim.\nC           G/B            Am\nTenho esperado que me falasses,\nF           Dm             G\nTenho esperado que estivesses assim.\n\nC           G/B            Am\nEu sei bem o que tens vivido,\nF           Dm             G\nEu sei bem o que tens chorado.\nC           G/B            Am\nEu sei bem o que tens sofrido,\nF           Dm             G\nPois de teu lado nunca me ausentei!\n\n[Refrão]\nC         G/B        Am\nNinguém te ama como Eu!\nF         Dm         G\nNinguém te ama como Eu!\nC         G/B        Am\nOlha pra cruz, esta é a minha grande prova,\nF         Dm         G\nNinguém te ama como Eu!\nC         G/B        Am\nNinguém te ama como Eu!\nF         Dm         G\nNinguém te ama como Eu!\nC         G/B        Am\nFoi por você, só por você que me entreguei,\nF         G          C\nNinguém te ama como Eu!"
+    "content": "Tom: C\n\n[Intro] C  G/B  Am  F  G  C\n\nC           G/B            Am\nTenho esperado este momento,\nF           Dm             G\nTenho esperado que viesses a mim.\nC           G/B            Am\nTenho esperado que me falasses,\nF           Dm             G\nTenho esperado que estivesses assim.\n\nC           G/B            Am\nEu sei bem o que tens vivido,\nF           Dm             G\nEu sei bem o que tens chorado.\nC           G/B            Am\nEu sei bem o que tens sofrido,\nF           Dm             G\nPois de teu lado nunca me ausentei!\n\n[Refrão]\nC         G/B        Am\nNinguém te ama como Eu!\nF         Dm         G\nNinguém te ama como Eu!\nC         G/B        Am\nOlha pra cruz, esta é a minha grande prova,\nF         Dm         G\nNinguém te ama como Eu!\nC         G/B        Am\nNinguém te ama como Eu!\nF         Dm         G\nNinguém te ama como Eu!\nC         G/B        Am\nFoi por você, só por você que me entreguei,\nF         G          C\nNinguém te ama como Eu!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/ninguem-te-ama-como-eu-p1.svg",
+        "fileName": "ninguem-te-ama-como-eu-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/ninguem-te-ama-como-eu.pdf",
+        "fileName": "ninguem-te-ama-como-eu.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-23",
@@ -482,7 +494,19 @@ const DEFAULT_SONGS = [
     "bpm": "125",
     "capo": "Sem capotraste",
     "notes": "Louvor e animação forte",
-    "content": "Tom: Em\n\n[Intro] Em  D  C  D  C\n        Em  D  C  D  C\n        Em  C  Am  B7\n\n[Primeira Parte]\n\nEm                G\n   O Senhor é Rei\n                         D  B7\nO Senhor é meu pastor e rei\nEm                G\n   O Senhor é Rei\n                         D  B7\nO Senhor é meu pastor e rei\nEm                      G\n   O Senhor está no céu\n\nO Senhor está no mar\nD          C     B7   Em\n  Na extensão do infinito\nEm                      G\n   O Senhor está no céu\n\nO Senhor está no mar\nD          C     B7   Em\n  Na extensão do infinito\n\n[Refrão]\n\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\n\n[Solo] Em  C  Am  B7\n\n[Primeira Parte]\n\nEm                G\n   O Senhor é Rei\n                         D  B7\nO Senhor é meu pastor e rei\nEm                G\n   O Senhor é Rei\n                         D  B7\nO Senhor é meu pastor e rei\nEm                      G\n   O Senhor está no céu\n\nO Senhor está no mar\nD          C     B7   Em\n  Na extensão do infinito\nEm                      G\n   O Senhor está no céu\n\nO Senhor está no mar\nD          C     B7   Em\n  Na extensão do infinito\n\n[Refrão]\n\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\n\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\n\n[Final] Em"
+    "content": "Tom: Em\n\n[Intro] Em  D  C  D  C\n        Em  D  C  D  C\n        Em  C  Am  B7\n\n[Primeira Parte]\n\nEm                G\n   O Senhor é Rei\n                         D  B7\nO Senhor é meu pastor e rei\nEm                G\n   O Senhor é Rei\n                         D  B7\nO Senhor é meu pastor e rei\nEm                      G\n   O Senhor está no céu\n\nO Senhor está no mar\nD          C     B7   Em\n  Na extensão do infinito\nEm                      G\n   O Senhor está no céu\n\nO Senhor está no mar\nD          C     B7   Em\n  Na extensão do infinito\n\n[Refrão]\n\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\n\n[Solo] Em  C  Am  B7\n\n[Primeira Parte]\n\nEm                G\n   O Senhor é Rei\n                         D  B7\nO Senhor é meu pastor e rei\nEm                G\n   O Senhor é Rei\n                         D  B7\nO Senhor é meu pastor e rei\nEm                      G\n   O Senhor está no céu\n\nO Senhor está no mar\nD          C     B7   Em\n  Na extensão do infinito\nEm                      G\n   O Senhor está no céu\n\nO Senhor está no mar\nD          C     B7   Em\n  Na extensão do infinito\n\n[Refrão]\n\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\n\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\nG          Em  D          Bm7\n  Está no céu,   está no mar\nEm          C          D\n   Na extensão do infinito\n\n[Final] Em",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/o-senhor-e-rei-p1.svg",
+        "fileName": "o-senhor-e-rei-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/o-senhor-e-rei.pdf",
+        "fileName": "o-senhor-e-rei.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-27",
@@ -1090,7 +1114,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: D\n\n[Intro] D  A  Bm7  G9\n\n[Primeira Parte]\n\nD\n  Quando estou em alto mar\n                      G9\nE as ondas vêm me agitar\n\nMinha fé começa a fraquejar\n                       D\nO medo se instala no lugar\n\nEsqueço da Sua promessa\n                      G9\nDe que sempre estás comigo\n\nPosso ouvir a Tua voz\n          Bm7\nMe dizendo\n\n[Pré-Refrão]\n\n                G9\nPor que tendes medo?\n                D\nPor que tendes medo?\n                A\nPor que tendes medo?\n\nBm7                 G9\n    Por que tendes medo?\n                D\nPor que tendes medo?\n                A\nPor que tendes medo?\n\n( D  A  Bm7  G9 )\n\n[Primeira Parte]\n\nD\n  Quando estou em alto mar\n                      G9\nE as ondas vêm me agitar\n\nMinha fé começa a fraquejar\n                        D\nO medo se instala no lugar\n\nEsqueço da Sua promessa\n                       G9\nDe que sempre estás comigo\n\nPosso ouvir a Tua voz\n           Bm7\nMe dizendo\n\n[Pré-Refrão]\n\n                G9\nPor que tendes medo?\n                D\nPor que tendes medo?\n                A\nPor que tendes medo?\n\nBm7                 G9\n    Por que tendes medo?\n                D\nPor que tendes medo?\n                A\nPor que tendes medo?\n\n[Refrão]\n\n  D\nAcalma minha tempestade\n  Bm7\nAcalma o meu coração\n   G9                            A\nDevolve a paz que vem de Ti, Senhor\n               D     A\nAumenta minha fé em Ti\n                    Bm7   A\nNão me deixa fraquejar jamais\n               D\nAo som da Tua voz\n          A\nTudo vai calar\n           Bm7  G9\nSó preciso esperar\n                 A   D   A\nA tempestade vai acalmar\n\n  D\nAcalma minha tempestade\n  Bm7\nAcalma o meu coração\n   G9                            A\nDevolve a paz que vem de Ti, Senhor\n               D     A\nAumenta minha fé em Ti\n                    Bm7   A\nNão me deixa fraquejar jamais\n               D\nAo som da Tua voz\n          A\nTudo vai calar\n           Bm7  G9\nSó preciso esperar\n         A            D   A  Bm7  G9\nA tempestade vai acalmar\n\n[Solo] D  A  Bm7  G9\n       D  A  Bm7  G9\n\n[Pré-Refrão]\n\nBm7                 G9\n    Por que tendes medo?\n                D\nPor que tendes medo filho?\n                A\nPor que tendes medo?\n\nBm7                 G9\n    Por que tendes medo?\n                D\nPor que tendes medo?\n                A\nPor que tendes medo?\n\n[Refrão]\n\n  D\nAcalma minha tempestade\n  Bm7\nAcalma o meu coração\n   G9                            A\nDevolve a paz que vem de Ti, Senhor\n               D     A\nAumenta minha fé em Ti\n                    Bm7   A\nNão me deixa fraquejar jamais\n               D\nAo som da Tua voz\n          A\nTudo vai calar\n           Bm7  G9\nSó preciso esperar\n         A            D   A\nA tempestade vai acalmar\n\n  D\nAcalma minha tempestade\n  Bm7\nAcalma o meu coração\n   G9                            A\nDevolve a paz que vem de Ti, Senhor\n               D     A\nAumenta minha fé em Ti\n                    Bm7   A\nNão me deixa fraquejar jamais\n               D\nAo som da Tua voz\n          A\nTudo vai calar\n           Bm7  G9\nSó preciso esperar\n         A            D\nA tempestade vai acalmar\n\n         A\nVai acalmar\n         Bm7  G9\nVai acalmar\n         A            D\nA tempestade vai acalmar"
+    "content": "Tom: D\n\n[Intro] D  A  Bm7  G9\n\n[Primeira Parte]\n\nD\n  Quando estou em alto mar\n                      G9\nE as ondas vêm me agitar\n\nMinha fé começa a fraquejar\n                       D\nO medo se instala no lugar\n\nEsqueço da Sua promessa\n                      G9\nDe que sempre estás comigo\n\nPosso ouvir a Tua voz\n          Bm7\nMe dizendo\n\n[Pré-Refrão]\n\n                G9\nPor que tendes medo?\n                D\nPor que tendes medo?\n                A\nPor que tendes medo?\n\nBm7                 G9\n    Por que tendes medo?\n                D\nPor que tendes medo?\n                A\nPor que tendes medo?\n\n( D  A  Bm7  G9 )\n\n[Primeira Parte]\n\nD\n  Quando estou em alto mar\n                      G9\nE as ondas vêm me agitar\n\nMinha fé começa a fraquejar\n                        D\nO medo se instala no lugar\n\nEsqueço da Sua promessa\n                       G9\nDe que sempre estás comigo\n\nPosso ouvir a Tua voz\n           Bm7\nMe dizendo\n\n[Pré-Refrão]\n\n                G9\nPor que tendes medo?\n                D\nPor que tendes medo?\n                A\nPor que tendes medo?\n\nBm7                 G9\n    Por que tendes medo?\n                D\nPor que tendes medo?\n                A\nPor que tendes medo?\n\n[Refrão]\n\n  D\nAcalma minha tempestade\n  Bm7\nAcalma o meu coração\n   G9                            A\nDevolve a paz que vem de Ti, Senhor\n               D     A\nAumenta minha fé em Ti\n                    Bm7   A\nNão me deixa fraquejar jamais\n               D\nAo som da Tua voz\n          A\nTudo vai calar\n           Bm7  G9\nSó preciso esperar\n                 A   D   A\nA tempestade vai acalmar\n\n  D\nAcalma minha tempestade\n  Bm7\nAcalma o meu coração\n   G9                            A\nDevolve a paz que vem de Ti, Senhor\n               D     A\nAumenta minha fé em Ti\n                    Bm7   A\nNão me deixa fraquejar jamais\n               D\nAo som da Tua voz\n          A\nTudo vai calar\n           Bm7  G9\nSó preciso esperar\n         A            D   A  Bm7  G9\nA tempestade vai acalmar\n\n[Solo] D  A  Bm7  G9\n       D  A  Bm7  G9\n\n[Pré-Refrão]\n\nBm7                 G9\n    Por que tendes medo?\n                D\nPor que tendes medo filho?\n                A\nPor que tendes medo?\n\nBm7                 G9\n    Por que tendes medo?\n                D\nPor que tendes medo?\n                A\nPor que tendes medo?\n\n[Refrão]\n\n  D\nAcalma minha tempestade\n  Bm7\nAcalma o meu coração\n   G9                            A\nDevolve a paz que vem de Ti, Senhor\n               D     A\nAumenta minha fé em Ti\n                    Bm7   A\nNão me deixa fraquejar jamais\n               D\nAo som da Tua voz\n          A\nTudo vai calar\n           Bm7  G9\nSó preciso esperar\n         A            D   A\nA tempestade vai acalmar\n\n  D\nAcalma minha tempestade\n  Bm7\nAcalma o meu coração\n   G9                            A\nDevolve a paz que vem de Ti, Senhor\n               D     A\nAumenta minha fé em Ti\n                    Bm7   A\nNão me deixa fraquejar jamais\n               D\nAo som da Tua voz\n          A\nTudo vai calar\n           Bm7  G9\nSó preciso esperar\n         A            D\nA tempestade vai acalmar\n\n         A\nVai acalmar\n         Bm7  G9\nVai acalmar\n         A            D\nA tempestade vai acalmar",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/acalma-minha-tempestade-p1.svg",
+        "fileName": "acalma-minha-tempestade-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/acalma-minha-tempestade.pdf",
+        "fileName": "acalma-minha-tempestade.pdf"
+      }
+    ]
   },
   {
     "id": "cc-34",
@@ -1283,7 +1319,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: E\n\n[Intro] E\n\nE               C#m\nQuero te dar a paz\n           A  F#m\nDo meu Senhor\n            B\nCom muito amor\n\nE               C#m\nQuero te dar a paz\n           A  F#m\nDo meu Senhor\n            B\nCom muito amor\n\n   E\nNa flor vejo manifestar\nE B  C#m\nO po_der da criação\n          A               F#m\nNos teus lábios eu vejo estar\n      B\nO sorriso de um irmão\n\n E\nToda vez que eu te abraço\nE B C#m\nE a_perto a tua mão\n       A                 F#m\nSinto forte o poder do amor\n        B\nDentro do meu coração\n\nE               C#m\nQuero te dar a paz\n           A  F#m\nDo meu Senhor\n            B\nCom muito amor\n\nE               C#m\nQuero te dar a paz\n           A  F#m\nDo meu Senhor\n            B\nCom muito amor\n\n E\nDeus é Pai e nos protege\n E     B   C#m\nCristo é o Filho e salvação\n         A           F#m\nSanto Espírito consolador\n        B\nNa Trindade somos irmãos\n\nE\nToda vez que eu te abraço\nE B C#m\nE a_perto a tua mão\n       A                F#m\nSinto forte o poder do amor\n        B\nDentro do meu coração\n\n  E             C#m\nQuero te dar a paz\n           A   F#m\nDo meu Senhor\n            B  E\nCom muito amor"
+    "content": "Tom: E\n\n[Intro] E\n\nE               C#m\nQuero te dar a paz\n           A  F#m\nDo meu Senhor\n            B\nCom muito amor\n\nE               C#m\nQuero te dar a paz\n           A  F#m\nDo meu Senhor\n            B\nCom muito amor\n\n   E\nNa flor vejo manifestar\nE B  C#m\nO po_der da criação\n          A               F#m\nNos teus lábios eu vejo estar\n      B\nO sorriso de um irmão\n\n E\nToda vez que eu te abraço\nE B C#m\nE a_perto a tua mão\n       A                 F#m\nSinto forte o poder do amor\n        B\nDentro do meu coração\n\nE               C#m\nQuero te dar a paz\n           A  F#m\nDo meu Senhor\n            B\nCom muito amor\n\nE               C#m\nQuero te dar a paz\n           A  F#m\nDo meu Senhor\n            B\nCom muito amor\n\n E\nDeus é Pai e nos protege\n E     B   C#m\nCristo é o Filho e salvação\n         A           F#m\nSanto Espírito consolador\n        B\nNa Trindade somos irmãos\n\nE\nToda vez que eu te abraço\nE B C#m\nE a_perto a tua mão\n       A                F#m\nSinto forte o poder do amor\n        B\nDentro do meu coração\n\n  E             C#m\nQuero te dar a paz\n           A   F#m\nDo meu Senhor\n            B  E\nCom muito amor",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/quero-te-dar-a-paz-p1.svg",
+        "fileName": "quero-te-dar-a-paz-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/quero-te-dar-a-paz.pdf",
+        "fileName": "quero-te-dar-a-paz.pdf"
+      }
+    ]
   },
   {
     "id": "cc-47",
@@ -1508,7 +1556,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v14';
+const DB_VERSION = 'ejc-v15';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).
