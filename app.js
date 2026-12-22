@@ -1240,7 +1240,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: Am\n\n[Intro] Am  F  C\n        Am  F  C\n\n[Primeira Parte]\n\n         Am           F\nAndei falando de Você\n         C\nAndei falando do que Você fez em mim\n              Am\nE eles perguntaram\n      F                C\nComo pode Deus amar assim?\n\n         Am           F\nAndei falando de Você\n           C\nAndei mostrando o que o amor fez em mim\n              Am\nE eles perguntaram\n           F                C\nQue Deus é esse e onde Ele mora?\n\n[Pré-Refrão]\n\n        Am           F      C\nE eu falei que Você mora aqui\n                   Am\nQue você mora em  mim\n         F\nTá destruída\n                  C\nMas eu sou a Tua casa, casa\n\n      Am           F       C\nEu falei que Você me escolheu\n             Am\nE decidiu morar\n         F\nEu só falei que é amor\n      C\nSó falei que é amor\n\n[Refrão]\n\n            Am\nEu não mereci\n          F              C\nFoi Tua graça que me salvou\n             G\nQue me escolheu\n\n             Am\nE eu Te recebi\n           F                 C\nFoi pela graça que agora eu sei\n             G\nTua casa sou eu\n\n[Terceira Parte]\n\n    F                        C\nEu não consigo entender, tá tudo bem\n        Am             G\nPode morar, serei Tua casa\n\n    F                        C\nEu não consigo entender, tá tudo bem\n        Am             G\nPode morar, serei Tua casa\n\n    F                        C\nEu não consigo entender, tá tudo bem\n        Am             G\nPode morar, serei Tua casa\n\n    F                        C\nEu não consigo entender, tá tudo bem\n        Am             G\nPode morar, serei Tua casa\n\n[Refrão]\n\n            Am\nEu não mereci\n          F              C\nFoi Tua graça que me salvou\n             G\nQue me escolheu\n\n             Am\nE eu Te recebi\n           F                 C\nFoi pela graça que agora eu sei\n             G\nTua casa sou eu\n\n[Ponte]\n\n    F                        C\nEu não consigo entender, tá tudo bem\n        Am             G\nPode morar, serei Tua casa\n\n[Quarta Parte]\n\n     F    C\nPra sem_pre\n     Am   G\nPra sem_pre\n\n     F    C\nPra sem_pre\n           Am   G\nSerei Tua ca___sa\n\n     F    C\nPra sem_pre\n     Am   G\nPra sem_pre\n\n     F    C\nPra sem_pre\n           Am   G\nSerei Tua ca___sa\n\n[Refrão]\n\n            Am\nEu não mereci\n          F              C\nFoi Tua graça que me salvou\n             G\nQue me escolheu\n\n             Am\nE eu Te recebi\n           F                 C\nFoi pela graça que agora eu sei\n             G\nTua casa sou eu\n\n[Final]\n\n    F                        C\nEu não consigo entender, tá tudo bem\n        Am             G\nPode morar, serei Tua casa"
+    "content": "Tom: Am\n\n[Intro] Am  F  C\n        Am  F  C\n\n[Primeira Parte]\n\n         Am           F\nAndei falando de Você\n         C\nAndei falando do que Você fez em mim\n              Am\nE eles perguntaram\n      F                C\nComo pode Deus amar assim?\n\n         Am           F\nAndei falando de Você\n           C\nAndei mostrando o que o amor fez em mim\n              Am\nE eles perguntaram\n           F                C\nQue Deus é esse e onde Ele mora?\n\n[Pré-Refrão]\n\n        Am           F      C\nE eu falei que Você mora aqui\n                   Am\nQue você mora em  mim\n         F\nTá destruída\n                  C\nMas eu sou a Tua casa, casa\n\n      Am           F       C\nEu falei que Você me escolheu\n             Am\nE decidiu morar\n         F\nEu só falei que é amor\n      C\nSó falei que é amor\n\n[Refrão]\n\n            Am\nEu não mereci\n          F              C\nFoi Tua graça que me salvou\n             G\nQue me escolheu\n\n             Am\nE eu Te recebi\n           F                 C\nFoi pela graça que agora eu sei\n             G\nTua casa sou eu\n\n[Terceira Parte]\n\n    F                        C\nEu não consigo entender, tá tudo bem\n        Am             G\nPode morar, serei Tua casa\n\n    F                        C\nEu não consigo entender, tá tudo bem\n        Am             G\nPode morar, serei Tua casa\n\n    F                        C\nEu não consigo entender, tá tudo bem\n        Am             G\nPode morar, serei Tua casa\n\n    F                        C\nEu não consigo entender, tá tudo bem\n        Am             G\nPode morar, serei Tua casa\n\n[Refrão]\n\n            Am\nEu não mereci\n          F              C\nFoi Tua graça que me salvou\n             G\nQue me escolheu\n\n             Am\nE eu Te recebi\n           F                 C\nFoi pela graça que agora eu sei\n             G\nTua casa sou eu\n\n[Ponte]\n\n    F                        C\nEu não consigo entender, tá tudo bem\n        Am             G\nPode morar, serei Tua casa\n\n[Quarta Parte]\n\n     F    C\nPra sem_pre\n     Am   G\nPra sem_pre\n\n     F    C\nPra sem_pre\n           Am   G\nSerei Tua ca___sa\n\n     F    C\nPra sem_pre\n     Am   G\nPra sem_pre\n\n     F    C\nPra sem_pre\n           Am   G\nSerei Tua ca___sa\n\n[Refrão]\n\n            Am\nEu não mereci\n          F              C\nFoi Tua graça que me salvou\n             G\nQue me escolheu\n\n             Am\nE eu Te recebi\n           F                 C\nFoi pela graça que agora eu sei\n             G\nTua casa sou eu\n\n[Final]\n\n    F                        C\nEu não consigo entender, tá tudo bem\n        Am             G\nPode morar, serei Tua casa",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/casa-p1.svg",
+        "fileName": "casa-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/casa.pdf",
+        "fileName": "casa.pdf"
+      }
+    ]
   },
   {
     "id": "cc-40",
@@ -1447,6 +1459,31 @@ const DEFAULT_SONGS = [
     "capo": "Sem capotraste",
     "notes": "",
     "content": "Tom: F\n\nF                 C             Dm               Am\nPovo de Deus foi assim Deus cumpriu a palavra que diz\n     Bb              F          C       G           C\nUma virgem irá conceber e a visita de Deus me fez mãe\n F                   C         Dm                 Am\nMãe do Senhor nossa mãe nós queremos contigo aprender\n        Bb                  F        C                    F\nA humildade, a confiança total e escutar o teu filho que diz\n\n[Refrão]\n\nF  Bb    C/E Dm  Bb    Am   Dm Gm     F\nSenta comigo à minha mesa nutre a esperança\n   G7        C\n Reúne os irmãos\nF   Bb      C/E   Dm   Bb      Am    Dm    Gm\nPlanta meu reino, transforma a terra mais que\n     F          G  C  F\n Coragem, tens minha mão!\n\n F                 C          Dm                      Am\nPovo de Deus foi assim nem montanha ou distância qualquer\n        Bb                 F       C           G7          C\nMe impediu de servir e sorrir visitei com meu Deus, fui irmã\n F                    C          Dm                 Am\nMãe do Senhor, nossa mãe nós queremos contigo aprender\n     Bb                 F         C                  F\nDesapego, bondade, teu sim e acolher o teu filho que diz\n\n[Refrão]\n\nF  Bb F  C/E Dm  Bb    Am Dm   Gm     F\nSenta comigo à minha mesa nutre a esperança\n   G7        C\n Reúne os irmãos\nF   Bb    F  C/E   Dm   Bb     Am    Dm    Gm\nPlanta meu reino, transforma a terra mais que\n    F           G  C   F\n Coragem, tens minha mão!\n\n F                 C          Dm                 Am\nPovo de Deus foi assim meu menino cresceu e entendeu\n         Bb                 F           C      G7\nQue a vontade do pai conta mais e a visita foi Deus quem nos\nC\nFez\n F                    C         Dm                 Am\nMãe do Senhor, nossa mãe nós queremos contigo aprender\n      Bb                 F          C                   F\nA justiça, a vontade do pai e entender o teu filho que diz\n\n[Refrão]\n\nF  Bb  F C/E Dm  Bb    Am Dm   Gm     F\nSenta comigo à minha mesa nutre a esperança\n   G7        C\n Reúne os irmãos\n F  Bb   F  C/E   Dm   Bb     Am    Dm    Gm\nPlanta meu reino, transforma a terra mais que\n    F           G  C   F\n Coragem, tens minha mão!\n\n F                 C          Dm                Am\nPovo de Deus foi assim da verdade jamais se afastou\n        Bb                 F       C            G7      C\nVeio a morte e ficou nosso pão visitou-nos e espera por nós\n F                    C         Dm                 Am\nMãe do Senhor, nossa mãe nós queremos contigo aprender\n      Bb                    F        C                   F\nA verdade, a firmeza, o perdão e seguir o teu filho que diz\n\n[Refrão]\n\nF  Bb  F C/E Dm  Bb    Am Dm   Gm     F\nSenta comigo à minha mesa nutre a esperança\n   G7        C\n Reúne os irmãos\nF   Bb   F  C/E   Dm   Bb     Am    Dm    Gm\nPlanta meu reino, transforma a terra mais que\n    F           G  C   F\nCoragem, tens minha mão!\n\nF  Bb  F C/E Dm  Bb    Am Dm   Gm     F\nSenta comigo à minha mesa nutre a esperança\n   G7        C\n Reúne os irmãos\nF   Bb   F  C/E   Dm   Bb     Am    Dm    Gm\nPlanta meu reino, transforma a terra mais que\n    F           G  C   F\n Coragem, tens minha mão!"
+  },
+  {
+    "id": "cc-54",
+    "title": "Mística Sublime",
+    "artist": "Colo de Deus",
+    "originalKey": "C",
+    "currentKey": "C",
+    "momentoMissa": "Louvor / Adoração",
+    "tempoLiturgico": "Geral / Qualquer Tempo",
+    "bpm": "70",
+    "capo": "Sem capotraste",
+    "notes": "Adoração e comunhão",
+    "content": "Tom: C\n\n[Intro] F7M\n\n[Primeira Parte]\n\nF7M\nMística sublime te receber\nAm7     C\nTer comunhão\nF7M\nTer correndo em mim teu sangue Deus\nAm7     C\nEstou em comunhão\n\n[Segunda Parte]\n\nF7M\nAlguém dirá que um Deus\nAm7\nTão grande assim, não se dará\nC\nPor mim?\nF7M\nO que os meus olhos vêem\nAm7     C\nNão é o que, minh'alma diz\n\n[Refrão]\n\nF7M\nJá não é mais vinho não\nAm7     C\nÉ o sangue do meu Deus\nF7M\nJá não é mais pão aqui\nAm7\nÉ o corpo do meu amor\nC\nDo meu amor\n\nF7M\nE neste lugar, eu posso dizer\nAm7\nEstás dentro de mim\nC\nE eu dentro de você\n\nF7M\nE neste lugar, eu posso dizer\nAm7\nEstás dentro de mim\nC\nE eu dentro de você\n\n[Pós-Refrão]\n\nF7M\nE eu dentro de você\nAm7\nE eu dentro de você\nC\nE eu dentro de você\n\nF7M\nE eu dentro de você\nAm7\nE eu dentro de você\nC\nE eu dentro de você\n\nF7M\nAgora nós dois somos um\nAm7     C\nAgora nós dois somos um\nF7M\nAgora nós dois somos um\nAm7     C\nAgora nós dois somos um\n\n[Final] F7M  Am7  C  F7M  Am7  C",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/mistica-sublime-p1.svg",
+        "fileName": "mistica-sublime-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/mistica-sublime.pdf",
+        "fileName": "mistica-sublime.pdf"
+      }
+    ]
   }
 ];
 
@@ -1580,7 +1617,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v16';
+const DB_VERSION = 'ejc-v17';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

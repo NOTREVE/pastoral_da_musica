@@ -28,6 +28,8 @@ ao arquivo selecionado.
 | O Senhor É Rei (ejc-26) | `o-senhor-e-rei.pdf` | `o-senhor-e-rei.musicxml` | `o-senhor-e-rei-p1.svg` |
 | Yeshua (ejc-32) | `yeshua.pdf` | `yeshua.musicxml` | `yeshua-p1.svg` |
 | Consagração À Nossa Senhora (cc-11) | `consagracao-a-nossa-senhora.pdf` | `consagracao-a-nossa-senhora.musicxml` | `consagracao-a-nossa-senhora-p1.svg` |
+| Casa (cc-39) | `casa.pdf` | `casa.musicxml` | `casa-p1.svg` |
+| Mística Sublime (cc-54) | `mistica-sublime.pdf` | `mistica-sublime.musicxml` | `mistica-sublime-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -91,6 +93,13 @@ ao arquivo selecionado.
   Melódica (Irmã Kelly Patrícia; original em Ré, transposta para Sol); harmonia conforme
   a cifra do app; ritmo simplificado. Traz a Primeira Parte e o Refrão (repetições e
   interlúdio no app).
+- **Casa** — Lá menor, 4/4, semínima = 70. Melodia do Cifra Melódica (colaborador
+  Pedro; site em Dó maior, mesma armadura de Lá menor); harmonia conforme a cifra do
+  app; ritmo simplificado. Traz a Primeira Parte, o Pré-Refrão e o Refrão; as demais
+  partes estão no app.
+- **Mística Sublime** — Dó maior, 4/4, semínima = 70. Melodia do Cifra Melódica
+  (colaborador Diego Diego); harmonia conforme a cifra do app (Cifra Club); ritmo
+  simplificado. Traz a Primeira Parte, a Segunda Parte e o Refrão.
 
 ## Revisão sugerida
 

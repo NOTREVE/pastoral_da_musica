@@ -339,6 +339,18 @@ test('lote 5 de partituras simplificadas anexado a mais duas músicas', () => {
   assert.deepEqual(Array.from(info.cc11), ['consagracao-a-nossa-senhora-p1.svg', 'consagracao-a-nossa-senhora.pdf']);
 });
 
+test('lote 6: Casa e Mística Sublime com partituras simplificadas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    const mistica = DEFAULT_SONGS.find(s => s.id === 'cc-54');
+    return { cc39: filesOf('cc-39'), cc54: filesOf('cc-54'), misticaTitle: mistica.title, misticaKey: mistica.originalKey };
+  })()`);
+  assert.deepEqual(Array.from(info.cc39), ['casa-p1.svg', 'casa.pdf']);
+  assert.deepEqual(Array.from(info.cc54), ['mistica-sublime-p1.svg', 'mistica-sublime.pdf']);
+  assert.equal(info.misticaTitle, 'Mística Sublime');
+  assert.equal(info.misticaKey, 'C');
+});
+
 test('impressão do roteiro inclui resumo e cifras completas', () => {
   const result = evaluate(`(() => {
     const prev = songs;
