@@ -172,7 +172,19 @@ const DEFAULT_SONGS = [
     "bpm": "72",
     "capo": "Sem capotraste",
     "notes": "Ato penitencial tradicional",
-    "content": "Tom: D\n\nD         A7      Bm\nSenhor que vieste salvar\n        G          A7 D  D7\nOs corações arrependidos\n\n   G Gm     D Bm     Em   A7     D  D7\nPiedade, piedade, pieda...de de nós\n   G Gm     D Bm     Em   A7     D  A7\nPiedade, piedade, pieda...de de nós\n\n    D          A7      Bm\nÓ Cristo que vieste chamar\n       G          A7   D  D7\nOs pecadores humilha-ados\n\n   G Gm     D Bm     Em   A7     D  D7\nPiedade, piedade, pieda...de de nós\n   G Gm     D Bm     Em   A7     D  A7\nPiedade, piedade, pieda...de de nós\n\n   D               A7      Bm\nSenhor que intercedeis por nós\n              G             A7 D  D7\nJunto a Deus Pai que nos perdoa\n\n   G Gm     D Bm     Em   A7     D  D7\nPiedade, piedade, pieda...de de nós\n   G Gm     D Bm     Em   A7     D\nPiedade, piedade, pieda...de de nós"
+    "content": "Tom: D\n\nD         A7      Bm\nSenhor que vieste salvar\n        G          A7 D  D7\nOs corações arrependidos\n\n   G Gm     D Bm     Em   A7     D  D7\nPiedade, piedade, pieda...de de nós\n   G Gm     D Bm     Em   A7     D  A7\nPiedade, piedade, pieda...de de nós\n\n    D          A7      Bm\nÓ Cristo que vieste chamar\n       G          A7   D  D7\nOs pecadores humilha-ados\n\n   G Gm     D Bm     Em   A7     D  D7\nPiedade, piedade, pieda...de de nós\n   G Gm     D Bm     Em   A7     D  A7\nPiedade, piedade, pieda...de de nós\n\n   D               A7      Bm\nSenhor que intercedeis por nós\n              G             A7 D  D7\nJunto a Deus Pai que nos perdoa\n\n   G Gm     D Bm     Em   A7     D  D7\nPiedade, piedade, pieda...de de nós\n   G Gm     D Bm     Em   A7     D\nPiedade, piedade, pieda...de de nós",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/senhor-que-vieste-salvar-p1.svg",
+        "fileName": "senhor-que-vieste-salvar-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/senhor-que-vieste-salvar.pdf",
+        "fileName": "senhor-que-vieste-salvar.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-5",
@@ -1068,7 +1080,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: D\n\n[Intro] D  Bm  G  Em7  A\n\nD\nEu te levantarei\nBm\nEu te levantarei\n         G  Em7          A\nFilho amado,     filho querido\nD\nEu te levantarei\nBm\nEu te levantarei\n         G   Em7          A  ( A7 )\nFilho amado,     filho querido\n        G        A\nRestituirei tuas forças\n         G      A\nE te atrairei a mim\n       G          A             G  A\nE te darei novas vestes, filho amado\n         G       A\nRestituirei tuas forças\n           G    A\nE te atrairei a mim\n       G          A             G  A7\nE te darei novas vestes, filho amado"
+    "content": "Tom: D\n\n[Intro] D  Bm  G  Em7  A\n\nD\nEu te levantarei\nBm\nEu te levantarei\n         G  Em7          A\nFilho amado,     filho querido\nD\nEu te levantarei\nBm\nEu te levantarei\n         G   Em7          A  ( A7 )\nFilho amado,     filho querido\n        G        A\nRestituirei tuas forças\n         G      A\nE te atrairei a mim\n       G          A             G  A\nE te darei novas vestes, filho amado\n         G       A\nRestituirei tuas forças\n           G    A\nE te atrairei a mim\n       G          A             G  A7\nE te darei novas vestes, filho amado",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/eu-te-levantarei-p1.svg",
+        "fileName": "eu-te-levantarei-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/eu-te-levantarei.pdf",
+        "fileName": "eu-te-levantarei.pdf"
+      }
+    ]
   },
   {
     "id": "cc-36",
@@ -1198,7 +1222,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: G\n\n[Intro] G  F  C\n        Am  D  Bm\n        G  Am  G\n        Cm  F  G\n\n[Primeira parte]\n\nG\n  Um coração para amar\n                  Am  D\nPra perdoar e sentir\n Am      D        Am\nPara chorar e sorrir\nD                  G\nAo me criar tu me deste\n\nUm coração pra sonhar\n                       Am  D\nInquieto e sempre a bater\nAm       D     Am\nAnsioso por entender\nD                    G\nAs coisas que tu disseste\n\n[Refrão]\n\nG                      C\nEis o que eu venho te dar\nD                        G  D\nEis o que eu ponho no altar\n Em                    Am\nToma senhor que ele é teu\n D                 F  G\nMeu coração não é meu\n\n                       C\nEis o que eu venho te dar\nD                        G  D\nEis o que eu ponho no altar\n Em                    Am  D\nToma senhor que ele é teu\n Am      D         G\nMeu coração não é meu\n\n[Interlúdio] C  G  Am  G\n             C  G  D   G\n\n[Segunda parte]\n\n  G\nQuero que o meu coração\n                   Am  D\nSeja tão cheio de paz\n Am         D       Am\nQue não se sinta capaz\n D                 G\nDe sentir ódio ou rancor\n\nQuero que a minha oração\n                 Am  D\nPossa me amadurecer\n Am        D       Am\nLeve-me a compreender\n          D           G\nAs consequências do amor\n\n[Refrão Final]\n\nG                      C\nEis o que eu venho te dar\nD                        G  D\nEis o que eu ponho no altar\n Em                    Am\nToma senhor que ele é teu\n D                 F  G\nMeu coração não é meu\n\n                       C\nEis o que eu venho te dar\nD                        G  D\nEis o que eu ponho no altar\n Em                    Am  D\nToma senhor que ele é teu\n Am      D         G\nMeu coração não é meu\n\n                       C\nEis o que eu venho te dar\nD                        G  D\nEis o que eu ponho no altar\n Em                    Am  D\nToma senhor que ele é teu\n Am      D         G\nMeu coração não é meu\n\n[Final] C  G"
+    "content": "Tom: G\n\n[Intro] G  F  C\n        Am  D  Bm\n        G  Am  G\n        Cm  F  G\n\n[Primeira parte]\n\nG\n  Um coração para amar\n                  Am  D\nPra perdoar e sentir\n Am      D        Am\nPara chorar e sorrir\nD                  G\nAo me criar tu me deste\n\nUm coração pra sonhar\n                       Am  D\nInquieto e sempre a bater\nAm       D     Am\nAnsioso por entender\nD                    G\nAs coisas que tu disseste\n\n[Refrão]\n\nG                      C\nEis o que eu venho te dar\nD                        G  D\nEis o que eu ponho no altar\n Em                    Am\nToma senhor que ele é teu\n D                 F  G\nMeu coração não é meu\n\n                       C\nEis o que eu venho te dar\nD                        G  D\nEis o que eu ponho no altar\n Em                    Am  D\nToma senhor que ele é teu\n Am      D         G\nMeu coração não é meu\n\n[Interlúdio] C  G  Am  G\n             C  G  D   G\n\n[Segunda parte]\n\n  G\nQuero que o meu coração\n                   Am  D\nSeja tão cheio de paz\n Am         D       Am\nQue não se sinta capaz\n D                 G\nDe sentir ódio ou rancor\n\nQuero que a minha oração\n                 Am  D\nPossa me amadurecer\n Am        D       Am\nLeve-me a compreender\n          D           G\nAs consequências do amor\n\n[Refrão Final]\n\nG                      C\nEis o que eu venho te dar\nD                        G  D\nEis o que eu ponho no altar\n Em                    Am\nToma senhor que ele é teu\n D                 F  G\nMeu coração não é meu\n\n                       C\nEis o que eu venho te dar\nD                        G  D\nEis o que eu ponho no altar\n Em                    Am  D\nToma senhor que ele é teu\n Am      D         G\nMeu coração não é meu\n\n                       C\nEis o que eu venho te dar\nD                        G  D\nEis o que eu ponho no altar\n Em                    Am  D\nToma senhor que ele é teu\n Am      D         G\nMeu coração não é meu\n\n[Final] C  G",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/um-coracao-para-amar-p1.svg",
+        "fileName": "um-coracao-para-amar-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/um-coracao-para-amar.pdf",
+        "fileName": "um-coracao-para-amar.pdf"
+      }
+    ]
   },
   {
     "id": "cc-46",
@@ -1436,7 +1472,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v12';
+const DB_VERSION = 'ejc-v13';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

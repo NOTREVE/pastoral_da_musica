@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ejc-cifras-v59';
+const CACHE_NAME = 'ejc-cifras-v60';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -19,7 +19,13 @@ const ASSETS_TO_CACHE = [
   './partituras/kyrie-eleison-jmj-rio-2013.pdf',
   './partituras/tao-sublime-sacramento.pdf',
   './partituras/vamos-celebrar-p1.svg',
-  './partituras/vamos-celebrar.pdf'
+  './partituras/vamos-celebrar.pdf',
+  './partituras/eu-te-levantarei-p1.svg',
+  './partituras/eu-te-levantarei.pdf',
+  './partituras/um-coracao-para-amar-p1.svg',
+  './partituras/um-coracao-para-amar.pdf',
+  './partituras/senhor-que-vieste-salvar-p1.svg',
+  './partituras/senhor-que-vieste-salvar.pdf'
 ];
 
 self.addEventListener('install', (event) => {

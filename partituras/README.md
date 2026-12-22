@@ -16,6 +16,9 @@ ao arquivo selecionado.
 | Kyrie Eleison (JMJ Rio 2013) (ejc-3) | `kyrie-eleison-jmj-rio-2013.pdf` | `kyrie-eleison-jmj-rio-2013.musicxml` | `kyrie-eleison-jmj-rio-2013-p1.svg` |
 | Tão Sublime Sacramento (ejc-31) | `tao-sublime-sacramento.pdf` | `tao-sublime-sacramento.musicxml` | `tao-sublime-sacramento-p1.svg` |
 | Vamos Celebrar (ejc-1) | `vamos-celebrar.pdf` | `vamos-celebrar.musicxml` | `vamos-celebrar-p1.svg` |
+| Eu Te Levantarei (cc-35) | `eu-te-levantarei.pdf` | `eu-te-levantarei.musicxml` | `eu-te-levantarei-p1.svg` |
+| Um Coração Para Amar (cc-45) | `um-coracao-para-amar.pdf` | `um-coracao-para-amar.musicxml` | `um-coracao-para-amar-p1.svg` |
+| Senhor, Que Vieste Salvar (ejc-4) | `senhor-que-vieste-salvar.pdf` | `senhor-que-vieste-salvar.musicxml` | `senhor-que-vieste-salvar-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -38,6 +41,17 @@ ao arquivo selecionado.
   (`youtube.com/watch?v=EjiJtKA2_O4`); harmonia e letra conforme a cifra do app.
   O ritmo é uma transcrição simplificada da equipe (a cifra melódica informa as
   alturas, não as figuras rítmicas).
+- **Eu Te Levantarei** — Ré maior, 4/4, semínima = 72. Melodia do Cifra Melódica
+  (original em Sol, transposta para Ré, tom do app); harmonia conforme a cifra do
+  app; ritmo simplificado. Forma: Intro → Eu te levantarei → Restituirei... (repetições
+  e letras no app).
+- **Um Coração Para Amar** — Sol maior, 4/4, semínima = 80. Melodia do Cifra Melódica
+  (tom Sol); harmonia conforme a cifra do app; ritmo simplificado. A partitura traz a
+  1ª parte e o Refrão (2x); a 2ª parte e as letras completas estão no app.
+- **Senhor, Que Vieste Salvar** — Ré maior, 4/4, semínima = 72. Melodia do Cifra
+  Melódica (colaboradora Juliana Vieira; original em Sol, transposta para Ré); harmonia
+  conforme a cifra do app; ritmo simplificado. A partitura traz o Verso 1 e a resposta
+  “Piedade” (2x); os Versos 2–3 estão no app.
 
 ## Revisão sugerida
 

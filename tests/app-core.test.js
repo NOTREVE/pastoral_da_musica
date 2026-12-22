@@ -292,6 +292,23 @@ test('partituras simplificadas substituem listas antigas e preservam personaliza
   assert.equal(custom, 'custom.pdf');
 });
 
+test('lote 2 de partituras simplificadas anexado a três músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    const merged = mergeSongsWithDefaults([{ id: 'cc-35', title: 'Eu Te Levantarei', partituras: [] }]);
+    return {
+      ejc4: filesOf('ejc-4'),
+      cc35: filesOf('cc-35'),
+      cc45: filesOf('cc-45'),
+      mergedCc35: merged.find(x => x.id === 'cc-35').partituras.map(p => p.fileName)
+    };
+  })()`);
+  assert.deepEqual(Array.from(info.ejc4), ['senhor-que-vieste-salvar-p1.svg', 'senhor-que-vieste-salvar.pdf']);
+  assert.deepEqual(Array.from(info.cc35), ['eu-te-levantarei-p1.svg', 'eu-te-levantarei.pdf']);
+  assert.deepEqual(Array.from(info.cc45), ['um-coracao-para-amar-p1.svg', 'um-coracao-para-amar.pdf']);
+  assert.deepEqual(Array.from(info.mergedCc35), ['eu-te-levantarei-p1.svg', 'eu-te-levantarei.pdf']);
+});
+
 test('impressão do roteiro inclui resumo e cifras completas', () => {
   const result = evaluate(`(() => {
     const prev = songs;
