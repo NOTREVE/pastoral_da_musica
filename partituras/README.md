@@ -30,6 +30,12 @@ ao arquivo selecionado.
 | Consagração À Nossa Senhora (cc-11) | `consagracao-a-nossa-senhora.pdf` | `consagracao-a-nossa-senhora.musicxml` | `consagracao-a-nossa-senhora-p1.svg` |
 | Casa (cc-39) | `casa.pdf` | `casa.musicxml` | `casa-p1.svg` |
 | Mística Sublime (cc-54) | `mistica-sublime.pdf` | `mistica-sublime.musicxml` | `mistica-sublime-p1.svg` |
+| Daqui do Meu Lugar (ejc-10) | `daqui-do-meu-lugar.pdf` | `daqui-do-meu-lugar.musicxml` | `daqui-do-meu-lugar-p1.svg` |
+| A Nós Descei, Divina Luz (ejc-7) | `a-nos-descei-divina-luz.pdf` | `a-nos-descei-divina-luz.musicxml` | `a-nos-descei-divina-luz-p1.svg` |
+| Senhor, Quem Entrará? (cc-24) | `senhor-quem-entrara.pdf` | `senhor-quem-entrara.musicxml` | `senhor-quem-entrara-p1.svg` |
+| Terra Seca (cc-37) | `terra-seca.pdf` | `terra-seca.musicxml` | `terra-seca-p1.svg` |
+| Santo III (cc-07) | `santo-iii.pdf` | `santo-iii.musicxml` | `santo-iii-p1.svg` |
+| Kyrie (Capella) (cc-03) | `kyrie-capella.pdf` | `kyrie-capella.musicxml` | `kyrie-capella-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -100,6 +106,28 @@ ao arquivo selecionado.
 - **Mística Sublime** — Dó maior, 4/4, semínima = 70. Melodia do Cifra Melódica
   (colaborador Diego Diego); harmonia conforme a cifra do app (Cifra Club); ritmo
   simplificado. Traz a Primeira Parte, a Segunda Parte e o Refrão.
+- **Daqui do Meu Lugar** — Lá maior, 4/4, semínima = 78. Melodia do Cifra Melódica
+  (colaborador Yuri De Morais Gustavo; site em Dó maior, transposta para Lá, tom do
+  app); harmonia conforme a cifra do app; ritmo simplificado. Traz a Primeira Parte e o
+  Refrão 1; o Verso 2 e o Refrão 2 estão no app.
+- **A Nós Descei, Divina Luz** — Ré maior, 4/4, semínima = 85. Melodia do Cifra Melódica
+  (Igreja Católica, já em Ré); harmonia conforme a cifra do app; ritmo simplificado.
+  Traz a Estrofe 1 (com a repetição das duas últimas linhas); a Estrofe 2 ("Vinde, Santo
+  Espírito") está no app.
+- **Senhor, Quem Entrará?** — Dó maior, 4/4, semínima = 76. Melodia do Cifra Melódica
+  (Padre Jonas Abib, já em Dó); harmonia conforme a cifra do app; ritmo simplificado.
+  Traz a 1ª, a 2ª e a 3ª estrofes (repetições no app).
+- **Terra Seca** — Lá maior, 4/4, semínima = 72. Melodia do Cifra Melódica (Fraternidade
+  São João Paulo II; site em Ré maior, transposta para Lá, tom do app); harmonia
+  conforme a cifra do app; ritmo simplificado. Traz a Primeira Parte, a Ponte e o Refrão
+  (repetições no app).
+- **Santo III** — Si menor, 4/4, semínima = 80. Melodia do Cifra Melódica (CNBB, já em
+  Si menor); harmonia conforme a cifra do app; ritmo simplificado. Traz o Santo e o
+  "Bendito o que vem" (repetições no app).
+- **Kyrie (Capella)** — Lá maior, 4/4, semínima = 72. Melodia do Cifra Melódica
+  (Capella, já em Lá maior); harmonia conforme a cifra do app; ritmo simplificado. Traz
+  a introdução, as três invocações (Senhor, Ó Cristo e Senhor, que vireis) e os refrões
+  Kyrie/Christe, com a melodia repetida nas invocações (como na cifra do app).
 
 ## Revisão sugerida
 

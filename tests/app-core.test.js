@@ -351,6 +351,89 @@ test('lote 6: Casa e Mística Sublime com partituras simplificadas', () => {
   assert.equal(info.misticaKey, 'C');
 });
 
+test('lote 7 de partituras simplificadas anexado a mais seis músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return {
+      ejc10: filesOf('ejc-10'),
+      ejc7: filesOf('ejc-7'),
+      cc24: filesOf('cc-24'),
+      cc37: filesOf('cc-37'),
+      cc07: filesOf('cc-07'),
+      cc03: filesOf('cc-03')
+    };
+  })()`);
+  assert.deepEqual(Array.from(info.ejc10), ['daqui-do-meu-lugar-p1.svg', 'daqui-do-meu-lugar.pdf']);
+  assert.deepEqual(Array.from(info.ejc7), ['a-nos-descei-divina-luz-p1.svg', 'a-nos-descei-divina-luz.pdf']);
+  assert.deepEqual(Array.from(info.cc24), ['senhor-quem-entrara-p1.svg', 'senhor-quem-entrara.pdf']);
+  assert.deepEqual(Array.from(info.cc37), ['terra-seca-p1.svg', 'terra-seca.pdf']);
+  assert.deepEqual(Array.from(info.cc07), ['santo-iii-p1.svg', 'santo-iii.pdf']);
+  assert.deepEqual(Array.from(info.cc03), ['kyrie-capella-p1.svg', 'kyrie-capella.pdf']);
+});
+
+test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const partiturasDir = path.join(__dirname, '..', 'partituras');
+  const list = JSON.parse(evaluate(`JSON.stringify(DEFAULT_SONGS
+    .filter(s => Array.isArray(s.partituras) && s.partituras.length > 0)
+    .map(s => ({
+      id: s.id,
+      title: s.title,
+      originalKey: s.originalKey,
+      capo: s.capo,
+      files: s.partituras.map(p => p.fileName)
+    })))`));
+  assert.ok(list.length >= 24, 'esperava ao menos 24 músicas com partitura');
+
+  const majorFifths = {
+    C: 0, G: 1, D: 2, A: 3, E: 4, B: 5, 'F#': 6, 'C#': 7,
+    F: -1, Bb: -2, Eb: -3, Ab: -4, Db: -5, Gb: -6, Cb: -7
+  };
+  const minorFifths = {
+    A: 0, E: 1, B: 2, 'F#': 3, 'C#': 4, 'G#': 5, 'D#': 6, 'A#': 7,
+    D: -1, G: -2, C: -3, F: -4, Bb: -5, Eb: -6, Ab: -7
+  };
+  const sharpNotes = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  const flatsToSharps = { Db: 'C#', Eb: 'D#', Gb: 'F#', Ab: 'G#', Bb: 'A#', Cb: 'B' };
+  const transposeRoot = (root, semitones) => {
+    const idx = sharpNotes.indexOf(flatsToSharps[root] || root);
+    return sharpNotes[(((idx + semitones) % 12) + 12) % 12];
+  };
+
+  for (const song of list) {
+    const pdf = song.files.find(f => f.endsWith('.pdf'));
+    const svg = song.files.find(f => f.endsWith('-p1.svg'));
+    assert.ok(pdf, `${song.id}: PDF ausente na lista`);
+    assert.ok(svg, `${song.id}: prévia SVG ausente na lista`);
+    const slug = pdf.replace(/\.pdf$/, '');
+    for (const file of [pdf, svg, `${slug}.musicxml`]) {
+      assert.ok(fs.existsSync(path.join(partiturasDir, file)), `${song.id}: arquivo ${file} não encontrado`);
+    }
+    const xml = fs.readFileSync(path.join(partiturasDir, `${slug}.musicxml`), 'utf8');
+    const keyMatch = /<key><fifths>(-?\d+)<\/fifths><mode>([^<]+)<\/mode><\/key>/.exec(xml);
+    assert.ok(keyMatch, `${song.id}: MusicXML sem tonalidade`);
+    const keyMatchApp = /^([A-G][#b]?)(m?)$/.exec(String(song.originalKey || 'C'));
+    assert.ok(keyMatchApp, `${song.id}: tom inválido ${song.originalKey}`);
+    const capoMatch = /(\d+)/.exec(String(song.capo || ''));
+    const capo = capoMatch ? Number(capoMatch[1]) : 0;
+    // Com capotraste, a partitura segue o tom real (cifra + casa do capotraste).
+    const root = capo > 0 ? transposeRoot(keyMatchApp[1], capo) : keyMatchApp[1];
+    const minor = !!keyMatchApp[2];
+    const table = minor ? minorFifths : majorFifths;
+    assert.equal(
+      Number(keyMatch[1]),
+      table[root],
+      `${song.id} (${song.title}): armadura da partitura difere do tom ${song.originalKey}${capo ? ` + capotraste ${capo}` : ''}`
+    );
+    assert.equal(
+      keyMatch[2],
+      minor ? 'minor' : 'major',
+      `${song.id} (${song.title}): modo da partitura difere do tom ${song.originalKey}`
+    );
+  }
+});
+
 test('impressão do roteiro inclui resumo e cifras completas', () => {
   const result = evaluate(`(() => {
     const prev = songs;

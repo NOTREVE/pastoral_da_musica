@@ -235,7 +235,19 @@ const DEFAULT_SONGS = [
     "bpm": "85",
     "capo": "Sem capotraste",
     "notes": "Invocação ao Espírito Santo para a Palavra",
-    "content": "Tom: D\n\n[Intro] D  A  G  A  D\n\nD           A             Bm\nA nós descei, divina luz!\nG           Em            A\nA nós descei, divina luz!\nD           A             Bm\nEm nossas almas acendei\nG        A               D   A\nO amor, o amor de Jesus!\n\nD             A             Bm\nVinde, Santo Espírito, e enviai\nG        Em             A\nDo céu um raio de vossa luz!\nD           A             Bm\nVinde, Pai dos pobres, dai aos corações\nG          A             D\nVossos dons da salvação!"
+    "content": "Tom: D\n\n[Intro] D  A  G  A  D\n\nD           A             Bm\nA nós descei, divina luz!\nG           Em            A\nA nós descei, divina luz!\nD           A             Bm\nEm nossas almas acendei\nG        A               D   A\nO amor, o amor de Jesus!\n\nD             A             Bm\nVinde, Santo Espírito, e enviai\nG        Em             A\nDo céu um raio de vossa luz!\nD           A             Bm\nVinde, Pai dos pobres, dai aos corações\nG          A             D\nVossos dons da salvação!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/a-nos-descei-divina-luz-p1.svg",
+        "fileName": "a-nos-descei-divina-luz-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/a-nos-descei-divina-luz.pdf",
+        "fileName": "a-nos-descei-divina-luz.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-8",
@@ -274,7 +286,19 @@ const DEFAULT_SONGS = [
     "bpm": "78",
     "capo": "Sem capotraste",
     "notes": "Ofertório clássico",
-    "content": "Tom: A\n\n[Intro] A  E/G#  F#m  D  E\n\nA       E/G# F#m A     E/G# F#m\nDaqui do meu lugar, eu olho o teu altar\nD           E     A       E/G# F#m E A\nE fico a imaginar aquele pão, aquela refeição\nA        E/G# F#m A            E/G# F#m\nPartiste aquele pão e o deste aos teus irmãos\nD          E     A        E/G# F#m E\nCriaste a religião do pão do céu, do pão que vem do céu\n\n[Refrão 1]\nA                D           A\nSomos a igreja do pão\nD            A                 E/G# A\nDo pão repartido e do abraço e da paz!\nA                D           A\nSomos a igreja do pão\nD            A                 E/G# A\nDo pão repartido e do abraço e da paz!\n\nA       E/G# F#m A     E/G# F#m\nDaqui do meu lugar, eu olho o teu altar\nD           E     A       E/G# F#m E A\nE fico a imaginar aquela paz, aquela comunhão\nA          E/G# F#m A            E/G# F#m\nViveste aquela paz, e a deste aos teus irmãos\nD         E    A       E/G# F#m E\nCriaste a religião do pão da paz, da paz que vem do céu\n\n[Refrão 2]\nA               D           A\nSomos a igreja da paz\nD              A                 E/G# A\nDa paz partilhada e do abraço e do pão!\nA               D           A\nSomos a igreja da paz\nD              A                 E/G# A\nDa paz partilhada e do abraço e do pão!"
+    "content": "Tom: A\n\n[Intro] A  E/G#  F#m  D  E\n\nA       E/G# F#m A     E/G# F#m\nDaqui do meu lugar, eu olho o teu altar\nD           E     A       E/G# F#m E A\nE fico a imaginar aquele pão, aquela refeição\nA        E/G# F#m A            E/G# F#m\nPartiste aquele pão e o deste aos teus irmãos\nD          E     A        E/G# F#m E\nCriaste a religião do pão do céu, do pão que vem do céu\n\n[Refrão 1]\nA                D           A\nSomos a igreja do pão\nD            A                 E/G# A\nDo pão repartido e do abraço e da paz!\nA                D           A\nSomos a igreja do pão\nD            A                 E/G# A\nDo pão repartido e do abraço e da paz!\n\nA       E/G# F#m A     E/G# F#m\nDaqui do meu lugar, eu olho o teu altar\nD           E     A       E/G# F#m E A\nE fico a imaginar aquela paz, aquela comunhão\nA          E/G# F#m A            E/G# F#m\nViveste aquela paz, e a deste aos teus irmãos\nD         E    A       E/G# F#m E\nCriaste a religião do pão da paz, da paz que vem do céu\n\n[Refrão 2]\nA               D           A\nSomos a igreja da paz\nD              A                 E/G# A\nDa paz partilhada e do abraço e do pão!\nA               D           A\nSomos a igreja da paz\nD              A                 E/G# A\nDa paz partilhada e do abraço e do pão!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/daqui-do-meu-lugar-p1.svg",
+        "fileName": "daqui-do-meu-lugar-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/daqui-do-meu-lugar.pdf",
+        "fileName": "daqui-do-meu-lugar.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-11",
@@ -712,7 +736,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: A\n\n[Intro] F#m  C#m  D  A9\n        Bm  E  A9  E\n\n[Primeira Parte]\n\n    A         Bm        C#m\nSenhor, que viestes ao mundo\n D           A9          Bm      E\nPara nos salvar, tem piedade de nós\n\n[Refrão]\n\n F#m  C#m  D  A9  Bm     A9  E\nKyri__e,  Kyrie, Kyrie Elei_son\n F#m  C#m  D  A9  Bm     A9  E\nKyri__e,  Kyrie, Kyrie Elei_son\n\n[Segunda Parte]\n\n    A          Bm    C#m\nÓ Cristo, que continuais\n D         A9          Bm      E\nA nos visitar, tem piedade de nós\n\n[Refrão]\n\n   F#m  C#m   D  A9    Bm     A9  E\nChris__te, Christe, Christe Elei_son\n   F#m  C#m   D  A9    Bm     A9  E\nChris__te, Christe, Christe Elei_son\n\n[Terceira Parte]\n\n    A          Bm      C#m\nSenhor, que vireis um dia\n D           A9          Bm      E\nPara nos julgar, tem piedade de nós\n\n[Refrão]\n\n F#m  C#m  D  A9  Bm     A9  E\nKyri__e,  Kyrie, Kyrie Elei_son\n F#m  C#m  D  A9  Bm     E4  E  D  A9\nKyri__e,  Kyrie, Kyrie Elei____son"
+    "content": "Tom: A\n\n[Intro] F#m  C#m  D  A9\n        Bm  E  A9  E\n\n[Primeira Parte]\n\n    A         Bm        C#m\nSenhor, que viestes ao mundo\n D           A9          Bm      E\nPara nos salvar, tem piedade de nós\n\n[Refrão]\n\n F#m  C#m  D  A9  Bm     A9  E\nKyri__e,  Kyrie, Kyrie Elei_son\n F#m  C#m  D  A9  Bm     A9  E\nKyri__e,  Kyrie, Kyrie Elei_son\n\n[Segunda Parte]\n\n    A          Bm    C#m\nÓ Cristo, que continuais\n D         A9          Bm      E\nA nos visitar, tem piedade de nós\n\n[Refrão]\n\n   F#m  C#m   D  A9    Bm     A9  E\nChris__te, Christe, Christe Elei_son\n   F#m  C#m   D  A9    Bm     A9  E\nChris__te, Christe, Christe Elei_son\n\n[Terceira Parte]\n\n    A          Bm      C#m\nSenhor, que vireis um dia\n D           A9          Bm      E\nPara nos julgar, tem piedade de nós\n\n[Refrão]\n\n F#m  C#m  D  A9  Bm     A9  E\nKyri__e,  Kyrie, Kyrie Elei_son\n F#m  C#m  D  A9  Bm     E4  E  D  A9\nKyri__e,  Kyrie, Kyrie Elei____son",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/kyrie-capella-p1.svg",
+        "fileName": "kyrie-capella-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/kyrie-capella.pdf",
+        "fileName": "kyrie-capella.pdf"
+      }
+    ]
   },
   {
     "id": "cc-04",
@@ -776,7 +812,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: Bm\n\nBm      A      G\nSanto, Santo, Santo\n   Em               F#\nSenhor, Deus do universo!\n   Bm      Em       A            D\nO céu e a terra proclamam a vossa glória\nBm      A         D\nHo____sana nas alturas!\n\nBm              Em\nBen__dito o que vem\nA               D\nEm nome do Senhor!\nBm      A      D\nHo____sana nas alturas!\n F#m           B\nHosana nas alturas!"
+    "content": "Tom: Bm\n\nBm      A      G\nSanto, Santo, Santo\n   Em               F#\nSenhor, Deus do universo!\n   Bm      Em       A            D\nO céu e a terra proclamam a vossa glória\nBm      A         D\nHo____sana nas alturas!\n\nBm              Em\nBen__dito o que vem\nA               D\nEm nome do Senhor!\nBm      A      D\nHo____sana nas alturas!\n F#m           B\nHosana nas alturas!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/santo-iii-p1.svg",
+        "fileName": "santo-iii-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/santo-iii.pdf",
+        "fileName": "santo-iii.pdf"
+      }
+    ]
   },
   {
     "id": "cc-08",
@@ -1021,7 +1069,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: C\n\nC                Am          F      G     C\nSenhor, quem entrará no santuário pra te louvar?\n   C7             F        G          Em  Am\nQuem tem as mãos limpas, e o coração puro\n            Dm           G    (Gm  C7)\nQuem não é vaidoso, e sabe amar\n   C7             F        G          Em  Am\nQuem tem as mãos limpas, e o coração puro\n             Dm        G7    C\nQuem não é vaidoso, e sabe amar\n\nC                Am          Dm        G7     C\nSenhor, eu quero entrar no santuário pra te louvar\n C7            F        G         Em  Am\nÓ dá-me mãos limpas, e um coração puro\n            Dm           G        (Gm  C7)\nArranca a vaidade, ensina-me a amar\n C7            F        G         Em  Am\nÓ dá-me mãos limpas, e um coração puro\n           Dm           G7      C\nArranca a vaidade, ensina-me a amar\n\nC                Am          Dm        G7     C\nSenhor, já posso entrar no santuário pra te louvar\n C7            F        G         Em  Am\nTeu sangue me lava, teu fogo me queima\n            Dm           G    (Gm  C7)\nO espírito santo inunda meu ser\n C7            F        G         Em  Am\nTeu sangue me lava, teu fogo me queima\n      Dm        G7        C\nO espírito santo inunda meu ser"
+    "content": "Tom: C\n\nC                Am          F      G     C\nSenhor, quem entrará no santuário pra te louvar?\n   C7             F        G          Em  Am\nQuem tem as mãos limpas, e o coração puro\n            Dm           G    (Gm  C7)\nQuem não é vaidoso, e sabe amar\n   C7             F        G          Em  Am\nQuem tem as mãos limpas, e o coração puro\n             Dm        G7    C\nQuem não é vaidoso, e sabe amar\n\nC                Am          Dm        G7     C\nSenhor, eu quero entrar no santuário pra te louvar\n C7            F        G         Em  Am\nÓ dá-me mãos limpas, e um coração puro\n            Dm           G        (Gm  C7)\nArranca a vaidade, ensina-me a amar\n C7            F        G         Em  Am\nÓ dá-me mãos limpas, e um coração puro\n           Dm           G7      C\nArranca a vaidade, ensina-me a amar\n\nC                Am          Dm        G7     C\nSenhor, já posso entrar no santuário pra te louvar\n C7            F        G         Em  Am\nTeu sangue me lava, teu fogo me queima\n            Dm           G    (Gm  C7)\nO espírito santo inunda meu ser\n C7            F        G         Em  Am\nTeu sangue me lava, teu fogo me queima\n      Dm        G7        C\nO espírito santo inunda meu ser",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/senhor-quem-entrara-p1.svg",
+        "fileName": "senhor-quem-entrara-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/senhor-quem-entrara.pdf",
+        "fileName": "senhor-quem-entrara.pdf"
+      }
+    ]
   },
   {
     "id": "cc-25",
@@ -1214,7 +1274,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: A\n\n[Intro] D  E  C#m  A\n        Bm  E  A\n        D  A  D\n\n[Primeira Parte]\n\n            A                      D\nSomente em ti construirei a minha casa\n            A                      D\nSomente em ti colocarei minha esperança\n            A                      D\nSomente em ti construirei a minha casa\n            A                      D\nSomente em ti colocarei minha esperança\n\n[Ponte]\n\n            F#m\nPois só em ti\n                    E\nMinh'alma achou descanso\n       D\nSó em ti\n    E         A\nEu pude respirar\n\n       F#m\nSó em ti\n                    E\nMinh'alma achou descanso\n       D\nSó em ti\n    E         A\nEu pude respirar\n\n[Refrão]\n\n           D                   E\nO meu coração deseja te encontrar\n              C#m                 F#m\nComo a terra seca anseia pela chuva\n           Bm\nVem me saciar\n               E\nPois eu descobri\n                    A\nQue aqui é o meu lugar\n\n           D                   E\nO meu coração deseja te encontrar\n              C#m                 F#m\nComo a terra seca anseia pela chuva\n           Bm\nVem me saciar\n               E\nPois eu descobri\n                    A\nQue aqui é o meu lugar\n\n( D  A  D )\n\n[Primeira Parte]\n\n            A                      D\nSomente em ti construirei a minha casa\n            A                      D\nSomente em ti colocarei minha esperança\n            A                      D\nSomente em ti construirei a minha casa\n            A                      D\nSomente em ti colocarei minha esperança\n\n[Ponte]\n\n            F#m\nPois só em ti\n                    E\nMinh'alma achou descanso\n       D\nSó em ti\n    E    A\nEu pude respirar\n\n       F#m\nSó em ti\n                    E\nMinh'alma achou descanso\n       D\nSó em ti\n         E    A\nEu pude respirar\n\n[Refrão]\n\n           D                   E\nO meu coração deseja te encontrar\n              C#m                 F#m\nComo a terra seca anseia pela chuva\n           Bm\nVem me saciar\n               E\nPois eu descobri\n                    A\nQue aqui é o meu lugar\n\n           D                   E\nO meu coração deseja te encontrar\n              C#m                 F#m\nComo a terra seca anseia pela chuva\n           Bm\nVem me saciar\n               E\nPois eu descobri\n                    A\nQue aqui é o meu lugar\n\n           D                   E\nO meu coração deseja te encontrar\n              C#m                 F#m\nComo a terra seca anseia pela chuva\n           Bm\nVem me saciar\n               E\nPois eu descobri\n                    A  D\nQue aqui é o meu lugar\n\n[Final] A  D  A  D  A  D"
+    "content": "Tom: A\n\n[Intro] D  E  C#m  A\n        Bm  E  A\n        D  A  D\n\n[Primeira Parte]\n\n            A                      D\nSomente em ti construirei a minha casa\n            A                      D\nSomente em ti colocarei minha esperança\n            A                      D\nSomente em ti construirei a minha casa\n            A                      D\nSomente em ti colocarei minha esperança\n\n[Ponte]\n\n            F#m\nPois só em ti\n                    E\nMinh'alma achou descanso\n       D\nSó em ti\n    E         A\nEu pude respirar\n\n       F#m\nSó em ti\n                    E\nMinh'alma achou descanso\n       D\nSó em ti\n    E         A\nEu pude respirar\n\n[Refrão]\n\n           D                   E\nO meu coração deseja te encontrar\n              C#m                 F#m\nComo a terra seca anseia pela chuva\n           Bm\nVem me saciar\n               E\nPois eu descobri\n                    A\nQue aqui é o meu lugar\n\n           D                   E\nO meu coração deseja te encontrar\n              C#m                 F#m\nComo a terra seca anseia pela chuva\n           Bm\nVem me saciar\n               E\nPois eu descobri\n                    A\nQue aqui é o meu lugar\n\n( D  A  D )\n\n[Primeira Parte]\n\n            A                      D\nSomente em ti construirei a minha casa\n            A                      D\nSomente em ti colocarei minha esperança\n            A                      D\nSomente em ti construirei a minha casa\n            A                      D\nSomente em ti colocarei minha esperança\n\n[Ponte]\n\n            F#m\nPois só em ti\n                    E\nMinh'alma achou descanso\n       D\nSó em ti\n    E    A\nEu pude respirar\n\n       F#m\nSó em ti\n                    E\nMinh'alma achou descanso\n       D\nSó em ti\n         E    A\nEu pude respirar\n\n[Refrão]\n\n           D                   E\nO meu coração deseja te encontrar\n              C#m                 F#m\nComo a terra seca anseia pela chuva\n           Bm\nVem me saciar\n               E\nPois eu descobri\n                    A\nQue aqui é o meu lugar\n\n           D                   E\nO meu coração deseja te encontrar\n              C#m                 F#m\nComo a terra seca anseia pela chuva\n           Bm\nVem me saciar\n               E\nPois eu descobri\n                    A\nQue aqui é o meu lugar\n\n           D                   E\nO meu coração deseja te encontrar\n              C#m                 F#m\nComo a terra seca anseia pela chuva\n           Bm\nVem me saciar\n               E\nPois eu descobri\n                    A  D\nQue aqui é o meu lugar\n\n[Final] A  D  A  D  A  D",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/terra-seca-p1.svg",
+        "fileName": "terra-seca-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/terra-seca.pdf",
+        "fileName": "terra-seca.pdf"
+      }
+    ]
   },
   {
     "id": "cc-38",
@@ -1617,7 +1689,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v17';
+const DB_VERSION = 'ejc-v18';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).
