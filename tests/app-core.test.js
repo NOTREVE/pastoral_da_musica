@@ -330,6 +330,15 @@ test('lote 4 de partituras simplificadas anexado a mais quatro músicas', () => 
   assert.deepEqual(Array.from(info.ejc26), ['o-senhor-e-rei-p1.svg', 'o-senhor-e-rei.pdf']);
 });
 
+test('lote 5 de partituras simplificadas anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { ejc32: filesOf('ejc-32'), cc11: filesOf('cc-11') };
+  })()`);
+  assert.deepEqual(Array.from(info.ejc32), ['yeshua-p1.svg', 'yeshua.pdf']);
+  assert.deepEqual(Array.from(info.cc11), ['consagracao-a-nossa-senhora-p1.svg', 'consagracao-a-nossa-senhora.pdf']);
+});
+
 test('impressão do roteiro inclui resumo e cifras completas', () => {
   const result = evaluate(`(() => {
     const prev = songs;

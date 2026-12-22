@@ -596,7 +596,19 @@ const DEFAULT_SONGS = [
     "bpm": "68",
     "capo": "Sem capotraste",
     "notes": "Adoração profunda e clamor",
-    "content": "Tom: Em\n\n[Intro] C  D  Em  Bm\n\nC             D\nTe chamam de Deus e de Senhor,\nEm            Bm\nTe chamam de Rei e Salvador,\nC             D\nE eu me atrevo a Te chamar\nEm        Bm\nDe meu amor!\n\n[Refrão]\nC         D\nYeshua, Yeshua,\nEm        Bm\nTu és tão lindo!\nC         D\nYeshua, Yeshua,\nEm        Bm\nTu és tão lindo!\n\nC                       D\nMeu amado é o mais belo entre milhares e milhares!\nEm                      Bm\nMeu amado é o mais belo entre milhares e milhares!"
+    "content": "Tom: Em\n\n[Intro] C  D  Em  Bm\n\nC             D\nTe chamam de Deus e de Senhor,\nEm            Bm\nTe chamam de Rei e Salvador,\nC             D\nE eu me atrevo a Te chamar\nEm        Bm\nDe meu amor!\n\n[Refrão]\nC         D\nYeshua, Yeshua,\nEm        Bm\nTu és tão lindo!\nC         D\nYeshua, Yeshua,\nEm        Bm\nTu és tão lindo!\n\nC                       D\nMeu amado é o mais belo entre milhares e milhares!\nEm                      Bm\nMeu amado é o mais belo entre milhares e milhares!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/yeshua-p1.svg",
+        "fileName": "yeshua-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/yeshua.pdf",
+        "fileName": "yeshua.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-33",
@@ -816,7 +828,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: G\n\n[Intro] G  G4  G  G4\n        F  Am  D\n\n[Primeira Parte]\n\nG\nOh, minha Senhora\n      Bm\nE também minha Mãe\nAm        D\nEu me ofereço\n        G            Em\nInteiramente todo a vós\nAm     D\nE em prova\n    G         Em\nDa minha devoção\n    C        D           G  D\nEu hoje vos dou meu coração\n\n[Refrão]\n\n    G\nConsagro a vós meus olhos\n        Bm\nMeus ouvidos, minha boca\n Am         D\nTudo o que sou\n         G           Em\nDesejo que a vós pertença\n   C          D\nIncomparável Mãe\n     G            Em\nGuardai-me, defendei-me\n      Am\nComo filho\n          D           Bm  E\nE propriedade vossa amém!\n      C\nComo filho\n          D           G\nE propriedade vossa amém!\n\n[Primeira Parte]\n\nG\nOh, minha Senhora\n      Bm\nE também minha Mãe\nAm        D\nEu me ofereço\n        G            Em\nInteiramente todo a vós\nAm     D\nE em prova\n    G         Em\nDa minha devoção\n    C        D           G  D\nEu hoje vos dou meu coração\n\n[Refrão]\n\n    G\nConsagro a vós meus olhos\n        Bm\nMeus ouvidos, minha boca\n Am         D\nTudo o que sou\n         G           Em\nDesejo que a vós pertença\n   C          D\nIncomparável Mãe\n     G            Em\nGuardai-me, defendei-me\n      Am\nComo filho\n          D           Bm  E\nE propriedade vossa amém!\n      C\nComo filho\n          D           G\nE propriedade vossa amém!\n\n[Interlúdio] G  G4  G  G4\n             F  Am  D  Db  D#\n\n[Refrão]\n\n    Ab\nConsagro a vós meus olhos\n        Cm\nMeus ouvidos, minha boca\n A#m        D#\nTudo o que sou\n         Ab          Fm\nDesejo que a vós pertença\n   Db         D#\nIncomparável Mãe\n     Ab      Fm\nGuardai-me, defendei-me\n      A#m\nComo filho\n          D#          Cm  F\nE propriedade vossa amém!\n      Db\nComo filho\n          D#          Fm\nE propriedade vossa amém!\n\n( C  D#  Ab )"
+    "content": "Tom: G\n\n[Intro] G  G4  G  G4\n        F  Am  D\n\n[Primeira Parte]\n\nG\nOh, minha Senhora\n      Bm\nE também minha Mãe\nAm        D\nEu me ofereço\n        G            Em\nInteiramente todo a vós\nAm     D\nE em prova\n    G         Em\nDa minha devoção\n    C        D           G  D\nEu hoje vos dou meu coração\n\n[Refrão]\n\n    G\nConsagro a vós meus olhos\n        Bm\nMeus ouvidos, minha boca\n Am         D\nTudo o que sou\n         G           Em\nDesejo que a vós pertença\n   C          D\nIncomparável Mãe\n     G            Em\nGuardai-me, defendei-me\n      Am\nComo filho\n          D           Bm  E\nE propriedade vossa amém!\n      C\nComo filho\n          D           G\nE propriedade vossa amém!\n\n[Primeira Parte]\n\nG\nOh, minha Senhora\n      Bm\nE também minha Mãe\nAm        D\nEu me ofereço\n        G            Em\nInteiramente todo a vós\nAm     D\nE em prova\n    G         Em\nDa minha devoção\n    C        D           G  D\nEu hoje vos dou meu coração\n\n[Refrão]\n\n    G\nConsagro a vós meus olhos\n        Bm\nMeus ouvidos, minha boca\n Am         D\nTudo o que sou\n         G           Em\nDesejo que a vós pertença\n   C          D\nIncomparável Mãe\n     G            Em\nGuardai-me, defendei-me\n      Am\nComo filho\n          D           Bm  E\nE propriedade vossa amém!\n      C\nComo filho\n          D           G\nE propriedade vossa amém!\n\n[Interlúdio] G  G4  G  G4\n             F  Am  D  Db  D#\n\n[Refrão]\n\n    Ab\nConsagro a vós meus olhos\n        Cm\nMeus ouvidos, minha boca\n A#m        D#\nTudo o que sou\n         Ab          Fm\nDesejo que a vós pertença\n   Db         D#\nIncomparável Mãe\n     Ab      Fm\nGuardai-me, defendei-me\n      A#m\nComo filho\n          D#          Cm  F\nE propriedade vossa amém!\n      Db\nComo filho\n          D#          Fm\nE propriedade vossa amém!\n\n( C  D#  Ab )",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/consagracao-a-nossa-senhora-p1.svg",
+        "fileName": "consagracao-a-nossa-senhora-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/consagracao-a-nossa-senhora.pdf",
+        "fileName": "consagracao-a-nossa-senhora.pdf"
+      }
+    ]
   },
   {
     "id": "cc-12",
@@ -1556,7 +1580,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v15';
+const DB_VERSION = 'ejc-v16';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

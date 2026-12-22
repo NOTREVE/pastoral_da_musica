@@ -26,6 +26,8 @@ ao arquivo selecionado.
 | Acalma Minha Tempestade (cc-33) | `acalma-minha-tempestade.pdf` | `acalma-minha-tempestade.musicxml` | `acalma-minha-tempestade-p1.svg` |
 | Ninguém Te Ama Como Eu (ejc-22) | `ninguem-te-ama-como-eu.pdf` | `ninguem-te-ama-como-eu.musicxml` | `ninguem-te-ama-como-eu-p1.svg` |
 | O Senhor É Rei (ejc-26) | `o-senhor-e-rei.pdf` | `o-senhor-e-rei.musicxml` | `o-senhor-e-rei-p1.svg` |
+| Yeshua (ejc-32) | `yeshua.pdf` | `yeshua.musicxml` | `yeshua-p1.svg` |
+| Consagração À Nossa Senhora (cc-11) | `consagracao-a-nossa-senhora.pdf` | `consagracao-a-nossa-senhora.musicxml` | `consagracao-a-nossa-senhora-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -82,6 +84,13 @@ ao arquivo selecionado.
 - **O Senhor É Rei** — Mi menor, 4/4, semínima = 125. Melodia do Cifra Melódica
   (site em Sol maior; mesma armadura de Mi menor); harmonia conforme a cifra do app;
   ritmo simplificado. Traz a Primeira Parte, o Refrão e “Quando eu vacilar...”.
+- **Yeshua** — Mi menor, 4/4, semínima = 68. Melodia do Cifra Melódica (original em
+  Lá menor, transposta para Mi menor); harmonia conforme a cifra do app; ritmo
+  simplificado. Traz o Verso e o Refrão.
+- **Consagração À Nossa Senhora** — Sol maior, 4/4, semínima = 76. Melodia do Cifra
+  Melódica (Irmã Kelly Patrícia; original em Ré, transposta para Sol); harmonia conforme
+  a cifra do app; ritmo simplificado. Traz a Primeira Parte e o Refrão (repetições e
+  interlúdio no app).
 
 ## Revisão sugerida
 
