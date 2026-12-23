@@ -47,6 +47,8 @@ ao arquivo selecionado.
 | Deixa Deus Sonhar Em Ti (cc-38) | `deixa-deus-sonhar-em-ti.pdf` | `deixa-deus-sonhar-em-ti.musicxml` | `deixa-deus-sonhar-em-ti-p1.svg` |
 | Fogo Abrasador (cc-31) | `fogo-abrasador.pdf` | `fogo-abrasador.musicxml` | `fogo-abrasador-p1.svg` |
 | Tomado Pela Mão (ejc-20) | `tomado-pela-mao.pdf` | `tomado-pela-mao.musicxml` | `tomado-pela-mao-p1.svg` |
+| Quem Nos Separará? (cc-26) | `quem-nos-separara.pdf` | `quem-nos-separara.musicxml` | `quem-nos-separara-p1.svg` |
+| Em Nome do Pai (cc-02) | `em-nome-do-pai.pdf` | `em-nome-do-pai.musicxml` | `em-nome-do-pai-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -185,6 +187,13 @@ ao arquivo selecionado.
   (Marcelo Mattos; site em Dó maior, transposta para Lá, tom do app); harmonia conforme a
   cifra do app; ritmo simplificado. Traz a Introdução, o tema "Tomado pela mão" e o
   Verso 1; o Verso 2 está no app.
+- **Quem Nos Separará?** — Sol maior, 4/4, semínima = 80. Melodia do Cifra Melódica
+  (Igreja Católica; site em Si♭ maior, transposta para Sol, tom do app); harmonia
+  conforme a cifra do app; ritmo simplificado. Traz o Refrão, a Primeira Parte e o
+  Refrão; a 2ª e a 3ª partes estão no app.
+- **Em Nome do Pai** — Lá maior, 4/4, semínima = 76. Melodia do Cifra Melódica (Padre
+  Marcelo Rossi; site em Dó maior, transposta para Lá, tom do app); harmonia conforme a
+  cifra do app; ritmo simplificado. Traz "Em nome do Pai" (2x) e "Para louvar...".
 
 ## Revisão sugerida
 

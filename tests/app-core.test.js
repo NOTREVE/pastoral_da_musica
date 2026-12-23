@@ -420,6 +420,15 @@ test('lote 11 de partituras simplificadas anexado a mais duas músicas', () => {
   assert.deepEqual(Array.from(info.ejc20), ['tomado-pela-mao-p1.svg', 'tomado-pela-mao.pdf']);
 });
 
+test('lote 12 de partituras simplificadas anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { cc26: filesOf('cc-26'), cc02: filesOf('cc-02') };
+  })()`);
+  assert.deepEqual(Array.from(info.cc26), ['quem-nos-separara-p1.svg', 'quem-nos-separara.pdf']);
+  assert.deepEqual(Array.from(info.cc02), ['em-nome-do-pai-p1.svg', 'em-nome-do-pai.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');

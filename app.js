@@ -759,7 +759,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: A\n\nE E7       A   A7\nEm nome do Pai\n           D     Bm\nEm nome do Filho\n             A           E\nEm nome do Espírito Santo\n           A\nEstamos aqui\n\nE            A   A7\nEm nome do pai\n           D     Bm\nEm nome do Filho\n             A           E\nEm nome do Espírito Santo\n           A  A7\nEstamos aqui\n\n         D          E       C#m      F#m            Bm\nPara Louvar e agradecer, bendizer e adorar, estamos aqui\nE\nSenhor, ao\n       A A7\nTeu dispor\n         D          E         C#m       F#m        Bm\nPara louvar e agradecer, bendizer e adorar, Te aclamar\nE\nDeus trino de\nD    Dm  A\nAmor"
+    "content": "Tom: A\n\nE E7       A   A7\nEm nome do Pai\n           D     Bm\nEm nome do Filho\n             A           E\nEm nome do Espírito Santo\n           A\nEstamos aqui\n\nE            A   A7\nEm nome do pai\n           D     Bm\nEm nome do Filho\n             A           E\nEm nome do Espírito Santo\n           A  A7\nEstamos aqui\n\n         D          E       C#m      F#m            Bm\nPara Louvar e agradecer, bendizer e adorar, estamos aqui\nE\nSenhor, ao\n       A A7\nTeu dispor\n         D          E         C#m       F#m        Bm\nPara louvar e agradecer, bendizer e adorar, Te aclamar\nE\nDeus trino de\nD    Dm  A\nAmor",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/em-nome-do-pai-p1.svg",
+        "fileName": "em-nome-do-pai-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/em-nome-do-pai.pdf",
+        "fileName": "em-nome-do-pai.pdf"
+      }
+    ]
   },
   {
     "id": "cc-03",
@@ -1179,7 +1191,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: G\n\n[Refrão]\n\nG\n  Quem nos separará?\n              E   Am\nQuem vai nos separar\n             D\nDo amor de Cristo?\n                G\nQuem nos separará?\n\nSe ele é por nós\n        G                    C\nQuem será, quem será contra nós?\n  Am              Em\nQuem vai nos separar\n             D             G\nDo amor de Cristo, quem será?\n\n[Primeira Parte]\n\n                   Em\nNem a espada ou perigo\n       G               C\nNem os erros do meu irmão\n    Am           Em\nNenhuma das criaturas\n D            G  D\nNem a condenação\n\n[Refrão]\n\nG\n  Quem nos separará?\n              E   Am\nQuem vai nos separar\n             D\nDo amor de Cristo?\n                G\nQuem nos separará?\n\nSe ele é por nós\n        G                    C\nQuem será, quem será contra nós?\n  Am              Em\nQuem vai nos separar\n             D             G\nDo amor de Cristo, quem será?\n\n[Segunda Parte]\n\n                   Em\nNem a vida, nem a morte\n       G             C\nA tristeza ou a aflição\n       Am                Em\nNem o passado, nem o presente\n     D              G  D\nO futuro, nem opressão\n\n[Refrão]\n\nG\n  Quem nos separará?\n              E   Am\nQuem vai nos separar\n             D\nDo amor de Cristo?\n                G\nQuem nos separará?\n\nSe ele é por nós\n        G                    C\nQuem será, quem será contra nós?\n  Am              Em\nQuem vai nos separar\n             D             G\nDo amor de Cristo, quem será?\n\n[Terceira Parte]\n\n                         Em\nNem as alturas, nem os abismos\n        G               C\nNem tampouco a perseguição\n         Am               Em\nNem a angústia, a dor, a fome\n D            G  D\nNem a tribulação\n\n[Refrão]\n\nG\n  Quem nos separará?\n              E   Am\nQuem vai nos separar\n             D\nDo amor de Cristo?\n                G\nQuem nos separará?\n\nSe ele é por nós\n        G                    C\nQuem será, quem será contra nós?\n  Am              Em\nQuem vai nos separar\n             D             G\nDo amor de Cristo, quem será?"
+    "content": "Tom: G\n\n[Refrão]\n\nG\n  Quem nos separará?\n              E   Am\nQuem vai nos separar\n             D\nDo amor de Cristo?\n                G\nQuem nos separará?\n\nSe ele é por nós\n        G                    C\nQuem será, quem será contra nós?\n  Am              Em\nQuem vai nos separar\n             D             G\nDo amor de Cristo, quem será?\n\n[Primeira Parte]\n\n                   Em\nNem a espada ou perigo\n       G               C\nNem os erros do meu irmão\n    Am           Em\nNenhuma das criaturas\n D            G  D\nNem a condenação\n\n[Refrão]\n\nG\n  Quem nos separará?\n              E   Am\nQuem vai nos separar\n             D\nDo amor de Cristo?\n                G\nQuem nos separará?\n\nSe ele é por nós\n        G                    C\nQuem será, quem será contra nós?\n  Am              Em\nQuem vai nos separar\n             D             G\nDo amor de Cristo, quem será?\n\n[Segunda Parte]\n\n                   Em\nNem a vida, nem a morte\n       G             C\nA tristeza ou a aflição\n       Am                Em\nNem o passado, nem o presente\n     D              G  D\nO futuro, nem opressão\n\n[Refrão]\n\nG\n  Quem nos separará?\n              E   Am\nQuem vai nos separar\n             D\nDo amor de Cristo?\n                G\nQuem nos separará?\n\nSe ele é por nós\n        G                    C\nQuem será, quem será contra nós?\n  Am              Em\nQuem vai nos separar\n             D             G\nDo amor de Cristo, quem será?\n\n[Terceira Parte]\n\n                         Em\nNem as alturas, nem os abismos\n        G               C\nNem tampouco a perseguição\n         Am               Em\nNem a angústia, a dor, a fome\n D            G  D\nNem a tribulação\n\n[Refrão]\n\nG\n  Quem nos separará?\n              E   Am\nQuem vai nos separar\n             D\nDo amor de Cristo?\n                G\nQuem nos separará?\n\nSe ele é por nós\n        G                    C\nQuem será, quem será contra nós?\n  Am              Em\nQuem vai nos separar\n             D             G\nDo amor de Cristo, quem será?",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/quem-nos-separara-p1.svg",
+        "fileName": "quem-nos-separara-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/quem-nos-separara.pdf",
+        "fileName": "quem-nos-separara.pdf"
+      }
+    ]
   },
   {
     "id": "cc-27",
@@ -1821,7 +1845,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v22';
+const DB_VERSION = 'ejc-v23';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).
