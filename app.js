@@ -798,7 +798,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: E\n\nE                            A           E\nAlguém do povo exclama: Como é grande, ó Senhor!\n  C#m             F#7    B7\nQuem Te gerou e alimentou\n   E                          A       E\nJesus responde: Ó mulher pra mim é feliz\n      C#m             F#7           B7       E\nQuem soube ouvir a voz de Deus e tudo guardou!\n\nE7   A   B7   E   C#m   F#m   B7   E\nAleluia, Aleluia, Aleluia, Aleluia\nE7   A   B7   E   C#m   F#m   B7   E\nAleluia, Aleluia, Aleluia, Aleluia\n\n     E                           A             E\nNem todo que me diz: Senhor, Senhor, chega ao céu\nC#m             F#7       B7\nMas só quem obedece ao Pai!\n   E                        A            E\nJesus se a Igreja louva Tua mãe, louva a Ti\n    C#m             F#7           B7         E\nE espera que a conduzas pela estrada onde vais!"
+    "content": "Tom: E\n\nE                            A           E\nAlguém do povo exclama: Como é grande, ó Senhor!\n  C#m             F#7    B7\nQuem Te gerou e alimentou\n   E                          A       E\nJesus responde: Ó mulher pra mim é feliz\n      C#m             F#7           B7       E\nQuem soube ouvir a voz de Deus e tudo guardou!\n\nE7   A   B7   E   C#m   F#m   B7   E\nAleluia, Aleluia, Aleluia, Aleluia\nE7   A   B7   E   C#m   F#m   B7   E\nAleluia, Aleluia, Aleluia, Aleluia\n\n     E                           A             E\nNem todo que me diz: Senhor, Senhor, chega ao céu\nC#m             F#7       B7\nMas só quem obedece ao Pai!\n   E                        A            E\nJesus se a Igreja louva Tua mãe, louva a Ti\n    C#m             F#7           B7         E\nE espera que a conduzas pela estrada onde vais!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/alguem-do-povo-exclama-p1.svg",
+        "fileName": "alguem-do-povo-exclama-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/alguem-do-povo-exclama.pdf",
+        "fileName": "alguem-do-povo-exclama.pdf"
+      }
+    ]
   },
   {
     "id": "cc-06",
@@ -1221,7 +1233,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Capotraste na 1ª casa",
     "notes": "Capotraste na 1ª casa • Tom real: Ab",
-    "content": "Tom: G\n\n[Intro] G  Am  Bm\n        Am  D\n\n[Primeira Parte]\n\nG\n  Eu me abro ao Teu querer\n                   Am\nEu me rendo a Tua voz\n               Bm7\nQuero me submeter\n                      Am   D\nQuero conhecer Teus planos\nG\n  Os passos que dei sem você\n                     Am\nSó me fizeram fracassar\n                      Bm\nO tanto que eu já chorei\n                        Am   D\nMe arrependo dos meus planos\n\n[Pré-Refrão]\n\n     Am  C          D\nSem Ti  nada posso fazer\n         G    C\nOnde eu posso ir\n      Am\nSe o céu que eu procuro\n      Em         F   C  D\nSó virá por Tua voz?\n\n[Refrão]\n\nG                     F\n  Os meus passos são Teus\n                        C\nO meu próximo minuto é Teu\n D                             G\nSe não for assim, não me deixe ir\n                    F\nDou minha mão para Ti\n                           C\nFecho os olhos e confio em Ti\n D           G\nLeva-me, Senhor\n\n[Pré-Refrão]\n\n     Am  C          D\nSem Ti  nada posso fazer\n         G    C\nOnde eu posso ir\n      Am\nSe o céu que eu procuro\n      Em         F   C  D\nSó virá por Tua voz?\n\n[Refrão]\n\nG                     F\n  Os meus passos são Teus\n                 G      C\nO meu próximo minuto é Teu\n D                             G\nSe não for assim, não me deixe ir\n                    F\nDou minha mão para Ti\n                            C\nFecho os olhos e confio em Ti\n D\nLeva-me Senhor\n\nG                     F\n  Os meus passos são Teus\n                 G      C\nO meu próximo minuto é Teu\n D                             G\nSe não for assim, não me deixe ir\n                    F\nDou minha mão para Ti\n                            C\nFecho os olhos e confio em Ti\n D              G  Am\nLeva-me, Senhor\n               Bm\nQuero me submeter\n                      Am  Em\nQuero conhecer teus pla__nos"
+    "content": "Tom: G\n\n[Intro] G  Am  Bm\n        Am  D\n\n[Primeira Parte]\n\nG\n  Eu me abro ao Teu querer\n                   Am\nEu me rendo a Tua voz\n               Bm7\nQuero me submeter\n                      Am   D\nQuero conhecer Teus planos\nG\n  Os passos que dei sem você\n                     Am\nSó me fizeram fracassar\n                      Bm\nO tanto que eu já chorei\n                        Am   D\nMe arrependo dos meus planos\n\n[Pré-Refrão]\n\n     Am  C          D\nSem Ti  nada posso fazer\n         G    C\nOnde eu posso ir\n      Am\nSe o céu que eu procuro\n      Em         F   C  D\nSó virá por Tua voz?\n\n[Refrão]\n\nG                     F\n  Os meus passos são Teus\n                        C\nO meu próximo minuto é Teu\n D                             G\nSe não for assim, não me deixe ir\n                    F\nDou minha mão para Ti\n                           C\nFecho os olhos e confio em Ti\n D           G\nLeva-me, Senhor\n\n[Pré-Refrão]\n\n     Am  C          D\nSem Ti  nada posso fazer\n         G    C\nOnde eu posso ir\n      Am\nSe o céu que eu procuro\n      Em         F   C  D\nSó virá por Tua voz?\n\n[Refrão]\n\nG                     F\n  Os meus passos são Teus\n                 G      C\nO meu próximo minuto é Teu\n D                             G\nSe não for assim, não me deixe ir\n                    F\nDou minha mão para Ti\n                            C\nFecho os olhos e confio em Ti\n D\nLeva-me Senhor\n\nG                     F\n  Os meus passos são Teus\n                 G      C\nO meu próximo minuto é Teu\n D                             G\nSe não for assim, não me deixe ir\n                    F\nDou minha mão para Ti\n                            C\nFecho os olhos e confio em Ti\n D              G  Am\nLeva-me, Senhor\n               Bm\nQuero me submeter\n                      Am  Em\nQuero conhecer teus pla__nos",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/teus-planos-p1.svg",
+        "fileName": "teus-planos-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/teus-planos.pdf",
+        "fileName": "teus-planos.pdf"
+      }
+    ]
   },
   {
     "id": "cc-33",
@@ -1500,7 +1524,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: G\n\nG         Bm7               C9\nCordeiro de Deus que tirais o pecado do mundo\n         Am7       D       G  D/F#\nTende piedade, piedade de nós\n             G         Bm7               C9\nCordeiro de Deus que tirais o pecado do mundo\n         Am7       D       G  D/F#\nTende piedade, piedade de nós\n             G         Bm7               C9\nCordeiro de Deus que tirais o pecado do mundo\n          Am7    D  D7  G\nDai-nos a paz, a vossa a paz"
+    "content": "Tom: G\n\nG         Bm7               C9\nCordeiro de Deus que tirais o pecado do mundo\n         Am7       D       G  D/F#\nTende piedade, piedade de nós\n             G         Bm7               C9\nCordeiro de Deus que tirais o pecado do mundo\n         Am7       D       G  D/F#\nTende piedade, piedade de nós\n             G         Bm7               C9\nCordeiro de Deus que tirais o pecado do mundo\n          Am7    D  D7  G\nDai-nos a paz, a vossa a paz",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/cordeiro-de-deus-amor-e-adoracao-p1.svg",
+        "fileName": "cordeiro-de-deus-amor-e-adoracao-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/cordeiro-de-deus-amor-e-adoracao.pdf",
+        "fileName": "cordeiro-de-deus-amor-e-adoracao.pdf"
+      }
+    ]
   },
   {
     "id": "cc-48",
@@ -1737,7 +1773,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v19';
+const DB_VERSION = 'ejc-v20';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

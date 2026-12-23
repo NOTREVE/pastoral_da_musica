@@ -40,6 +40,9 @@ ao arquivo selecionado.
 | Podes Reinar (ejc-33) | `podes-reinar.pdf` | `podes-reinar.musicxml` | `podes-reinar-p1.svg` |
 | Maria de Nazaré (cc-13) | `maria-de-nazare.pdf` | `maria-de-nazare.musicxml` | `maria-de-nazare-p1.svg` |
 | Em Teu Altar (cc-34) | `em-teu-altar.pdf` | `em-teu-altar.musicxml` | `em-teu-altar-p1.svg` |
+| Teus Planos (cc-32) | `teus-planos.pdf` | `teus-planos.musicxml` | `teus-planos-p1.svg` |
+| Cordeiro de Deus (cc-47) | `cordeiro-de-deus-amor-e-adoracao.pdf` | `cordeiro-de-deus-amor-e-adoracao.musicxml` | `cordeiro-de-deus-amor-e-adoracao-p1.svg` |
+| Aleluia! Alguém do Povo Exclama (cc-05) | `alguem-do-povo-exclama.pdf` | `alguem-do-povo-exclama.musicxml` | `alguem-do-povo-exclama-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -148,6 +151,20 @@ ao arquivo selecionado.
   a cifra do app; ritmo simplificado. Traz o início do Verso 1 ("Diante de Tua
   presença..." até "Em Teus braços estar") e o Refrão; as demais estrofes e repetições
   estão no app.
+- **Teus Planos** — Lá♭ maior (tom real), 4/4, semínima = 76. A cifra do app está em Sol
+  com capotraste na 1ª casa (soa em Lá♭); a partitura segue o **tom real** em que o grupo
+  toca. Melodia do Cifra Melódica (Juninho Cassimiro; site em Sol maior, transposta para
+  Lá♭, com bemóis); harmonia conforme a cifra do app (acordes no tom real); ritmo
+  simplificado. Traz Introdução, Primeira Parte, Pré-Refrão e Refrão; as repetições e o
+  final estão no app.
+- **Cordeiro de Deus (Ministério Amor e Adoração)** — Sol maior, 4/4, semínima = 76.
+  Melodia do Cifra Melódica (Ministério Amor e Adoração, já em Sol); harmonia conforme a
+  cifra do app; ritmo simplificado. Traz o Cordeiro de Deus (2x), o terceiro Cordeiro e
+  "Dai-nos a paz".
+- **Aleluia! Alguém do Povo Exclama** — Mi maior, 4/4, semínima = 80. Melodia do Cifra
+  Melódica (Igreja Católica; site em Sol maior, transposta para Mi, tom do app); harmonia
+  conforme a cifra do app; ritmo simplificado. Traz a Primeira Parte, o Refrão "Aleluia"
+  (2x), a Segunda Parte e o Refrão final.
 
 ## Revisão sugerida
 

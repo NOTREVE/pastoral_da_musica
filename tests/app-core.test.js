@@ -392,6 +392,16 @@ test('lote 8 de partituras simplificadas anexado a mais quatro músicas', () => 
   assert.match(info.mariaCapo, /2ª casa/);
 });
 
+test('lote 9 de partituras simplificadas anexado a mais três músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { cc32: filesOf('cc-32'), cc47: filesOf('cc-47'), cc05: filesOf('cc-05') };
+  })()`);
+  assert.deepEqual(Array.from(info.cc32), ['teus-planos-p1.svg', 'teus-planos.pdf']);
+  assert.deepEqual(Array.from(info.cc47), ['cordeiro-de-deus-amor-e-adoracao-p1.svg', 'cordeiro-de-deus-amor-e-adoracao.pdf']);
+  assert.deepEqual(Array.from(info.cc05), ['alguem-do-povo-exclama-p1.svg', 'alguem-do-povo-exclama.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');
@@ -409,7 +419,9 @@ test('todas as partituras estão no tom da cifra do app (tom real com capotraste
 
   const majorFifths = {
     C: 0, G: 1, D: 2, A: 3, E: 4, B: 5, 'F#': 6, 'C#': 7,
-    F: -1, Bb: -2, Eb: -3, Ab: -4, Db: -5, Gb: -6, Cb: -7
+    F: -1, Bb: -2, Eb: -3, Ab: -4, Db: -5, Gb: -6, Cb: -7,
+    // Enarmônicos com sustenido usados ao transpor a partir de tons com bemóis
+    'A#': -2, 'D#': -3, 'G#': -4
   };
   const minorFifths = {
     A: 0, E: 1, B: 2, 'F#': 3, 'C#': 4, 'G#': 5, 'D#': 6, 'A#': 7,
