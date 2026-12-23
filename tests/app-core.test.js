@@ -411,6 +411,15 @@ test('lote 10 de partituras simplificadas anexado a mais duas músicas', () => {
   assert.deepEqual(Array.from(info.cc38), ['deixa-deus-sonhar-em-ti-p1.svg', 'deixa-deus-sonhar-em-ti.pdf']);
 });
 
+test('lote 11 de partituras simplificadas anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { cc31: filesOf('cc-31'), ejc20: filesOf('ejc-20') };
+  })()`);
+  assert.deepEqual(Array.from(info.cc31), ['fogo-abrasador-p1.svg', 'fogo-abrasador.pdf']);
+  assert.deepEqual(Array.from(info.ejc20), ['tomado-pela-mao-p1.svg', 'tomado-pela-mao.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');

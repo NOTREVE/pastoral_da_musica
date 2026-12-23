@@ -45,6 +45,8 @@ ao arquivo selecionado.
 | Aleluia! Alguém do Povo Exclama (cc-05) | `alguem-do-povo-exclama.pdf` | `alguem-do-povo-exclama.musicxml` | `alguem-do-povo-exclama-p1.svg` |
 | Romanos 12 (cc-20) | `romanos-12.pdf` | `romanos-12.musicxml` | `romanos-12-p1.svg` |
 | Deixa Deus Sonhar Em Ti (cc-38) | `deixa-deus-sonhar-em-ti.pdf` | `deixa-deus-sonhar-em-ti.musicxml` | `deixa-deus-sonhar-em-ti-p1.svg` |
+| Fogo Abrasador (cc-31) | `fogo-abrasador.pdf` | `fogo-abrasador.musicxml` | `fogo-abrasador-p1.svg` |
+| Tomado Pela Mão (ejc-20) | `tomado-pela-mao.pdf` | `tomado-pela-mao.musicxml` | `tomado-pela-mao-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -175,6 +177,14 @@ ao arquivo selecionado.
   (Frei Gilson; site em Dó maior, mesma armadura de Lá menor); harmonia conforme a cifra
   do app; ritmo simplificado. Traz o tema "Deixa Deus sonhar", o Verso ("Verás um
   caminho...") e "Segue além"; repetições e o final estão no app.
+- **Fogo Abrasador** — Sol maior, 4/4, semínima = 84. Melodia do Cifra Melódica (Toca de
+  Assis; site em Fá maior, transposta para Sol, tom do app); harmonia conforme a cifra do
+  app; ritmo simplificado. Traz a Introdução, a Primeira Parte e o Refrão ("Como um fogo
+  abrasador / Inflama..."); a Segunda Parte e as repetições estão no app.
+- **Tomado Pela Mão** — Lá maior, 4/4, semínima = 100. Melodia do Cifra Melódica
+  (Marcelo Mattos; site em Dó maior, transposta para Lá, tom do app); harmonia conforme a
+  cifra do app; ritmo simplificado. Traz a Introdução, o tema "Tomado pela mão" e o
+  Verso 1; o Verso 2 está no app.
 
 ## Revisão sugerida
 

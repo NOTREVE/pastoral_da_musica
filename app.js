@@ -440,7 +440,19 @@ const DEFAULT_SONGS = [
     "bpm": "100",
     "capo": "Sem capotraste",
     "notes": "Envio alegre de jovens EJC",
-    "content": "Tom: A\n\n[Intro] A  A7  D  E\n\nA               A7          D          E\nTomado pela mão com Jesus eu vou,\n          C#m             F#m\nSigo-o como ovelha que encontrou o pastor\n          D            E                 A   A7\nTomado pela mão, com Jesus eu vou aonde ele for!\nA               A7          D          E\nTomado pela mão com Jesus eu vou,\n          C#m             F#m\nSigo-o como ovelha que encontrou o pastor\n          D            E                 A\nTomado pela mão, com Jesus eu vou aonde ele for!\n\nD            E             C#m            F#m\n1. Se Jesus me diz: “Amigo, deixa tudo e vem comigo,\n      Bm              E               Em   A7\nOnde tudo é mais formoso e mais feliz”\nD            E             C#m            F#m\nSe Jesus me diz: “Amigo, deixa tudo e vem comigo”\n      Bm             E               A   A7\nEu, minha mão porei na Sua e irei com Ele!\n\nD            E             C#m            F#m\n2. Eu te levarei, amigo, a um lugar comigo,\n      Bm              E               Em   A7\nOnde o sol e as estrelas brilham mais.\nD            E             C#m            F#m\nEu te levarei, amigo, a um lugar comigo,\n      Bm             E               A\nOnde tudo é mais formoso e mais feliz!"
+    "content": "Tom: A\n\n[Intro] A  A7  D  E\n\nA               A7          D          E\nTomado pela mão com Jesus eu vou,\n          C#m             F#m\nSigo-o como ovelha que encontrou o pastor\n          D            E                 A   A7\nTomado pela mão, com Jesus eu vou aonde ele for!\nA               A7          D          E\nTomado pela mão com Jesus eu vou,\n          C#m             F#m\nSigo-o como ovelha que encontrou o pastor\n          D            E                 A\nTomado pela mão, com Jesus eu vou aonde ele for!\n\nD            E             C#m            F#m\n1. Se Jesus me diz: “Amigo, deixa tudo e vem comigo,\n      Bm              E               Em   A7\nOnde tudo é mais formoso e mais feliz”\nD            E             C#m            F#m\nSe Jesus me diz: “Amigo, deixa tudo e vem comigo”\n      Bm             E               A   A7\nEu, minha mão porei na Sua e irei com Ele!\n\nD            E             C#m            F#m\n2. Eu te levarei, amigo, a um lugar comigo,\n      Bm              E               Em   A7\nOnde o sol e as estrelas brilham mais.\nD            E             C#m            F#m\nEu te levarei, amigo, a um lugar comigo,\n      Bm             E               A\nOnde tudo é mais formoso e mais feliz!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/tomado-pela-mao-p1.svg",
+        "fileName": "tomado-pela-mao-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/tomado-pela-mao.pdf",
+        "fileName": "tomado-pela-mao.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-21",
@@ -1232,7 +1244,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: G\n\n[Intro] G  D  Em  Dm7  Bm\n        C  Bm  Am  D  G\n\n          D              Em\nSe tu inflamas o meu coração\n         Dm         G       C\nSe tu somente és a minha razão\n    Bm7     Am   D G\nDe viver e amar\n          D               Em7\nEm tuas mãos minha vida está\n     Dm7                G      C\nTeu coração é onde eu quero morar\n    Bm7        Am7\nE unir-me em amor\n         D         C\nComo um fogo abrasador\n\n   Bm7          Am7         D        G C\nInflama, faz subir tuas centelhas de amor\n      Bm7         Am7      D             C\nEm chamas do teu coração aberto, meu Senhor\n\n( Bm7  Am7  D  G )\n\n         D                  Em7\nSeja adorado pra sempre, Senhor\n         Dm7   D     G       C\nQuero te amar como amado eu sou\n        Bm7     Am7        D  G\nE em louvor me darei  uuuuuOOOuuuu\n       D              Em\nTua vontade, a minha, uma só\n        Dm      Bm7         C\nTeu coração e o meu seja um só\n     Bm7      Am7        D    Bm   C\nMovimento de amor como fogo abrasador\n    Bm   G/B   Am7          D         C\nInflama, faz subir tuas centelhas de amor\n      Bm            Am7    G            C\nEm chamas do teu coração aberto, meu Senhor\n\n  Bm7          Am7         D        G C\nInflama, faz subir tuas centelhas de amor\n      Bm7         Am7      D             C\nEm chamas do teu coração aberto, meu Senhor\n\n[Final] Bm7  Am7  D  G"
+    "content": "Tom: G\n\n[Intro] G  D  Em  Dm7  Bm\n        C  Bm  Am  D  G\n\n          D              Em\nSe tu inflamas o meu coração\n         Dm         G       C\nSe tu somente és a minha razão\n    Bm7     Am   D G\nDe viver e amar\n          D               Em7\nEm tuas mãos minha vida está\n     Dm7                G      C\nTeu coração é onde eu quero morar\n    Bm7        Am7\nE unir-me em amor\n         D         C\nComo um fogo abrasador\n\n   Bm7          Am7         D        G C\nInflama, faz subir tuas centelhas de amor\n      Bm7         Am7      D             C\nEm chamas do teu coração aberto, meu Senhor\n\n( Bm7  Am7  D  G )\n\n         D                  Em7\nSeja adorado pra sempre, Senhor\n         Dm7   D     G       C\nQuero te amar como amado eu sou\n        Bm7     Am7        D  G\nE em louvor me darei  uuuuuOOOuuuu\n       D              Em\nTua vontade, a minha, uma só\n        Dm      Bm7         C\nTeu coração e o meu seja um só\n     Bm7      Am7        D    Bm   C\nMovimento de amor como fogo abrasador\n    Bm   G/B   Am7          D         C\nInflama, faz subir tuas centelhas de amor\n      Bm            Am7    G            C\nEm chamas do teu coração aberto, meu Senhor\n\n  Bm7          Am7         D        G C\nInflama, faz subir tuas centelhas de amor\n      Bm7         Am7      D             C\nEm chamas do teu coração aberto, meu Senhor\n\n[Final] Bm7  Am7  D  G",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/fogo-abrasador-p1.svg",
+        "fileName": "fogo-abrasador-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/fogo-abrasador.pdf",
+        "fileName": "fogo-abrasador.pdf"
+      }
+    ]
   },
   {
     "id": "cc-32",
@@ -1797,7 +1821,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v21';
+const DB_VERSION = 'ejc-v22';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

@@ -1,0 +1,1089 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
+<score-partwise version="4.0">
+<work><work-title>Fogo Abrasador</work-title></work>
+<movement-title>Fogo Abrasador</movement-title>
+<identification>
+<creator type="composer">Toca de Assis</creator>
+<creator type="arranger">Equipe EJC Glória</creator>
+<encoding><software>OpenCode/Verovio</software><encoding-date>2026-12-21</encoding-date></encoding>
+<rights>Fonte: Cifra Melódica (Toca de Assis) • transposição Fá→Sol • harmonia: cifra do app • arranjo: equipe EJC Glória</rights>
+</identification>
+<credit page="1"><credit-words justify="center" valign="top" default-x="1050" default-y="40" font-size="21" font-weight="bold">Fogo Abrasador</credit-words></credit>
+<credit page="1"><credit-words justify="center" valign="top" default-x="1050" default-y="100" font-size="10">Partitura simplificada • Melodia em clave de sol • ♩ = 84 • Tom: G</credit-words></credit>
+<credit page="1"><credit-words justify="center" valign="top" default-x="1050" default-y="150" font-size="9">Música: Toca de Assis</credit-words></credit>
+<credit page="1"><credit-words justify="center" valign="top" default-x="1050" default-y="200" font-size="7">Fonte: Cifra Melódica (Toca de Assis) • transposição Fá→Sol • harmonia: cifra do app • arranjo: equipe EJC Glória</credit-words></credit>
+<credit page="1"><credit-words justify="center" valign="top" default-x="1050" default-y="250" font-size="7">Forma: Intro → Primeira Parte → Refrão (Segunda Parte e repetições no app)</credit-words></credit>
+<part-list>
+<score-part id="P1"><part-name>Melodia (clave de sol)</part-name><score-instrument id="P1-I1"><instrument-name>Melodia</instrument-name></score-instrument></score-part>
+</part-list>
+<part id="P1">
+<measure number="1">
+<attributes><divisions>4</divisions><key><fifths>1</fifths><mode>major</mode></key><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>
+<direction><direction-type><sound tempo="84"/></direction-type></direction>
+<direction placement="above"><direction-type><words font-weight="bold" font-size="11">Intro</words></direction-type></direction>
+<harmony><root><root-step>G</root-step></root><kind>major</kind></harmony>
+<note>
+<rest/>
+<duration>8</duration>
+<voice>1</voice>
+<type>half</type>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>D</root-step></root><kind>major</kind></harmony>
+<note>
+<rest/>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>E</root-step></root><kind>minor</kind></harmony>
+<note>
+<rest/>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+</measure>
+<measure number="2">
+<harmony><root><root-step>D</root-step></root><kind>minor-seventh</kind></harmony>
+<note>
+<rest/>
+<duration>8</duration>
+<voice>1</voice>
+<type>half</type>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>B</root-step></root><kind>minor</kind></harmony>
+<note>
+<rest/>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>C</root-step></root><kind>major</kind></harmony>
+<note>
+<rest/>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+</measure>
+<measure number="3">
+<direction placement="above"><direction-type><words font-weight="bold" font-size="11">Primeira Parte</words></direction-type></direction>
+<harmony><root><root-step>D</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>E</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>Se</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>Tu</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>in</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>middle</syllabic><text>fla</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>end</syllabic><text>mas</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>o</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>E</root-step></root><kind>minor</kind></harmony>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>meu</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>co</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>middle</syllabic><text>ra</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>end</syllabic><text>ção</text></lyric>
+<staff>1</staff>
+</note>
+<direction placement="below"><direction-type><dynamics><mp/></dynamics></direction-type></direction>
+</measure>
+<measure number="4">
+<print new-system="yes"/>
+<harmony><root><root-step>D</root-step></root><kind>minor</kind></harmony>
+<note>
+<pitch><step>E</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>Se</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>Tu</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>so</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>middle</syllabic><text>men</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>te és</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>a</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>G</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>mi</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>end</syllabic><text>nha</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>D</step><octave>5</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>begin</syllabic><text>ra</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>C</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>D</step><octave>5</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>end</syllabic><text>zão</text></lyric>
+<staff>1</staff>
+</note>
+</measure>
+<measure number="5">
+<harmony><root><root-step>B</root-step></root><kind>minor-seventh</kind></harmony>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1"><syllabic>single</syllabic><text>De</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>E</step><octave>5</octave></pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1"><syllabic>begin</syllabic><text>vi</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>A</root-step></root><kind>minor</kind></harmony>
+<note>
+<pitch><step>D</step><octave>5</octave></pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1"><syllabic>end</syllabic><text>ver</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>C</step><octave>5</octave></pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1"><syllabic>single</syllabic><text>e</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>D</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1"><syllabic>begin</syllabic><text>a</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>G</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1"><syllabic>end</syllabic><text>mar</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+</measure>
+<measure number="6">
+<print new-system="yes"/>
+<harmony><root><root-step>D</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>E</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>Em</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>Tu</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>end</syllabic><text>as</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>mãos</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>mi</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>end</syllabic><text>nha</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>E</root-step></root><kind>minor-seventh</kind></harmony>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>vi</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>end</syllabic><text>da</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>begin</syllabic><text>es</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>end</syllabic><text>tá</text></lyric>
+<staff>1</staff>
+</note>
+</measure>
+<measure number="7">
+<harmony><root><root-step>D</root-step></root><kind>minor-seventh</kind></harmony>
+<note>
+<pitch><step>E</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>Teu</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>co</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>middle</syllabic><text>ra</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>ção é</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>on</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>end</syllabic><text>de</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>G</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>que</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>end</syllabic><text>ro</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>D</step><octave>5</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>begin</syllabic><text>mo</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>C</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>D</step><octave>5</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>end</syllabic><text>rar</text></lyric>
+<staff>1</staff>
+</note>
+</measure>
+<measure number="8">
+<print new-system="yes"/>
+<harmony><root><root-step>B</root-step></root><kind>minor-seventh</kind></harmony>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1"><syllabic>single</syllabic><text>E</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>E</step><octave>5</octave></pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1"><syllabic>begin</syllabic><text>u</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>D</step><octave>5</octave></pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1"><syllabic>end</syllabic><text>nir</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>A</root-step></root><kind>minor-seventh</kind></harmony>
+<note>
+<pitch><step>C</step><octave>5</octave></pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1"><syllabic>single</syllabic><text>me</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1"><syllabic>single</syllabic><text>em</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1"><syllabic>begin</syllabic><text>a</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>end</syllabic><text>mor</text></lyric>
+<staff>1</staff>
+</note>
+</measure>
+<measure number="9">
+<direction placement="above"><direction-type><words font-weight="bold" font-size="11">Refrão</words></direction-type></direction>
+<harmony><root><root-step>D</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1"><syllabic>begin</syllabic><text>Co</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1"><syllabic>single</syllabic><text>mo um</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1"><syllabic>begin</syllabic><text>fo</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1"><syllabic>single</syllabic><text>go a</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>C</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1"><syllabic>middle</syllabic><text>bra</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>D</step><octave>5</octave></pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1"><syllabic>middle</syllabic><text>sa</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>D</step><octave>5</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>end</syllabic><text>dor</text></lyric>
+<staff>1</staff>
+</note>
+<direction placement="below"><direction-type><dynamics><mf/></dynamics></direction-type></direction>
+</measure>
+<measure number="10">
+<harmony><root><root-step>B</root-step></root><kind>minor-seventh</kind></harmony>
+<note>
+<pitch><step>E</step><octave>5</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>begin</syllabic><text>In</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>D</step><octave>5</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>middle</syllabic><text>fla</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>8</duration>
+<voice>1</voice>
+<type>half</type>
+<lyric number="1"><syllabic>end</syllabic><text>ma</text></lyric>
+<staff>1</staff>
+</note>
+</measure>
+<measure number="11">
+<print new-system="yes"/>
+<harmony><root><root-step>A</root-step></root><kind>minor-seventh</kind></harmony>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>Faz</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>su</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>end</syllabic><text>bir</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>Tu</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>end</syllabic><text>as</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>D</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>cen</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>middle</syllabic><text>te</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>end</syllabic><text>lhas</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>de</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>G</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>D</step><octave>5</octave></pitch>
+<duration>3</duration>
+<voice>1</voice>
+<type>eighth</type><dot/>
+<lyric number="1"><syllabic>begin</syllabic><text>a</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>C</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>D</step><octave>5</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>end</syllabic><text>mor</text></lyric>
+<staff>1</staff>
+</note>
+</measure>
+<measure number="12">
+<harmony><root><root-step>B</root-step></root><kind>minor-seventh</kind></harmony>
+<note>
+<pitch><step>E</step><octave>5</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>single</syllabic><text>Em</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>D</step><octave>5</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>begin</syllabic><text>cha</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>8</duration>
+<voice>1</voice>
+<type>half</type>
+<lyric number="1"><syllabic>end</syllabic><text>mas</text></lyric>
+<staff>1</staff>
+</note>
+</measure>
+<measure number="13">
+<print new-system="yes"/>
+<harmony><root><root-step>A</root-step></root><kind>minor-seventh</kind></harmony>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>Do</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>teu</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>co</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>middle</syllabic><text>ra</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>end</syllabic><text>ção</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>a</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>middle</syllabic><text>ber</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>D</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>end</syllabic><text>to</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>meu</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>D</step><octave>5</octave></pitch>
+<duration>3</duration>
+<voice>1</voice>
+<type>eighth</type><dot/>
+<lyric number="1"><syllabic>begin</syllabic><text>Se</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>C</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>D</step><octave>5</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>end</syllabic><text>nhor</text></lyric>
+<staff>1</staff>
+</note>
+</measure>
+<measure number="14">
+<harmony><root><root-step>B</root-step></root><kind>minor-seventh</kind></harmony>
+<note>
+<pitch><step>E</step><octave>5</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>begin</syllabic><text>In</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>D</step><octave>5</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>middle</syllabic><text>fla</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>8</duration>
+<voice>1</voice>
+<type>half</type>
+<lyric number="1"><syllabic>end</syllabic><text>ma</text></lyric>
+<staff>1</staff>
+</note>
+</measure>
+<measure number="15">
+<print new-system="yes"/>
+<harmony><root><root-step>A</root-step></root><kind>minor-seventh</kind></harmony>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>Faz</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>su</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>end</syllabic><text>bir</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>Tu</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>end</syllabic><text>as</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>D</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>cen</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>middle</syllabic><text>te</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>end</syllabic><text>lhas</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>de</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>G</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>D</step><octave>5</octave></pitch>
+<duration>3</duration>
+<voice>1</voice>
+<type>eighth</type><dot/>
+<lyric number="1"><syllabic>begin</syllabic><text>a</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>C</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>D</step><octave>5</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>end</syllabic><text>mor</text></lyric>
+<staff>1</staff>
+</note>
+</measure>
+<measure number="16">
+<harmony><root><root-step>B</root-step></root><kind>minor-seventh</kind></harmony>
+<note>
+<pitch><step>E</step><octave>5</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>single</syllabic><text>Em</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>D</step><octave>5</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>begin</syllabic><text>cha</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>8</duration>
+<voice>1</voice>
+<type>half</type>
+<lyric number="1"><syllabic>end</syllabic><text>mas</text></lyric>
+<staff>1</staff>
+</note>
+</measure>
+<measure number="17">
+<print new-system="yes"/>
+<harmony><root><root-step>A</root-step></root><kind>minor-seventh</kind></harmony>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>Do</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>teu</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>co</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>middle</syllabic><text>ra</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>end</syllabic><text>ção</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>begin</syllabic><text>a</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>B</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>middle</syllabic><text>ber</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>G</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>A</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>end</syllabic><text>to</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>16th</type>
+<lyric number="1"><syllabic>single</syllabic><text>meu</text></lyric>
+<staff>1</staff>
+</note>
+<note>
+<pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
+<duration>3</duration>
+<voice>1</voice>
+<type>eighth</type><dot/>
+<lyric number="1"><syllabic>begin</syllabic><text>Se</text></lyric>
+<staff>1</staff>
+</note>
+<harmony><root><root-step>C</root-step></root><kind>major</kind></harmony>
+<note>
+<pitch><step>G</step><octave>4</octave></pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1"><syllabic>end</syllabic><text>nhor</text></lyric>
+<staff>1</staff>
+</note>
+</measure>
+</part>
+</score-partwise>
