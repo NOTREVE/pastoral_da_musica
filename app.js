@@ -414,7 +414,19 @@ const DEFAULT_SONGS = [
     "bpm": "72",
     "capo": "Sem capotraste",
     "notes": "Comunhão clássica da Igreja",
-    "content": "Tom: A\n\n[Intro] A  F#m  Bm  E7  A\n\nA                    F#m\nVejam, eu andei pelas vilas,\nBm                   E\nApontei as saídas como o Pai me pediu\nC#             F#m\nPortas, eu cheguei para abri-las,\nBm                  E7             A\nEu curei as feridas como nunca se viu!\n\n[Refrão]\nD                            E\nPor onde formos também nós\n                   C#m  F#m\nQue brilhe a tua luz!\nBm         E                   D   A\nFala, Senhor, na nossa voz, em nossa vida\nD                         E\nNosso caminho então conduz.\n                    C#m  F#m\nQueremos ser assim!\nBm         E                       A\nQue o pão da vida nos revigore no nosso \"SIM\"!\n\nA                                     F#m\nVejam, fiz de novo a leitura das raízes da vida\nBm                   E\nQue meu Pai vê melhor\nC#             F#m\nLuzes, acendi com brandura\nBm                  E7              A\nPara a ovelha perdida não medi meu suor!"
+    "content": "Tom: A\n\n[Intro] A  F#m  Bm  E7  A\n\nA                    F#m\nVejam, eu andei pelas vilas,\nBm                   E\nApontei as saídas como o Pai me pediu\nC#             F#m\nPortas, eu cheguei para abri-las,\nBm                  E7             A\nEu curei as feridas como nunca se viu!\n\n[Refrão]\nD                            E\nPor onde formos também nós\n                   C#m  F#m\nQue brilhe a tua luz!\nBm         E                   D   A\nFala, Senhor, na nossa voz, em nossa vida\nD                         E\nNosso caminho então conduz.\n                    C#m  F#m\nQueremos ser assim!\nBm         E                       A\nQue o pão da vida nos revigore no nosso \"SIM\"!\n\nA                                     F#m\nVejam, fiz de novo a leitura das raízes da vida\nBm                   E\nQue meu Pai vê melhor\nC#             F#m\nLuzes, acendi com brandura\nBm                  E7              A\nPara a ovelha perdida não medi meu suor!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/vejam-eu-andei-pelas-vilas-p1.svg",
+        "fileName": "vejam-eu-andei-pelas-vilas-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/vejam-eu-andei-pelas-vilas.pdf",
+        "fileName": "vejam-eu-andei-pelas-vilas.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-19",
@@ -923,7 +935,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: G\n\nG                Bm        Am          D\nÉ bom estarmos juntos nessa mesa do Senhor\nG                Bm          Am              G        D\nE sentirmos sua presença no calor do nosso irmão\nG               Bm              C     Am                D\nDeus nos reúne aqui, em um só espírito,      em um só coração\nG            Bm                 C     Am                 G  D\nToda família vem, não falta ninguém           nessa comunhão\n\nG                    Bm          A9\nE vem cantando entre nós Maria de Deus Senhora da paz\n   C    (C C7M G) D               G          D\nE vem orando por nós, a mãe de Jesus\nG                    Bm          A9\nE vem cantando entre nós Maria de Deus Senhora da paz\n   C    (C C7M G) D               G          D\nE vem orando por nós, a mãe de Jesus\n\nG                Bm        Am          D\nMaria, nossa mãezinha nos convida a união\nG             Bm           Am                 G        D\nSua presença une,       faz nós todos mais irmãos\nG               Bm              C     Am                D\nNossa Senhora escuta, o nosso silencio,      a nossa oração\nG               Bm                 C     Am                 G  D\nE apresenta ao filho, que se dá no vinho     e que se dá no pão"
+    "content": "Tom: G\n\nG                Bm        Am          D\nÉ bom estarmos juntos nessa mesa do Senhor\nG                Bm          Am              G        D\nE sentirmos sua presença no calor do nosso irmão\nG               Bm              C     Am                D\nDeus nos reúne aqui, em um só espírito,      em um só coração\nG            Bm                 C     Am                 G  D\nToda família vem, não falta ninguém           nessa comunhão\n\nG                    Bm          A9\nE vem cantando entre nós Maria de Deus Senhora da paz\n   C    (C C7M G) D               G          D\nE vem orando por nós, a mãe de Jesus\nG                    Bm          A9\nE vem cantando entre nós Maria de Deus Senhora da paz\n   C    (C C7M G) D               G          D\nE vem orando por nós, a mãe de Jesus\n\nG                Bm        Am          D\nMaria, nossa mãezinha nos convida a união\nG             Bm           Am                 G        D\nSua presença une,       faz nós todos mais irmãos\nG               Bm              C     Am                D\nNossa Senhora escuta, o nosso silencio,      a nossa oração\nG               Bm                 C     Am                 G  D\nE apresenta ao filho, que se dá no vinho     e que se dá no pão",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/maria-de-deus-nossa-senhora-da-paz-p1.svg",
+        "fileName": "maria-de-deus-nossa-senhora-da-paz-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/maria-de-deus-nossa-senhora-da-paz.pdf",
+        "fileName": "maria-de-deus-nossa-senhora-da-paz.pdf"
+      }
+    ]
   },
   {
     "id": "cc-11",
@@ -1845,7 +1869,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v23';
+const DB_VERSION = 'ejc-v24';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

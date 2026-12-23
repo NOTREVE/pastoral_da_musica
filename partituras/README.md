@@ -49,6 +49,8 @@ ao arquivo selecionado.
 | Tomado Pela Mão (ejc-20) | `tomado-pela-mao.pdf` | `tomado-pela-mao.musicxml` | `tomado-pela-mao-p1.svg` |
 | Quem Nos Separará? (cc-26) | `quem-nos-separara.pdf` | `quem-nos-separara.musicxml` | `quem-nos-separara-p1.svg` |
 | Em Nome do Pai (cc-02) | `em-nome-do-pai.pdf` | `em-nome-do-pai.musicxml` | `em-nome-do-pai-p1.svg` |
+| Maria de Deus, Nossa Senhora da Paz (cc-10) | `maria-de-deus-nossa-senhora-da-paz.pdf` | `maria-de-deus-nossa-senhora-da-paz.musicxml` | `maria-de-deus-nossa-senhora-da-paz-p1.svg` |
+| Vejam, Eu Andei Pelas Vilas (ejc-18) | `vejam-eu-andei-pelas-vilas.pdf` | `vejam-eu-andei-pelas-vilas.musicxml` | `vejam-eu-andei-pelas-vilas-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -194,6 +196,14 @@ ao arquivo selecionado.
 - **Em Nome do Pai** — Lá maior, 4/4, semínima = 76. Melodia do Cifra Melódica (Padre
   Marcelo Rossi; site em Dó maior, transposta para Lá, tom do app); harmonia conforme a
   cifra do app; ritmo simplificado. Traz "Em nome do Pai" (2x) e "Para louvar...".
+- **Maria de Deus, Nossa Senhora da Paz** — Sol maior, 4/4, semínima = 80. Melodia do
+  Cifra Melódica (Pe. Marcelo Rossi; site em Lá menor/Dó maior, transposta para Sol, tom
+  do app); harmonia conforme a cifra do app; ritmo simplificado. Traz a Estrofe ("É bom
+  estarmos juntos nessa mesa do Senhor") e o Refrão; outra estrofe e repetições no app.
+- **Vejam, Eu Andei Pelas Vilas** — Lá maior, 4/4, semínima = 72. Melodia do Cifra
+  Melódica (Frei Fabreti; site em Ré maior, transposta para Lá, tom do app); harmonia
+  conforme a cifra do app; ritmo simplificado. Traz a Introdução, a Primeira Parte
+  ("Vejam, eu andei pelas vilas") e o Refrão; demais estrofes e repetições no app.
 
 ## Revisão sugerida
 
