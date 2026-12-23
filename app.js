@@ -1065,7 +1065,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: A\n\n[Intro] D7M  Bm  F#m  E\n        D7M  Bm  F#m  E\n\nD7M                          Bm\n    Não posso mais conter em mim\n               F#m\nEsse desejo de ti\n               E\nEstá crescendo mais\nD7M                             Bm\n    Não posso mais fingir que não vi\n                  F#m\nHá um incômodo em mim\n                    E\nQue não me deixa em paz\n\nD7M                           Bm\n     Não posso mais conter em mim\n               F#m\nEsse desejo de ti\n               E\nEstá crescendo mais\nD7M                             Bm\n    Não posso mais fingir que não vi\n                  F#m\nHá um incômodo em mim\n                    E\nQue não me deixa em paz\n\nD7M\nVem e traz pra fora\nBm\nTudo que há um tempo\nF#m\nArde em mim\n                 E\nO Amor que eu conheci\nD7M\nVem e me transforma\nBm\nE me impulsiona\n          F#m\nA transformar\n                     E\nO mundo a partir de mim\n\n[Refrão]\n\nA9\n    O teu Espírito me tira do conforto\nD7M\n    E me revela a tua vontade\nBm      F#m             E\nBoa, perfeita, agradável\nA9\n    A tua obra em mim será conhecida\nD7M\n    A tua mão que faz nova criatura\n        Bm         F#m\nJá não sou quem eu era\n    E         D7M      Bm  F#m  E\nEu sou novo em ti\n\n  D7M\nO primeiro dom O meu coração\n  Bm\nEntrega de amor\nF#m\nTudo o que sou Pela renovação\n   E\nDo meu interior\n\n[Refrão]\n\nA9\n   O teu Espírito me tira do conforto\nD7M\n   E me revela a tua vontade\nBm     F#m          E\nBoa, perfeita, agradável\nA9\n   A tua obra em mim será conhecida\nD7M\n   A tua mão que faz nova criatura\n       Bm          F#m\nJá não sou quem eu era\n    E          D7M  Bm\nEu sou novo em ti\n        F#m  E\nNovo em ti\n        D7M  Bm\nNovo em ti\n        F#m  E\nNovo em ti\n\n[Refrão]\n\nA9\n   O teu Espírito me tira do conforto\nD7M\n   E me revela a tua vontade\nBm     F#m          E\nBoa, perfeita, agradável\nA9\n   A tua obra em mim será conhecida\nD7M\n   A tua mão que faz nova criatura\n       Bm         F#m\nJá não sou quem eu era\n    E          D7M  Bm F#m E  D7M\nEu sou novo em ti"
+    "content": "Tom: A\n\n[Intro] D7M  Bm  F#m  E\n        D7M  Bm  F#m  E\n\nD7M                          Bm\n    Não posso mais conter em mim\n               F#m\nEsse desejo de ti\n               E\nEstá crescendo mais\nD7M                             Bm\n    Não posso mais fingir que não vi\n                  F#m\nHá um incômodo em mim\n                    E\nQue não me deixa em paz\n\nD7M                           Bm\n     Não posso mais conter em mim\n               F#m\nEsse desejo de ti\n               E\nEstá crescendo mais\nD7M                             Bm\n    Não posso mais fingir que não vi\n                  F#m\nHá um incômodo em mim\n                    E\nQue não me deixa em paz\n\nD7M\nVem e traz pra fora\nBm\nTudo que há um tempo\nF#m\nArde em mim\n                 E\nO Amor que eu conheci\nD7M\nVem e me transforma\nBm\nE me impulsiona\n          F#m\nA transformar\n                     E\nO mundo a partir de mim\n\n[Refrão]\n\nA9\n    O teu Espírito me tira do conforto\nD7M\n    E me revela a tua vontade\nBm      F#m             E\nBoa, perfeita, agradável\nA9\n    A tua obra em mim será conhecida\nD7M\n    A tua mão que faz nova criatura\n        Bm         F#m\nJá não sou quem eu era\n    E         D7M      Bm  F#m  E\nEu sou novo em ti\n\n  D7M\nO primeiro dom O meu coração\n  Bm\nEntrega de amor\nF#m\nTudo o que sou Pela renovação\n   E\nDo meu interior\n\n[Refrão]\n\nA9\n   O teu Espírito me tira do conforto\nD7M\n   E me revela a tua vontade\nBm     F#m          E\nBoa, perfeita, agradável\nA9\n   A tua obra em mim será conhecida\nD7M\n   A tua mão que faz nova criatura\n       Bm          F#m\nJá não sou quem eu era\n    E          D7M  Bm\nEu sou novo em ti\n        F#m  E\nNovo em ti\n        D7M  Bm\nNovo em ti\n        F#m  E\nNovo em ti\n\n[Refrão]\n\nA9\n   O teu Espírito me tira do conforto\nD7M\n   E me revela a tua vontade\nBm     F#m          E\nBoa, perfeita, agradável\nA9\n   A tua obra em mim será conhecida\nD7M\n   A tua mão que faz nova criatura\n       Bm         F#m\nJá não sou quem eu era\n    E          D7M  Bm F#m E  D7M\nEu sou novo em ti",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/romanos-12-p1.svg",
+        "fileName": "romanos-12-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/romanos-12.pdf",
+        "fileName": "romanos-12.pdf"
+      }
+    ]
   },
   {
     "id": "cc-21",
@@ -1371,7 +1383,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: Am\n\n[Intro] Am\n\n                     F7M     G\nDeixa Deus sonhar em ti, deixa!\n                     Am\nDeixa Deus sonhar em ti\n           F7M  G                   Am\nNão tenhas medo   é Deus quem te segura\n\n           F7M              G\nVerás um caminho difícil demais\n            C            Em     Am\nVerás tempestades que te assustarão\n                        F7M                  G\nMas quando o sonho é de Deus ninguém destruirá\n            C      Em        Am\nSe Ele prometeu também cumprirá\n         F7M                G\nTenha paciência e saiba esperar\n                   C\nO melhor de Deus virá\n\n        F7M  G        Am\nSegue além,    segue além\n        F7M  G        Am\nSegue além,    segue além"
+    "content": "Tom: Am\n\n[Intro] Am\n\n                     F7M     G\nDeixa Deus sonhar em ti, deixa!\n                     Am\nDeixa Deus sonhar em ti\n           F7M  G                   Am\nNão tenhas medo   é Deus quem te segura\n\n           F7M              G\nVerás um caminho difícil demais\n            C            Em     Am\nVerás tempestades que te assustarão\n                        F7M                  G\nMas quando o sonho é de Deus ninguém destruirá\n            C      Em        Am\nSe Ele prometeu também cumprirá\n         F7M                G\nTenha paciência e saiba esperar\n                   C\nO melhor de Deus virá\n\n        F7M  G        Am\nSegue além,    segue além\n        F7M  G        Am\nSegue além,    segue além",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/deixa-deus-sonhar-em-ti-p1.svg",
+        "fileName": "deixa-deus-sonhar-em-ti-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/deixa-deus-sonhar-em-ti.pdf",
+        "fileName": "deixa-deus-sonhar-em-ti.pdf"
+      }
+    ]
   },
   {
     "id": "cc-39",
@@ -1773,7 +1797,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v20';
+const DB_VERSION = 'ejc-v21';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

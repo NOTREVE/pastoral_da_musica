@@ -43,6 +43,8 @@ ao arquivo selecionado.
 | Teus Planos (cc-32) | `teus-planos.pdf` | `teus-planos.musicxml` | `teus-planos-p1.svg` |
 | Cordeiro de Deus (cc-47) | `cordeiro-de-deus-amor-e-adoracao.pdf` | `cordeiro-de-deus-amor-e-adoracao.musicxml` | `cordeiro-de-deus-amor-e-adoracao-p1.svg` |
 | Aleluia! Alguém do Povo Exclama (cc-05) | `alguem-do-povo-exclama.pdf` | `alguem-do-povo-exclama.musicxml` | `alguem-do-povo-exclama-p1.svg` |
+| Romanos 12 (cc-20) | `romanos-12.pdf` | `romanos-12.musicxml` | `romanos-12-p1.svg` |
+| Deixa Deus Sonhar Em Ti (cc-38) | `deixa-deus-sonhar-em-ti.pdf` | `deixa-deus-sonhar-em-ti.musicxml` | `deixa-deus-sonhar-em-ti-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -165,6 +167,14 @@ ao arquivo selecionado.
   Melódica (Igreja Católica; site em Sol maior, transposta para Mi, tom do app); harmonia
   conforme a cifra do app; ritmo simplificado. Traz a Primeira Parte, o Refrão "Aleluia"
   (2x), a Segunda Parte e o Refrão final.
+- **Romanos 12** — Lá maior, 4/4, semínima = 76. Melodia do Cifra Melódica (Fraternidade
+  São João Paulo II, já em Lá maior); harmonia conforme a cifra do app; ritmo
+  simplificado. Traz a Introdução, o Verso 1 e o Refrão; a 2ª estrofe, a Ponte e as
+  repetições estão no app.
+- **Deixa Deus Sonhar Em Ti** — Lá menor, 4/4, semínima = 72. Melodia do Cifra Melódica
+  (Frei Gilson; site em Dó maior, mesma armadura de Lá menor); harmonia conforme a cifra
+  do app; ritmo simplificado. Traz o tema "Deixa Deus sonhar", o Verso ("Verás um
+  caminho...") e "Segue além"; repetições e o final estão no app.
 
 ## Revisão sugerida
 
