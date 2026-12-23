@@ -222,7 +222,19 @@ const DEFAULT_SONGS = [
     "bpm": "80",
     "capo": "Sem capotraste",
     "notes": "Aclamação vibrante",
-    "content": "Tom: C\n\n[Intro] C  F  Am  G\n\n[Refrão]\nC         F           C     G\nAleluia, aleluia, aleluia!\nAm        Dm   C/E    G     C\nAleluia, aleluia!\n\nF             C\nTua palavra é como fogo\nDm            C\nQue faz arder o coração\nA#        F         G4  G\nTraz a verdade e ilumina a nossa vida!\n\nF             C\nTua palavra é como fogo\nDm            C\nQue faz arder o coração\nA#        F         G4  G\nTraz a verdade e ilumina a nossa vida!\n\n[Refrão]\nC         F           C     G\nAleluia, aleluia, aleluia!\nAm        Dm   C/E    G     C\nAleluia, aleluia!"
+    "content": "Tom: C\n\n[Intro] C  F  Am  G\n\n[Refrão]\nC         F           C     G\nAleluia, aleluia, aleluia!\nAm        Dm   C/E    G     C\nAleluia, aleluia!\n\nF             C\nTua palavra é como fogo\nDm            C\nQue faz arder o coração\nA#        F         G4  G\nTraz a verdade e ilumina a nossa vida!\n\nF             C\nTua palavra é como fogo\nDm            C\nQue faz arder o coração\nA#        F         G4  G\nTraz a verdade e ilumina a nossa vida!\n\n[Refrão]\nC         F           C     G\nAleluia, aleluia, aleluia!\nAm        Dm   C/E    G     C\nAleluia, aleluia!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/tua-palavra-e-como-fogo-p1.svg",
+        "fileName": "tua-palavra-e-como-fogo-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/tua-palavra-e-como-fogo.pdf",
+        "fileName": "tua-palavra-e-como-fogo.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-7",
@@ -1557,7 +1569,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: D\n\nD   A7  Bm  F#m  G    D  A7\nAleluia,  aleluia,  aleluia\nD   A7   Bm  F#m  G   D  A7\nAleluia,  aleluia,  aleluia\n\nEm            F#m    G           F#m\nQuando estamos unidos, estás entre nós\nG       Em           A7(4) A7\nE nos falarás da Tua vida\n\nD   A   Bm  F#m  G    D  A  A7\nAleluia,  aleluia,  aleluia\nD   A   Bm  F#m  G    D  A  A7\nAleluia,  aleluia,  aleluia\n\nEm         F#m G        Bm\nEste nosso mundo sentido terá\nG       Em         A7(4)  A7\nSe Tua palavra renovar"
+    "content": "Tom: D\n\nD   A7  Bm  F#m  G    D  A7\nAleluia,  aleluia,  aleluia\nD   A7   Bm  F#m  G   D  A7\nAleluia,  aleluia,  aleluia\n\nEm            F#m    G           F#m\nQuando estamos unidos, estás entre nós\nG       Em           A7(4) A7\nE nos falarás da Tua vida\n\nD   A   Bm  F#m  G    D  A  A7\nAleluia,  aleluia,  aleluia\nD   A   Bm  F#m  G    D  A  A7\nAleluia,  aleluia,  aleluia\n\nEm         F#m G        Bm\nEste nosso mundo sentido terá\nG       Em         A7(4)  A7\nSe Tua palavra renovar",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/aleluia-quando-estamos-unidos-p1.svg",
+        "fileName": "aleluia-quando-estamos-unidos-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/aleluia-quando-estamos-unidos.pdf",
+        "fileName": "aleluia-quando-estamos-unidos.pdf"
+      }
+    ]
   },
   {
     "id": "cc-45",
@@ -1869,7 +1893,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v24';
+const DB_VERSION = 'ejc-v25';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

@@ -51,6 +51,8 @@ ao arquivo selecionado.
 | Em Nome do Pai (cc-02) | `em-nome-do-pai.pdf` | `em-nome-do-pai.musicxml` | `em-nome-do-pai-p1.svg` |
 | Maria de Deus, Nossa Senhora da Paz (cc-10) | `maria-de-deus-nossa-senhora-da-paz.pdf` | `maria-de-deus-nossa-senhora-da-paz.musicxml` | `maria-de-deus-nossa-senhora-da-paz-p1.svg` |
 | Vejam, Eu Andei Pelas Vilas (ejc-18) | `vejam-eu-andei-pelas-vilas.pdf` | `vejam-eu-andei-pelas-vilas.musicxml` | `vejam-eu-andei-pelas-vilas-p1.svg` |
+| Tua Palavra É Como Fogo (ejc-6) | `tua-palavra-e-como-fogo.pdf` | `tua-palavra-e-como-fogo.musicxml` | `tua-palavra-e-como-fogo-p1.svg` |
+| Aleluia, Quando Estamos Unidos (cc-44) | `aleluia-quando-estamos-unidos.pdf` | `aleluia-quando-estamos-unidos.musicxml` | `aleluia-quando-estamos-unidos-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -204,6 +206,15 @@ ao arquivo selecionado.
   Melódica (Frei Fabreti; site em Ré maior, transposta para Lá, tom do app); harmonia
   conforme a cifra do app; ritmo simplificado. Traz a Introdução, a Primeira Parte
   ("Vejam, eu andei pelas vilas") e o Refrão; demais estrofes e repetições no app.
+- **Tua Palavra É Como Fogo** — Dó maior, 4/4, semínima = 80. Melodia do Cifra Melódica
+  (Comunidade Católica Shalom; site em Dó maior, mesmo tom do app); harmonia conforme a
+  cifra do app; ritmo simplificado. Traz a Introdução, o Refrão ("Aleluia, aleluia,
+  aleluia") e os Versos 1 e 2; a letra do app ("arder o coração") foi mantida.
+- **Aleluia, Quando Estamos Unidos** — Ré maior, 4/4, semínima = 88. Melodia do Cifra
+  Melódica (Pe. Zeca; site em Mi maior, transposta para Ré, tom do app); harmonia
+  conforme a cifra do app; ritmo simplificado (melismas do "Aleluia" condensados em uma
+  nota por sílaba). Traz o Refrão, o Verso 1 ("Quando estamos unidos...") e o Verso 2
+  ("Este nosso mundo..."); repetições no app.
 
 ## Revisão sugerida
 

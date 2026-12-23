@@ -438,6 +438,15 @@ test('lote 13 de partituras simplificadas anexado a mais duas músicas', () => {
   assert.deepEqual(Array.from(info.ejc18), ['vejam-eu-andei-pelas-vilas-p1.svg', 'vejam-eu-andei-pelas-vilas.pdf']);
 });
 
+test('lote 14 de partituras simplificadas anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { ejc6: filesOf('ejc-6'), cc44: filesOf('cc-44') };
+  })()`);
+  assert.deepEqual(Array.from(info.ejc6), ['tua-palavra-e-como-fogo-p1.svg', 'tua-palavra-e-como-fogo.pdf']);
+  assert.deepEqual(Array.from(info.cc44), ['aleluia-quando-estamos-unidos-p1.svg', 'aleluia-quando-estamos-unidos.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');
