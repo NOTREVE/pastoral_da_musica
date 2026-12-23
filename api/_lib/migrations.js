@@ -7,7 +7,7 @@
 const { executePipeline, parseRows } = require('./db');
 const migrationData = require('./default-songs-sync.json');
 
-const MIGRATION_KEY = 'default_songs_sync_2026_12_v24';
+const MIGRATION_KEY = 'default_songs_sync_2026_12_v25';
 let migrationChecked = false;
 
 function contentHash(str) {
@@ -67,6 +67,14 @@ async function applyDefaultSongSync() {
     const now = Date.now();
     const statements = [];
 
+    // Troca partituras de exemplo antigas pelas reais, preservando partituras personalizadas.
+    const partiturasUpdates = Array.isArray(migrationData.partiturasUpdates) ? migrationData.partiturasUpdates : [];
+    const partiturasBySong = new Map();
+    for (const update of partiturasUpdates) {
+      if (!update || !update.id || !Array.isArray(update.to) || update.to.length === 0) continue;
+      partiturasBySong.set(String(update.id), update.to);
+    }
+
     for (const song of songs) {
       if (!song || !song.id) continue;
       if (existingContent.has(song.id)) {
@@ -75,7 +83,14 @@ async function applyDefaultSongSync() {
           continue; // conteúdo diferente do antigo: preserva edição da nuvem
         }
       }
-      statements.push(buildUpsertSongStmt(song, now));
+      // Se a música está no lote com partituras novas, o upsert já grava a lista
+      // atualizada (evita apagar partituras já existentes no banco).
+      const updatedPartituras = partiturasBySong.get(String(song.id));
+      const songToWrite = updatedPartituras ? { ...song, partituras: updatedPartituras } : song;
+      statements.push(buildUpsertSongStmt(songToWrite, now));
+      if (updatedPartituras) {
+        existingPartituras.set(String(song.id), JSON.stringify(updatedPartituras));
+      }
     }
 
     const momentUpdates = Array.isArray(migrationData.momentUpdates) ? migrationData.momentUpdates : [];
@@ -87,8 +102,6 @@ async function applyDefaultSongSync() {
       });
     }
 
-    // Troca partituras de exemplo antigas pelas reais, preservando partituras personalizadas.
-    const partiturasUpdates = Array.isArray(migrationData.partiturasUpdates) ? migrationData.partiturasUpdates : [];
     for (const update of partiturasUpdates) {
       if (!update || !update.id || !Array.isArray(update.to) || update.to.length === 0) continue;
       let current = [];
