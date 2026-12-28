@@ -64,6 +64,7 @@ ao arquivo selecionado.
 | Eu Sou o Pão Que Vem do Céu (cc-48) | `eu-sou-o-pao-que-vem-do-ceu.pdf` | `eu-sou-o-pao-que-vem-do-ceu.musicxml` | `eu-sou-o-pao-que-vem-do-ceu-p1.svg` |
 | Quem É Esta Que Avança Como Aurora (ejc-24) | `quem-e-esta-que-avanca-como-aurora.pdf` | `quem-e-esta-que-avanca-como-aurora.musicxml` | `quem-e-esta-que-avanca-como-aurora-p1.svg` |
 | Cordeiro Shalom (ejc-16) | `cordeiro-shalom.pdf` | `cordeiro-shalom.musicxml` | `cordeiro-shalom-p1.svg` |
+| Glória a Deus Nas Alturas (cc-04, Shalom) | `gloria-a-deus-nas-alturas.pdf` | `gloria-a-deus-nas-alturas.musicxml` | `gloria-a-deus-nas-alturas-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -284,6 +285,12 @@ ao arquivo selecionado.
   tom do app, com as oitavas ajustadas); harmonia conforme a cifra do app; ritmo
   simplificado. Traz as três invocações do "Cordeiro de Deus" e "Dai-nos a paz";
   repetições no app.
+- **Glória a Deus Nas Alturas** (Comunidade Católica Shalom) — Fá maior, 4/4, semínima
+  = 84. Melodia do Cifra Melódica (Comunidade Católica Shalom; site em Ré maior,
+  transposta para Fá, tom do app); harmonia conforme a cifra do app; ritmo simplificado.
+  Traz "Glória, glória a Deus nas alturas", "Senhor Deus, Rei dos céus...", "Jesus
+  Cristo, Senhor Deus...", "Cordeiro de Deus...", "Acolhei a nossa súplica" e "Só Vós
+  sois o Santo..."; o trecho final ("em Vossa Glória") está no app (truncado).
 
 ## Revisão sugerida
 

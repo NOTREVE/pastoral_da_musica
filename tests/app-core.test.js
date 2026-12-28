@@ -507,6 +507,14 @@ test('lote 21 de partituras simplificadas anexado a mais duas músicas', () => {
   assert.deepEqual(Array.from(info.ejc16), ['cordeiro-shalom-p1.svg', 'cordeiro-shalom.pdf']);
 });
 
+test('lote 22 de partituras simplificadas anexado a mais uma música', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { cc04: filesOf('cc-04') };
+  })()`);
+  assert.deepEqual(Array.from(info.cc04), ['gloria-a-deus-nas-alturas-p1.svg', 'gloria-a-deus-nas-alturas.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');

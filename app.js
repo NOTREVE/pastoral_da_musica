@@ -893,7 +893,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: F\n\nF   G             F   G    Am\nGlória, glória a Deus nas alturas\n     F     G     F     G  Am\nÔ, ô glória e a nós a Sua paz\n F   G             F   G    Am\nGlória, glória a Deus nas alturas\n     F     G     F     G   Am\nÔ, ô glória e a nós a Sua paz\n\n       Dm             G         Am    Em\nSenhor Deus, Rei dos céus, Deus Pai onipotente\n       F           G         Dm7\nVos louvamos, bendizemos, adoramos\n     G                 Am   Em      F\nNós Vos glorificamos e nós Vos damos graças\n\n      Dm              G          Am     Em\nJesus Cristo, Senhor Deus, Filho único do Pai\n    F                  G                Am\nCordeiro de Deus que tirais o pecado do mundo, tende piedade\nF          G               Am\nVós que estais a direita do Pai, tende piedade\nF         G                Dm7    G\nVós que tirais o pecado do mundo, tende piedade\n   Am    Em    F\nAcolhei a nossa súplica\n\n  Dm           C          F        G        Am Dm\nSó Vós sois o Santo, o Senhor, o Altíssimo, só Vós\n      G               Am Em     F   Dm  C\nJesus Cristo, com o Espírito e o Pai, em sua"
+    "content": "Tom: F\n\nF   G             F   G    Am\nGlória, glória a Deus nas alturas\n     F     G     F     G  Am\nÔ, ô glória e a nós a Sua paz\n F   G             F   G    Am\nGlória, glória a Deus nas alturas\n     F     G     F     G   Am\nÔ, ô glória e a nós a Sua paz\n\n       Dm             G         Am    Em\nSenhor Deus, Rei dos céus, Deus Pai onipotente\n       F           G         Dm7\nVos louvamos, bendizemos, adoramos\n     G                 Am   Em      F\nNós Vos glorificamos e nós Vos damos graças\n\n      Dm              G          Am     Em\nJesus Cristo, Senhor Deus, Filho único do Pai\n    F                  G                Am\nCordeiro de Deus que tirais o pecado do mundo, tende piedade\nF          G               Am\nVós que estais a direita do Pai, tende piedade\nF         G                Dm7    G\nVós que tirais o pecado do mundo, tende piedade\n   Am    Em    F\nAcolhei a nossa súplica\n\n  Dm           C          F        G        Am Dm\nSó Vós sois o Santo, o Senhor, o Altíssimo, só Vós\n      G               Am Em     F   Dm  C\nJesus Cristo, com o Espírito e o Pai, em sua",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/gloria-a-deus-nas-alturas-p1.svg",
+        "fileName": "gloria-a-deus-nas-alturas-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/gloria-a-deus-nas-alturas.pdf",
+        "fileName": "gloria-a-deus-nas-alturas.pdf"
+      }
+    ]
   },
   {
     "id": "cc-05",
@@ -2025,7 +2037,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v32';
+const DB_VERSION = 'ejc-v33';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).
