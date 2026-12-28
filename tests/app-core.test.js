@@ -447,6 +447,15 @@ test('lote 14 de partituras simplificadas anexado a mais duas músicas', () => {
   assert.deepEqual(Array.from(info.cc44), ['aleluia-quando-estamos-unidos-p1.svg', 'aleluia-quando-estamos-unidos.pdf']);
 });
 
+test('lote 15 de partituras simplificadas anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { ejc23: filesOf('ejc-23'), ejc21: filesOf('ejc-21') };
+  })()`);
+  assert.deepEqual(Array.from(info.ejc23), ['espirito-enche-a-minha-vida-p1.svg', 'espirito-enche-a-minha-vida.pdf']);
+  assert.deepEqual(Array.from(info.ejc21), ['abraco-de-pai-p1.svg', 'abraco-de-pai.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');

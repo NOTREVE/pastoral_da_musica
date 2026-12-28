@@ -53,6 +53,8 @@ ao arquivo selecionado.
 | Vejam, Eu Andei Pelas Vilas (ejc-18) | `vejam-eu-andei-pelas-vilas.pdf` | `vejam-eu-andei-pelas-vilas.musicxml` | `vejam-eu-andei-pelas-vilas-p1.svg` |
 | Tua Palavra É Como Fogo (ejc-6) | `tua-palavra-e-como-fogo.pdf` | `tua-palavra-e-como-fogo.musicxml` | `tua-palavra-e-como-fogo-p1.svg` |
 | Aleluia, Quando Estamos Unidos (cc-44) | `aleluia-quando-estamos-unidos.pdf` | `aleluia-quando-estamos-unidos.musicxml` | `aleluia-quando-estamos-unidos-p1.svg` |
+| Espírito, Enche a Minha Vida (ejc-23) | `espirito-enche-a-minha-vida.pdf` | `espirito-enche-a-minha-vida.musicxml` | `espirito-enche-a-minha-vida-p1.svg` |
+| Abraço de Pai (ejc-21) | `abraco-de-pai.pdf` | `abraco-de-pai.musicxml` | `abraco-de-pai-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -215,6 +217,16 @@ ao arquivo selecionado.
   conforme a cifra do app; ritmo simplificado (melismas do "Aleluia" condensados em uma
   nota por sílaba). Traz o Refrão, o Verso 1 ("Quando estamos unidos...") e o Verso 2
   ("Este nosso mundo..."); repetições no app.
+- **Espírito, Enche a Minha Vida** — Dó maior, 4/4, semínima = 72. Melodia do Cifra
+  Melódica (Pe. Marcelo Rossi; site em Dó maior, mesmo tom do app); harmonia conforme a
+  cifra do app; ritmo simplificado. Traz o Tema ("Espírito, enche a minha vida"),
+  o Refrão ("As minhas mãos eu quero levantar...") e a repetição Tema → Refrão; a letra
+  do app foi mantida (com sinálefas para caber na melodia).
+- **Abraço de Pai** — Mi maior, 4/4, semínima = 68. Melodia do Cifra Melódica (Adriana
+  Arydes; site em Sol maior, transposta para Mi, tom do app); harmonia conforme a cifra
+  do app; ritmo simplificado. Traz os Versos 1 e 2 ("Quanto eu esperei..." / "Me decidi,
+  Senhor...") e o Refrão ("E por mais que me falem..."); demais estrofes e repetições
+  no app.
 
 ## Revisão sugerida
 

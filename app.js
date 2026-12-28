@@ -489,7 +489,19 @@ const DEFAULT_SONGS = [
     "bpm": "68",
     "capo": "Sem capotraste",
     "notes": "Adoração e oração profunda",
-    "content": "Tom: E\n\nE              E7M\nQuanto eu esperei\nC#m         G#m\nAnsioso queria te ver\n   F#m            G#m   A\nE te falar o que há em mim\n F#m          B4       B\nJá não podia me conter\n\n  E            E7M\nMe decidi, Senhor\nC#m           G#m\nHoje quero rasgar meu viver\n  F#m            G#m  A\nE te mostrar meu coração\n  F#m       F#m/E   D   B\nTudo o que tenho e sou\n\n      E                      C#m\nE por mais que me falem, não vou desistir\n   F#m                     B4          B\nEu sei que nada sou ! Por isso estou aqui\n       E                    C#m\nMas eu sei que o amor que o Senhor tem por mim\n   F#m                      B4                  E    B\nÉ muito mais que o meu, sou gota derramada no mar\n       E               C#m\nQuanto tempo também o Senhor me esperou\n    F#m                  B4           B\nNas tardes encontrou saudade em meu lugar\n       E                     C#m\nMas ao me ver na estrada ao longe voltar\n    F#m                B4                     E   B4  B\nNum salto se alegrou e foi correndo me encontrar\n\n      E                    C#m\nE não me perguntou nem por onde eu andei\n    F#m                      B4          B\nDos bens que eu gastei, mais nada me restou\n     E                      C#m\nMas olhando em meus olhos somente me amou\nF#m         A   F#m\nE ao me beijar\n         B4  B                E\nMe acolheu     num abraço de pai"
+    "content": "Tom: E\n\nE              E7M\nQuanto eu esperei\nC#m         G#m\nAnsioso queria te ver\n   F#m            G#m   A\nE te falar o que há em mim\n F#m          B4       B\nJá não podia me conter\n\n  E            E7M\nMe decidi, Senhor\nC#m           G#m\nHoje quero rasgar meu viver\n  F#m            G#m  A\nE te mostrar meu coração\n  F#m       F#m/E   D   B\nTudo o que tenho e sou\n\n      E                      C#m\nE por mais que me falem, não vou desistir\n   F#m                     B4          B\nEu sei que nada sou ! Por isso estou aqui\n       E                    C#m\nMas eu sei que o amor que o Senhor tem por mim\n   F#m                      B4                  E    B\nÉ muito mais que o meu, sou gota derramada no mar\n       E               C#m\nQuanto tempo também o Senhor me esperou\n    F#m                  B4           B\nNas tardes encontrou saudade em meu lugar\n       E                     C#m\nMas ao me ver na estrada ao longe voltar\n    F#m                B4                     E   B4  B\nNum salto se alegrou e foi correndo me encontrar\n\n      E                    C#m\nE não me perguntou nem por onde eu andei\n    F#m                      B4          B\nDos bens que eu gastei, mais nada me restou\n     E                      C#m\nMas olhando em meus olhos somente me amou\nF#m         A   F#m\nE ao me beijar\n         B4  B                E\nMe acolheu     num abraço de pai",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/abraco-de-pai-p1.svg",
+        "fileName": "abraco-de-pai-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/abraco-de-pai.pdf",
+        "fileName": "abraco-de-pai.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-22",
@@ -527,7 +539,19 @@ const DEFAULT_SONGS = [
     "bpm": "72",
     "capo": "Sem capotraste",
     "notes": "Invocação do Espírito Santo",
-    "content": "Tom: C\n\n[Intro] C  G/B  Am  F  G  C\n\nC             G/B          Am\nEspírito, enche a minha vida!\nF             Dm           G\nEnche-me com o Teu poder,\nC             G/B          Am\nPois de Ti eu quero ser,\nF             G            C   C7\nEspírito, enche o meu ser!\n\n[Refrão]\nF             G            Em       Am\nAs minhas mãos eu quero levantar,\nDm            G            C        C7\nE em louvor Te adorar!\nF             G            Em       Am\nMeu coração eu quero Te entregar,\nDm            G            C\nPara que reines em meu viver!"
+    "content": "Tom: C\n\n[Intro] C  G/B  Am  F  G  C\n\nC             G/B          Am\nEspírito, enche a minha vida!\nF             Dm           G\nEnche-me com o Teu poder,\nC             G/B          Am\nPois de Ti eu quero ser,\nF             G            C   C7\nEspírito, enche o meu ser!\n\n[Refrão]\nF             G            Em       Am\nAs minhas mãos eu quero levantar,\nDm            G            C        C7\nE em louvor Te adorar!\nF             G            Em       Am\nMeu coração eu quero Te entregar,\nDm            G            C\nPara que reines em meu viver!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/espirito-enche-a-minha-vida-p1.svg",
+        "fileName": "espirito-enche-a-minha-vida-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/espirito-enche-a-minha-vida.pdf",
+        "fileName": "espirito-enche-a-minha-vida.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-24",
@@ -1893,7 +1917,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v25';
+const DB_VERSION = 'ejc-v26';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).
