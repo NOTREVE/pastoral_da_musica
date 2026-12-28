@@ -385,7 +385,19 @@ const DEFAULT_SONGS = [
     "bpm": "82",
     "capo": "Sem capotraste",
     "notes": "Canto de doação e oferta",
-    "content": "Tom: C\n\n[Intro] C  G/B  Am  F  G  C\n\nC           G/B            Am\nUma noite de suor sobre o barco em alto mar,\nF            Dm          G\nO céu tão escuro, a rede vazia está.\nC           G/B            Am\nMas a voz que te chama outro mar te ensinará,\nF            G            C   C7\nE sobre a Tua palavra a rede se lançará!\n\n[Refrão]\nF        G        Em        Am\nDoa a tua vida como Maria aos pés da cruz,\nDm       G        C        C7\nE serás servo de cada homem, servo por amor,\nF        G        Em        Am\nSacerdote da humanidade,\nDm       G        C\nServo por amor, sacerdote da humanidade!\n\nC           G/B            Am\nAvançavas no silêncio, esperando contra a dor,\nF            Dm          G\nQue a semente caída na terra frutifique em amor.\nC           G/B            Am\nE agora o teu trigo maduro nas espigas do altar\nF            G            C   C7\nÉ o dom que o Senhor preparou para nos alimentar!"
+    "content": "Tom: C\n\n[Intro] C  G/B  Am  F  G  C\n\nC           G/B            Am\nUma noite de suor sobre o barco em alto mar,\nF            Dm          G\nO céu tão escuro, a rede vazia está.\nC           G/B            Am\nMas a voz que te chama outro mar te ensinará,\nF            G            C   C7\nE sobre a Tua palavra a rede se lançará!\n\n[Refrão]\nF        G        Em        Am\nDoa a tua vida como Maria aos pés da cruz,\nDm       G        C        C7\nE serás servo de cada homem, servo por amor,\nF        G        Em        Am\nSacerdote da humanidade,\nDm       G        C\nServo por amor, sacerdote da humanidade!\n\nC           G/B            Am\nAvançavas no silêncio, esperando contra a dor,\nF            Dm          G\nQue a semente caída na terra frutifique em amor.\nC           G/B            Am\nE agora o teu trigo maduro nas espigas do altar\nF            G            C   C7\nÉ o dom que o Senhor preparou para nos alimentar!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/doa-a-tua-vida-p1.svg",
+        "fileName": "doa-a-tua-vida-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/doa-a-tua-vida.pdf",
+        "fileName": "doa-a-tua-vida.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-14",
@@ -398,7 +410,19 @@ const DEFAULT_SONGS = [
     "bpm": "85",
     "capo": "Sem capotraste",
     "notes": "Santo litúrgico",
-    "content": "Tom: C\n\n[Intro] C  G  Am  F  G  C\n\nC          G         Am\nSanto, Santo, Santo é o Senhor,\nF          Dm         G\nSenhor Deus do universo!\nC          G         Am\nO céu e a terra proclamam\nF          G         C   C7\nProclamam a vossa glória!\n\n[Refrão]\nF         G       Em    Am\nHosana, hosana, hosana!\nDm        G       C    C7\nHosana nas alturas!\nF         G       Em    Am\nHosana, hosana, hosana!\nDm        G       C\nHosana nas alturas!\n\nC          G          Am\nBendito o que vem em nome,\nF          Dm         G\nEm nome do Senhor!\nF         G       Em    Am\nHosana, hosana, hosana!\nDm        G       C\nHosana nas alturas!"
+    "content": "Tom: C\n\n[Intro] C  G  Am  F  G  C\n\nC          G         Am\nSanto, Santo, Santo é o Senhor,\nF          Dm         G\nSenhor Deus do universo!\nC          G         Am\nO céu e a terra proclamam\nF          G         C   C7\nProclamam a vossa glória!\n\n[Refrão]\nF         G       Em    Am\nHosana, hosana, hosana!\nDm        G       C    C7\nHosana nas alturas!\nF         G       Em    Am\nHosana, hosana, hosana!\nDm        G       C\nHosana nas alturas!\n\nC          G          Am\nBendito o que vem em nome,\nF          Dm         G\nEm nome do Senhor!\nF         G       Em    Am\nHosana, hosana, hosana!\nDm        G       C\nHosana nas alturas!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/santo-tradicional-p1.svg",
+        "fileName": "santo-tradicional-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/santo-tradicional.pdf",
+        "fileName": "santo-tradicional.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-15",
@@ -2193,7 +2217,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v41';
+const DB_VERSION = 'ejc-v42';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

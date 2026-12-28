@@ -577,6 +577,15 @@ test('lote 29 de partituras simplificadas (transcrição própria) anexado a mai
   assert.deepEqual(Array.from(info.ejc28), ['derrama-o-teu-amor-aqui-p1.svg', 'derrama-o-teu-amor-aqui.pdf']);
 });
 
+test('lote 30 de partituras simplificadas (transcrição própria) anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { ejc13: filesOf('ejc-13'), ejc14: filesOf('ejc-14') };
+  })()`);
+  assert.deepEqual(Array.from(info.ejc13), ['doa-a-tua-vida-p1.svg', 'doa-a-tua-vida.pdf']);
+  assert.deepEqual(Array.from(info.ejc14), ['santo-tradicional-p1.svg', 'santo-tradicional.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');

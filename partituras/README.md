@@ -78,6 +78,8 @@ ao arquivo selecionado.
 | Senhor, Que Vindes Visitar (cc-50) | `senhor-que-vindes-visitar.pdf` | `senhor-que-vindes-visitar.musicxml` | `senhor-que-vindes-visitar-p1.svg` |
 | A Escolhida (ejc-25) | `a-escolhida.pdf` | `a-escolhida.musicxml` | `a-escolhida-p1.svg` |
 | Derrama o Teu Amor Aqui (ejc-28) | `derrama-o-teu-amor-aqui.pdf` | `derrama-o-teu-amor-aqui.musicxml` | `derrama-o-teu-amor-aqui-p1.svg` |
+| Doa a Tua Vida (ejc-13) | `doa-a-tua-vida.pdf` | `doa-a-tua-vida.musicxml` | `doa-a-tua-vida-p1.svg` |
+| Santo Tradicional (ejc-14) | `santo-tradicional.pdf` | `santo-tradicional.musicxml` | `santo-tradicional-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -366,6 +368,16 @@ ao arquivo selecionado.
   letra do app; harmonia conforme a cifra do app; ritmo simplificado. Traz a Introdução,
   o Verso ("Senhor, põe Teus olhos sobre mim...") e o Refrão ("Derrama o Teu amor
   aqui!"); repetições no app.
+- **Doa a Tua Vida** (Litúrgico) — Dó maior, 4/4, semínima = 84. **Transcrição própria**
+  (sem partitura-fonte externa), feita a partir da cifra e da letra do app; harmonia
+  conforme a cifra do app; ritmo simplificado. Traz a Introdução, o Verso 1 ("Uma noite
+  de suor..."), o Refrão ("Doa a tua vida como Maria...") e o Verso 2 ("Avançavas no
+  silêncio..."); repetições no app.
+- **Santo Tradicional** (Litúrgico) — Dó maior, 4/4, semínima = 88. **Transcrição
+  própria** (sem partitura-fonte externa), feita a partir da cifra e da letra do app;
+  harmonia conforme a cifra do app; ritmo simplificado. Traz a Introdução, o Santo
+  ("Santo, Santo, Santo é o Senhor..."), o Refrão ("Hosana, hosana, hosana!"), o
+  Bendito ("Bendito o que vem em nome...") e o Hosana final.
 
 ## Revisão sugerida
 
