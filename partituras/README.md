@@ -57,6 +57,8 @@ ao arquivo selecionado.
 | Abraço de Pai (ejc-21) | `abraco-de-pai.pdf` | `abraco-de-pai.musicxml` | `abraco-de-pai-p1.svg` |
 | Imaculada, Maria de Deus (cc-12) | `imaculada-maria-de-deus.pdf` | `imaculada-maria-de-deus.musicxml` | `imaculada-maria-de-deus-p1.svg` |
 | Coração Novo (cc-41) | `coracao-novo.pdf` | `coracao-novo.musicxml` | `coracao-novo-p1.svg` |
+| Cheiro de Rosas (ejc-35) | `cheiro-de-rosas.pdf` | `cheiro-de-rosas.musicxml` | `cheiro-de-rosas-p1.svg` |
+| Povo de Deus Foi Assim (cc-53) | `povo-de-deus-foi-assim.pdf` | `povo-de-deus-foi-assim.musicxml` | `povo-de-deus-foi-assim-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -239,6 +241,17 @@ ao arquivo selecionado.
   Arkanjos; site em Mi maior, mesmo tom do app, com as oitavas ajustadas para a região
   B3–B4); harmonia conforme a cifra do app; ritmo simplificado. Traz o Refrão ("Jesus,
   manso e humilde..."), a Ponte ("Um coração novo...") e o Verso ("Criai em mim...");
+  repetições no app.
+- **Cheiro de Rosas** — Fá♯ menor, 4/4, semínima = 70. Cifra do app em Em com
+  capotraste na 2ª casa; **partitura e acordes no tom real Fá♯ menor**. Melodia do Cifra
+  Melódica (Comunidade Colo de Deus; site em Lá maior, mesma armadura de Fá♯ menor);
+  harmonia conforme a cifra do app transposta para o tom real; ritmo simplificado.
+  Traz a Introdução, a Primeira Parte ("Estás aqui, agraciada...") e o Refrão ("Cheiro
+  de rosas nesse lugar..."); repetições no app.
+- **Povo de Deus Foi Assim** — Fá maior, 4/4, semínima = 84. Melodia do Cifra Melódica
+  (Igreja Católica; site em Dó maior, transposta para Fá, tom do app); harmonia
+  conforme a cifra do app; ritmo simplificado. Traz a Primeira Parte ("Povo de Deus,
+  foi assim...") e o Refrão ("Senta comigo à minha mesa..."); outras estrofes e
   repetições no app.
 
 ## Revisão sugerida

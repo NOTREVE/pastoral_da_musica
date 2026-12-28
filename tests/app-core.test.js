@@ -465,6 +465,15 @@ test('lote 16 de partituras simplificadas anexado a mais duas músicas', () => {
   assert.deepEqual(Array.from(info.cc41), ['coracao-novo-p1.svg', 'coracao-novo.pdf']);
 });
 
+test('lote 17 de partituras simplificadas anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { ejc35: filesOf('ejc-35'), cc53: filesOf('cc-53') };
+  })()`);
+  assert.deepEqual(Array.from(info.ejc35), ['cheiro-de-rosas-p1.svg', 'cheiro-de-rosas.pdf']);
+  assert.deepEqual(Array.from(info.cc53), ['povo-de-deus-foi-assim-p1.svg', 'povo-de-deus-foi-assim.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');
