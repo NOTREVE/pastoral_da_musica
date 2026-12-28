@@ -1940,14 +1940,14 @@ const DEFAULT_SONGS = [
     "id": "cc-50",
     "title": "Senhor, Que Vindes Visitar",
     "artist": "Comunidade Recado",
-    "originalKey": "C",
-    "currentKey": "C",
+    "originalKey": "Em",
+    "currentKey": "Em",
     "momentoMissa": "Ato Penitencial",
     "tempoLiturgico": "Advento",
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "Tom no Cifra Club: D",
-    "content": "Tom: C\n\nC                    G\nSenhor, que vindes visitar\n              Am\nVosso povo na paz\n F                G\nTende piedade de nós\n\n   C      G              Am\nSenhor, tende piedade de nós\n                  F\nTende piedade de nós\nDm               G\nTende piedade de nós\n\n   C                 G\nCristo, que vindes salvar\n               Am\nO que estava perdido\n F                G\nTende piedade de nós\n\n  C      G               Am\nCristo, tende piedade de nós\n                  F\nTende piedade de nós\nDm7               G\nTende piedade de nós\n\n  C                  G\nSenhor, que vindes criar\n          Am\nUm mundo novo\n\n F                G\nTende piedade de nós\n\n   C      G              Am\nSenhor, tende piedade de nós\n                  F\nTende piedade de nós\nDm                G\nTende piedade de nós",
+    "content": "Tom: Em\n\n     Em\n1. Senhor, que vindes visitar\n                D\nvosso povo na paz\n                  Em\nTende piedade de nós\n     C     Am     Bm      Em\nSenhor, tende piedade de nós\n\n      Em\n2. Cristo, que vindes salvar\n                   D\no que estava perdido\n                  Em\nTende piedade de nós\n    C      Am     Bm      Em\nCristo, tende piedade de nós\n\n      Em\n3. Senhor, que vindes criar\n            D\num mundo novo\n                  Em\nTende piedade de nós\n    C     Am     Bm      Em\nSenhor, tende piedade de nós",
     "partituras": [
       {
         "instrument": "Prévia",
@@ -2169,7 +2169,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v39';
+const DB_VERSION = 'ejc-v40';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

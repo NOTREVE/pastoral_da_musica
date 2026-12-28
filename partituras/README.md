@@ -348,12 +348,12 @@ ao arquivo selecionado.
   conforme a cifra do app; ritmo simplificado. Traz a Primeira Parte ("A certeza que
   vive em mim..."), a Segunda Parte ("O sentido de todo viver...") e a Terceira Parte
   ("Peregrinos nós somos aqui..."); repetições no app.
-- **Senhor, Que Vindes Visitar** — Dó maior, 4/4, semínima = 80. **Transcrição própria**
+- **Senhor, Que Vindes Visitar** — Mi menor, 4/4, semínima = 80. **Transcrição própria**
   (sem partitura-fonte externa), feita a partir da cifra e da letra do app; harmonia
-  conforme a cifra do app; ritmo simplificado. Traz os três versos do Kyrie ("Senhor,
-  que vindes visitar...", "Cristo, que vindes salvar..." e "Senhor, que vindes
-  criar...") com as respostas "Tende piedade de nós" e "Senhor/Cristo, tende piedade
-  de nós".
+  conforme a cifra do app; ritmo simplificado. Segue a versão em Mi menor em uso no app
+  (Em | D | Em | C Am Bm Em) e traz os três versos do Kyrie ("Senhor, que vindes
+  visitar...", "Cristo, que vindes salvar..." e "Senhor, que vindes criar...") com a
+  resposta "Senhor/Cristo, tende piedade de nós".
 
 ## Revisão sugerida
 
