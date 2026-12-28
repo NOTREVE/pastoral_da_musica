@@ -1137,7 +1137,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: F\n\nF   C/E  Dm  Am\n  Amém A__mém\nBb  C   F  C7\nA      mém\n\nF   C/E  Dm  Am\n  Amém A__mém\nBb    C  F\nA      mém"
+    "content": "Tom: F\n\nF   C/E  Dm  Am\n  Amém A__mém\nBb  C   F  C7\nA      mém\n\nF   C/E  Dm  Am\n  Amém A__mém\nBb    C  F\nA      mém",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/amem-p1.svg",
+        "fileName": "amem-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/amem.pdf",
+        "fileName": "amem.pdf"
+      }
+    ]
   },
   {
     "id": "cc-09",
@@ -2044,7 +2056,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: A\n\nA  F#m    Bm E7\nAlelu-ia, alelu-ia!\n   A  F#m    D A\nAlelu-ia, aleluia!\n\nA            F#m  C#m\n Eis a serva do senhor\nD                         E7\n Cumpra-se em mim a tua palavra!\n\n   A  F#m    Bm E7\nAlelu-ia, alelu-ia!\n   A  F#m    D A\nAlelu-ia, aleluia!"
+    "content": "Tom: A\n\nA  F#m    Bm E7\nAlelu-ia, alelu-ia!\n   A  F#m    D A\nAlelu-ia, aleluia!\n\nA            F#m  C#m\n Eis a serva do senhor\nD                         E7\n Cumpra-se em mim a tua palavra!\n\n   A  F#m    Bm E7\nAlelu-ia, alelu-ia!\n   A  F#m    D A\nAlelu-ia, aleluia!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/aleluia-eis-a-serva-do-senhor-p1.svg",
+        "fileName": "aleluia-eis-a-serva-do-senhor-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/aleluia-eis-a-serva-do-senhor.pdf",
+        "fileName": "aleluia-eis-a-serva-do-senhor.pdf"
+      }
+    ]
   },
   {
     "id": "cc-52",
@@ -2241,7 +2265,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v44';
+const DB_VERSION = 'ejc-v45';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

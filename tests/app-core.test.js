@@ -595,6 +595,15 @@ test('lote 31 de partituras simplificadas (transcrição própria) anexado a mai
   assert.deepEqual(Array.from(info.ejc37), ['o-meu-lugar-e-o-ceu-p1.svg', 'o-meu-lugar-e-o-ceu.pdf']);
 });
 
+test('lote 32 de partituras simplificadas (transcrição própria) anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { cc51: filesOf('cc-51'), cc08: filesOf('cc-08') };
+  })()`);
+  assert.deepEqual(Array.from(info.cc51), ['aleluia-eis-a-serva-do-senhor-p1.svg', 'aleluia-eis-a-serva-do-senhor.pdf']);
+  assert.deepEqual(Array.from(info.cc08), ['amem-p1.svg', 'amem.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');

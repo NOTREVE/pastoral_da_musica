@@ -82,6 +82,8 @@ ao arquivo selecionado.
 | Santo Tradicional (ejc-14) | `santo-tradicional.pdf` | `santo-tradicional.musicxml` | `santo-tradicional-p1.svg` |
 | Conheço Um Coração (ejc-36) | `conheco-um-coracao.pdf` | `conheco-um-coracao.musicxml` | `conheco-um-coracao-p1.svg` |
 | O Meu Lugar É o Céu (ejc-37) | `o-meu-lugar-e-o-ceu.pdf` | `o-meu-lugar-e-o-ceu.musicxml` | `o-meu-lugar-e-o-ceu-p1.svg` |
+| Aleluia - Eis a Serva do Senhor (cc-51) | `aleluia-eis-a-serva-do-senhor.pdf` | `aleluia-eis-a-serva-do-senhor.musicxml` | `aleluia-eis-a-serva-do-senhor-p1.svg` |
+| Amém (cc-08) | `amem.pdf` | `amem.musicxml` | `amem-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -390,6 +392,15 @@ ao arquivo selecionado.
   harmonia conforme a cifra do app; ritmo simplificado. Traz a Introdução, o Verso
   ("O meu lugar é o céu...") e o Refrão ("Por hoje não vou mais pecar..."); repetições
   no app.
+- **Aleluia - Eis a Serva do Senhor** (Músicas Católicas) — Lá maior, 4/4, semínima =
+  104. **Transcrição própria** (sem partitura-fonte externa), feita a partir da cifra e
+  da letra do app; harmonia conforme a cifra do app; ritmo simplificado. Traz o Refrão
+  ("Aleluia, aleluia!"), o Verso ("Eis a serva do Senhor...") e o Refrão final
+  (4º Domingo do Advento — Ano C).
+- **Amém** (Músicas Católicas) — Fá maior, 4/4, semínima = 72. **Transcrição própria**
+  (sem partitura-fonte externa), feita a partir da cifra e da letra do app; harmonia
+  conforme a cifra do app; ritmo simplificado. Traz as três invocações do "Amém" com
+  as ligaduras (melismas) indicadas na cifra.
 
 ## Revisão sugerida
 
