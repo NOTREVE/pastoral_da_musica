@@ -94,6 +94,8 @@ ao arquivo selecionado.
 | Regaço Acolhedor (ejc-34) | `regaco-acolhedor.pdf` | `regaco-acolhedor.musicxml` | `regaco-acolhedor-p1.svg` |
 | Paisagem (cc-21) | `paisagem.pdf` | `paisagem.musicxml` | `paisagem-p1.svg` |
 | Salmo 17 (cc-43) | `salmo-17.pdf` | `salmo-17.musicxml` | `salmo-17-p1.svg` |
+| Ouço Uma Voz Lá No Deserto (cc-19) | `ouco-uma-voz-la-no-deserto.pdf` | `ouco-uma-voz-la-no-deserto.musicxml` | `ouco-uma-voz-la-no-deserto-p1.svg` |
+| 99 Ovelhas (cc-36) | `99-ovelhas.pdf` | `99-ovelhas.musicxml` | `99-ovelhas-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -469,6 +471,21 @@ ao arquivo selecionado.
   (acordes no tom real); ritmo simplificado. Traz a Introdução e as Estrofes 1 ("Eu vos
   amo, ó Senhor..."), 2 ("Ó meu Deus, sois o rochedo...") e 3 ("Viva o Senhor! Bendito
   seja o meu Rochedo!..."); repetições no app.
+- **Ouço Uma Voz Lá No Deserto** (Músicas Católicas) — Dó menor (tom real), 4/4,
+  semínima = 84. A cifra do app está em Lá menor com capotraste na 3ª casa (soa em Dó
+  menor); a partitura segue o **tom real** em uso no app. **Transcrição própria** (sem
+  partitura-fonte externa), feita a partir da cifra e da letra do app; harmonia
+  conforme a cifra do app (acordes no tom real; as grafias A#, G# e D# do app foram
+  normalizadas para Bb, Ab e Eb); ritmo simplificado. Traz a Introdução, o Refrão
+  ("Ouço uma voz, lá no deserto a gritar...") e a Primeira Parte ("Louva Jerusalém,
+  louva o Senhor teu Deus..."); as demais partes e repetições estão no app.
+- **99 Ovelhas** (Fraternidade São João Paulo II) — Ré menor (tom real), 4/4, semínima
+  = 76. A cifra do app está em Lá menor com capotraste na 5ª casa (soa em Ré menor); a
+  partitura segue o **tom real**. **Transcrição própria** (sem partitura-fonte
+  externa), feita a partir da cifra e da letra do app; harmonia conforme a cifra do app
+  (acordes no tom real); ritmo simplificado. Traz a Introdução, a Primeira Parte ("Não
+  compreendo como me acolhes...") e o Refrão ("Noventa e nove ovelhas..."); a Ponte e
+  as repetições estão no app.
 
 ## Revisão sugerida
 

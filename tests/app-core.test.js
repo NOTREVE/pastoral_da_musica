@@ -649,6 +649,15 @@ test('lote 37 de partituras simplificadas (transcrição própria, tom real com 
   assert.deepEqual(Array.from(info.cc43), ['salmo-17-p1.svg', 'salmo-17.pdf']);
 });
 
+test('lote 38 de partituras simplificadas (transcrição própria, tom real com capotraste) anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { cc19: filesOf('cc-19'), cc36: filesOf('cc-36') };
+  })()`);
+  assert.deepEqual(Array.from(info.cc19), ['ouco-uma-voz-la-no-deserto-p1.svg', 'ouco-uma-voz-la-no-deserto.pdf']);
+  assert.deepEqual(Array.from(info.cc36), ['99-ovelhas-p1.svg', '99-ovelhas.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');
