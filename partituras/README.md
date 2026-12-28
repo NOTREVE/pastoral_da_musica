@@ -90,6 +90,8 @@ ao arquivo selecionado.
 | Ouve-se Na Terra o Grito (cc-49) | `ouve-se-na-terra-o-grito.pdf` | `ouve-se-na-terra-o-grito.musicxml` | `ouve-se-na-terra-o-grito-p1.svg` |
 | Hino de Nossa Senhora (cc-42) | `hino-de-nossa-senhora.pdf` | `hino-de-nossa-senhora.musicxml` | `hino-de-nossa-senhora-p1.svg` |
 | Augusta Rainha (cc-30) | `augusta-rainha.pdf` | `augusta-rainha.musicxml` | `augusta-rainha-p1.svg` |
+| Aonde Iremos Nós? (ejc-17) | `aonde-iremos-nos.pdf` | `aonde-iremos-nos.musicxml` | `aonde-iremos-nos-p1.svg` |
+| Regaço Acolhedor (ejc-34) | `regaco-acolhedor.pdf` | `regaco-acolhedor.musicxml` | `regaco-acolhedor-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -441,6 +443,16 @@ ao arquivo selecionado.
   letra do app; harmonia conforme a cifra do app; ritmo simplificado. Traz a
   Introdução, o Verso ("Ó Augusta Rainha do Céu...") e o Refrão ("Salve, Maria, Augusta
   Rainha do Céu!..."); o Verso 2, a Ponte e as repetições estão no app.
+- **Aonde Iremos Nós?** (Vida Reluz / Agnus Dei) — Si bemol maior, 4/4, semínima = 76.
+  **Transcrição própria** (sem partitura-fonte externa), feita a partir da cifra e da
+  letra do app; harmonia conforme a cifra do app; ritmo simplificado. Traz a Introdução,
+  o Verso 1 ("Esta é a ceia do Pai...") e o Refrão ("Aonde iremos nós?..."); os Versos
+  2 e 3 e as repetições estão no app.
+- **Regaço Acolhedor** (Irmã Kelly Patrícia) — Ré maior, 4/4, semínima = 72.
+  **Transcrição própria** (sem partitura-fonte externa), feita a partir da cifra e da
+  letra do app; harmonia conforme a cifra do app; ritmo simplificado. Traz a Introdução,
+  a Primeira Parte ("Ó minha alma, retorna à tua paz...") e a Segunda Parte ("Minha mãe
+  é a Virgem Maria..."); repetições e final estão no app.
 
 ## Revisão sugerida
 

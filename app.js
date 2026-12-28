@@ -497,7 +497,19 @@ const DEFAULT_SONGS = [
     "bpm": "70",
     "capo": "Sem capotraste",
     "notes": "Comunhão profunda e emocionante",
-    "content": "Tom: Bb\n\n[Intro] Bb  Dm  Gm  Eb  F  Bb\n\nBb   Dm   Gm   Dm\n1. Esta é a ceia do Pai, vinde todos,\nEb         Bb     F    F7\nTomai o alimento eterno.\nBb   Dm   Gm   Dm\nHoje desejo saciar vossa fome de\nEb         Bb    F     Bb\nPaz, acolhei-me no coração!\n\n[Refrão]\nEb           F     D           Gm\nAonde iremos nós? Aonde iremos nós?\nCm    F       Bb\nTu tens palavras de vida e amor!\nEb           F     D           Gm\nAonde iremos nós? Somos todos teus!\nCm    F              Bb\nTu és o verdadeiro Santo de Deus!\n\nBb   Dm   Gm\n2. Toda a verdade falei, feito\nDm   Eb         Bb       F   F7\nPão eu deixei o meu corpo na mesa.\nBb   Dm   Gm   Dm\nHoje desejo estar outra vez entre\nEb         Bb    F     Bb\nVós, acolhei-me no coração!\n\nBb   Dm   Gm   Dm\n3. Meu sangue deixei ficar feito\nEb         Bb          F    F7\nVinho no altar, quem beber tem a vida.\nBb   Dm   Gm   Dm\nHoje desejo unir todos vós, vinde a\nEb         Bb    F     Bb\nMim, acolhei-me no coração!"
+    "content": "Tom: Bb\n\n[Intro] Bb  Dm  Gm  Eb  F  Bb\n\nBb   Dm   Gm   Dm\n1. Esta é a ceia do Pai, vinde todos,\nEb         Bb     F    F7\nTomai o alimento eterno.\nBb   Dm   Gm   Dm\nHoje desejo saciar vossa fome de\nEb         Bb    F     Bb\nPaz, acolhei-me no coração!\n\n[Refrão]\nEb           F     D           Gm\nAonde iremos nós? Aonde iremos nós?\nCm    F       Bb\nTu tens palavras de vida e amor!\nEb           F     D           Gm\nAonde iremos nós? Somos todos teus!\nCm    F              Bb\nTu és o verdadeiro Santo de Deus!\n\nBb   Dm   Gm\n2. Toda a verdade falei, feito\nDm   Eb         Bb       F   F7\nPão eu deixei o meu corpo na mesa.\nBb   Dm   Gm   Dm\nHoje desejo estar outra vez entre\nEb         Bb    F     Bb\nVós, acolhei-me no coração!\n\nBb   Dm   Gm   Dm\n3. Meu sangue deixei ficar feito\nEb         Bb          F    F7\nVinho no altar, quem beber tem a vida.\nBb   Dm   Gm   Dm\nHoje desejo unir todos vós, vinde a\nEb         Bb    F     Bb\nMim, acolhei-me no coração!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/aonde-iremos-nos-p1.svg",
+        "fileName": "aonde-iremos-nos-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/aonde-iremos-nos.pdf",
+        "fileName": "aonde-iremos-nos.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-18",
@@ -910,7 +922,19 @@ const DEFAULT_SONGS = [
     "bpm": "66",
     "capo": "Sem capotraste",
     "notes": "Consagração a Nossa Senhora",
-    "content": "Tom: D\n\n[Intro] Bm7\n        G  A  Bm7\n\n[Primeira Parte]\n\n        G\nÓ, minh'alma\n   A           Bm7\nRetorna à tua paz\n        G              A\nComo criança bem tranquila\n            D    A          Bm7\nNo regaço acolhedor de sua mãe\n\n        G\nÓ, minh'alma\n   A           Bm7\nRetorna à tua paz\n        G              A\nComo criança bem tranquila\n            D    A          Bm7\nNo regaço acolhedor de sua mãe\n\n[Segunda Parte]\n\n       G  A               D\nMinha mãe   é a Virgem Maria\n    A       Bm7  A\nÉ Ela que agora vai\n        G           A\nMe acolher, me abraçar\n        D       A       Bm7\nMe perdoar, me compreender\n\n        G           A          Bm7\nMe acalmar, me ensinar, me educar\n       G   A    Bm7\nMe formar,   me amar\n\n       G  A               D\nMinha mãe   é a Virgem Maria\n    A       Bm7  A\nÉ Ela que agora vai\n        G           A\nMe acolher, me abraçar\n        D       A       Bm7\nMe perdoar, me compreender\n\n        G           A          Bm7\nMe acalmar, me ensinar, me educar\n       G   A    Bm7\nMe formar,   me amar\n\n        G\nÓ, minh'alma\n   A           Bm7\nRetorna à tua paz"
+    "content": "Tom: D\n\n[Intro] Bm7\n        G  A  Bm7\n\n[Primeira Parte]\n\n        G\nÓ, minh'alma\n   A           Bm7\nRetorna à tua paz\n        G              A\nComo criança bem tranquila\n            D    A          Bm7\nNo regaço acolhedor de sua mãe\n\n        G\nÓ, minh'alma\n   A           Bm7\nRetorna à tua paz\n        G              A\nComo criança bem tranquila\n            D    A          Bm7\nNo regaço acolhedor de sua mãe\n\n[Segunda Parte]\n\n       G  A               D\nMinha mãe   é a Virgem Maria\n    A       Bm7  A\nÉ Ela que agora vai\n        G           A\nMe acolher, me abraçar\n        D       A       Bm7\nMe perdoar, me compreender\n\n        G           A          Bm7\nMe acalmar, me ensinar, me educar\n       G   A    Bm7\nMe formar,   me amar\n\n       G  A               D\nMinha mãe   é a Virgem Maria\n    A       Bm7  A\nÉ Ela que agora vai\n        G           A\nMe acolher, me abraçar\n        D       A       Bm7\nMe perdoar, me compreender\n\n        G           A          Bm7\nMe acalmar, me ensinar, me educar\n       G   A    Bm7\nMe formar,   me amar\n\n        G\nÓ, minh'alma\n   A           Bm7\nRetorna à tua paz",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/regaco-acolhedor-p1.svg",
+        "fileName": "regaco-acolhedor-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/regaco-acolhedor.pdf",
+        "fileName": "regaco-acolhedor.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-35",
@@ -2337,7 +2361,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v48';
+const DB_VERSION = 'ejc-v49';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

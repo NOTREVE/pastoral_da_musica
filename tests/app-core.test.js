@@ -631,6 +631,15 @@ test('lote 35 de partituras simplificadas (transcrição própria) anexado a mai
   assert.deepEqual(Array.from(info.cc30), ['augusta-rainha-p1.svg', 'augusta-rainha.pdf']);
 });
 
+test('lote 36 de partituras simplificadas (transcrição própria) anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { ejc17: filesOf('ejc-17'), ejc34: filesOf('ejc-34') };
+  })()`);
+  assert.deepEqual(Array.from(info.ejc17), ['aonde-iremos-nos-p1.svg', 'aonde-iremos-nos.pdf']);
+  assert.deepEqual(Array.from(info.ejc34), ['regaco-acolhedor-p1.svg', 'regaco-acolhedor.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');
