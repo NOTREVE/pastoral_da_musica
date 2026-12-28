@@ -387,7 +387,7 @@
 <duration>1</duration>
 <voice>1</voice>
 <type>16th</type>
-<lyric number="1"><syllabic>single</syllabic><text>O</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Ho</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -395,7 +395,7 @@
 <duration>1</duration>
 <voice>1</voice>
 <type>16th</type>
-<lyric number="1"><syllabic>single</syllabic><text>sa</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>sa</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -403,7 +403,7 @@
 <duration>1</duration>
 <voice>1</voice>
 <type>16th</type>
-<lyric number="1"><syllabic>single</syllabic><text>na</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>na</text></lyric>
 <staff>1</staff>
 </note>
 <harmony><root><root-step>G</root-step></root><kind>major</kind></harmony>
@@ -412,7 +412,7 @@
 <duration>1</duration>
 <voice>1</voice>
 <type>16th</type>
-<lyric number="1"><syllabic>single</syllabic><text>o</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Ho</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -420,7 +420,7 @@
 <duration>1</duration>
 <voice>1</voice>
 <type>16th</type>
-<lyric number="1"><syllabic>single</syllabic><text>sa</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>sa</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -428,7 +428,7 @@
 <duration>1</duration>
 <voice>1</voice>
 <type>16th</type>
-<lyric number="1"><syllabic>single</syllabic><text>na</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>na</text></lyric>
 <staff>1</staff>
 </note>
 <harmony><root><root-step>E</root-step></root><kind>minor</kind></harmony>
@@ -437,7 +437,7 @@
 <duration>2</duration>
 <voice>1</voice>
 <type>eighth</type>
-<lyric number="1"><syllabic>single</syllabic><text>o</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Ho</text></lyric>
 <staff>1</staff>
 </note>
 <harmony><root><root-step>A</root-step></root><kind>minor</kind></harmony>
@@ -446,7 +446,7 @@
 <duration>4</duration>
 <voice>1</voice>
 <type>quarter</type>
-<lyric number="1"><syllabic>single</syllabic><text>sa</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>sa</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -454,7 +454,7 @@
 <duration>4</duration>
 <voice>1</voice>
 <type>quarter</type>
-<lyric number="1"><syllabic>single</syllabic><text>na</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>na</text></lyric>
 <staff>1</staff>
 </note>
 <direction placement="below"><direction-type><dynamics><mf/></dynamics></direction-type></direction>
@@ -466,7 +466,7 @@
 <duration>2</duration>
 <voice>1</voice>
 <type>eighth</type>
-<lyric number="1"><syllabic>single</syllabic><text>O</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Ho</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -474,7 +474,7 @@
 <duration>2</duration>
 <voice>1</voice>
 <type>eighth</type>
-<lyric number="1"><syllabic>single</syllabic><text>sa</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>sa</text></lyric>
 <staff>1</staff>
 </note>
 <harmony><root><root-step>G</root-step></root><kind>major</kind></harmony>
@@ -483,7 +483,7 @@
 <duration>2</duration>
 <voice>1</voice>
 <type>eighth</type>
-<lyric number="1"><syllabic>single</syllabic><text>na</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>na</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -500,7 +500,7 @@
 <duration>2</duration>
 <voice>1</voice>
 <type>eighth</type>
-<lyric number="1"><syllabic>single</syllabic><text>al</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>al</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -508,7 +508,7 @@
 <duration>2</duration>
 <voice>1</voice>
 <type>eighth</type>
-<lyric number="1"><syllabic>single</syllabic><text>tu</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>tu</text></lyric>
 <staff>1</staff>
 </note>
 <harmony><root><root-step>C</root-step></root><kind>dominant</kind></harmony>
@@ -517,7 +517,7 @@
 <duration>4</duration>
 <voice>1</voice>
 <type>quarter</type>
-<lyric number="1"><syllabic>single</syllabic><text>ras</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>ras</text></lyric>
 <staff>1</staff>
 </note>
 </measure>
@@ -529,7 +529,7 @@
 <duration>1</duration>
 <voice>1</voice>
 <type>16th</type>
-<lyric number="1"><syllabic>single</syllabic><text>O</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Ho</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -537,7 +537,7 @@
 <duration>1</duration>
 <voice>1</voice>
 <type>16th</type>
-<lyric number="1"><syllabic>single</syllabic><text>sa</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>sa</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -545,7 +545,7 @@
 <duration>1</duration>
 <voice>1</voice>
 <type>16th</type>
-<lyric number="1"><syllabic>single</syllabic><text>na</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>na</text></lyric>
 <staff>1</staff>
 </note>
 <harmony><root><root-step>G</root-step></root><kind>major</kind></harmony>
@@ -554,7 +554,7 @@
 <duration>1</duration>
 <voice>1</voice>
 <type>16th</type>
-<lyric number="1"><syllabic>single</syllabic><text>o</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Ho</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -562,7 +562,7 @@
 <duration>1</duration>
 <voice>1</voice>
 <type>16th</type>
-<lyric number="1"><syllabic>single</syllabic><text>sa</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>sa</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -570,7 +570,7 @@
 <duration>1</duration>
 <voice>1</voice>
 <type>16th</type>
-<lyric number="1"><syllabic>single</syllabic><text>na</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>na</text></lyric>
 <staff>1</staff>
 </note>
 <harmony><root><root-step>E</root-step></root><kind>minor</kind></harmony>
@@ -579,7 +579,7 @@
 <duration>2</duration>
 <voice>1</voice>
 <type>eighth</type>
-<lyric number="1"><syllabic>single</syllabic><text>o</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Ho</text></lyric>
 <staff>1</staff>
 </note>
 <harmony><root><root-step>A</root-step></root><kind>minor</kind></harmony>
@@ -588,7 +588,7 @@
 <duration>4</duration>
 <voice>1</voice>
 <type>quarter</type>
-<lyric number="1"><syllabic>single</syllabic><text>sa</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>sa</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -596,7 +596,7 @@
 <duration>4</duration>
 <voice>1</voice>
 <type>quarter</type>
-<lyric number="1"><syllabic>single</syllabic><text>na</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>na</text></lyric>
 <staff>1</staff>
 </note>
 </measure>
@@ -607,7 +607,7 @@
 <duration>2</duration>
 <voice>1</voice>
 <type>eighth</type>
-<lyric number="1"><syllabic>single</syllabic><text>O</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Ho</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -615,7 +615,7 @@
 <duration>2</duration>
 <voice>1</voice>
 <type>eighth</type>
-<lyric number="1"><syllabic>single</syllabic><text>sa</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>sa</text></lyric>
 <staff>1</staff>
 </note>
 <harmony><root><root-step>G</root-step></root><kind>major</kind></harmony>
@@ -624,7 +624,7 @@
 <duration>2</duration>
 <voice>1</voice>
 <type>eighth</type>
-<lyric number="1"><syllabic>single</syllabic><text>na</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>na</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -641,7 +641,7 @@
 <duration>2</duration>
 <voice>1</voice>
 <type>eighth</type>
-<lyric number="1"><syllabic>single</syllabic><text>al</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>al</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -649,7 +649,7 @@
 <duration>2</duration>
 <voice>1</voice>
 <type>eighth</type>
-<lyric number="1"><syllabic>single</syllabic><text>tu</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>tu</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -657,7 +657,7 @@
 <duration>4</duration>
 <voice>1</voice>
 <type>quarter</type>
-<lyric number="1"><syllabic>single</syllabic><text>ras</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>ras</text></lyric>
 <staff>1</staff>
 </note>
 </measure>
@@ -803,7 +803,7 @@
 <duration>1</duration>
 <voice>1</voice>
 <type>16th</type>
-<lyric number="1"><syllabic>single</syllabic><text>O</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Ho</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -811,7 +811,7 @@
 <duration>1</duration>
 <voice>1</voice>
 <type>16th</type>
-<lyric number="1"><syllabic>single</syllabic><text>sa</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>sa</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -819,7 +819,7 @@
 <duration>1</duration>
 <voice>1</voice>
 <type>16th</type>
-<lyric number="1"><syllabic>single</syllabic><text>na</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>na</text></lyric>
 <staff>1</staff>
 </note>
 <harmony><root><root-step>G</root-step></root><kind>major</kind></harmony>
@@ -828,7 +828,7 @@
 <duration>1</duration>
 <voice>1</voice>
 <type>16th</type>
-<lyric number="1"><syllabic>single</syllabic><text>o</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Ho</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -836,7 +836,7 @@
 <duration>1</duration>
 <voice>1</voice>
 <type>16th</type>
-<lyric number="1"><syllabic>single</syllabic><text>sa</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>sa</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -844,7 +844,7 @@
 <duration>1</duration>
 <voice>1</voice>
 <type>16th</type>
-<lyric number="1"><syllabic>single</syllabic><text>na</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>na</text></lyric>
 <staff>1</staff>
 </note>
 <harmony><root><root-step>E</root-step></root><kind>minor</kind></harmony>
@@ -853,7 +853,7 @@
 <duration>2</duration>
 <voice>1</voice>
 <type>eighth</type>
-<lyric number="1"><syllabic>single</syllabic><text>o</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Ho</text></lyric>
 <staff>1</staff>
 </note>
 <harmony><root><root-step>A</root-step></root><kind>minor</kind></harmony>
@@ -862,7 +862,7 @@
 <duration>4</duration>
 <voice>1</voice>
 <type>quarter</type>
-<lyric number="1"><syllabic>single</syllabic><text>sa</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>sa</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -870,7 +870,7 @@
 <duration>4</duration>
 <voice>1</voice>
 <type>quarter</type>
-<lyric number="1"><syllabic>single</syllabic><text>na</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>na</text></lyric>
 <staff>1</staff>
 </note>
 <direction placement="below"><direction-type><dynamics><mf/></dynamics></direction-type></direction>
@@ -882,7 +882,7 @@
 <duration>2</duration>
 <voice>1</voice>
 <type>eighth</type>
-<lyric number="1"><syllabic>single</syllabic><text>O</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>Ho</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -890,7 +890,7 @@
 <duration>2</duration>
 <voice>1</voice>
 <type>eighth</type>
-<lyric number="1"><syllabic>single</syllabic><text>sa</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>sa</text></lyric>
 <staff>1</staff>
 </note>
 <harmony><root><root-step>G</root-step></root><kind>major</kind></harmony>
@@ -899,7 +899,7 @@
 <duration>2</duration>
 <voice>1</voice>
 <type>eighth</type>
-<lyric number="1"><syllabic>single</syllabic><text>na</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>na</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -916,7 +916,7 @@
 <duration>2</duration>
 <voice>1</voice>
 <type>eighth</type>
-<lyric number="1"><syllabic>single</syllabic><text>al</text></lyric>
+<lyric number="1"><syllabic>begin</syllabic><text>al</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -924,7 +924,7 @@
 <duration>2</duration>
 <voice>1</voice>
 <type>eighth</type>
-<lyric number="1"><syllabic>single</syllabic><text>tu</text></lyric>
+<lyric number="1"><syllabic>middle</syllabic><text>tu</text></lyric>
 <staff>1</staff>
 </note>
 <note>
@@ -932,7 +932,7 @@
 <duration>4</duration>
 <voice>1</voice>
 <type>quarter</type>
-<lyric number="1"><syllabic>single</syllabic><text>ras</text></lyric>
+<lyric number="1"><syllabic>end</syllabic><text>ras</text></lyric>
 <staff>1</staff>
 </note>
 </measure>

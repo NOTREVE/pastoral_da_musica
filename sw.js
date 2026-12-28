@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ejc-cifras-v93';
+const CACHE_NAME = 'ejc-cifras-v94';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
