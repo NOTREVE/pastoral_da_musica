@@ -55,6 +55,8 @@ ao arquivo selecionado.
 | Aleluia, Quando Estamos Unidos (cc-44) | `aleluia-quando-estamos-unidos.pdf` | `aleluia-quando-estamos-unidos.musicxml` | `aleluia-quando-estamos-unidos-p1.svg` |
 | Espírito, Enche a Minha Vida (ejc-23) | `espirito-enche-a-minha-vida.pdf` | `espirito-enche-a-minha-vida.musicxml` | `espirito-enche-a-minha-vida-p1.svg` |
 | Abraço de Pai (ejc-21) | `abraco-de-pai.pdf` | `abraco-de-pai.musicxml` | `abraco-de-pai-p1.svg` |
+| Imaculada, Maria de Deus (cc-12) | `imaculada-maria-de-deus.pdf` | `imaculada-maria-de-deus.musicxml` | `imaculada-maria-de-deus-p1.svg` |
+| Coração Novo (cc-41) | `coracao-novo.pdf` | `coracao-novo.musicxml` | `coracao-novo-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -227,6 +229,17 @@ ao arquivo selecionado.
   do app; ritmo simplificado. Traz os Versos 1 e 2 ("Quanto eu esperei..." / "Me decidi,
   Senhor...") e o Refrão ("E por mais que me falem..."); demais estrofes e repetições
   no app.
+- **Imaculada, Maria de Deus** — Sol maior, 4/4, semínima = 72. Melodia do Cifra
+  Melódica (Igreja Católica; site em Dó maior, transposta para Sol, tom do app, com as
+  oitavas ajustadas para a região F#4–E5); harmonia conforme a cifra do app; ritmo
+  simplificado. Traz o Refrão ("Imaculada, Maria de Deus / Coração pobre..."), a
+  Primeira Parte ("Um coração que era sim...") e o Refrão; outras estrofes e repetições
+  no app.
+- **Coração Novo** — Mi maior, 4/4, semínima = 76. Melodia do Cifra Melódica (Banda
+  Arkanjos; site em Mi maior, mesmo tom do app, com as oitavas ajustadas para a região
+  B3–B4); harmonia conforme a cifra do app; ritmo simplificado. Traz o Refrão ("Jesus,
+  manso e humilde..."), a Ponte ("Um coração novo...") e o Verso ("Criai em mim...");
+  repetições no app.
 
 ## Revisão sugerida
 

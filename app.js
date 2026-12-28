@@ -1021,7 +1021,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: G\n\n[Intro] G  C  D\n        G  C  G\n\n[Refrão]\n\n                    C\nImaculada Maria de Deus\n         D          C       G\nCoração pobre, acolhendo Jesus\n                    C\nImaculada Maria do povo\n           D                        G\nMãe dos aflitos que estão junto à cruz\n\n[Primeira Parte]\n\n                               C\nUm coração que era sim para a vida\n        D                        G\nUm coração que era sim para o irmão\n        C                    G\nUm coração que era sim para Deus\n E        Am       D           G\nReino de Deus renovando este chão\n\n[Refrão]\n\n                    C\nImaculada Maria de Deus\n         D          C       G\nCoração pobre, acolhendo Jesus\n                    C\nImaculada Maria do povo\n           D                        G\nMãe dos aflitos que estão junto à cruz\n\n[Segunda Parte]\n\n                           C\nOlhos abertos pra sede do povo\n           D                   G\nPasso bem firme que o medo desterra\n           C                     G\nMãos estendidas que os tronos renegam\n E        Am         D         G\nReino de Deus que renova esta terra\n\n( G  C  D )\n( G  C  G )\n\n[Refrão]\n\n                    C\nImaculada Maria de Deus\n         D          C       G\nCoração pobre, acolhendo Jesus\n                    C\nImaculada Maria do povo\n           D                        G\nMãe dos aflitos que estão junto à cruz\n\n[Terceira Parte]\n\n                                C\nFaça-se, ó Pai, vossa plena vontade\n               D                  G\nQue os nossos passos se tornem memória\n          C               G\nDo amor fiel que Maria gerou\n E        Am     D           G\nReino de Deus atuando na História\n\n[Refrão]\n\n                    C\nImaculada Maria de Deus\n         D          C       G\nCoração pobre, acolhendo Jesus\n                    C\nImaculada Maria do povo\n           D                        G\nMãe dos aflitos que estão junto à cruz"
+    "content": "Tom: G\n\n[Intro] G  C  D\n        G  C  G\n\n[Refrão]\n\n                    C\nImaculada Maria de Deus\n         D          C       G\nCoração pobre, acolhendo Jesus\n                    C\nImaculada Maria do povo\n           D                        G\nMãe dos aflitos que estão junto à cruz\n\n[Primeira Parte]\n\n                               C\nUm coração que era sim para a vida\n        D                        G\nUm coração que era sim para o irmão\n        C                    G\nUm coração que era sim para Deus\n E        Am       D           G\nReino de Deus renovando este chão\n\n[Refrão]\n\n                    C\nImaculada Maria de Deus\n         D          C       G\nCoração pobre, acolhendo Jesus\n                    C\nImaculada Maria do povo\n           D                        G\nMãe dos aflitos que estão junto à cruz\n\n[Segunda Parte]\n\n                           C\nOlhos abertos pra sede do povo\n           D                   G\nPasso bem firme que o medo desterra\n           C                     G\nMãos estendidas que os tronos renegam\n E        Am         D         G\nReino de Deus que renova esta terra\n\n( G  C  D )\n( G  C  G )\n\n[Refrão]\n\n                    C\nImaculada Maria de Deus\n         D          C       G\nCoração pobre, acolhendo Jesus\n                    C\nImaculada Maria do povo\n           D                        G\nMãe dos aflitos que estão junto à cruz\n\n[Terceira Parte]\n\n                                C\nFaça-se, ó Pai, vossa plena vontade\n               D                  G\nQue os nossos passos se tornem memória\n          C               G\nDo amor fiel que Maria gerou\n E        Am     D           G\nReino de Deus atuando na História\n\n[Refrão]\n\n                    C\nImaculada Maria de Deus\n         D          C       G\nCoração pobre, acolhendo Jesus\n                    C\nImaculada Maria do povo\n           D                        G\nMãe dos aflitos que estão junto à cruz",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/imaculada-maria-de-deus-p1.svg",
+        "fileName": "imaculada-maria-de-deus-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/imaculada-maria-de-deus.pdf",
+        "fileName": "imaculada-maria-de-deus.pdf"
+      }
+    ]
   },
   {
     "id": "cc-13",
@@ -1554,7 +1566,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: E\n\n[Intro] E  B/E  A  E/G#  F#m  C#m  B\n\n  E                B/E  A9  E/G#\nJesus, manso e humilde de coração\nF#m           C#m          B\nDá-me um coração igual ao Teu\n  E                B/E    A9  E/G#\nJesus, manso e humilde de coração\nF#m           C#m          B\nDá-me um coração igual ao Teu\n             A9\nUm coração novo\n               G#m7\nUm coração de carne\n               A9      B\nUm coração que ama\n             C#m\nUm coração novo\n                G#m7\nUm coração de carne\n                  A   B\nUm coração que ama\n\n         A                        B\nCriai em mim um coração que seja puro\n      A                          B\nE renovai em mim o Vosso Santo Espírito\n              E          G#m        C#m\nDe Vossa face não me rejeiteis, ó Senhor\n                        G#m        A  B\nDe Vossa face não me rejeiteis, ó Senhor\n\n E                B/E   A9  E/G#\nJesus, manso e humilde de coração\nF#m           C#m          B\nDá-me um coração igual ao Teu\nE                B/E   A9  E/G#\nJesus, manso e humilde de coração\nF#m           C#m          B\nDá-me um coração igual ao Teu\n             A9\nUm coração novo\n               G#m\nUm coração de carne\n               A      B\nUm coração que ama\n             C#m\nUm coração novo\n                B/D#\nUm coração de carne\n                  A   B\nUm coração que ama\n\n         A9                        B\nCriai em mim um coração que seja puro\n      A              F#m            B\nE renovai em mim o Vosso Santo Espírito\n               E          G#m        C#m\nDe Vossa face não me rejeiteis, ó Senhor\n                     G#m         B\nDe Vossa face não me rejeiteis, ó Senhor\n\n E                B/E     A E/G#\nJesus, manso e humilde de coração\nF#m           C#m          B\nDá-me um coração igual ao Teu"
+    "content": "Tom: E\n\n[Intro] E  B/E  A  E/G#  F#m  C#m  B\n\n  E                B/E  A9  E/G#\nJesus, manso e humilde de coração\nF#m           C#m          B\nDá-me um coração igual ao Teu\n  E                B/E    A9  E/G#\nJesus, manso e humilde de coração\nF#m           C#m          B\nDá-me um coração igual ao Teu\n             A9\nUm coração novo\n               G#m7\nUm coração de carne\n               A9      B\nUm coração que ama\n             C#m\nUm coração novo\n                G#m7\nUm coração de carne\n                  A   B\nUm coração que ama\n\n         A                        B\nCriai em mim um coração que seja puro\n      A                          B\nE renovai em mim o Vosso Santo Espírito\n              E          G#m        C#m\nDe Vossa face não me rejeiteis, ó Senhor\n                        G#m        A  B\nDe Vossa face não me rejeiteis, ó Senhor\n\n E                B/E   A9  E/G#\nJesus, manso e humilde de coração\nF#m           C#m          B\nDá-me um coração igual ao Teu\nE                B/E   A9  E/G#\nJesus, manso e humilde de coração\nF#m           C#m          B\nDá-me um coração igual ao Teu\n             A9\nUm coração novo\n               G#m\nUm coração de carne\n               A      B\nUm coração que ama\n             C#m\nUm coração novo\n                B/D#\nUm coração de carne\n                  A   B\nUm coração que ama\n\n         A9                        B\nCriai em mim um coração que seja puro\n      A              F#m            B\nE renovai em mim o Vosso Santo Espírito\n               E          G#m        C#m\nDe Vossa face não me rejeiteis, ó Senhor\n                     G#m         B\nDe Vossa face não me rejeiteis, ó Senhor\n\n E                B/E     A E/G#\nJesus, manso e humilde de coração\nF#m           C#m          B\nDá-me um coração igual ao Teu",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/coracao-novo-p1.svg",
+        "fileName": "coracao-novo-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/coracao-novo.pdf",
+        "fileName": "coracao-novo.pdf"
+      }
+    ]
   },
   {
     "id": "cc-42",
@@ -1917,7 +1941,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v26';
+const DB_VERSION = 'ejc-v27';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

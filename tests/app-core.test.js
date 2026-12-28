@@ -456,6 +456,15 @@ test('lote 15 de partituras simplificadas anexado a mais duas músicas', () => {
   assert.deepEqual(Array.from(info.ejc21), ['abraco-de-pai-p1.svg', 'abraco-de-pai.pdf']);
 });
 
+test('lote 16 de partituras simplificadas anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { cc12: filesOf('cc-12'), cc41: filesOf('cc-41') };
+  })()`);
+  assert.deepEqual(Array.from(info.cc12), ['imaculada-maria-de-deus-p1.svg', 'imaculada-maria-de-deus.pdf']);
+  assert.deepEqual(Array.from(info.cc41), ['coracao-novo-p1.svg', 'coracao-novo.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');
