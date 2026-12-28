@@ -1486,7 +1486,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Capotraste na 4ª casa",
     "notes": "Capotraste na 4ª casa • Tom real: Db",
-    "content": "Tom: A\n\nA                  F#m   A              F#m\n  Lá no alto da montanha, observo a paisagem\n    D            E          A\nA miragem de um mundo que é bom\n\nA                F#m    A                F#m\n  Onde tudo é alegria, onde a noite vira dia\n       D          E          A\nOnde o sol é a presença do Senhor\n\nD   A9        E    F#m\n É lá que eu vou morar\nD   A9     E    F#m\nO céu é o meu lugar\n        D         E          A\nOnde o sol é a presença do Senhor\n\nA                F#m    A               F#m\n  Amparado na promessa, embora não tenha pressa\n       D          E             A\nVou cantando e seguindo rumo ao céu\n\nA               F#m     A                 F#m\n  Abro a Bíblia e começo, vou orando verso a verso\n       D          E             A\nVou cantando e seguindo rumo ao céu\n\nD   A9        E    F#m\n É lá que eu vou morar\nD   A9     E    F#m\nO céu é o meu lugar\n        D          E         A\nOnde o sol é a presença do Senhor\n\n        D          E         A\nOnde o sol é a presença do Senhor\n        D          E         A\nOnde o sol é a presença do Senhor"
+    "content": "Tom: A\n\nA                  F#m   A              F#m\n  Lá no alto da montanha, observo a paisagem\n    D            E          A\nA miragem de um mundo que é bom\n\nA                F#m    A                F#m\n  Onde tudo é alegria, onde a noite vira dia\n       D          E          A\nOnde o sol é a presença do Senhor\n\nD   A9        E    F#m\n É lá que eu vou morar\nD   A9     E    F#m\nO céu é o meu lugar\n        D         E          A\nOnde o sol é a presença do Senhor\n\nA                F#m    A               F#m\n  Amparado na promessa, embora não tenha pressa\n       D          E             A\nVou cantando e seguindo rumo ao céu\n\nA               F#m     A                 F#m\n  Abro a Bíblia e começo, vou orando verso a verso\n       D          E             A\nVou cantando e seguindo rumo ao céu\n\nD   A9        E    F#m\n É lá que eu vou morar\nD   A9     E    F#m\nO céu é o meu lugar\n        D          E         A\nOnde o sol é a presença do Senhor\n\n        D          E         A\nOnde o sol é a presença do Senhor\n        D          E         A\nOnde o sol é a presença do Senhor",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/paisagem-p1.svg",
+        "fileName": "paisagem-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/paisagem.pdf",
+        "fileName": "paisagem.pdf"
+      }
+    ]
   },
   {
     "id": "cc-22",
@@ -1964,7 +1976,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Capotraste na 3ª casa",
     "notes": "Capotraste na 3ª casa • Tom real: Bb",
-    "content": "Tom: G\n\n[Intro] G  D/F#  Em7  Am7  C  D\n\n         G    D/F#  Em7\n— Eu vos amo, ó Senhor\n            Am7     C    D\nSois minha força e salvação\n\n         G          D/F#            Em7\n— Eu vos amo, ó Senhor! Sois minha força\n       C            Am7          D\nMinha rocha, meu refúgio e Salvador!\n       C               D             G D/F# Em\nÓ meu Deus, sois o rochedo que me abrigaaaa\n       C           D         G   D\nMinha força e poderosa salvação\n\n         G               D/F#          Em7\n— Ó meu Deus, sois o rochedo que me abriga\n            C           Am7           D\nSois meu escudo e proteção: em vós espero!\n       C            D             G  D/F# Em\nInvocarei o meu Senhor: a ele a glóriiiaaaaa\n       C            D           G     D\nE dos meus perseguidores serei salvo!\n\n             G            D/F#          Em7\n— Viva o Senhor! Bendito seja o meu Rochedo!\n      C         Am7            D\nE louvado seja Deus, meu Salvador\n      C             D             G D/F# Em\nConcedeis ao vosso rei grandes vitóriaaaas\n       C          D                 G   D\nE mostrais misericórdia ao vosso Ungido"
+    "content": "Tom: G\n\n[Intro] G  D/F#  Em7  Am7  C  D\n\n         G    D/F#  Em7\n— Eu vos amo, ó Senhor\n            Am7     C    D\nSois minha força e salvação\n\n         G          D/F#            Em7\n— Eu vos amo, ó Senhor! Sois minha força\n       C            Am7          D\nMinha rocha, meu refúgio e Salvador!\n       C               D             G D/F# Em\nÓ meu Deus, sois o rochedo que me abrigaaaa\n       C           D         G   D\nMinha força e poderosa salvação\n\n         G               D/F#          Em7\n— Ó meu Deus, sois o rochedo que me abriga\n            C           Am7           D\nSois meu escudo e proteção: em vós espero!\n       C            D             G  D/F# Em\nInvocarei o meu Senhor: a ele a glóriiiaaaaa\n       C            D           G     D\nE dos meus perseguidores serei salvo!\n\n             G            D/F#          Em7\n— Viva o Senhor! Bendito seja o meu Rochedo!\n      C         Am7            D\nE louvado seja Deus, meu Salvador\n      C             D             G D/F# Em\nConcedeis ao vosso rei grandes vitóriaaaas\n       C          D                 G   D\nE mostrais misericórdia ao vosso Ungido",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/salmo-17-p1.svg",
+        "fileName": "salmo-17-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/salmo-17.pdf",
+        "fileName": "salmo-17.pdf"
+      }
+    ]
   },
   {
     "id": "cc-44",
@@ -2361,7 +2385,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v49';
+const DB_VERSION = 'ejc-v50';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

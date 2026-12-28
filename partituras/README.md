@@ -92,6 +92,8 @@ ao arquivo selecionado.
 | Augusta Rainha (cc-30) | `augusta-rainha.pdf` | `augusta-rainha.musicxml` | `augusta-rainha-p1.svg` |
 | Aonde Iremos Nós? (ejc-17) | `aonde-iremos-nos.pdf` | `aonde-iremos-nos.musicxml` | `aonde-iremos-nos-p1.svg` |
 | Regaço Acolhedor (ejc-34) | `regaco-acolhedor.pdf` | `regaco-acolhedor.musicxml` | `regaco-acolhedor-p1.svg` |
+| Paisagem (cc-21) | `paisagem.pdf` | `paisagem.musicxml` | `paisagem-p1.svg` |
+| Salmo 17 (cc-43) | `salmo-17.pdf` | `salmo-17.musicxml` | `salmo-17-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -453,6 +455,20 @@ ao arquivo selecionado.
   letra do app; harmonia conforme a cifra do app; ritmo simplificado. Traz a Introdução,
   a Primeira Parte ("Ó minha alma, retorna à tua paz...") e a Segunda Parte ("Minha mãe
   é a Virgem Maria..."); repetições e final estão no app.
+- **Paisagem** (Déia e Tiba) — Ré bemol maior (tom real), 4/4, semínima = 96. A cifra
+  do app está em Lá com capotraste na 4ª casa (soa em Ré bemol); a partitura segue o
+  **tom real**. **Transcrição própria** (sem partitura-fonte externa), feita a partir
+  da cifra e da letra do app; harmonia conforme a cifra do app (acordes no tom real);
+  ritmo simplificado. Traz o Verso 1 ("Lá no alto da montanha..."), o Verso 2 ("Onde
+  tudo é alegria..."), o Refrão ("É lá que eu vou morar...") e o Verso 3 ("Amparado na
+  promessa..."); o Verso 4 e as repetições estão no app.
+- **Salmo 17 - Eu vos amo, ó Senhor** (Maria Ritta) — Si bemol maior (tom real), 4/4,
+  semínima = 84. A cifra do app está em Sol com capotraste na 3ª casa (soa em Si
+  bemol); a partitura segue o **tom real**. **Transcrição própria** (sem partitura-fonte
+  externa), feita a partir da cifra e da letra do app; harmonia conforme a cifra do app
+  (acordes no tom real); ritmo simplificado. Traz a Introdução e as Estrofes 1 ("Eu vos
+  amo, ó Senhor..."), 2 ("Ó meu Deus, sois o rochedo...") e 3 ("Viva o Senhor! Bendito
+  seja o meu Rochedo!..."); repetições no app.
 
 ## Revisão sugerida
 

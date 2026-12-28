@@ -640,6 +640,15 @@ test('lote 36 de partituras simplificadas (transcrição própria) anexado a mai
   assert.deepEqual(Array.from(info.ejc34), ['regaco-acolhedor-p1.svg', 'regaco-acolhedor.pdf']);
 });
 
+test('lote 37 de partituras simplificadas (transcrição própria, tom real com capotraste) anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { cc21: filesOf('cc-21'), cc43: filesOf('cc-43') };
+  })()`);
+  assert.deepEqual(Array.from(info.cc21), ['paisagem-p1.svg', 'paisagem.pdf']);
+  assert.deepEqual(Array.from(info.cc43), ['salmo-17-p1.svg', 'salmo-17.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');
@@ -692,9 +701,12 @@ test('todas as partituras estão no tom da cifra do app (tom real com capotraste
     const root = capo > 0 ? transposeRoot(keyMatchApp[1], capo) : keyMatchApp[1];
     const minor = !!keyMatchApp[2];
     const table = minor ? minorFifths : majorFifths;
-    assert.equal(
-      Number(keyMatch[1]),
-      table[root],
+    const actualFifths = Number(keyMatch[1]);
+    const expectedFifths = table[root];
+    // Aceita enarmonia (ex.: Db maior = C# maior: -5 ou +7 sustenidos).
+    const enharmonic = Math.abs(actualFifths - expectedFifths) === 12;
+    assert.ok(
+      actualFifths === expectedFifths || enharmonic,
       `${song.id} (${song.title}): armadura da partitura difere do tom ${song.originalKey}${capo ? ` + capotraste ${capo}` : ''}`
     );
     assert.equal(

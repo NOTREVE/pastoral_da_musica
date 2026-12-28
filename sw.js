@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ejc-cifras-v97';
+const CACHE_NAME = 'ejc-cifras-v98';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -171,7 +171,11 @@ const ASSETS_TO_CACHE = [
   './partituras/aonde-iremos-nos-p1.svg',
   './partituras/aonde-iremos-nos.pdf',
   './partituras/regaco-acolhedor-p1.svg',
-  './partituras/regaco-acolhedor.pdf'
+  './partituras/regaco-acolhedor.pdf',
+  './partituras/paisagem-p1.svg',
+  './partituras/paisagem.pdf',
+  './partituras/salmo-17-p1.svg',
+  './partituras/salmo-17.pdf'
 ];
 
 self.addEventListener('install', (event) => {
