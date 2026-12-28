@@ -65,6 +65,7 @@ ao arquivo selecionado.
 | Quem É Esta Que Avança Como Aurora (ejc-24) | `quem-e-esta-que-avanca-como-aurora.pdf` | `quem-e-esta-que-avanca-como-aurora.musicxml` | `quem-e-esta-que-avanca-como-aurora-p1.svg` |
 | Cordeiro Shalom (ejc-16) | `cordeiro-shalom.pdf` | `cordeiro-shalom.musicxml` | `cordeiro-shalom-p1.svg` |
 | Glória a Deus Nas Alturas (cc-04, Shalom) | `gloria-a-deus-nas-alturas.pdf` | `gloria-a-deus-nas-alturas.musicxml` | `gloria-a-deus-nas-alturas-p1.svg` |
+| Estrangeiro Aqui (cc-22) | `estrangeiro-aqui.pdf` | `estrangeiro-aqui.musicxml` | `estrangeiro-aqui-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -291,6 +292,11 @@ ao arquivo selecionado.
   Traz "Glória, glória a Deus nas alturas", "Senhor Deus, Rei dos céus...", "Jesus
   Cristo, Senhor Deus...", "Cordeiro de Deus...", "Acolhei a nossa súplica" e "Só Vós
   sois o Santo..."; o trecho final ("em Vossa Glória") está no app (truncado).
+- **Estrangeiro Aqui** — Mi menor, 4/4, semínima = 84. Melodia do Cifra Melódica
+  (Missionário Shalom; site em Dó♯ maior, transposta para Mi menor/Sol maior, tom do
+  app, com as oitavas normalizadas); harmonia conforme a cifra do app; ritmo
+  simplificado. Traz a Primeira Parte ("Eu tenho os meus pés no chão...") e o Refrão
+  ("Sou estrangeiro aqui..."); repetições e demais partes no app.
 
 ## Revisão sugerida
 
