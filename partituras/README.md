@@ -59,6 +59,7 @@ ao arquivo selecionado.
 | Coração Novo (cc-41) | `coracao-novo.pdf` | `coracao-novo.musicxml` | `coracao-novo-p1.svg` |
 | Cheiro de Rosas (ejc-35) | `cheiro-de-rosas.pdf` | `cheiro-de-rosas.musicxml` | `cheiro-de-rosas-p1.svg` |
 | Povo de Deus Foi Assim (cc-53) | `povo-de-deus-foi-assim.pdf` | `povo-de-deus-foi-assim.musicxml` | `povo-de-deus-foi-assim-p1.svg` |
+| Glória a Deus Nas Alturas (cc-25, Eliana Ribeiro) | `gloria-a-deus-nas-alturas-2.pdf` | `gloria-a-deus-nas-alturas-2.musicxml` | `gloria-a-deus-nas-alturas-2-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -253,6 +254,12 @@ ao arquivo selecionado.
   conforme a cifra do app; ritmo simplificado. Traz a Primeira Parte ("Povo de Deus,
   foi assim...") e o Refrão ("Senta comigo à minha mesa..."); outras estrofes e
   repetições no app.
+- **Glória a Deus Nas Alturas** (Eliana Ribeiro) — Sol maior, 4/4, semínima = 80.
+  Melodia do Cifra Melódica (Igreja Católica; site em Ré maior, transposta para Sol,
+  tom do app, com as oitavas normalizadas na região G4–F#5); harmonia conforme a cifra
+  do app; ritmo simplificado. Traz a Primeira Parte ("Glória a Deus nas alturas..."),
+  a Ponte 1 ("Nós vos louvamos...") e o início da Segunda Parte ("Senhor Jesus Cristo /
+  Filho Unigênito"); demais partes e repetições no app.
 
 ## Revisão sugerida
 

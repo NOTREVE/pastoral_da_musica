@@ -1262,7 +1262,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: G\n\n[Intro] D9  C9  D9\n        C9  D9  C9\n\n[Primeira Parte]\n\n  D9                 C9\nGlória a Deus nas alturas\n   G\nE paz na Terra\n                     D9   ( D4  D )\nAos homens por Ele amados\n    D9        C9\nSenhor Deus, rei dos céus\n G                D9\nDeus Pai Todo Poderoso\n\n[Ponte 1]\n\n            Am  D9\nNós vos louva__mos\n              Am  D9\nNós vos bendize__mos\n            Am  D9\nNós vos adora__mos\n                Am  D9\nNós vos glorifica__mos\n                C9\nNós vos damos graças\n     G             D9\nPor vossa imensa glória\n\n[Segunda Parte]\n\n               C9\nSenhor Jesus Cristo\n G        D9    ( D4  D )\nFilho Unigênito\n    D9           C9\nSenhor Deus, Cordeiro de Deus\n G             D9\nFilho de Deus Pai\n\n[Ponte 2]\n\n Am                  G\nVós, que tirais o pecado do mundo\n C9               D9\nTende piedade de nós\n Am                  G\nVós, que tirais o pecado do mundo\nC9               D9\nAcolhei a nossa súplica\n Am                  G\nVós, que estais à direita do Pai\n C9               D9\nTende piedade de nós\n\n[Refrão]\n\n               Am  D9\nSó vós sois o Sa_nto\n              Am  D9\nSó vós, o Senhor\n             C9              D9\nSó vós, o Altíssimo, Jesus Cristo\n E              A\nCom o Espírito Santo\n\n[Final]\n\n                  G       D9\nNa glória de Deus   Pai amém!\n                  G       D9\nNa glória de Deus   Pai amém!\n                  G       D9\nNa glória de Deus   Pai amém!\n                  G       D9\nNa glória de Deus   Pai amém!"
+    "content": "Tom: G\n\n[Intro] D9  C9  D9\n        C9  D9  C9\n\n[Primeira Parte]\n\n  D9                 C9\nGlória a Deus nas alturas\n   G\nE paz na Terra\n                     D9   ( D4  D )\nAos homens por Ele amados\n    D9        C9\nSenhor Deus, rei dos céus\n G                D9\nDeus Pai Todo Poderoso\n\n[Ponte 1]\n\n            Am  D9\nNós vos louva__mos\n              Am  D9\nNós vos bendize__mos\n            Am  D9\nNós vos adora__mos\n                Am  D9\nNós vos glorifica__mos\n                C9\nNós vos damos graças\n     G             D9\nPor vossa imensa glória\n\n[Segunda Parte]\n\n               C9\nSenhor Jesus Cristo\n G        D9    ( D4  D )\nFilho Unigênito\n    D9           C9\nSenhor Deus, Cordeiro de Deus\n G             D9\nFilho de Deus Pai\n\n[Ponte 2]\n\n Am                  G\nVós, que tirais o pecado do mundo\n C9               D9\nTende piedade de nós\n Am                  G\nVós, que tirais o pecado do mundo\nC9               D9\nAcolhei a nossa súplica\n Am                  G\nVós, que estais à direita do Pai\n C9               D9\nTende piedade de nós\n\n[Refrão]\n\n               Am  D9\nSó vós sois o Sa_nto\n              Am  D9\nSó vós, o Senhor\n             C9              D9\nSó vós, o Altíssimo, Jesus Cristo\n E              A\nCom o Espírito Santo\n\n[Final]\n\n                  G       D9\nNa glória de Deus   Pai amém!\n                  G       D9\nNa glória de Deus   Pai amém!\n                  G       D9\nNa glória de Deus   Pai amém!\n                  G       D9\nNa glória de Deus   Pai amém!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/gloria-a-deus-nas-alturas-2-p1.svg",
+        "fileName": "gloria-a-deus-nas-alturas-2-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/gloria-a-deus-nas-alturas-2.pdf",
+        "fileName": "gloria-a-deus-nas-alturas-2.pdf"
+      }
+    ]
   },
   {
     "id": "cc-26",
@@ -1965,7 +1977,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v28';
+const DB_VERSION = 'ejc-v29';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

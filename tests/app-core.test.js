@@ -474,6 +474,14 @@ test('lote 17 de partituras simplificadas anexado a mais duas músicas', () => {
   assert.deepEqual(Array.from(info.cc53), ['povo-de-deus-foi-assim-p1.svg', 'povo-de-deus-foi-assim.pdf']);
 });
 
+test('lote 18 de partituras simplificadas anexado a mais uma música', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { cc25: filesOf('cc-25') };
+  })()`);
+  assert.deepEqual(Array.from(info.cc25), ['gloria-a-deus-nas-alturas-2-p1.svg', 'gloria-a-deus-nas-alturas-2.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');
