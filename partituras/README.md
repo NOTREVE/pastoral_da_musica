@@ -122,10 +122,10 @@ ao arquivo selecionado.
   Melódica (Liturgia em Canção; original em Ré, transposta para Mi); harmonia conforme
   a cifra do app; ritmo simplificado. A partitura traz “Glória” e “Deus e Pai...”; as
   demais estrofes estão no app.
-- **Vigia Esperando A Aurora** — Sol maior, 4/4, semínima = 80. Melodia do Cifra
-  Melódica (original em Ré, transposta para Sol); harmonia conforme a cifra do app;
-  ritmo simplificado. A partitura traz o Refrão e o Verso (1–3); repetições e letras
-  completas no app.
+- **Vigia Esperando A Aurora** — Mi maior, 4/4, semínima = 80. Melodia do Cifra
+  Melódica (original em Ré, transposta para Mi, tom da cifra em uso no app);
+  harmonia conforme a cifra do app (acordes em Mi maior); ritmo simplificado. A
+  partitura traz o Refrão e o Verso (1–3); repetições e letras completas no app.
 - **Quero Te Dar a Paz** — Mi maior, 4/4, semínima = 80. Melodia do Cifra Melódica
   (original em Sol, transposta para Mi); harmonia conforme a cifra do app; ritmo
   simplificado. Traz o Refrão, o Verso 1, “Toda vez...” e “Deus é Pai...”.
