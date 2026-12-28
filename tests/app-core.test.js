@@ -586,6 +586,15 @@ test('lote 30 de partituras simplificadas (transcrição própria) anexado a mai
   assert.deepEqual(Array.from(info.ejc14), ['santo-tradicional-p1.svg', 'santo-tradicional.pdf']);
 });
 
+test('lote 31 de partituras simplificadas (transcrição própria) anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { ejc36: filesOf('ejc-36'), ejc37: filesOf('ejc-37') };
+  })()`);
+  assert.deepEqual(Array.from(info.ejc36), ['conheco-um-coracao-p1.svg', 'conheco-um-coracao.pdf']);
+  assert.deepEqual(Array.from(info.ejc37), ['o-meu-lugar-e-o-ceu-p1.svg', 'o-meu-lugar-e-o-ceu.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');

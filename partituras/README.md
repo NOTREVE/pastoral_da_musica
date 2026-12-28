@@ -80,6 +80,8 @@ ao arquivo selecionado.
 | Derrama o Teu Amor Aqui (ejc-28) | `derrama-o-teu-amor-aqui.pdf` | `derrama-o-teu-amor-aqui.musicxml` | `derrama-o-teu-amor-aqui-p1.svg` |
 | Doa a Tua Vida (ejc-13) | `doa-a-tua-vida.pdf` | `doa-a-tua-vida.musicxml` | `doa-a-tua-vida-p1.svg` |
 | Santo Tradicional (ejc-14) | `santo-tradicional.pdf` | `santo-tradicional.musicxml` | `santo-tradicional-p1.svg` |
+| Conheço Um Coração (ejc-36) | `conheco-um-coracao.pdf` | `conheco-um-coracao.musicxml` | `conheco-um-coracao-p1.svg` |
+| O Meu Lugar É o Céu (ejc-37) | `o-meu-lugar-e-o-ceu.pdf` | `o-meu-lugar-e-o-ceu.musicxml` | `o-meu-lugar-e-o-ceu-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -378,6 +380,16 @@ ao arquivo selecionado.
   harmonia conforme a cifra do app; ritmo simplificado. Traz a Introdução, o Santo
   ("Santo, Santo, Santo é o Senhor..."), o Refrão ("Hosana, hosana, hosana!"), o
   Bendito ("Bendito o que vem em nome...") e o Hosana final.
+- **Conheço Um Coração** (Pe. Joãozinho) — Lá menor, 4/4, semínima = 76.
+  **Transcrição própria** (sem partitura-fonte externa), feita a partir da cifra e da
+  letra do app; harmonia conforme a cifra do app; ritmo simplificado. Traz a Introdução,
+  o Verso ("Conheço um coração tão manso e humilde...") e o Refrão ("Sagrado Coração de
+  Jesus..."); repetições no app.
+- **O Meu Lugar É o Céu** (Dunga) — Sol maior, 4/4, semínima = 120. **Transcrição
+  própria** (sem partitura-fonte externa), feita a partir da cifra e da letra do app;
+  harmonia conforme a cifra do app; ritmo simplificado. Traz a Introdução, o Verso
+  ("O meu lugar é o céu...") e o Refrão ("Por hoje não vou mais pecar..."); repetições
+  no app.
 
 ## Revisão sugerida
 

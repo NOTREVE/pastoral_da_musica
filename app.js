@@ -924,7 +924,19 @@ const DEFAULT_SONGS = [
     "bpm": "74",
     "capo": "Sem capotraste",
     "notes": "Coração de Jesus",
-    "content": "Tom: Am\n\n[Intro] Am  Dm  G  C  F  Dm  E  Am\n\nAm          Dm\nConheço um coração tão manso e humilde,\nG           C\nQue nunca rejeita quem vem com amor.\nF           Dm\nConheço um coração ferido e chagado,\nE           Am\nCoração de Jesus, meu Senhor!\n\n[Refrão]\nAm          Dm\nSagrado Coração de Jesus,\nG           C\nFonte de vida e de luz!\nF           Dm\nToma a minha vida, cura a minha dor,\nE           Am\nMergulha a minh'alma em Teu amor!"
+    "content": "Tom: Am\n\n[Intro] Am  Dm  G  C  F  Dm  E  Am\n\nAm          Dm\nConheço um coração tão manso e humilde,\nG           C\nQue nunca rejeita quem vem com amor.\nF           Dm\nConheço um coração ferido e chagado,\nE           Am\nCoração de Jesus, meu Senhor!\n\n[Refrão]\nAm          Dm\nSagrado Coração de Jesus,\nG           C\nFonte de vida e de luz!\nF           Dm\nToma a minha vida, cura a minha dor,\nE           Am\nMergulha a minh'alma em Teu amor!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/conheco-um-coracao-p1.svg",
+        "fileName": "conheco-um-coracao-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/conheco-um-coracao.pdf",
+        "fileName": "conheco-um-coracao.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-37",
@@ -937,7 +949,19 @@ const DEFAULT_SONGS = [
     "bpm": "120",
     "capo": "Sem capotraste",
     "notes": "Louvor PHN / EJC jovem",
-    "content": "Tom: G\n\n[Intro] G  D  Em  C\n\nG           D\nO meu lugar é o céu,\nEm          C\nÉ lá que eu quero morar!\nG           D\nO meu lugar é o céu,\nEm          C\nCom Jesus eu vou festejar!\n\n[Refrão]\nG           D             Em        C\nPor hoje não vou mais pecar, vou lutar até o fim!\nG           D             Em        C\nA santidade eu quero buscar, Deus tem o melhor pra mim!\nG           D             Em        C\nBate palmas quem vai pro céu!\nG           D             G\nO meu lugar é o céu!"
+    "content": "Tom: G\n\n[Intro] G  D  Em  C\n\nG           D\nO meu lugar é o céu,\nEm          C\nÉ lá que eu quero morar!\nG           D\nO meu lugar é o céu,\nEm          C\nCom Jesus eu vou festejar!\n\n[Refrão]\nG           D             Em        C\nPor hoje não vou mais pecar, vou lutar até o fim!\nG           D             Em        C\nA santidade eu quero buscar, Deus tem o melhor pra mim!\nG           D             Em        C\nBate palmas quem vai pro céu!\nG           D             G\nO meu lugar é o céu!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/o-meu-lugar-e-o-ceu-p1.svg",
+        "fileName": "o-meu-lugar-e-o-ceu-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/o-meu-lugar-e-o-ceu.pdf",
+        "fileName": "o-meu-lugar-e-o-ceu.pdf"
+      }
+    ]
   },
   {
     "id": "cc-01",
@@ -2217,7 +2241,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v42';
+const DB_VERSION = 'ejc-v43';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).
