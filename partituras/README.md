@@ -60,6 +60,7 @@ ao arquivo selecionado.
 | Cheiro de Rosas (ejc-35) | `cheiro-de-rosas.pdf` | `cheiro-de-rosas.musicxml` | `cheiro-de-rosas-p1.svg` |
 | Povo de Deus Foi Assim (cc-53) | `povo-de-deus-foi-assim.pdf` | `povo-de-deus-foi-assim.musicxml` | `povo-de-deus-foi-assim-p1.svg` |
 | Glória a Deus Nas Alturas (cc-25, Eliana Ribeiro) | `gloria-a-deus-nas-alturas-2.pdf` | `gloria-a-deus-nas-alturas-2.musicxml` | `gloria-a-deus-nas-alturas-2-p1.svg` |
+| Quando Teu Pai Revelou (cc-09) | `quando-teu-pai-revelou.pdf` | `quando-teu-pai-revelou.musicxml` | `quando-teu-pai-revelou-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -260,6 +261,11 @@ ao arquivo selecionado.
   do app; ritmo simplificado. Traz a Primeira Parte ("Glória a Deus nas alturas..."),
   a Ponte 1 ("Nós vos louvamos...") e o início da Segunda Parte ("Senhor Jesus Cristo /
   Filho Unigênito"); demais partes e repetições no app.
+- **Quando Teu Pai Revelou** — Fá maior, 4/4, semínima = 80. Melodia do Cifra Melódica
+  (Igreja Católica; site em Dó maior, transposta para Fá, tom do app); harmonia
+  conforme a cifra do app; ritmo simplificado. Traz a estrofe 1 ("Quando Teu Pai
+  revelou...") e o Refrão ("Que a graça de Deus..."); demais estrofes e repetições no
+  app.
 
 ## Revisão sugerida
 

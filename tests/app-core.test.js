@@ -482,6 +482,14 @@ test('lote 18 de partituras simplificadas anexado a mais uma música', () => {
   assert.deepEqual(Array.from(info.cc25), ['gloria-a-deus-nas-alturas-2-p1.svg', 'gloria-a-deus-nas-alturas-2.pdf']);
 });
 
+test('lote 19 de partituras simplificadas anexado a mais uma música', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { cc09: filesOf('cc-09') };
+  })()`);
+  assert.deepEqual(Array.from(info.cc09), ['quando-teu-pai-revelou-p1.svg', 'quando-teu-pai-revelou.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');
