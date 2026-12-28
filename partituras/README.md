@@ -100,6 +100,8 @@ ao arquivo selecionado.
 | Muito suspira por ti (cc-52) | `muito-suspira-por-ti.pdf` | `muito-suspira-por-ti.musicxml` | `muito-suspira-por-ti-p1.svg` |
 | Salve Maria (cc-01) | `salve-maria.pdf` | `salve-maria.musicxml` | `salve-maria-p1.svg` |
 | Não Há Outro Além de Ti (cc-40) | `nao-ha-outro-alem-de-ti.pdf` | `nao-ha-outro-alem-de-ti.musicxml` | `nao-ha-outro-alem-de-ti-p1.svg` |
+| A Nossa Oferta Apresentamos No Altar (cc-18) | `a-nossa-oferta-apresentamos.pdf` | `a-nossa-oferta-apresentamos.musicxml` | `a-nossa-oferta-apresentamos-p1.svg` |
+| Bem-aventurados Os Que Têm Um Coração de Pobre (cc-27) | `bem-aventurados-coracao-de-pobre.pdf` | `bem-aventurados-coracao-de-pobre.musicxml` | `bem-aventurados-coracao-de-pobre-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -515,6 +517,20 @@ ao arquivo selecionado.
   Traz a Introdução, a Primeira Parte ("Se o Teu Espírito habitar...") e o Refrão
   ("Por isso eu vou gritar... não há outro além de Ti, Jesus!"); a Segunda Parte, o
   Pós-Refrão e as repetições estão no app.
+- **A Nossa Oferta Apresentamos No Altar** (Músicas Católicas) — Dó maior, 4/4,
+  semínima = 88. **Transcrição própria** (sem partitura-fonte externa), feita a partir
+  da cifra e da letra do app; harmonia conforme a cifra do app (o acorde D#° foi
+  grafado D#dim); ritmo simplificado. Traz a Introdução, o Refrão ("A nossa oferta
+  apresentamos no altar..."), a Primeira Parte ("A chuva molhou a terra...") e a
+  Segunda Parte ("O homem plantou videiras..."); a Terceira e a Quarta Partes e as
+  repetições estão no app.
+- **Bem-aventurados Os Que Têm Um Coração de Pobre** (Músicas Católicas) — Sol maior,
+  4/4, semínima = 84. **Transcrição própria** (sem partitura-fonte externa), feita a
+  partir da cifra e da letra do app; harmonia conforme a cifra do app; ritmo
+  simplificado. Traz o Refrão ("Bem-aventurados os que têm um coração de pobre...") e
+  as Estrofes 1 ("Senhor Deus, a vós elevo a minha alma...") e 2 ("Mostrai-me, ó
+  Senhor, Vossos caminhos..."); o refrão é repetido após cada estrofe e as demais
+  estrofes estão no app.
 
 ## Revisão sugerida
 

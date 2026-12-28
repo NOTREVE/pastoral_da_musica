@@ -676,6 +676,15 @@ test('lote 40 de partituras simplificadas (transcrição própria) anexado a mai
   assert.deepEqual(Array.from(info.cc40), ['nao-ha-outro-alem-de-ti-p1.svg', 'nao-ha-outro-alem-de-ti.pdf']);
 });
 
+test('lote 41 de partituras simplificadas (transcrição própria) anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { cc18: filesOf('cc-18'), cc27: filesOf('cc-27') };
+  })()`);
+  assert.deepEqual(Array.from(info.cc18), ['a-nossa-oferta-apresentamos-p1.svg', 'a-nossa-oferta-apresentamos.pdf']);
+  assert.deepEqual(Array.from(info.cc27), ['bem-aventurados-coracao-de-pobre-p1.svg', 'bem-aventurados-coracao-de-pobre.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');
