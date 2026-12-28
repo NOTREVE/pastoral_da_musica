@@ -86,6 +86,8 @@ ao arquivo selecionado.
 | Amém (cc-08) | `amem.pdf` | `amem.musicxml` | `amem-p1.svg` |
 | Estar em Tuas Mãos (ejc-11) | `estar-em-tuas-maos.pdf` | `estar-em-tuas-maos.musicxml` | `estar-em-tuas-maos-p1.svg` |
 | Santo de Felipe (ejc-15) | `santo-de-felipe.pdf` | `santo-de-felipe.musicxml` | `santo-de-felipe-p1.svg` |
+| Hino da Infância Missionária (cc-15) | `hino-da-infancia-missionaria.pdf` | `hino-da-infancia-missionaria.musicxml` | `hino-da-infancia-missionaria-p1.svg` |
+| Ouve-se Na Terra o Grito (cc-49) | `ouve-se-na-terra-o-grito.pdf` | `ouve-se-na-terra-o-grito.musicxml` | `ouve-se-na-terra-o-grito-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -414,6 +416,18 @@ ao arquivo selecionado.
   Santo, Santo, Senhor..."), o Refrão ("Hosana, Hosana, ô, ô, ô..."), o Bendito
   ("Bendito aquele que vem...") e o Refrão Final ("Hosana, Santo é o Senhor!"); demais
   repetições no app.
+- **Hino da Infância Missionária** (Paulo Roberto) — Mi maior, 4/4, semínima = 108.
+  **Transcrição própria** (sem partitura-fonte externa), feita a partir da cifra e da
+  letra do app; harmonia conforme a cifra do app; ritmo simplificado. Traz o Verso 1
+  ("Vida abundante ao mundo ofereço..."), o Verso 2 ("Mãe de Jesus e das crianças..."),
+  o Refrão ("Seguindo os passos do padroeiro...") e o Refrão Final ("Com alegria
+  construiremos..."); repetições no app.
+- **Ouve-se Na Terra o Grito** (Músicas Católicas) — Ré maior, 4/4, semínima = 84.
+  **Transcrição própria** (sem partitura-fonte externa), feita a partir da cifra e da
+  letra do app; harmonia conforme a cifra do app (o acorde C#m7(5-) foi grafado
+  C#m7b5); ritmo simplificado. Traz a Introdução, a Primeira Parte ("Ouve-se na terra
+  um grito...") e a Estrofe ("É um só canto de amor e esperança... Vem, Senhor Jesus,
+  vem!"); as demais estrofes estão no app.
 
 ## Revisão sugerida
 

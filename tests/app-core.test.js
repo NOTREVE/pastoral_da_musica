@@ -613,6 +613,15 @@ test('lote 33 de partituras simplificadas (transcrição própria) anexado a mai
   assert.deepEqual(Array.from(info.ejc15), ['santo-de-felipe-p1.svg', 'santo-de-felipe.pdf']);
 });
 
+test('lote 34 de partituras simplificadas (transcrição própria) anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { cc15: filesOf('cc-15'), cc49: filesOf('cc-49') };
+  })()`);
+  assert.deepEqual(Array.from(info.cc15), ['hino-da-infancia-missionaria-p1.svg', 'hino-da-infancia-missionaria.pdf']);
+  assert.deepEqual(Array.from(info.cc49), ['ouve-se-na-terra-o-grito-p1.svg', 'ouve-se-na-terra-o-grito.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');

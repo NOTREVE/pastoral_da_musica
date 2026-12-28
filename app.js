@@ -1336,7 +1336,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: E\n\nE                          B7\nVida abundante ao mundo ofereço\n                          E\nQuero acender a chama do amor\n                                A\nSou missionário(a) e mesmo pequeno (a)\n        E        B7         E\nSirvo alegre ao Reino de Deus\n\n          A        B7\nMãe de Jesus e das crianças que mais precisam\n         E                            A\ndo nosso amor acolhe a todos sob teu manto,\n                         E\nguia-nos sempre para o senhor.\n\nRefrão\n\n                       B7\nSeguindo os passos do padroeiro vamos a vida\n         E                       A\ninteira doar como Francisco e Teresinha,\n                        E\nnossa missão é cristo anunciar.\n\nRefrão\n              B7\nCom alegria construiremos Senhor Jesus teu\n          E\nReino de Amor !\n           A\nA Boa Nova anunciaremos com nossa\n                   E\nvida, em teu nome, Senhor!"
+    "content": "Tom: E\n\nE                          B7\nVida abundante ao mundo ofereço\n                          E\nQuero acender a chama do amor\n                                A\nSou missionário(a) e mesmo pequeno (a)\n        E        B7         E\nSirvo alegre ao Reino de Deus\n\n          A        B7\nMãe de Jesus e das crianças que mais precisam\n         E                            A\ndo nosso amor acolhe a todos sob teu manto,\n                         E\nguia-nos sempre para o senhor.\n\nRefrão\n\n                       B7\nSeguindo os passos do padroeiro vamos a vida\n         E                       A\ninteira doar como Francisco e Teresinha,\n                        E\nnossa missão é cristo anunciar.\n\nRefrão\n              B7\nCom alegria construiremos Senhor Jesus teu\n          E\nReino de Amor !\n           A\nA Boa Nova anunciaremos com nossa\n                   E\nvida, em teu nome, Senhor!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/hino-da-infancia-missionaria-p1.svg",
+        "fileName": "hino-da-infancia-missionaria-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/hino-da-infancia-missionaria.pdf",
+        "fileName": "hino-da-infancia-missionaria.pdf"
+      }
+    ]
   },
   {
     "id": "cc-16",
@@ -2042,7 +2054,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: D\n\n[Intro] Bm  G  D/F#\n        C#m7(5-)  F#7  Bm  F#7\n\nBm\nOuve-se na terra um grito\n    G      A        Bm\nDo povo um grande clamor\n    G            D\n\"Senhor, abre os céus\n              A        G     F#7\nQue as nuvens chovam o salvador!”\n\nBm                G         D\nÉ um só canto de amor e esperança\nG                F#7       Bm\nQue a terra mãe germinando contém!\nEm         F#          Bm\nA ti, senhor, nós clamamos: \"\nG       Em    F#7  Bm     F#7\nVem, senhor Jesus, vem!”\n\nBm                     G       D\nMesmo se as guerras destroem a terra\nG                 F#7     Bm\nPondo em perigo a paz e o bem\nEm          F#           Bm\nQue a nossa voz não se canse\nG.    Em       F#7  Bm     F#7\n\"Vem, senhor Jesus, vem!”\n\nBm                 G     D\nVem reunir hoje as tuas igrejas\nG              F#7     Bm\nA tua prece rezamos também\nEm        F#           Bm\nO nosso amor sempre espere\n G      Em     F#7  Bm      F#7\n\"Vem, senhor jesus, vem!”"
+    "content": "Tom: D\n\n[Intro] Bm  G  D/F#\n        C#m7(5-)  F#7  Bm  F#7\n\nBm\nOuve-se na terra um grito\n    G      A        Bm\nDo povo um grande clamor\n    G            D\n\"Senhor, abre os céus\n              A        G     F#7\nQue as nuvens chovam o salvador!”\n\nBm                G         D\nÉ um só canto de amor e esperança\nG                F#7       Bm\nQue a terra mãe germinando contém!\nEm         F#          Bm\nA ti, senhor, nós clamamos: \"\nG       Em    F#7  Bm     F#7\nVem, senhor Jesus, vem!”\n\nBm                     G       D\nMesmo se as guerras destroem a terra\nG                 F#7     Bm\nPondo em perigo a paz e o bem\nEm          F#           Bm\nQue a nossa voz não se canse\nG.    Em       F#7  Bm     F#7\n\"Vem, senhor Jesus, vem!”\n\nBm                 G     D\nVem reunir hoje as tuas igrejas\nG              F#7     Bm\nA tua prece rezamos também\nEm        F#           Bm\nO nosso amor sempre espere\n G      Em     F#7  Bm      F#7\n\"Vem, senhor jesus, vem!”",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/ouve-se-na-terra-o-grito-p1.svg",
+        "fileName": "ouve-se-na-terra-o-grito-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/ouve-se-na-terra-o-grito.pdf",
+        "fileName": "ouve-se-na-terra-o-grito.pdf"
+      }
+    ]
   },
   {
     "id": "cc-50",
@@ -2289,7 +2313,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v46';
+const DB_VERSION = 'ejc-v47';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).
