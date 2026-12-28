@@ -98,6 +98,8 @@ ao arquivo selecionado.
 | 99 Ovelhas (cc-36) | `99-ovelhas.pdf` | `99-ovelhas.musicxml` | `99-ovelhas-p1.svg` |
 | Pescador de Homens (cc-29) | `pescador-de-homens.pdf` | `pescador-de-homens.musicxml` | `pescador-de-homens-p1.svg` |
 | Muito suspira por ti (cc-52) | `muito-suspira-por-ti.pdf` | `muito-suspira-por-ti.musicxml` | `muito-suspira-por-ti-p1.svg` |
+| Salve Maria (cc-01) | `salve-maria.pdf` | `salve-maria.musicxml` | `salve-maria-p1.svg` |
+| Não Há Outro Além de Ti (cc-40) | `nao-ha-outro-alem-de-ti.pdf` | `nao-ha-outro-alem-de-ti.musicxml` | `nao-ha-outro-alem-de-ti-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -501,6 +503,18 @@ ao arquivo selecionado.
   suspira por ti..."), 2 ("Tua lembrança embalsama...") e 3 ("A nação que te
   adorava..."), cada uma com o refrão "Ó santo Messias!", e o Final ("Apressa-te em
   vir libertá-la... Bendito Senhor!"); repetições no app.
+- **Salve Maria** (Músicas Católicas) — Mi menor, 4/4, semínima = 88. **Transcrição
+  própria** (sem partitura-fonte externa), feita a partir da cifra e da letra do app;
+  harmonia conforme a cifra do app; ritmo simplificado. Traz o Refrão ("Salve, Maria!
+  Tu és a estrela virginal de nazaré...") e as Estrofes 1 ("O anjo Gabriel foi
+  enviado...") e 2 ("Maria, ao ver o anjo, se espantou..."); as demais estrofes e
+  repetições estão no app.
+- **Não Há Outro Além de Ti** (Fraternidade São João Paulo II) — Dó maior, 4/4,
+  semínima = 120. **Transcrição própria** (sem partitura-fonte externa), feita a partir
+  da cifra e da letra do app; harmonia conforme a cifra do app; ritmo simplificado.
+  Traz a Introdução, a Primeira Parte ("Se o Teu Espírito habitar...") e o Refrão
+  ("Por isso eu vou gritar... não há outro além de Ti, Jesus!"); a Segunda Parte, o
+  Pós-Refrão e as repetições estão no app.
 
 ## Revisão sugerida
 
