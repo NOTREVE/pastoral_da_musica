@@ -76,6 +76,8 @@ ao arquivo selecionado.
 | Uma Vela Acendemos Neste Momento (cc-16) | `uma-vela-acendemos-neste-momento.pdf` | `uma-vela-acendemos-neste-momento.musicxml` | `uma-vela-acendemos-neste-momento-p1.svg` |
 | A Certeza Que Vive Em Mim (cc-28) | `a-certeza-que-vive-em-mim.pdf` | `a-certeza-que-vive-em-mim.musicxml` | `a-certeza-que-vive-em-mim-p1.svg` |
 | Senhor, Que Vindes Visitar (cc-50) | `senhor-que-vindes-visitar.pdf` | `senhor-que-vindes-visitar.musicxml` | `senhor-que-vindes-visitar-p1.svg` |
+| A Escolhida (ejc-25) | `a-escolhida.pdf` | `a-escolhida.musicxml` | `a-escolhida-p1.svg` |
+| Derrama o Teu Amor Aqui (ejc-28) | `derrama-o-teu-amor-aqui.pdf` | `derrama-o-teu-amor-aqui.musicxml` | `derrama-o-teu-amor-aqui-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -354,6 +356,16 @@ ao arquivo selecionado.
   (Em | D | Em | C Am Bm Em) e traz os três versos do Kyrie ("Senhor, que vindes
   visitar...", "Cristo, que vindes salvar..." e "Senhor, que vindes criar...") com a
   resposta "Senhor/Cristo, tende piedade de nós".
+- **A Escolhida** (Católica) — Dó maior, 4/4, semínima = 80. **Transcrição própria**
+  (sem partitura-fonte externa), feita a partir da cifra e da letra do app; harmonia
+  conforme a cifra do app; ritmo simplificado. Traz a Introdução, o Verso ("Uma entre
+  todas foi a escolhida...") e o Refrão ("Maria, cheia de graça e consolo...");
+  repetições no app.
+- **Derrama o Teu Amor Aqui** (Celina Borges) — Lá maior, 4/4, semínima = 76.
+  **Transcrição própria** (sem partitura-fonte externa), feita a partir da cifra e da
+  letra do app; harmonia conforme a cifra do app; ritmo simplificado. Traz a Introdução,
+  o Verso ("Senhor, põe Teus olhos sobre mim...") e o Refrão ("Derrama o Teu amor
+  aqui!"); repetições no app.
 
 ## Revisão sugerida
 

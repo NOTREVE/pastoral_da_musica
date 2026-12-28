@@ -637,7 +637,19 @@ const DEFAULT_SONGS = [
     "bpm": "80",
     "capo": "Sem capotraste",
     "notes": "Canto Mariano",
-    "content": "Tom: C\n\n[Intro] C  G/B  Am  F  G  C\n\nC           G/B            Am\nUma entre todas foi a escolhida:\nF           Dm             G\nFoste tu, Maria, serva do Senhor,\nC           G/B            Am\nMãe do meu Salvador,\nF           G              C   C7\nMãe do meu Salvador!\n\n[Refrão]\nF           G              Em        Am\nMaria, cheia de graça e consolo,\nDm          G              C         C7\nVenha caminhar com teu povo!\nF           G              Em        Am\nNossa Mãe sempre serás,\nDm          G              C\nRogai por nós, Rainha da Paz!"
+    "content": "Tom: C\n\n[Intro] C  G/B  Am  F  G  C\n\nC           G/B            Am\nUma entre todas foi a escolhida:\nF           Dm             G\nFoste tu, Maria, serva do Senhor,\nC           G/B            Am\nMãe do meu Salvador,\nF           G              C   C7\nMãe do meu Salvador!\n\n[Refrão]\nF           G              Em        Am\nMaria, cheia de graça e consolo,\nDm          G              C         C7\nVenha caminhar com teu povo!\nF           G              Em        Am\nNossa Mãe sempre serás,\nDm          G              C\nRogai por nós, Rainha da Paz!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/a-escolhida-p1.svg",
+        "fileName": "a-escolhida-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/a-escolhida.pdf",
+        "fileName": "a-escolhida.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-26",
@@ -700,7 +712,19 @@ const DEFAULT_SONGS = [
     "bpm": "74",
     "capo": "Sem capotraste",
     "notes": "Clássico de cura e louvor",
-    "content": "Tom: A\n\n[Intro] A  E/G#  F#m  D  A/C#  Bm  E\n\nA           E/G#           F#m\nSenhor, põe Teus olhos sobre mim,\nD           A/C#           Bm       E\nVem saciar a sede que há em meu viver!\nA           E/G#           F#m\nToca em minhas dores, renova o meu ser,\nD           A/C#           Bm       E\nFaz jorrar a fonte da Tua graça!\n\n[Refrão]\nA               E/G#\nDerrama o Teu amor aqui!\nF#m             C#m\nDerrama o Teu amor aqui!\nD               A/C#\nFaz chover a bênção do Teu coração,\nBm              E\nDerrama o Teu amor aqui!\nA               E/G#\nDerrama o Teu amor aqui!\nF#m             C#m\nDerrama o Teu amor aqui!\nD               E              A\nInunda a minha alma com a Tua unção!"
+    "content": "Tom: A\n\n[Intro] A  E/G#  F#m  D  A/C#  Bm  E\n\nA           E/G#           F#m\nSenhor, põe Teus olhos sobre mim,\nD           A/C#           Bm       E\nVem saciar a sede que há em meu viver!\nA           E/G#           F#m\nToca em minhas dores, renova o meu ser,\nD           A/C#           Bm       E\nFaz jorrar a fonte da Tua graça!\n\n[Refrão]\nA               E/G#\nDerrama o Teu amor aqui!\nF#m             C#m\nDerrama o Teu amor aqui!\nD               A/C#\nFaz chover a bênção do Teu coração,\nBm              E\nDerrama o Teu amor aqui!\nA               E/G#\nDerrama o Teu amor aqui!\nF#m             C#m\nDerrama o Teu amor aqui!\nD               E              A\nInunda a minha alma com a Tua unção!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/derrama-o-teu-amor-aqui-p1.svg",
+        "fileName": "derrama-o-teu-amor-aqui-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/derrama-o-teu-amor-aqui.pdf",
+        "fileName": "derrama-o-teu-amor-aqui.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-29",
@@ -2169,7 +2193,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v40';
+const DB_VERSION = 'ejc-v41';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).
