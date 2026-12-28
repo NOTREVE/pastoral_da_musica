@@ -400,7 +400,19 @@ const DEFAULT_SONGS = [
     "bpm": "65",
     "capo": "Sem capotraste",
     "notes": "Fração do pão",
-    "content": "Tom: G\n\nG                 D/F#             C9        D9\nCordeiro de Deus que tirais o pecado do mundo, tende piedade\n\n    G                 D/F#             C9       D9      D#°\nCordeiro de Deus que tirais o pecado do mundo, tende piedade\n\n    Em                 D9              C9        D9\nCordeiro de Deus que tirais o pecado do mundo\n\n          G      D9           C9      D9\nDai-nos a paz,      dai-nos a paz\n\n         G       D9               C9      Cm\nDai-nos vossa paz, dai-nos a paz"
+    "content": "Tom: G\n\nG                 D/F#             C9        D9\nCordeiro de Deus que tirais o pecado do mundo, tende piedade\n\n    G                 D/F#             C9       D9      D#°\nCordeiro de Deus que tirais o pecado do mundo, tende piedade\n\n    Em                 D9              C9        D9\nCordeiro de Deus que tirais o pecado do mundo\n\n          G      D9           C9      D9\nDai-nos a paz,      dai-nos a paz\n\n         G       D9               C9      Cm\nDai-nos vossa paz, dai-nos a paz",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/cordeiro-shalom-p1.svg",
+        "fileName": "cordeiro-shalom-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/cordeiro-shalom.pdf",
+        "fileName": "cordeiro-shalom.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-17",
@@ -564,7 +576,19 @@ const DEFAULT_SONGS = [
     "bpm": "110",
     "capo": "Sem capotraste",
     "notes": "Louvor mariano marcante do EJC",
-    "content": "Tom: A\n\nA        E            D\nQuem é Esta que avança como Aurora\n   A           E                   D\nTemível como exército em ordem de batalha\n     A            E          D\nBrilhante como o sol e como a lua\n     A          E                 D\nMostrando os caminhos aos filhos seus\n        A         E                 D\nAh, ah, ah, minha alma glorifica ao Senhor\nA        E      D\n  Meu Espírito exulta\nA     E            D\n  Em Deus, meu Salvador"
+    "content": "Tom: A\n\nA        E            D\nQuem é Esta que avança como Aurora\n   A           E                   D\nTemível como exército em ordem de batalha\n     A            E          D\nBrilhante como o sol e como a lua\n     A          E                 D\nMostrando os caminhos aos filhos seus\n        A         E                 D\nAh, ah, ah, minha alma glorifica ao Senhor\nA        E      D\n  Meu Espírito exulta\nA     E            D\n  Em Deus, meu Salvador",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/quem-e-esta-que-avanca-como-aurora-p1.svg",
+        "fileName": "quem-e-esta-que-avanca-como-aurora-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/quem-e-esta-que-avanca-como-aurora.pdf",
+        "fileName": "quem-e-esta-que-avanca-como-aurora.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-25",
@@ -2001,7 +2025,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v31';
+const DB_VERSION = 'ejc-v32';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

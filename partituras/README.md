@@ -62,6 +62,8 @@ ao arquivo selecionado.
 | Glória a Deus Nas Alturas (cc-25, Eliana Ribeiro) | `gloria-a-deus-nas-alturas-2.pdf` | `gloria-a-deus-nas-alturas-2.musicxml` | `gloria-a-deus-nas-alturas-2-p1.svg` |
 | Quando Teu Pai Revelou (cc-09) | `quando-teu-pai-revelou.pdf` | `quando-teu-pai-revelou.musicxml` | `quando-teu-pai-revelou-p1.svg` |
 | Eu Sou o Pão Que Vem do Céu (cc-48) | `eu-sou-o-pao-que-vem-do-ceu.pdf` | `eu-sou-o-pao-que-vem-do-ceu.musicxml` | `eu-sou-o-pao-que-vem-do-ceu-p1.svg` |
+| Quem É Esta Que Avança Como Aurora (ejc-24) | `quem-e-esta-que-avanca-como-aurora.pdf` | `quem-e-esta-que-avanca-como-aurora.musicxml` | `quem-e-esta-que-avanca-como-aurora-p1.svg` |
+| Cordeiro Shalom (ejc-16) | `cordeiro-shalom.pdf` | `cordeiro-shalom.musicxml` | `cordeiro-shalom-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -271,6 +273,16 @@ ao arquivo selecionado.
   Melódica (Pe. José Cândido da Silva; site em Fá♯ menor, transposta para Lá menor, tom
   do app); harmonia conforme a cifra do app; ritmo simplificado. Traz o Refrão ("Eu sou
   o pão que vem do céu..."), as Estrofes 1 a 4 e o Refrão final; estrofes 5 e 6 e
+  repetições no app.
+- **Quem É Esta Que Avança Como Aurora** — Lá maior, 4/4, semínima = 110. Melodia do
+  Cifra Melódica (versão de Tony Allysson; site em Mi menor, transposta para Lá maior,
+  tom do app, com as oitavas ajustadas); harmonia conforme a cifra do app; ritmo
+  simplificado. Traz o tema completo ("Quem é esta que avança como aurora...");
+  introdução e repetições no app.
+- **Cordeiro Shalom** — Sol maior, 4/4, semínima = 65. Melodia do Cifra Melódica
+  (Comunidade Católica Shalom; site em Ré menor, transposta para Mi menor/Sol maior,
+  tom do app, com as oitavas ajustadas); harmonia conforme a cifra do app; ritmo
+  simplificado. Traz as três invocações do "Cordeiro de Deus" e "Dai-nos a paz";
   repetições no app.
 
 ## Revisão sugerida

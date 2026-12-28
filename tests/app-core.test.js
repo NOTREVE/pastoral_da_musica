@@ -498,6 +498,15 @@ test('lote 20 de partituras simplificadas anexado a mais uma música', () => {
   assert.deepEqual(Array.from(info.cc48), ['eu-sou-o-pao-que-vem-do-ceu-p1.svg', 'eu-sou-o-pao-que-vem-do-ceu.pdf']);
 });
 
+test('lote 21 de partituras simplificadas anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { ejc24: filesOf('ejc-24'), ejc16: filesOf('ejc-16') };
+  })()`);
+  assert.deepEqual(Array.from(info.ejc24), ['quem-e-esta-que-avanca-como-aurora-p1.svg', 'quem-e-esta-que-avanca-como-aurora.pdf']);
+  assert.deepEqual(Array.from(info.ejc16), ['cordeiro-shalom-p1.svg', 'cordeiro-shalom.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');
