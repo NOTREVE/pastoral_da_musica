@@ -523,6 +523,15 @@ test('lote 23 de partituras simplificadas anexado a mais uma música', () => {
   assert.deepEqual(Array.from(info.cc22), ['estrangeiro-aqui-p1.svg', 'estrangeiro-aqui.pdf']);
 });
 
+test('lote 24 de partituras simplificadas (transcrição própria) anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { ejc30: filesOf('ejc-30'), ejc9: filesOf('ejc-9') };
+  })()`);
+  assert.deepEqual(Array.from(info.ejc30), ['vamos-cantar-p1.svg', 'vamos-cantar.pdf']);
+  assert.deepEqual(Array.from(info.ejc9), ['vai-falar-no-evangelho-p1.svg', 'vai-falar-no-evangelho.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');

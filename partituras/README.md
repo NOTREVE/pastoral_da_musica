@@ -66,6 +66,8 @@ ao arquivo selecionado.
 | Cordeiro Shalom (ejc-16) | `cordeiro-shalom.pdf` | `cordeiro-shalom.musicxml` | `cordeiro-shalom-p1.svg` |
 | Glória a Deus Nas Alturas (cc-04, Shalom) | `gloria-a-deus-nas-alturas.pdf` | `gloria-a-deus-nas-alturas.musicxml` | `gloria-a-deus-nas-alturas-p1.svg` |
 | Estrangeiro Aqui (cc-22) | `estrangeiro-aqui.pdf` | `estrangeiro-aqui.musicxml` | `estrangeiro-aqui-p1.svg` |
+| Vamos Cantar (ejc-30) | `vamos-cantar.pdf` | `vamos-cantar.musicxml` | `vamos-cantar-p1.svg` |
+| Vai Falar no Evangelho (ejc-9) | `vai-falar-no-evangelho.pdf` | `vai-falar-no-evangelho.musicxml` | `vai-falar-no-evangelho-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -297,6 +299,14 @@ ao arquivo selecionado.
   app, com as oitavas normalizadas); harmonia conforme a cifra do app; ritmo
   simplificado. Traz a Primeira Parte ("Eu tenho os meus pés no chão...") e o Refrão
   ("Sou estrangeiro aqui..."); repetições e demais partes no app.
+- **Vamos Cantar** — Ré maior, 4/4, semínima = 120. **Transcrição própria** (sem
+  partitura-fonte externa), feita a partir da cifra e da letra do app; harmonia conforme
+  a cifra do app; ritmo simplificado. Traz a Introdução, o Verso ("Vamos cantar, cantar
+  a paz...") e o Refrão ("Batei palmas, louvai com emoção!").
+- **Vai Falar no Evangelho** — Ré maior, 4/4, semínima = 88. **Transcrição própria**
+  (sem partitura-fonte externa), feita a partir da cifra e da letra do app; harmonia
+  conforme a cifra do app; ritmo simplificado. Traz a Introdução, o Aleluia e o Verso
+  ("Vai falar no Evangelho Jesus Cristo, nosso irmão..."), com retorno ao Aleluia.
 
 ## Revisão sugerida
 

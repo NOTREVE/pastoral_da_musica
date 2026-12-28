@@ -297,7 +297,19 @@ const DEFAULT_SONGS = [
     "bpm": "88",
     "capo": "Sem capotraste",
     "notes": "Canto de aclamação",
-    "content": "Tom: D\n\n[Intro] D  A  G  A  D\n\nD       G       A      D\nAleluia, aleluia, aleluia!\nBm      Em      A      D\nAleluia, aleluia, aleluia!\n\nD               A            Bm\nVai falar no Evangelho Jesus Cristo, nosso irmão\nG               Em           A\nPrepara, meu irmão, tua mente e o coração\nD               A            Bm\nA palavra de Deus é a luz do meu caminhar\nG               A            D\nTua mensagem de vida eu quero escutar!"
+    "content": "Tom: D\n\n[Intro] D  A  G  A  D\n\nD       G       A      D\nAleluia, aleluia, aleluia!\nBm      Em      A      D\nAleluia, aleluia, aleluia!\n\nD               A            Bm\nVai falar no Evangelho Jesus Cristo, nosso irmão\nG               Em           A\nPrepara, meu irmão, tua mente e o coração\nD               A            Bm\nA palavra de Deus é a luz do meu caminhar\nG               A            D\nTua mensagem de vida eu quero escutar!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/vai-falar-no-evangelho-p1.svg",
+        "fileName": "vai-falar-no-evangelho-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/vai-falar-no-evangelho.pdf",
+        "fileName": "vai-falar-no-evangelho.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-10",
@@ -678,7 +690,19 @@ const DEFAULT_SONGS = [
     "bpm": "120",
     "capo": "Sem capotraste",
     "notes": "Animação jovem EJC",
-    "content": "Tom: D\n\n[Intro] D  G  A  D\n\nD                   G\nVamos cantar, cantar a paz de meu Senhor Jesus,\nA                   D\nDeixar que o amor de Deus seja a nossa luz!\nBm                  Em\nVamos sorrir, estender a nossa mão,\nA                   D\nSomos a família de Deus no coração!\n\n[Refrão]\nG           A          F#m    Bm\nBatei palmas, louvai com emoção!\nEm          A          D      D7\nJesus é o caminho, a nossa salvação!\nG           A          F#m    Bm\nBatei palmas, louvai com emoção!\nEm          A          D\nJesus vive em nosso coração!"
+    "content": "Tom: D\n\n[Intro] D  G  A  D\n\nD                   G\nVamos cantar, cantar a paz de meu Senhor Jesus,\nA                   D\nDeixar que o amor de Deus seja a nossa luz!\nBm                  Em\nVamos sorrir, estender a nossa mão,\nA                   D\nSomos a família de Deus no coração!\n\n[Refrão]\nG           A          F#m    Bm\nBatei palmas, louvai com emoção!\nEm          A          D      D7\nJesus é o caminho, a nossa salvação!\nG           A          F#m    Bm\nBatei palmas, louvai com emoção!\nEm          A          D\nJesus vive em nosso coração!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/vamos-cantar-p1.svg",
+        "fileName": "vamos-cantar-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/vamos-cantar.pdf",
+        "fileName": "vamos-cantar.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-31",
@@ -2049,7 +2073,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v34';
+const DB_VERSION = 'ejc-v35';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).
