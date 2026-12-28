@@ -70,6 +70,8 @@ ao arquivo selecionado.
 | Vai Falar no Evangelho (ejc-9) | `vai-falar-no-evangelho.pdf` | `vai-falar-no-evangelho.musicxml` | `vai-falar-no-evangelho-p1.svg` |
 | Olho em Tudo (ejc-19) | `olho-em-tudo.pdf` | `olho-em-tudo.musicxml` | `olho-em-tudo-p1.svg` |
 | Aleluia (Tempo da Quaresma ou Advento) (cc-17) | `aleluia-tempo-da-quaresma-ou-advento.pdf` | `aleluia-tempo-da-quaresma-ou-advento.musicxml` | `aleluia-tempo-da-quaresma-ou-advento-p1.svg` |
+| Vem, Vem, Espírito Santo (ejc-27) | `vem-vem-espirito-santo.pdf` | `vem-vem-espirito-santo.musicxml` | `vem-vem-espirito-santo-p1.svg` |
+| Chuva de Graça (ejc-29) | `chuva-de-graca.pdf` | `chuva-de-graca.musicxml` | `chuva-de-graca-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -318,6 +320,15 @@ ao arquivo selecionado.
   **Transcrição própria** (sem partitura-fonte externa), feita a partir da cifra e da
   letra do app; harmonia conforme a cifra do app; ritmo simplificado. Traz o Aleluia, o
   Verso ("Mostrai-nos, ó Senhor, vossa bondade...") e o Aleluia final.
+- **Vem, Vem, Espírito Santo** — Mi maior, 4/4, semínima = 115. **Transcrição própria**
+  (sem partitura-fonte externa), feita a partir da cifra e da letra do app; harmonia
+  conforme a cifra do app; ritmo simplificado. Traz a Introdução, o Verso ("Vem, vem,
+  vem, Espírito Santo...") e o Refrão ("Vem como brisa suave...").
+- **Chuva de Graça** (Comunidade Recado) — Si maior, 4/4, semínima = 110.
+  **Transcrição própria** (sem partitura-fonte externa), feita a partir da cifra e da
+  letra do app; harmonia conforme a cifra do app; ritmo simplificado. Traz a Introdução,
+  o Verso ("Há uma chuva de graça caindo aqui...") e o Refrão ("Chuva de graça, bênção
+  de Deus...").
 
 ## Revisão sugerida
 

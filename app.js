@@ -663,7 +663,19 @@ const DEFAULT_SONGS = [
     "bpm": "115",
     "capo": "Sem capotraste",
     "notes": "Animação e fogo do Espírito",
-    "content": "Tom: E\n\n[Intro] E  B  A  B  E\n\nE                   B\nVem, vem, vem, Espírito Santo,\nA                   B\nTransforma a minha vida, quero renascer!\nE                   B\nVem, vem, vem, Espírito Santo,\nA                   B       E\nAcende em meu peito a chama do amor!\n\n[Refrão]\nA            B             G#m      C#m\nVem como brisa suave, vem como vento forte,\nA            B             E        E7\nEnche este lugar com Tua presença!\nA            B             G#m      C#m\nDerrama Tua unção, cura os corações,\nF#m          B             E\nEspírito de Deus, sopra sobre nós!"
+    "content": "Tom: E\n\n[Intro] E  B  A  B  E\n\nE                   B\nVem, vem, vem, Espírito Santo,\nA                   B\nTransforma a minha vida, quero renascer!\nE                   B\nVem, vem, vem, Espírito Santo,\nA                   B       E\nAcende em meu peito a chama do amor!\n\n[Refrão]\nA            B             G#m      C#m\nVem como brisa suave, vem como vento forte,\nA            B             E        E7\nEnche este lugar com Tua presença!\nA            B             G#m      C#m\nDerrama Tua unção, cura os corações,\nF#m          B             E\nEspírito de Deus, sopra sobre nós!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/vem-vem-espirito-santo-p1.svg",
+        "fileName": "vem-vem-espirito-santo-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/vem-vem-espirito-santo.pdf",
+        "fileName": "vem-vem-espirito-santo.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-28",
@@ -689,7 +701,19 @@ const DEFAULT_SONGS = [
     "bpm": "110",
     "capo": "Sem capotraste",
     "notes": "Louvor alegre",
-    "content": "Tom: B\n\n[Intro] B  F#  E  F#  B\n\nB             F#\nHá uma chuva de graça caindo aqui,\nE             F#             B\nÉ o Espírito Santo que vem nos ungir!\nB             F#\nAbre o coração, deixa fluir,\nE             F#             B\nA alegria de Deus vai nos invadir!\n\n[Refrão]\nE             F#             D#m     G#m\nChuva de graça, bênção de Deus,\nC#m           F#             B       B7\nDerrama a Tua vida sobre os filhos Teus!\nE             F#             D#m     G#m\nChuva de graça, fogo de amor,\nC#m           F#             B\nPra sempre exaltamos o Teu nome, Senhor!"
+    "content": "Tom: B\n\n[Intro] B  F#  E  F#  B\n\nB             F#\nHá uma chuva de graça caindo aqui,\nE             F#             B\nÉ o Espírito Santo que vem nos ungir!\nB             F#\nAbre o coração, deixa fluir,\nE             F#             B\nA alegria de Deus vai nos invadir!\n\n[Refrão]\nE             F#             D#m     G#m\nChuva de graça, bênção de Deus,\nC#m           F#             B       B7\nDerrama a Tua vida sobre os filhos Teus!\nE             F#             D#m     G#m\nChuva de graça, fogo de amor,\nC#m           F#             B\nPra sempre exaltamos o Teu nome, Senhor!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/chuva-de-graca-p1.svg",
+        "fileName": "chuva-de-graca-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/chuva-de-graca.pdf",
+        "fileName": "chuva-de-graca.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-30",
@@ -2097,7 +2121,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v36';
+const DB_VERSION = 'ejc-v37';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

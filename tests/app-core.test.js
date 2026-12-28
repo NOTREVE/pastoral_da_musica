@@ -541,6 +541,15 @@ test('lote 25 de partituras simplificadas (transcrição própria) anexado a mai
   assert.deepEqual(Array.from(info.cc17), ['aleluia-tempo-da-quaresma-ou-advento-p1.svg', 'aleluia-tempo-da-quaresma-ou-advento.pdf']);
 });
 
+test('lote 26 de partituras simplificadas (transcrição própria) anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { ejc27: filesOf('ejc-27'), ejc29: filesOf('ejc-29') };
+  })()`);
+  assert.deepEqual(Array.from(info.ejc27), ['vem-vem-espirito-santo-p1.svg', 'vem-vem-espirito-santo.pdf']);
+  assert.deepEqual(Array.from(info.ejc29), ['chuva-de-graca-p1.svg', 'chuva-de-graca.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');
