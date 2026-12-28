@@ -1481,7 +1481,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: C\n\nC         F       C\nA certeza que vive em mim\n               A7     Dm  A7\nÉ que um dia verei a Deus\n       Dm           G     C\nContemplá-lo com os olhos meus\n  A7  Dm  G7        C\nÉ a felicidade sem fim\n\nE    Am      E7     Am\nO sentido de todo viver\n     D7                 G7\nEu encontro na fé e no amor\n     F            Em\nCada passo que eu der\n  A7    Dm      G7     C\nSerá buscando o meu Senhor\n\nE    Am        E7     Am\nPeregrinos nós somos aqui\n       D7              G7\nConstruindo morada no céu\n        F            Em\nQuando Deus chamar a si\n A7         Dm     G7    C\nQuem foi na terra amigo seu"
+    "content": "Tom: C\n\nC         F       C\nA certeza que vive em mim\n               A7     Dm  A7\nÉ que um dia verei a Deus\n       Dm           G     C\nContemplá-lo com os olhos meus\n  A7  Dm  G7        C\nÉ a felicidade sem fim\n\nE    Am      E7     Am\nO sentido de todo viver\n     D7                 G7\nEu encontro na fé e no amor\n     F            Em\nCada passo que eu der\n  A7    Dm      G7     C\nSerá buscando o meu Senhor\n\nE    Am        E7     Am\nPeregrinos nós somos aqui\n       D7              G7\nConstruindo morada no céu\n        F            Em\nQuando Deus chamar a si\n A7         Dm     G7    C\nQuem foi na terra amigo seu",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/a-certeza-que-vive-em-mim-p1.svg",
+        "fileName": "a-certeza-que-vive-em-mim-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/a-certeza-que-vive-em-mim.pdf",
+        "fileName": "a-certeza-que-vive-em-mim.pdf"
+      }
+    ]
   },
   {
     "id": "cc-29",
@@ -1935,7 +1947,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "Tom no Cifra Club: D",
-    "content": "Tom: C\n\nC                    G\nSenhor, que vindes visitar\n              Am\nVosso povo na paz\n F                G\nTende piedade de nós\n\n   C      G              Am\nSenhor, tende piedade de nós\n                  F\nTende piedade de nós\nDm               G\nTende piedade de nós\n\n   C                 G\nCristo, que vindes salvar\n               Am\nO que estava perdido\n F                G\nTende piedade de nós\n\n  C      G               Am\nCristo, tende piedade de nós\n                  F\nTende piedade de nós\nDm7               G\nTende piedade de nós\n\n  C                  G\nSenhor, que vindes criar\n          Am\nUm mundo novo\n\n F                G\nTende piedade de nós\n\n   C      G              Am\nSenhor, tende piedade de nós\n                  F\nTende piedade de nós\nDm                G\nTende piedade de nós"
+    "content": "Tom: C\n\nC                    G\nSenhor, que vindes visitar\n              Am\nVosso povo na paz\n F                G\nTende piedade de nós\n\n   C      G              Am\nSenhor, tende piedade de nós\n                  F\nTende piedade de nós\nDm               G\nTende piedade de nós\n\n   C                 G\nCristo, que vindes salvar\n               Am\nO que estava perdido\n F                G\nTende piedade de nós\n\n  C      G               Am\nCristo, tende piedade de nós\n                  F\nTende piedade de nós\nDm7               G\nTende piedade de nós\n\n  C                  G\nSenhor, que vindes criar\n          Am\nUm mundo novo\n\n F                G\nTende piedade de nós\n\n   C      G              Am\nSenhor, tende piedade de nós\n                  F\nTende piedade de nós\nDm                G\nTende piedade de nós",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/senhor-que-vindes-visitar-p1.svg",
+        "fileName": "senhor-que-vindes-visitar-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/senhor-que-vindes-visitar.pdf",
+        "fileName": "senhor-que-vindes-visitar.pdf"
+      }
+    ]
   },
   {
     "id": "cc-51",
@@ -2145,7 +2169,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v38';
+const DB_VERSION = 'ejc-v39';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

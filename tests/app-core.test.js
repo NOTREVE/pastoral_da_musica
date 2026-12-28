@@ -559,6 +559,15 @@ test('lote 27 de partituras simplificadas (transcrição própria) anexado a mai
   assert.deepEqual(Array.from(info.cc16), ['uma-vela-acendemos-neste-momento-p1.svg', 'uma-vela-acendemos-neste-momento.pdf']);
 });
 
+test('lote 28 de partituras simplificadas (transcrição própria) anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { cc28: filesOf('cc-28'), cc50: filesOf('cc-50') };
+  })()`);
+  assert.deepEqual(Array.from(info.cc28), ['a-certeza-que-vive-em-mim-p1.svg', 'a-certeza-que-vive-em-mim.pdf']);
+  assert.deepEqual(Array.from(info.cc50), ['senhor-que-vindes-visitar-p1.svg', 'senhor-que-vindes-visitar.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');

@@ -74,6 +74,8 @@ ao arquivo selecionado.
 | Chuva de Graça (ejc-29) | `chuva-de-graca.pdf` | `chuva-de-graca.musicxml` | `chuva-de-graca-p1.svg` |
 | A Mesa Santa Que Preparamos (ejc-12) | `a-mesa-santa-que-preparamos.pdf` | `a-mesa-santa-que-preparamos.musicxml` | `a-mesa-santa-que-preparamos-p1.svg` |
 | Uma Vela Acendemos Neste Momento (cc-16) | `uma-vela-acendemos-neste-momento.pdf` | `uma-vela-acendemos-neste-momento.musicxml` | `uma-vela-acendemos-neste-momento-p1.svg` |
+| A Certeza Que Vive Em Mim (cc-28) | `a-certeza-que-vive-em-mim.pdf` | `a-certeza-que-vive-em-mim.musicxml` | `a-certeza-que-vive-em-mim-p1.svg` |
+| Senhor, Que Vindes Visitar (cc-50) | `senhor-que-vindes-visitar.pdf` | `senhor-que-vindes-visitar.musicxml` | `senhor-que-vindes-visitar-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -341,6 +343,17 @@ ao arquivo selecionado.
   harmonia conforme a cifra do app; ritmo simplificado. Traz a Primeira Parte ("Uma vela
   acendemos neste momento..."), a Segunda Parte ("Uma voz que clamava no deserto
   falou...") e o Refrão ("Vem, vem Jesus..."); demais semanas e repetições no app.
+- **A Certeza Que Vive Em Mim** — Dó maior, 4/4, semínima = 76. **Transcrição própria**
+  (sem partitura-fonte externa), feita a partir da cifra e da letra do app; harmonia
+  conforme a cifra do app; ritmo simplificado. Traz a Primeira Parte ("A certeza que
+  vive em mim..."), a Segunda Parte ("O sentido de todo viver...") e a Terceira Parte
+  ("Peregrinos nós somos aqui..."); repetições no app.
+- **Senhor, Que Vindes Visitar** — Dó maior, 4/4, semínima = 80. **Transcrição própria**
+  (sem partitura-fonte externa), feita a partir da cifra e da letra do app; harmonia
+  conforme a cifra do app; ritmo simplificado. Traz os três versos do Kyrie ("Senhor,
+  que vindes visitar...", "Cristo, que vindes salvar..." e "Senhor, que vindes
+  criar...") com as respostas "Tende piedade de nós" e "Senhor/Cristo, tende piedade
+  de nós".
 
 ## Revisão sugerida
 
