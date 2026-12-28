@@ -475,7 +475,19 @@ const DEFAULT_SONGS = [
     "bpm": "92",
     "capo": "Sem capotraste",
     "notes": "Canto de envio e contemplação",
-    "content": "Tom: C\n\n[Intro] C  G  F  G  C\n\nC           G          Am\nOlho em tudo e sempre encontro a Ti,\nF           Dm         G\nEstás no céu, na terra e onde for.\nC           G          Am\nEm tudo vejo a Tua mão de amor,\nF           G          C\nTu és a vida, a luz e o esplendor!\n\n[Refrão]\nC         G       Am\nGlória a Deus nas alturas!\nF         Dm      G\nGlória ao Pai criador!\nC         G       Am\nGlória ao Filho Redentor!\nF         G       C\nE ao Espírito de Amor!\n\nC           G          Am\nNa flor que nasce e no cantar do pássaro,\nF           Dm         G\nNa brisa suave e no calor do sol,\nC           G          Am\nEm cada irmão que estende a sua mão,\nF           G          C\nSentimos Tua doce presença em nós!"
+    "content": "Tom: C\n\n[Intro] C  G  F  G  C\n\nC           G          Am\nOlho em tudo e sempre encontro a Ti,\nF           Dm         G\nEstás no céu, na terra e onde for.\nC           G          Am\nEm tudo vejo a Tua mão de amor,\nF           G          C\nTu és a vida, a luz e o esplendor!\n\n[Refrão]\nC         G       Am\nGlória a Deus nas alturas!\nF         Dm      G\nGlória ao Pai criador!\nC         G       Am\nGlória ao Filho Redentor!\nF         G       C\nE ao Espírito de Amor!\n\nC           G          Am\nNa flor que nasce e no cantar do pássaro,\nF           Dm         G\nNa brisa suave e no calor do sol,\nC           G          Am\nEm cada irmão que estende a sua mão,\nF           G          C\nSentimos Tua doce presença em nós!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/olho-em-tudo-p1.svg",
+        "fileName": "olho-em-tudo-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/olho-em-tudo.pdf",
+        "fileName": "olho-em-tudo.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-20",
@@ -1206,7 +1218,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: Em\n\nEm   Bm  Em   Bm  Em G  B\nAleluia  aleluia  aleluia\nEm   Bm  Em   Bm  Em G  B\nAleluia  aleluia  aleluia\n G                               D\nMostrai-nos, ó Senhor, vossa bondade\nC                           D\nE a vossa salvação nos concedei\nEm   Bm  Em   Bm  Em G  B\nAleluia  aleluia  aleluia"
+    "content": "Tom: Em\n\nEm   Bm  Em   Bm  Em G  B\nAleluia  aleluia  aleluia\nEm   Bm  Em   Bm  Em G  B\nAleluia  aleluia  aleluia\n G                               D\nMostrai-nos, ó Senhor, vossa bondade\nC                           D\nE a vossa salvação nos concedei\nEm   Bm  Em   Bm  Em G  B\nAleluia  aleluia  aleluia",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/aleluia-tempo-da-quaresma-ou-advento-p1.svg",
+        "fileName": "aleluia-tempo-da-quaresma-ou-advento-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/aleluia-tempo-da-quaresma-ou-advento.pdf",
+        "fileName": "aleluia-tempo-da-quaresma-ou-advento.pdf"
+      }
+    ]
   },
   {
     "id": "cc-18",
@@ -2073,7 +2097,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v35';
+const DB_VERSION = 'ejc-v36';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

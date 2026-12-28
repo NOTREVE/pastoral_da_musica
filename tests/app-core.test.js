@@ -532,6 +532,15 @@ test('lote 24 de partituras simplificadas (transcrição própria) anexado a mai
   assert.deepEqual(Array.from(info.ejc9), ['vai-falar-no-evangelho-p1.svg', 'vai-falar-no-evangelho.pdf']);
 });
 
+test('lote 25 de partituras simplificadas (transcrição própria) anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { ejc19: filesOf('ejc-19'), cc17: filesOf('cc-17') };
+  })()`);
+  assert.deepEqual(Array.from(info.ejc19), ['olho-em-tudo-p1.svg', 'olho-em-tudo.pdf']);
+  assert.deepEqual(Array.from(info.cc17), ['aleluia-tempo-da-quaresma-ou-advento-p1.svg', 'aleluia-tempo-da-quaresma-ou-advento.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');

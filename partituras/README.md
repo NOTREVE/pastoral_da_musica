@@ -68,6 +68,8 @@ ao arquivo selecionado.
 | Estrangeiro Aqui (cc-22) | `estrangeiro-aqui.pdf` | `estrangeiro-aqui.musicxml` | `estrangeiro-aqui-p1.svg` |
 | Vamos Cantar (ejc-30) | `vamos-cantar.pdf` | `vamos-cantar.musicxml` | `vamos-cantar-p1.svg` |
 | Vai Falar no Evangelho (ejc-9) | `vai-falar-no-evangelho.pdf` | `vai-falar-no-evangelho.musicxml` | `vai-falar-no-evangelho-p1.svg` |
+| Olho em Tudo (ejc-19) | `olho-em-tudo.pdf` | `olho-em-tudo.musicxml` | `olho-em-tudo-p1.svg` |
+| Aleluia (Tempo da Quaresma ou Advento) (cc-17) | `aleluia-tempo-da-quaresma-ou-advento.pdf` | `aleluia-tempo-da-quaresma-ou-advento.musicxml` | `aleluia-tempo-da-quaresma-ou-advento-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -307,6 +309,15 @@ ao arquivo selecionado.
   (sem partitura-fonte externa), feita a partir da cifra e da letra do app; harmonia
   conforme a cifra do app; ritmo simplificado. Traz a Introdução, o Aleluia e o Verso
   ("Vai falar no Evangelho Jesus Cristo, nosso irmão..."), com retorno ao Aleluia.
+- **Olho em Tudo** — Dó maior, 4/4, semínima = 92. **Transcrição própria** (sem
+  partitura-fonte externa), feita a partir da cifra e da letra do app; harmonia conforme
+  a cifra do app; ritmo simplificado. Traz a Introdução, o Verso 1 ("Olho em tudo e
+  sempre encontro a Ti..."), o Refrão ("Glória a Deus nas alturas!") e o Verso 2
+  ("Na flor que nasce e no cantar do pássaro...").
+- **Aleluia (Tempo da Quaresma ou Advento)** — Mi menor, 4/4, semínima = 84.
+  **Transcrição própria** (sem partitura-fonte externa), feita a partir da cifra e da
+  letra do app; harmonia conforme a cifra do app; ritmo simplificado. Traz o Aleluia, o
+  Verso ("Mostrai-nos, ó Senhor, vossa bondade...") e o Aleluia final.
 
 ## Revisão sugerida
 
