@@ -360,7 +360,19 @@ const DEFAULT_SONGS = [
     "bpm": "80",
     "capo": "Sem capotraste",
     "notes": "Apresentação dos dons",
-    "content": "Tom: G\n\n[Intro] G  D  C  D  G\n\n[Refrão]\nG                 C           G\nA mesa santa que preparamos,\n                 C         D\nMãos estendidas para ofertar:\nG               C          G\nPão e vinho, vida e louvor,\n           D7          G\nTudo Te damos, ó Senhor!\n\nG            Em          C        D\n1. Bendito sejais, Senhor Deus do universo,\nG            Em          C           D\nPelo pão que nós recebemos de Tua bondade.\nC            D         Bm       Em\nFruto da terra e do trabalho humano,\nAm          D7           G\nQue agora se torna pão da vida!\n\nG            Em          C        D\n2. Bendito sejais, Senhor Deus do universo,\nG            Em          C           D\nPelo vinho que recebemos de Tua bondade.\nC            D         Bm       Em\nFruto da videira e do trabalho humano,\nAm          D7           G\nQue agora se torna vinho da salvação!"
+    "content": "Tom: G\n\n[Intro] G  D  C  D  G\n\n[Refrão]\nG                 C           G\nA mesa santa que preparamos,\n                 C         D\nMãos estendidas para ofertar:\nG               C          G\nPão e vinho, vida e louvor,\n           D7          G\nTudo Te damos, ó Senhor!\n\nG            Em          C        D\n1. Bendito sejais, Senhor Deus do universo,\nG            Em          C           D\nPelo pão que nós recebemos de Tua bondade.\nC            D         Bm       Em\nFruto da terra e do trabalho humano,\nAm          D7           G\nQue agora se torna pão da vida!\n\nG            Em          C        D\n2. Bendito sejais, Senhor Deus do universo,\nG            Em          C           D\nPelo vinho que recebemos de Tua bondade.\nC            D         Bm       Em\nFruto da videira e do trabalho humano,\nAm          D7           G\nQue agora se torna vinho da salvação!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/a-mesa-santa-que-preparamos-p1.svg",
+        "fileName": "a-mesa-santa-que-preparamos-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/a-mesa-santa-que-preparamos.pdf",
+        "fileName": "a-mesa-santa-que-preparamos.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-13",
@@ -1229,7 +1241,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: A\n\n[Intro] A\n\nA               D               A\nUma vela acendemos neste momento\n                E7                    A E7\nÉ a primeira vela da coroa do advento\n    A           D                A\nUma vela acendemos neste momento\n                E7            D       E A\nÉ a primeira vela da coroa do advento\n\nA      E                           A\n uma voz que clamava no deserto falou\n        E                     A\nPreparai os caminhos do Senhor\n\nA     E                            A\n uma voz que clamava no deserto falou\n        E             D   E   A\nPreparai os caminhos do Senhor\n\nA         Bm      E7         A\nVem, vem Jesus, vem, vem Jesus\n             E7            A\nQue nos ilumine  a tua luz\nA         Bm      E7           A\nVem, vem Jesus, vem, vem Jesus\n             E7         D E A\nQue nos ilumine a  tua luz\n\nDuas velas acendemos neste momento\n\nÉ a segunda vela da coroa do advento"
+    "content": "Tom: A\n\n[Intro] A\n\nA               D               A\nUma vela acendemos neste momento\n                E7                    A E7\nÉ a primeira vela da coroa do advento\n    A           D                A\nUma vela acendemos neste momento\n                E7            D       E A\nÉ a primeira vela da coroa do advento\n\nA      E                           A\n uma voz que clamava no deserto falou\n        E                     A\nPreparai os caminhos do Senhor\n\nA     E                            A\n uma voz que clamava no deserto falou\n        E             D   E   A\nPreparai os caminhos do Senhor\n\nA         Bm      E7         A\nVem, vem Jesus, vem, vem Jesus\n             E7            A\nQue nos ilumine  a tua luz\nA         Bm      E7           A\nVem, vem Jesus, vem, vem Jesus\n             E7         D E A\nQue nos ilumine a  tua luz\n\nDuas velas acendemos neste momento\n\nÉ a segunda vela da coroa do advento",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/uma-vela-acendemos-neste-momento-p1.svg",
+        "fileName": "uma-vela-acendemos-neste-momento-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/uma-vela-acendemos-neste-momento.pdf",
+        "fileName": "uma-vela-acendemos-neste-momento.pdf"
+      }
+    ]
   },
   {
     "id": "cc-17",
@@ -2121,7 +2145,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v37';
+const DB_VERSION = 'ejc-v38';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

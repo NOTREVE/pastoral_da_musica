@@ -72,6 +72,8 @@ ao arquivo selecionado.
 | Aleluia (Tempo da Quaresma ou Advento) (cc-17) | `aleluia-tempo-da-quaresma-ou-advento.pdf` | `aleluia-tempo-da-quaresma-ou-advento.musicxml` | `aleluia-tempo-da-quaresma-ou-advento-p1.svg` |
 | Vem, Vem, Espírito Santo (ejc-27) | `vem-vem-espirito-santo.pdf` | `vem-vem-espirito-santo.musicxml` | `vem-vem-espirito-santo-p1.svg` |
 | Chuva de Graça (ejc-29) | `chuva-de-graca.pdf` | `chuva-de-graca.musicxml` | `chuva-de-graca-p1.svg` |
+| A Mesa Santa Que Preparamos (ejc-12) | `a-mesa-santa-que-preparamos.pdf` | `a-mesa-santa-que-preparamos.musicxml` | `a-mesa-santa-que-preparamos-p1.svg` |
+| Uma Vela Acendemos Neste Momento (cc-16) | `uma-vela-acendemos-neste-momento.pdf` | `uma-vela-acendemos-neste-momento.musicxml` | `uma-vela-acendemos-neste-momento-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -329,6 +331,16 @@ ao arquivo selecionado.
   letra do app; harmonia conforme a cifra do app; ritmo simplificado. Traz a Introdução,
   o Verso ("Há uma chuva de graça caindo aqui...") e o Refrão ("Chuva de graça, bênção
   de Deus...").
+- **A Mesa Santa Que Preparamos** — Sol maior, 4/4, semínima = 80. **Transcrição
+  própria** (sem partitura-fonte externa), feita a partir da cifra e da letra do app;
+  harmonia conforme a cifra do app; ritmo simplificado. Traz a Introdução, o Refrão
+  ("A mesa santa que preparamos..."), o Verso 1 ("Bendito sejais... pelo pão") e o
+  Verso 2 ("Bendito sejais... pelo vinho").
+- **Uma Vela Acendemos Neste Momento** — Lá maior, 4/4, semínima = 88. **Transcrição
+  própria** (sem partitura-fonte externa), feita a partir da cifra e da letra do app;
+  harmonia conforme a cifra do app; ritmo simplificado. Traz a Primeira Parte ("Uma vela
+  acendemos neste momento..."), a Segunda Parte ("Uma voz que clamava no deserto
+  falou...") e o Refrão ("Vem, vem Jesus..."); demais semanas e repetições no app.
 
 ## Revisão sugerida
 

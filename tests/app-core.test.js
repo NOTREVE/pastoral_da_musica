@@ -550,6 +550,15 @@ test('lote 26 de partituras simplificadas (transcrição própria) anexado a mai
   assert.deepEqual(Array.from(info.ejc29), ['chuva-de-graca-p1.svg', 'chuva-de-graca.pdf']);
 });
 
+test('lote 27 de partituras simplificadas (transcrição própria) anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { ejc12: filesOf('ejc-12'), cc16: filesOf('cc-16') };
+  })()`);
+  assert.deepEqual(Array.from(info.ejc12), ['a-mesa-santa-que-preparamos-p1.svg', 'a-mesa-santa-que-preparamos.pdf']);
+  assert.deepEqual(Array.from(info.cc16), ['uma-vela-acendemos-neste-momento-p1.svg', 'uma-vela-acendemos-neste-momento.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');
