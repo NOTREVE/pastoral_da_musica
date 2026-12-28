@@ -96,6 +96,8 @@ ao arquivo selecionado.
 | Salmo 17 (cc-43) | `salmo-17.pdf` | `salmo-17.musicxml` | `salmo-17-p1.svg` |
 | Ouço Uma Voz Lá No Deserto (cc-19) | `ouco-uma-voz-la-no-deserto.pdf` | `ouco-uma-voz-la-no-deserto.musicxml` | `ouco-uma-voz-la-no-deserto-p1.svg` |
 | 99 Ovelhas (cc-36) | `99-ovelhas.pdf` | `99-ovelhas.musicxml` | `99-ovelhas-p1.svg` |
+| Pescador de Homens (cc-29) | `pescador-de-homens.pdf` | `pescador-de-homens.musicxml` | `pescador-de-homens-p1.svg` |
+| Muito suspira por ti (cc-52) | `muito-suspira-por-ti.pdf` | `muito-suspira-por-ti.musicxml` | `muito-suspira-por-ti-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -486,6 +488,19 @@ ao arquivo selecionado.
   (acordes no tom real); ritmo simplificado. Traz a Introdução, a Primeira Parte ("Não
   compreendo como me acolhes...") e o Refrão ("Noventa e nove ovelhas..."); a Ponte e
   as repetições estão no app.
+- **Pescador de Homens** (Frei Gilson) — Lá menor, 4/4, semínima = 80. **Transcrição
+  própria** (sem partitura-fonte externa), feita a partir da cifra e da letra do app;
+  harmonia conforme a cifra do app; ritmo simplificado. Traz a Introdução, a Primeira
+  Parte ("Pescador de homens farei de ti..."), o Diálogo com Simão ("Simão, filho de
+  Jonas, tu me amas?...") e a Segunda Parte ("Senhor, Tu sabes tudo... Apascenta
+  minhas ovelhas..."); a Ponte, as repetições e o Final estão no app.
+- **Muito suspira por ti** (Músicas Católicas) — Mi menor, 4/4, semínima = 76.
+  **Transcrição própria** (sem partitura-fonte externa), feita a partir da cifra e da
+  letra do app; harmonia conforme a cifra do app (o acorde F#m5- foi grafado F#m7b5);
+  ritmo simplificado. Segue a versão em uso no app (nuvem), com as Estrofes 1 ("Muito
+  suspira por ti..."), 2 ("Tua lembrança embalsama...") e 3 ("A nação que te
+  adorava..."), cada uma com o refrão "Ó santo Messias!", e o Final ("Apressa-te em
+  vir libertá-la... Bendito Senhor!"); repetições no app.
 
 ## Revisão sugerida
 

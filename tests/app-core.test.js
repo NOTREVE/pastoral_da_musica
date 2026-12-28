@@ -658,6 +658,15 @@ test('lote 38 de partituras simplificadas (transcrição própria, tom real com 
   assert.deepEqual(Array.from(info.cc36), ['99-ovelhas-p1.svg', '99-ovelhas.pdf']);
 });
 
+test('lote 39 de partituras simplificadas (transcrição própria) anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { cc29: filesOf('cc-29'), cc52: filesOf('cc-52') };
+  })()`);
+  assert.deepEqual(Array.from(info.cc29), ['pescador-de-homens-p1.svg', 'pescador-de-homens.pdf']);
+  assert.deepEqual(Array.from(info.cc52), ['muito-suspira-por-ti-p1.svg', 'muito-suspira-por-ti.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');

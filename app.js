@@ -1674,7 +1674,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: Am\n\n[Intro] Am  F  Am  F\n\n[Primeira Parte]\n\nAm                       F\n   Pescador de homens farei de ti\nG                   Am\n  Te conduzirei ao reino do meu pai\n                         F\nA face do pai é esta que olha pra ti\nG                   Am\n  Pois quem me vê, vê o pai\n\n                 F\nSimão, filho de Jonas, tu me amas?\nG                 Am\n  Sim Senhor, tu sabes que sou teu amigo\n                 F\nSimão, filho de Jonas, tu me amas?\nG                 Am\n  Sim Senhor, tu sabes que sou teu amigo\n                  F                G\nSimão, filho de Jonas, tu me amas?\n\n( Am  F  G  Am )\n( F  G  Am )\n\n[Primeira Parte]\n\nAm                       F\n   Pescador de homens farei de ti\nG                   Am\n  Te conduzirei ao reino do meu pai\n                         F\nA face do pai é esta que olha pra ti\nG                   Am\n  Pois quem me vê, vê o pai\n\n                 F\nSimão, filho de Jonas, tu me amas?\nG                 Am\n  Sim Senhor, tu sabes que sou teu amigo\n                 F\nSimão, filho de Jonas, tu me amas?\nG                 Am\n  Sim Senhor, tu sabes que sou teu amigo\n                  F                G\nSimão, filho de Jonas, tu me amas?\n\n[Segunda Parte]\n\n    Am            F\nSenhor, Tu sabes tudo\n    G       Am\nSenhor, Tu sabes que eu te amo\n                  F\nSenhor, Tu sabes tudo\n    G       Am\nSenhor, Tu sabes que eu te amo\n\n                   F\nApascenta minhas ovelhas\n                   G\nApascenta o meu rebanho\n                      Am\nApascenta os meus cordeiros\n\nApascenta minhas ovelhas\n                   F\nApascenta minhas ovelhas\n                   G\nApascenta o meu rebanho\n                      Am\nApascenta os meus cordeiros\n\n[Ponte]\n\n              F\nEu te amo, Jesus\n              G\nEu te amo, Jesus\n              Am\nEu te amo, Jesus\n              F\nEu te amo, Jesus\n              G\nEu te amo, Jesus\n              Am\nEu te amo, Jesus\n\n[Segunda Parte]\n\n    Am            F\nSenhor, Tu sabes tudo\n    G       Am\nSenhor, Tu sabes que eu te amo\n                  F\nSenhor, Tu sabes tudo\n    G       Am\nSenhor, Tu sabes que eu te amo\n\n                   F\nApascenta minhas ovelhas\n                   G\nApascenta o meu rebanho\n                      Am\nApascenta os meus cordeiros\n\nApascenta minhas ovelhas\n                   F\nApascenta minhas ovelhas\n                   G\nApascenta o meu rebanho\n                      Am\nApascenta os meus cordeiros\n\n[Ponte]\n\n              F\nEu te amo, Jesus\n              G\nEu te amo, Jesus\n              Am\nEu te amo, Jesus\n              F\nEu te amo, Jesus\n              G\nEu te amo, Jesus\n              Am\nEu te amo, Jesus\n\n[Final] F  G  Am\n        F  G  Am"
+    "content": "Tom: Am\n\n[Intro] Am  F  Am  F\n\n[Primeira Parte]\n\nAm                       F\n   Pescador de homens farei de ti\nG                   Am\n  Te conduzirei ao reino do meu pai\n                         F\nA face do pai é esta que olha pra ti\nG                   Am\n  Pois quem me vê, vê o pai\n\n                 F\nSimão, filho de Jonas, tu me amas?\nG                 Am\n  Sim Senhor, tu sabes que sou teu amigo\n                 F\nSimão, filho de Jonas, tu me amas?\nG                 Am\n  Sim Senhor, tu sabes que sou teu amigo\n                  F                G\nSimão, filho de Jonas, tu me amas?\n\n( Am  F  G  Am )\n( F  G  Am )\n\n[Primeira Parte]\n\nAm                       F\n   Pescador de homens farei de ti\nG                   Am\n  Te conduzirei ao reino do meu pai\n                         F\nA face do pai é esta que olha pra ti\nG                   Am\n  Pois quem me vê, vê o pai\n\n                 F\nSimão, filho de Jonas, tu me amas?\nG                 Am\n  Sim Senhor, tu sabes que sou teu amigo\n                 F\nSimão, filho de Jonas, tu me amas?\nG                 Am\n  Sim Senhor, tu sabes que sou teu amigo\n                  F                G\nSimão, filho de Jonas, tu me amas?\n\n[Segunda Parte]\n\n    Am            F\nSenhor, Tu sabes tudo\n    G       Am\nSenhor, Tu sabes que eu te amo\n                  F\nSenhor, Tu sabes tudo\n    G       Am\nSenhor, Tu sabes que eu te amo\n\n                   F\nApascenta minhas ovelhas\n                   G\nApascenta o meu rebanho\n                      Am\nApascenta os meus cordeiros\n\nApascenta minhas ovelhas\n                   F\nApascenta minhas ovelhas\n                   G\nApascenta o meu rebanho\n                      Am\nApascenta os meus cordeiros\n\n[Ponte]\n\n              F\nEu te amo, Jesus\n              G\nEu te amo, Jesus\n              Am\nEu te amo, Jesus\n              F\nEu te amo, Jesus\n              G\nEu te amo, Jesus\n              Am\nEu te amo, Jesus\n\n[Segunda Parte]\n\n    Am            F\nSenhor, Tu sabes tudo\n    G       Am\nSenhor, Tu sabes que eu te amo\n                  F\nSenhor, Tu sabes tudo\n    G       Am\nSenhor, Tu sabes que eu te amo\n\n                   F\nApascenta minhas ovelhas\n                   G\nApascenta o meu rebanho\n                      Am\nApascenta os meus cordeiros\n\nApascenta minhas ovelhas\n                   F\nApascenta minhas ovelhas\n                   G\nApascenta o meu rebanho\n                      Am\nApascenta os meus cordeiros\n\n[Ponte]\n\n              F\nEu te amo, Jesus\n              G\nEu te amo, Jesus\n              Am\nEu te amo, Jesus\n              F\nEu te amo, Jesus\n              G\nEu te amo, Jesus\n              Am\nEu te amo, Jesus\n\n[Final] F  G  Am\n        F  G  Am",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/pescador-de-homens-p1.svg",
+        "fileName": "pescador-de-homens-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/pescador-de-homens.pdf",
+        "fileName": "pescador-de-homens.pdf"
+      }
+    ]
   },
   {
     "id": "cc-30",
@@ -2225,7 +2237,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: Em\n\n[Intro] Em  Bm  Em  Bm  C  D  Em\n\n      Em       Bm       Em\nSolo: muito suspira por ti\n    Bm     Em  Bm      Em\nTeu povo fiel, tua israel!\n            Am       Bm       C\nAssembleia: muito suspira por ti\n    D      C   Bm      Em\nTeu povo fiel, tua israel!\n\n        F#m7(5-) B7     C    G/B\nSolo: ó san  -  nto messias!\n              Am B7     Em\nAssembleia: ó santo messias!\n\n      Em       Bm        Em\nSolo: tua lembrança embalsama\nBm         Em   Bm         Em\nDos que te amam os tristes dias\n            Am       Bm        C\nAssembleia: tua lembrança embalsama\nD          C    Bm         Em\nDos que te amam os tristes dias\n\n        F#m7(5-) B7     C    G/B\nSolo: ó san  -  nto messias!\n              Am B7     Em\nAssembleia: ó santo messias!\n\n      Em      Bm        Em\nSolo: a nação que te adorava\n   Bm         Em       Bm           Em\nTornaram-na escrava, encheram-na de dor\n            Am      Bm        C\nAssembleia: a nação que te adorava\n   D          C        Bm           Em\nTornaram-na escrava, encheram-na de dor\n\n        F#m7(5-) B7     C    G/B\nSolo: ó san  -  nto messias!\n              Am B7     Em\nAssembleia: ó santo messias!\n\n       F#m5-        Em       B      C    Am\nSolo: apressa-te em vir libertá-la, em vir salvá-la\n   Bm    Em     Bm    E\nBendito senhor! Bendito senhor!"
+    "content": "Tom: Em\n\n[Intro] Em  Bm  Em  Bm  C  D  Em\n\n Em       Bm       Em\nMuito suspira por ti\n    Bm     Em  Bm      Em\nTeu povo fiel, tua Israel!\n\n  Am B7     Em\nÓ santo Messias!\n\nEm       Bm        Em\nTua lembrança embalsama\nBm         Em   Bm         Em\nDos que te amam os tristes dias\n\n  Am B7     Em\nÓ santo Messias!\n\nEm      Bm        Em\nA nação que te adorava\n   Bm         Em       Bm           Em\nTornaram-na escrava, encheram-na de dor\n\n  Am B7     Em\nÓ santo Messias!\n\n F#m7(5-)     Em       B          C    Am\nApressa-te em vir libertá-la, em vir salvá-la\n   Bm    Em     Bm    E\nBendito Senhor! Bendito Senhor!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/muito-suspira-por-ti-p1.svg",
+        "fileName": "muito-suspira-por-ti-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/muito-suspira-por-ti.pdf",
+        "fileName": "muito-suspira-por-ti.pdf"
+      }
+    ]
   },
   {
     "id": "cc-53",
@@ -2409,7 +2433,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v51';
+const DB_VERSION = 'ejc-v52';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).
