@@ -622,6 +622,15 @@ test('lote 34 de partituras simplificadas (transcrição própria) anexado a mai
   assert.deepEqual(Array.from(info.cc49), ['ouve-se-na-terra-o-grito-p1.svg', 'ouve-se-na-terra-o-grito.pdf']);
 });
 
+test('lote 35 de partituras simplificadas (transcrição própria) anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { cc42: filesOf('cc-42'), cc30: filesOf('cc-30') };
+  })()`);
+  assert.deepEqual(Array.from(info.cc42), ['hino-de-nossa-senhora-p1.svg', 'hino-de-nossa-senhora.pdf']);
+  assert.deepEqual(Array.from(info.cc30), ['augusta-rainha-p1.svg', 'augusta-rainha.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');

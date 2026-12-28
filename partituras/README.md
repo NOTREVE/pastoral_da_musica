@@ -88,6 +88,8 @@ ao arquivo selecionado.
 | Santo de Felipe (ejc-15) | `santo-de-felipe.pdf` | `santo-de-felipe.musicxml` | `santo-de-felipe-p1.svg` |
 | Hino da Infância Missionária (cc-15) | `hino-da-infancia-missionaria.pdf` | `hino-da-infancia-missionaria.musicxml` | `hino-da-infancia-missionaria-p1.svg` |
 | Ouve-se Na Terra o Grito (cc-49) | `ouve-se-na-terra-o-grito.pdf` | `ouve-se-na-terra-o-grito.musicxml` | `ouve-se-na-terra-o-grito-p1.svg` |
+| Hino de Nossa Senhora (cc-42) | `hino-de-nossa-senhora.pdf` | `hino-de-nossa-senhora.musicxml` | `hino-de-nossa-senhora-p1.svg` |
+| Augusta Rainha (cc-30) | `augusta-rainha.pdf` | `augusta-rainha.musicxml` | `augusta-rainha-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -428,6 +430,17 @@ ao arquivo selecionado.
   C#m7b5); ritmo simplificado. Traz a Introdução, a Primeira Parte ("Ouve-se na terra
   um grito...") e a Estrofe ("É um só canto de amor e esperança... Vem, Senhor Jesus,
   vem!"); as demais estrofes estão no app.
+- **Hino de Nossa Senhora** (Coral Nossa Senhora de Fátima) — Dó maior, 4/4, semínima
+  = 88. **Transcrição própria** (sem partitura-fonte externa), feita a partir da cifra e
+  da letra do app; harmonia conforme a cifra do app; ritmo simplificado. Traz as
+  Estrofes 1 ("Nossa Senhora, celeste aurora..."), 2 ("À Fátima vieste, ó mãe
+  querida...") e 3 ("Neste recanto, tranquilo e santo..."); as demais estrofes e
+  repetições estão no app.
+- **Augusta Rainha** (Irmã Kelly Patrícia) — Ré maior, 4/4, semínima = 76.
+  **Transcrição própria** (sem partitura-fonte externa), feita a partir da cifra e da
+  letra do app; harmonia conforme a cifra do app; ritmo simplificado. Traz a
+  Introdução, o Verso ("Ó Augusta Rainha do Céu...") e o Refrão ("Salve, Maria, Augusta
+  Rainha do Céu!..."); o Verso 2, a Ponte e as repetições estão no app.
 
 ## Revisão sugerida
 

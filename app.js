@@ -1639,7 +1639,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: D\n\n[Intro] Bm  A  G\n        Bm  A  G\n\n      D9             A9\nÓ Augusta Rainha do Céu\n             G9\nSoberana dos Anjos\n     D9                  A9      G9\nRecebestes de Deus o poder e a missão\n    Bm                 A\nDe pisar à cabeça do mal\n     G              Bm\nE por isso rogamos a vós\n        G               A               G9  A  A4\nQue envieis o exército celeste para nos ajudar\n\nD9       A   Bm              G9\nSalve, Maria, Augusta Rainha do Céu!\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\nD9       A   Bm              G9\nSalve, Maria, Augusta Rainha do Céu!\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\n\n     D9            A\nÓ Augusta Rainha do Céu\n             G9\nSoberana dos Anjos\n    D9        A               G9\nRecebestes de Deus o poder e a missão\n   D9                  A9\nDe pisar à cabeça do mal\n    Bm              G9\nE por isso rogamos a vós\n       Em9                A               G9  A A4\nQue envieis o exército celeste para nos ajudar\n\nD9       A   Bm              G9\nSalve, Maria, Augusta Rainha do Céu!\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\nD9       A   Bm              G9\nSalve, Maria, Augusta Rainha do Céu!\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\n\n( Bm  D9  Em  G9  A )\n\n     A\nPerseguindo os demônios\n      Bm\nCombatendo todos eles\n       G\nReprimindo sua audácia\n         A\nPrecipitando no abismo\n\nD9       A   Bm              G9\nSalve, Maria, Augusta Rainha do Céu!\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\nD9       A   Bm              G9\nSalve, Maria, Augusta Rainha do Céu!\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão"
+    "content": "Tom: D\n\n[Intro] Bm  A  G\n        Bm  A  G\n\n      D9             A9\nÓ Augusta Rainha do Céu\n             G9\nSoberana dos Anjos\n     D9                  A9      G9\nRecebestes de Deus o poder e a missão\n    Bm                 A\nDe pisar à cabeça do mal\n     G              Bm\nE por isso rogamos a vós\n        G               A               G9  A  A4\nQue envieis o exército celeste para nos ajudar\n\nD9       A   Bm              G9\nSalve, Maria, Augusta Rainha do Céu!\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\nD9       A   Bm              G9\nSalve, Maria, Augusta Rainha do Céu!\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\n\n     D9            A\nÓ Augusta Rainha do Céu\n             G9\nSoberana dos Anjos\n    D9        A               G9\nRecebestes de Deus o poder e a missão\n   D9                  A9\nDe pisar à cabeça do mal\n    Bm              G9\nE por isso rogamos a vós\n       Em9                A               G9  A A4\nQue envieis o exército celeste para nos ajudar\n\nD9       A   Bm              G9\nSalve, Maria, Augusta Rainha do Céu!\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\nD9       A   Bm              G9\nSalve, Maria, Augusta Rainha do Céu!\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\n\n( Bm  D9  Em  G9  A )\n\n     A\nPerseguindo os demônios\n      Bm\nCombatendo todos eles\n       G\nReprimindo sua audácia\n         A\nPrecipitando no abismo\n\nD9       A   Bm              G9\nSalve, Maria, Augusta Rainha do Céu!\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\nD9       A   Bm              G9\nSalve, Maria, Augusta Rainha do Céu!\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão\n       Bm                    A     A4      G9\nAo teu comando, os anjos batalharão e vencerão",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/augusta-rainha-p1.svg",
+        "fileName": "augusta-rainha-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/augusta-rainha.pdf",
+        "fileName": "augusta-rainha.pdf"
+      }
+    ]
   },
   {
     "id": "cc-31",
@@ -1903,7 +1915,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: C\n\nC                       Dm\nNossa senhora, celeste aurora\n  Em    Dm        G\nA toda hora, o teu olhar\n C           Dm\nTão indulgente e tão clemente\nEm          F       C  C7\nA toda gente vem confortar\n\nF   G           Em      Am\nÀ fátima vieste, ó mãe querida\n    Dm      G       C\nCompadecida do povo teu\nF   G           Em      Am\nE já o mundo inteiro te venera\n    Dm      G       C\nE considera o amparo teu\n\nC                       Dm\nNeste recanto, tranquilo e santo\n  Em    Dm        G\nAbre teu manto sobre o Brasil\n C           Dm\nNele pairando vai derramando\nEm          F       C  C7\nVai espalhando favores mil\n\nC                       Dm\nTu és Maria conforto e guia\n  Em    Dm        G\nNa travessia que ao céu conduz\n C           Dm\nNo mar da vida, ó mãe querida\nEm          F       C  C7\nDoce guarida ser nossa luz\n\nC                       Dm\nÓ virgem pura, com que ternura\n  Em    Dm        G\nCom que ventura celestial\n C           Dm\nPra venerar-te, e mais amar-te\nEm          F       C  C7\nFomos buscar-te em Portugal"
+    "content": "Tom: C\n\nC                       Dm\nNossa senhora, celeste aurora\n  Em    Dm        G\nA toda hora, o teu olhar\n C           Dm\nTão indulgente e tão clemente\nEm          F       C  C7\nA toda gente vem confortar\n\nF   G           Em      Am\nÀ fátima vieste, ó mãe querida\n    Dm      G       C\nCompadecida do povo teu\nF   G           Em      Am\nE já o mundo inteiro te venera\n    Dm      G       C\nE considera o amparo teu\n\nC                       Dm\nNeste recanto, tranquilo e santo\n  Em    Dm        G\nAbre teu manto sobre o Brasil\n C           Dm\nNele pairando vai derramando\nEm          F       C  C7\nVai espalhando favores mil\n\nC                       Dm\nTu és Maria conforto e guia\n  Em    Dm        G\nNa travessia que ao céu conduz\n C           Dm\nNo mar da vida, ó mãe querida\nEm          F       C  C7\nDoce guarida ser nossa luz\n\nC                       Dm\nÓ virgem pura, com que ternura\n  Em    Dm        G\nCom que ventura celestial\n C           Dm\nPra venerar-te, e mais amar-te\nEm          F       C  C7\nFomos buscar-te em Portugal",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/hino-de-nossa-senhora-p1.svg",
+        "fileName": "hino-de-nossa-senhora-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/hino-de-nossa-senhora.pdf",
+        "fileName": "hino-de-nossa-senhora.pdf"
+      }
+    ]
   },
   {
     "id": "cc-43",
@@ -2313,7 +2337,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v47';
+const DB_VERSION = 'ejc-v48';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).
