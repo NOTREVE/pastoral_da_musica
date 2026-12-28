@@ -102,6 +102,7 @@ ao arquivo selecionado.
 | Não Há Outro Além de Ti (cc-40) | `nao-ha-outro-alem-de-ti.pdf` | `nao-ha-outro-alem-de-ti.musicxml` | `nao-ha-outro-alem-de-ti-p1.svg` |
 | A Nossa Oferta Apresentamos No Altar (cc-18) | `a-nossa-oferta-apresentamos.pdf` | `a-nossa-oferta-apresentamos.musicxml` | `a-nossa-oferta-apresentamos-p1.svg` |
 | Bem-aventurados Os Que Têm Um Coração de Pobre (cc-27) | `bem-aventurados-coracao-de-pobre.pdf` | `bem-aventurados-coracao-de-pobre.musicxml` | `bem-aventurados-coracao-de-pobre-p1.svg` |
+| Te Buscar (cc-23) | `te-buscar.pdf` | `te-buscar.musicxml` | `te-buscar-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -531,6 +532,12 @@ ao arquivo selecionado.
   as Estrofes 1 ("Senhor Deus, a vós elevo a minha alma...") e 2 ("Mostrai-me, ó
   Senhor, Vossos caminhos..."); o refrão é repetido após cada estrofe e as demais
   estrofes estão no app.
+- **Te Buscar** (Juninho Cassimiro) — Ré maior, 4/4, semínima = 76. **Transcrição
+  própria** (sem partitura-fonte externa), feita a partir da cifra e da letra do app;
+  harmonia conforme a cifra do app (os acordes A7(4/9) e Em11 foram grafados A9 e
+  Em7); ritmo simplificado. Traz o Verso ("És a luz que eu busco toda noite..."), o
+  Pré-refrão ("A companhia que eu preciso no deserto...") e o Refrão ("O cordeiro de
+  Deus... Onde estás que eu irei..."); a Ponte, as repetições e o Final estão no app.
 
 ## Revisão sugerida
 

@@ -1572,7 +1572,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: D\n\nD7M             F#m7\nÉs a luz que eu busco toda noite\nG7M           A#7M        A7(4/9)\nÉs a voz que preciso nas manhãs\nD7M             F#m7\nO abrigo que eu busco no cansaço\nG7M           A#7M        A  D/F#\nÉs a força que me faz levantar\n\nG7M                             F#m7\nA companhia que eu preciso no deserto\n                                 Em11\nÉ o calor que eu procuro no inverno\n       A#7M      A  D/F#\nSempre ouço que Tu és\n\nG7M                              F#m7\nA companhia que eu preciso no deserto\n                                 Em11\nÉ o calor que eu procuro no inverno\n       A#7M      A  D/F#\nSim eu sei que Tu és\n\nG7M\nO cordeiro de Deus\n       Em7\nÉs a estrela da manhã\n     F#m7\nÉs o Leão de Judá\n     G7M\nOnde moras?\nA  D/F#              G7M\nOnde estás que eu irei\n      Bm            A        G7M\nNão espero mais um segundo eu irei\n A     D/F#           G7M\nOnde estás, que eu irei\n\n(Bm  A)\n\nA#7M                Am7\nDurante as noites busquei\n                        A#7M\nNo meu leito eu sempre busquei\n                     Am7  Dm7  (Am7)\nAquele que meu coração ama\nA#7M            Am7\nVou levantar e correr por todo canto\n           Gm7     A#7M      A   D/F#\nEm todo lugar... até O encontrar\n\nG7M\nO cordeiro de Deus\n       Em7\nÉs a estrela da manhã\n     F#m7\nÉs o Leão de Judá\n     G7M\nOnde moras?\nA  D/F#              G7M\nOnde estás que eu irei\n      Bm            A        G7M\nNão espero mais um segundo eu irei\n A     D/F#           G7M\nOnde estás, que eu irei\n\n( Bm  A )\n\nG7M\nHoje eu quero te encontrar\n\nF#m7\nCom toda força venho te buscar\n\nEm7     Bm    A    D/F#\nIê, Iê, Iê, Iê\n\nG7M\nHoje eu quero te encontrar\n\nF#m7\nCom toda força venho te buscar\n\nEm7     Bm    A    D/F#\nIê, Iê, Iê, Iê"
+    "content": "Tom: D\n\nD7M             F#m7\nÉs a luz que eu busco toda noite\nG7M           A#7M        A7(4/9)\nÉs a voz que preciso nas manhãs\nD7M             F#m7\nO abrigo que eu busco no cansaço\nG7M           A#7M        A  D/F#\nÉs a força que me faz levantar\n\nG7M                             F#m7\nA companhia que eu preciso no deserto\n                                 Em11\nÉ o calor que eu procuro no inverno\n       A#7M      A  D/F#\nSempre ouço que Tu és\n\nG7M                              F#m7\nA companhia que eu preciso no deserto\n                                 Em11\nÉ o calor que eu procuro no inverno\n       A#7M      A  D/F#\nSim eu sei que Tu és\n\nG7M\nO cordeiro de Deus\n       Em7\nÉs a estrela da manhã\n     F#m7\nÉs o Leão de Judá\n     G7M\nOnde moras?\nA  D/F#              G7M\nOnde estás que eu irei\n      Bm            A        G7M\nNão espero mais um segundo eu irei\n A     D/F#           G7M\nOnde estás, que eu irei\n\n(Bm  A)\n\nA#7M                Am7\nDurante as noites busquei\n                        A#7M\nNo meu leito eu sempre busquei\n                     Am7  Dm7  (Am7)\nAquele que meu coração ama\nA#7M            Am7\nVou levantar e correr por todo canto\n           Gm7     A#7M      A   D/F#\nEm todo lugar... até O encontrar\n\nG7M\nO cordeiro de Deus\n       Em7\nÉs a estrela da manhã\n     F#m7\nÉs o Leão de Judá\n     G7M\nOnde moras?\nA  D/F#              G7M\nOnde estás que eu irei\n      Bm            A        G7M\nNão espero mais um segundo eu irei\n A     D/F#           G7M\nOnde estás, que eu irei\n\n( Bm  A )\n\nG7M\nHoje eu quero te encontrar\n\nF#m7\nCom toda força venho te buscar\n\nEm7     Bm    A    D/F#\nIê, Iê, Iê, Iê\n\nG7M\nHoje eu quero te encontrar\n\nF#m7\nCom toda força venho te buscar\n\nEm7     Bm    A    D/F#\nIê, Iê, Iê, Iê",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/te-buscar-p1.svg",
+        "fileName": "te-buscar-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/te-buscar.pdf",
+        "fileName": "te-buscar.pdf"
+      }
+    ]
   },
   {
     "id": "cc-24",
@@ -2481,7 +2493,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v54';
+const DB_VERSION = 'ejc-v55';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

@@ -685,6 +685,26 @@ test('lote 41 de partituras simplificadas (transcrição própria) anexado a mai
   assert.deepEqual(Array.from(info.cc27), ['bem-aventurados-coracao-de-pobre-p1.svg', 'bem-aventurados-coracao-de-pobre.pdf']);
 });
 
+test('lote 42 de partituras simplificadas (transcrição própria) anexado à última música pendente', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { cc23: filesOf('cc-23') };
+  })()`);
+  assert.deepEqual(Array.from(info.cc23), ['te-buscar-p1.svg', 'te-buscar.pdf']);
+});
+
+test('todas as 91 músicas do repertório padrão possuem partitura simplificada', () => {
+  const info = evaluate(`(() => {
+    const all = DEFAULT_SONGS;
+    const withParts = all.filter(s => Array.isArray(s.partituras) && s.partituras.length >= 2);
+    const missing = all.filter(s => !Array.isArray(s.partituras) || s.partituras.length < 2).map(s => s.id);
+    return { total: all.length, withParts: withParts.length, missing };
+  })()`);
+  assert.equal(info.total, 91);
+  assert.equal(info.withParts, 91);
+  assert.deepEqual(Array.from(info.missing), []);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');
