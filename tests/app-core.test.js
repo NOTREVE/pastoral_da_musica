@@ -490,6 +490,14 @@ test('lote 19 de partituras simplificadas anexado a mais uma música', () => {
   assert.deepEqual(Array.from(info.cc09), ['quando-teu-pai-revelou-p1.svg', 'quando-teu-pai-revelou.pdf']);
 });
 
+test('lote 20 de partituras simplificadas anexado a mais uma música', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { cc48: filesOf('cc-48') };
+  })()`);
+  assert.deepEqual(Array.from(info.cc48), ['eu-sou-o-pao-que-vem-do-ceu-p1.svg', 'eu-sou-o-pao-que-vem-do-ceu.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');

@@ -1753,7 +1753,19 @@ const DEFAULT_SONGS = [
     "bpm": "",
     "capo": "Sem capotraste",
     "notes": "",
-    "content": "Tom: Am\n\nAm    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n  E7          Am        G                C\n1- Nós reconhecemos o Senhor, partindo o pão\n         B7 Em          C  Am    E7\nMistério de amor a nossa refeição\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n   E7        Am  F       G            C\n2- O Senhor Jesus no sacramento nos deixou\n    B7     Em            C  Am    E7\nMemorial da cruz morte e ressurreição\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n   E7         Am     F      G           C\n3- Tão grande mistério adoramos, neste altar\n        B7       Em          C Am E7\nQue nossa fé sustente o nosso caminhar\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n      E7     Am   F        G                    C\n4- Ao povo de Deus lá no deserto, sem pão, sem lar\n         B7     Em        C  Am  E7\nDeus fez cair do céu comida salutar\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n   E7           Am    F      G             C\n5- Todos se assentaram todos comeram, até fartar\n            B7    Em              C Am  E7\nGlória e louvor a Deus que vem nos saciar\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n   E7          Am      F         G       C\n6- Corpo do Senhor é o pão que temos no altar\n         B7    Em              C  Am   E7\nE o vinho consagrado é o Sangue Redentor\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver"
+    "content": "Tom: Am\n\nAm    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n  E7          Am        G                C\n1- Nós reconhecemos o Senhor, partindo o pão\n         B7 Em          C  Am    E7\nMistério de amor a nossa refeição\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n   E7        Am  F       G            C\n2- O Senhor Jesus no sacramento nos deixou\n    B7     Em            C  Am    E7\nMemorial da cruz morte e ressurreição\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n   E7         Am     F      G           C\n3- Tão grande mistério adoramos, neste altar\n        B7       Em          C Am E7\nQue nossa fé sustente o nosso caminhar\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n      E7     Am   F        G                    C\n4- Ao povo de Deus lá no deserto, sem pão, sem lar\n         B7     Em        C  Am  E7\nDeus fez cair do céu comida salutar\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n   E7           Am    F      G             C\n5- Todos se assentaram todos comeram, até fartar\n            B7    Em              C Am  E7\nGlória e louvor a Deus que vem nos saciar\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver\n\n   E7          Am      F         G       C\n6- Corpo do Senhor é o pão que temos no altar\n         B7    Em              C  Am   E7\nE o vinho consagrado é o Sangue Redentor\n\n   Am    C        Am  G  C         Am       C   Am    E7 Am\nEu sou o pão que vem do céu. Quem crer em mim Irá viver",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/eu-sou-o-pao-que-vem-do-ceu-p1.svg",
+        "fileName": "eu-sou-o-pao-que-vem-do-ceu-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/eu-sou-o-pao-que-vem-do-ceu.pdf",
+        "fileName": "eu-sou-o-pao-que-vem-do-ceu.pdf"
+      }
+    ]
   },
   {
     "id": "cc-49",
@@ -1989,7 +2001,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v30';
+const DB_VERSION = 'ejc-v31';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).

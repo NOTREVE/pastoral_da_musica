@@ -61,6 +61,7 @@ ao arquivo selecionado.
 | Povo de Deus Foi Assim (cc-53) | `povo-de-deus-foi-assim.pdf` | `povo-de-deus-foi-assim.musicxml` | `povo-de-deus-foi-assim-p1.svg` |
 | Glória a Deus Nas Alturas (cc-25, Eliana Ribeiro) | `gloria-a-deus-nas-alturas-2.pdf` | `gloria-a-deus-nas-alturas-2.musicxml` | `gloria-a-deus-nas-alturas-2-p1.svg` |
 | Quando Teu Pai Revelou (cc-09) | `quando-teu-pai-revelou.pdf` | `quando-teu-pai-revelou.musicxml` | `quando-teu-pai-revelou-p1.svg` |
+| Eu Sou o Pão Que Vem do Céu (cc-48) | `eu-sou-o-pao-que-vem-do-ceu.pdf` | `eu-sou-o-pao-que-vem-do-ceu.musicxml` | `eu-sou-o-pao-que-vem-do-ceu-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -266,6 +267,11 @@ ao arquivo selecionado.
   conforme a cifra do app; ritmo simplificado. Traz a estrofe 1 ("Quando Teu Pai
   revelou...") e o Refrão ("Que a graça de Deus..."); demais estrofes e repetições no
   app.
+- **Eu Sou o Pão Que Vem do Céu** — Lá menor, 4/4, semínima = 80. Melodia do Cifra
+  Melódica (Pe. José Cândido da Silva; site em Fá♯ menor, transposta para Lá menor, tom
+  do app); harmonia conforme a cifra do app; ritmo simplificado. Traz o Refrão ("Eu sou
+  o pão que vem do céu..."), as Estrofes 1 a 4 e o Refrão final; estrofes 5 e 6 e
+  repetições no app.
 
 ## Revisão sugerida
 
