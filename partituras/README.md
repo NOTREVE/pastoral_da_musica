@@ -84,6 +84,8 @@ ao arquivo selecionado.
 | O Meu Lugar É o Céu (ejc-37) | `o-meu-lugar-e-o-ceu.pdf` | `o-meu-lugar-e-o-ceu.musicxml` | `o-meu-lugar-e-o-ceu-p1.svg` |
 | Aleluia - Eis a Serva do Senhor (cc-51) | `aleluia-eis-a-serva-do-senhor.pdf` | `aleluia-eis-a-serva-do-senhor.musicxml` | `aleluia-eis-a-serva-do-senhor-p1.svg` |
 | Amém (cc-08) | `amem.pdf` | `amem.musicxml` | `amem-p1.svg` |
+| Estar em Tuas Mãos (ejc-11) | `estar-em-tuas-maos.pdf` | `estar-em-tuas-maos.musicxml` | `estar-em-tuas-maos-p1.svg` |
+| Santo de Felipe (ejc-15) | `santo-de-felipe.pdf` | `santo-de-felipe.musicxml` | `santo-de-felipe-p1.svg` |
 
 ## Tons, forma e fontes
 
@@ -401,6 +403,17 @@ ao arquivo selecionado.
   (sem partitura-fonte externa), feita a partir da cifra e da letra do app; harmonia
   conforme a cifra do app; ritmo simplificado. Traz as três invocações do "Amém" com
   as ligaduras (melismas) indicadas na cifra.
+- **Estar em Tuas Mãos** (Comunidade Shalom) — Mi menor, 4/4, semínima = 76.
+  **Transcrição própria** (sem partitura-fonte externa), feita a partir da cifra e da
+  letra do app; harmonia conforme a cifra do app; ritmo simplificado. Traz a Introdução,
+  o Verso 1 ("Mão na terra e o coração...") e o Refrão ("Estar em tuas mãos, ó Pai...");
+  o Verso 2 e as repetições estão no app.
+- **Santo de Felipe** (Litúrgico) — Ré menor, 4/4, semínima = 84. **Transcrição própria**
+  (sem partitura-fonte externa), feita a partir da cifra e da letra do app; harmonia
+  conforme a cifra do app; ritmo simplificado. Traz a Introdução, o Santo ("Santo,
+  Santo, Santo, Senhor..."), o Refrão ("Hosana, Hosana, ô, ô, ô..."), o Bendito
+  ("Bendito aquele que vem...") e o Refrão Final ("Hosana, Santo é o Senhor!"); demais
+  repetições no app.
 
 ## Revisão sugerida
 

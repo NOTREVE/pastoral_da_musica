@@ -604,6 +604,15 @@ test('lote 32 de partituras simplificadas (transcrição própria) anexado a mai
   assert.deepEqual(Array.from(info.cc08), ['amem-p1.svg', 'amem.pdf']);
 });
 
+test('lote 33 de partituras simplificadas (transcrição própria) anexado a mais duas músicas', () => {
+  const info = evaluate(`(() => {
+    const filesOf = id => (DEFAULT_SONGS.find(s => s.id === id).partituras || []).map(p => p.fileName);
+    return { ejc11: filesOf('ejc-11'), ejc15: filesOf('ejc-15') };
+  })()`);
+  assert.deepEqual(Array.from(info.ejc11), ['estar-em-tuas-maos-p1.svg', 'estar-em-tuas-maos.pdf']);
+  assert.deepEqual(Array.from(info.ejc15), ['santo-de-felipe-p1.svg', 'santo-de-felipe.pdf']);
+});
+
 test('todas as partituras estão no tom da cifra do app (tom real com capotraste)', () => {
   const fs = require('node:fs');
   const path = require('node:path');

@@ -347,7 +347,19 @@ const DEFAULT_SONGS = [
     "bpm": "74",
     "capo": "Sem capotraste",
     "notes": "Ofertório solene do EJC",
-    "content": "Tom: Em\n\n[Intro] Em  C  G  B7\n        Em  C  G  D\n\nEm           C\nMão na terra e o coração\nG              B7\nAlém deste céu\nEm           C\nE a semente que brota é\nG                D\nUm germe de eternidade\nEm         C/E    G/D\nVai brotando, crescendo, esperando\nEm         C/E    G/D     D\nÉ a vida que vem despontar\nC            G/B    Am   Am/G     D\nEste trigo maduro, a colheita o recolherá\n\n[Refrão]\nG         A7       C\nEstar em tuas mãos, ó Pai,\n          G     D/F#\nE a vida ofertar\nEm7       D        C\nNo pão e no vinho a Ti,\n          Am  D   D7\nE o céu se abrirá\nG         A7       C\nEstar em tuas mãos, Senhor,\n          G     D/F#\nE a vida entregar\nEm7                 C\nA minha oblação em Ti\n          Am    D7\nSe perderá... frutificará!\n\nEm           C\nDa videira a flor não restará,\nG            B7\nPassará\nEm           C\nE o fruto da terra surgirá,\nG         D\nBrotará\nEm         C/E    G/D\nPela força do vento, da chuva\nEm         C/E    G/D        D\nE do sol que traz vida e calor\nC            G/B    Am   Am/G     D\nCada dia, crescendo e aprendendo a recomeçar"
+    "content": "Tom: Em\n\n[Intro] Em  C  G  B7\n        Em  C  G  D\n\nEm           C\nMão na terra e o coração\nG              B7\nAlém deste céu\nEm           C\nE a semente que brota é\nG                D\nUm germe de eternidade\nEm         C/E    G/D\nVai brotando, crescendo, esperando\nEm         C/E    G/D     D\nÉ a vida que vem despontar\nC            G/B    Am   Am/G     D\nEste trigo maduro, a colheita o recolherá\n\n[Refrão]\nG         A7       C\nEstar em tuas mãos, ó Pai,\n          G     D/F#\nE a vida ofertar\nEm7       D        C\nNo pão e no vinho a Ti,\n          Am  D   D7\nE o céu se abrirá\nG         A7       C\nEstar em tuas mãos, Senhor,\n          G     D/F#\nE a vida entregar\nEm7                 C\nA minha oblação em Ti\n          Am    D7\nSe perderá... frutificará!\n\nEm           C\nDa videira a flor não restará,\nG            B7\nPassará\nEm           C\nE o fruto da terra surgirá,\nG         D\nBrotará\nEm         C/E    G/D\nPela força do vento, da chuva\nEm         C/E    G/D        D\nE do sol que traz vida e calor\nC            G/B    Am   Am/G     D\nCada dia, crescendo e aprendendo a recomeçar",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/estar-em-tuas-maos-p1.svg",
+        "fileName": "estar-em-tuas-maos-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/estar-em-tuas-maos.pdf",
+        "fileName": "estar-em-tuas-maos.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-12",
@@ -435,7 +447,19 @@ const DEFAULT_SONGS = [
     "bpm": "82",
     "capo": "Sem capotraste",
     "notes": "Versão popular do Santo",
-    "content": "Tom: Dm\n\n[Intro] Dm  Bb  Gm  Dm\n\nDm          Bb          Gm\nSanto, Santo, Santo, Senhor,\n                 Dm\nDeus do Universo!\n             Bb\nCéus e terras proclamam,\n             Gm       C7\nA vossa glória!\n\n[Refrão]\nBb      C7      F   Dm  Bb\nHosana, Hosana, ô, ô, ô,\n        C7          Dm\nHosana nas alturas!\nBb      C7      F   Dm  Bb\nHosana, Hosana, ô, ô, ô,\n        C7          Dm\nHosana nas alturas!\n\nDm          Bb          Gm\nBendito aquele que vem,\n                     Dm\nEm nome do Senhor!\n             Bb\nCéus e terras proclamam,\n             Gm       C7\nVosso louvor!\n\n[Refrão Final]\nBb      C7      F   Dm  Bb\nHosana, Hosana, ô, ô, ô,\n        C7          Dm\nHosana nas alturas!\nBb      C7      F   Dm  Bb\nHosana, Hosana, ô, ô, ô,\n        C7           Dm\nHosana, Santo é o Senhor!"
+    "content": "Tom: Dm\n\n[Intro] Dm  Bb  Gm  Dm\n\nDm          Bb          Gm\nSanto, Santo, Santo, Senhor,\n                 Dm\nDeus do Universo!\n             Bb\nCéus e terras proclamam,\n             Gm       C7\nA vossa glória!\n\n[Refrão]\nBb      C7      F   Dm  Bb\nHosana, Hosana, ô, ô, ô,\n        C7          Dm\nHosana nas alturas!\nBb      C7      F   Dm  Bb\nHosana, Hosana, ô, ô, ô,\n        C7          Dm\nHosana nas alturas!\n\nDm          Bb          Gm\nBendito aquele que vem,\n                     Dm\nEm nome do Senhor!\n             Bb\nCéus e terras proclamam,\n             Gm       C7\nVosso louvor!\n\n[Refrão Final]\nBb      C7      F   Dm  Bb\nHosana, Hosana, ô, ô, ô,\n        C7          Dm\nHosana nas alturas!\nBb      C7      F   Dm  Bb\nHosana, Hosana, ô, ô, ô,\n        C7           Dm\nHosana, Santo é o Senhor!",
+    "partituras": [
+      {
+        "instrument": "Prévia",
+        "url": "./partituras/santo-de-felipe-p1.svg",
+        "fileName": "santo-de-felipe-p1.svg"
+      },
+      {
+        "instrument": "Partitura completa (PDF)",
+        "url": "./partituras/santo-de-felipe.pdf",
+        "fileName": "santo-de-felipe.pdf"
+      }
+    ]
   },
   {
     "id": "ejc-16",
@@ -2265,7 +2289,7 @@ const DEFAULT_ESCALAS = [
 ];
 
 // Init Database
-const DB_VERSION = 'ejc-v45';
+const DB_VERSION = 'ejc-v46';
 
 // Listas antigas de partituras padrão (exemplos e versões com 2 páginas) que
 // podem ser substituídas pelas versões simplificadas atuais (1 página, clave de sol).
